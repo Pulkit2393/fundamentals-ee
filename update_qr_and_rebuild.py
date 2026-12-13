@@ -46,10 +46,15 @@ def main() -> int:
     for e in codes:
         url = template.format(PORTAL_BASE_URL=base, SHORTCODE=e["shortcode"])
         e["url"] = url
-        qrcode.make(url).save(str(QRDIR / f"{e['shortcode']}.png"))
-        segno.make(url).save(str(QRDIR / f"{e['shortcode']}.svg"))
+        qrcode.make(url, error_correction=qrcode.constants.ERROR_CORRECT_Q,
+                    border=4, box_size=12).save(str(QRDIR / f"{e['shortcode']}.png"))
+        segno.make(url, error="q").save(str(QRDIR / f"{e['shortcode']}.svg"), border=4)
     manifest["host"] = base
     MANIFEST.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    # Keep qr_config.json slug inventory in sync (audit cross-check source).
+    cfg["shortcodes"] = [e["shortcode"] for e in codes]
+    (BUNDLE / "qr_config.json").write_text(
+        json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"regenerated {len(codes)} QR codes for base {base}")
 
     env = dict(os.environ)
@@ -59,6 +64,16 @@ def main() -> int:
     if r.returncode != 0:
         print("ERROR: PDF compile failed", file=sys.stderr)
         return r.returncode
+
+    # Sync WOFF2 portal fonts (assets/fonts -> docs/assets/fonts) if present.
+    font_src = ROOT / "assets" / "fonts" / "static"
+    woff_src = ROOT / "09_GITHUB_PUBLISH_BUNDLE" / "assets" / "fonts"
+    if woff_src.exists():
+        font_dst = BUNDLE / "docs" / "assets" / "fonts"
+        font_dst.mkdir(parents=True, exist_ok=True)
+        for wf in woff_src.glob("*.woff2"):
+            shutil.copy2(wf, font_dst / wf.name)
+        print(f"synced {len(list(woff_src.glob('*.woff2')))} WOFF2 fonts to docs/assets/fonts/")
 
     DOWNLOAD_PDF.parent.mkdir(parents=True, exist_ok=True)
     for stale in DOWNLOAD_PDF.parent.glob("*.pdf"):

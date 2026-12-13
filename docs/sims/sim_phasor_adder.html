@@ -1,14 +1,25 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phasor adder (Ch4)</title><style>
-body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
-h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phasor adder (Ch4)</title><style>@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'STIX Two Math';src:url('../assets/fonts/STIXTwoMath-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+body{font-family:'Source Serif 4',Georgia,serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0b5394}
+h2{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0b5394;margin-top:2rem}
+h3{font-family:'Inter',sans-serif}
+table{font-variant-numeric:tabular-nums lining-nums}
+code{font-family:'JetBrains Mono',monospace}
 .card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
 input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
 button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
 .opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
 .opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
-.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
-a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
-</style></head><body><h1>Phasor adder (Ch4)</h1><label>Z1 mag <input type="number" id="m1" value="3" min="0" max="20" step="0.1"></label> <label>Z1 deg <input type="number" id="a1" value="50" min="-180" max="180" step="1"></label> <label>Z2 mag <input type="number" id="m2" value="4" min="0" max="20" step="0.1"></label> <label>Z2 deg <input type="number" id="a2" value="-30" min="-180" max="180" step="1"></label> <br><button onclick="draw()">Add phasors</button><canvas id="cv" width="640" height="360"></canvas><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
+.readout{font-family:'JetBrains Mono',monospace;font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}</style></head><body><h1>Phasor adder (Ch4)</h1><label>Z1 mag <input type="number" id="m1" value="3" min="0" max="20" step="0.1"></label> <label>Z1 deg <input type="number" id="a1" value="50" min="-180" max="180" step="1"></label> <label>Z2 mag <input type="number" id="m2" value="4" min="0" max="20" step="0.1"></label> <label>Z2 deg <input type="number" id="a2" value="-30" min="-180" max="180" step="1"></label> <br><button onclick="draw()">Add phasors</button><canvas id="cv" width="640" height="360"></canvas><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
 function el(i){return document.getElementById(i)}
 function draw(){const m1=+el('m1').value,a1=+el('a1').value*Math.PI/180,m2=+el('m2').value,a2=+el('a2').value*Math.PI/180;
 const z1=[m1*Math.cos(a1),m1*Math.sin(a1)],z2=[m2*Math.cos(a2),m2*Math.sin(a2)],s=[z1[0]+z2[0],z1[1]+z2[1]];
