@@ -1,100 +1,120 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>BEE 2027 Companion Portal</title><style>@font-face{font-family:'Inter';src:url('assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Inter';src:url('assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fundamentals of Electrical Engineering — Companion Portal</title>
+<style>
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Inter';src:url('assets/fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Source Serif 4';src:url('assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Source Serif 4';src:url('assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Source Serif 4';src:url('assets/fonts/SourceSerif4-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'STIX Two Math';src:url('assets/fonts/STIXTwoMath-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-body{font-family:'Source Serif 4',Georgia,serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
-h1{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0b5394}
-h2{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0b5394;margin-top:2rem}
-h3{font-family:'Inter',sans-serif}
-table{font-variant-numeric:tabular-nums lining-nums}
+*{box-sizing:border-box} body{margin:0;font-family:'Source Serif 4',Georgia,serif;color:#1E293B;background:#F8FAFC;line-height:1.55}
+header.topbar{background:#0F172A;color:#F8FAFC;padding:1.6rem 1rem 1.2rem;text-align:center;border-bottom:4px solid #D97706}
+header.topbar h1{font-family:'Inter',sans-serif;margin:.2rem 0;font-size:1.7rem;letter-spacing:-0.01em}
+header.topbar .sub{color:#7DD3FC;font-family:'Inter',sans-serif;font-size:.95rem}
+main{max-width:1080px;margin:0 auto;padding:1rem}
+.searchbar{position:sticky;top:0;background:#F8FAFC;padding:.7rem 0;z-index:5}
+.searchbar input{width:100%;padding:.65rem .9rem;border:2px solid #0F172A;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:1rem}
+h2{font-family:'Inter',sans-serif;color:#0F172A;margin:1.8rem 0 .6rem;border-bottom:2px solid #0EA5E9;padding-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.card{background:#FFF;border:1px solid #CBD5E1;border-top:4px solid #0EA5E9;border-radius:10px;padding:.9rem 1rem;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.card h3{font-family:'Inter',sans-serif;margin:.45rem 0 .3rem;font-size:1.02rem;color:#0F172A}
+.card p{margin:.2rem 0 .7rem;color:#475569;font-size:.92rem}
+.badge{display:inline-block;background:#0F172A;color:#FBBF24;font-family:'Inter',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.06em;padding:.15rem .5rem;border-radius:4px}
+.slug{font-family:'JetBrains Mono',monospace;font-weight:700;color:#0F172A;margin:.4rem 0 .2rem}
+.btn{display:inline-block;background:#D97706;color:#FFF;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;padding:.45rem 1.1rem;border-radius:6px}
+.btn:hover{background:#B45309} .btn.pdf{background:#0F172A;font-size:1.05rem;padding:.7rem 1.4rem;margin:.8rem 0 .2rem}
+.btn.pdf:hover{background:#1E293B}
+#qr-banner{max-width:1080px;margin:1rem auto 0;padding:.8rem 1rem;border-radius:8px;font-family:'Inter',sans-serif;font-weight:600}
+#qr-banner.bad{background:#FEF2F2;border:2px solid #DC2626;color:#991B1B}
+#qr-banner.good{background:#ECFDF5;border:2px solid #059669;color:#065F46}
+.qr-highlight{outline:3px solid #D97706;outline-offset:2px}
+footer{color:#64748B;font-size:.85rem;text-align:center;padding:2rem 1rem}
 code{font-family:'JetBrains Mono',monospace}
-.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
-input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
-button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
-.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
-.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
-.readout{font-family:'JetBrains Mono',monospace;font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
-a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}</style></head><body>
-<h1>Basic Electrical Engineering 2027 — Companion Portal</h1>
-<p>Offline DIKSHA-style companion. Search QR shortcodes (e.g. BEE04-PHASOR), browse chapters, run simulators, take quizzes, read 5-minute audio revision scripts.</p>
-<label>Search shortcode or title: <input id="q" oninput="filterCards()" placeholder="BEE04-PHASOR"></label>
-<h2>Chapters &amp; quizzes</h2><div class="grid"><div class="card"><a href="quizzes/quiz_ch00.html">Chapter 0 — Toolkit</a></div>
-<div class="card"><a href="quizzes/quiz_ch01.html">Chapter 1 — DC laws</a></div>
-<div class="card"><a href="quizzes/quiz_ch02.html">Chapter 2 — Theorems</a></div>
-<div class="card"><a href="quizzes/quiz_ch03.html">Chapter 3 — Transients</a></div>
-<div class="card"><a href="quizzes/quiz_ch04.html">Chapter 4 — Phasors</a></div>
-<div class="card"><a href="quizzes/quiz_ch05.html">Chapter 5 — Power and resonance</a></div>
-<div class="card"><a href="quizzes/quiz_ch06.html">Chapter 6 — Three phase</a></div>
-<div class="card"><a href="quizzes/quiz_ch07.html">Chapter 7 — Magnetics</a></div>
-<div class="card"><a href="quizzes/quiz_ch08.html">Chapter 8 — Transformers</a></div>
-<div class="card"><a href="quizzes/quiz_ch09.html">Chapter 9 — DC machines</a></div>
-<div class="card"><a href="quizzes/quiz_ch10.html">Chapter 10 — Induction motors</a></div>
-<div class="card"><a href="quizzes/quiz_ch11.html">Chapter 11 — Synchronous machines</a></div>
-<div class="card"><a href="quizzes/quiz_ch12.html">Chapter 12 — Measurements and safety</a></div></div>
-<h2>Simulators (14)</h2><div class="grid"><div class="card"><a href="sims/sim_bh_saturation.html">bh saturation</a></div>
-<div class="card"><a href="sims/sim_complex_adder.html">complex adder</a></div>
-<div class="card"><a href="sims/sim_dc_motor.html">dc motor</a></div>
-<div class="card"><a href="sims/sim_diode_opamp.html">diode opamp</a></div>
-<div class="card"><a href="sims/sim_induction_slip.html">induction slip</a></div>
-<div class="card"><a href="sims/sim_mesh_solver.html">mesh solver</a></div>
-<div class="card"><a href="sims/sim_pf_correction.html">pf correction</a></div>
-<div class="card"><a href="sims/sim_phasor_adder.html">phasor adder</a></div>
-<div class="card"><a href="sims/sim_rc_transient.html">rc transient</a></div>
-<div class="card"><a href="sims/sim_resonance.html">resonance</a></div>
-<div class="card"><a href="sims/sim_thevenin.html">thevenin</a></div>
-<div class="card"><a href="sims/sim_threephase.html">threephase</a></div>
-<div class="card"><a href="sims/sim_transformer.html">transformer</a></div>
-<div class="card"><a href="sims/sim_two_wattmeter.html">two wattmeter</a></div></div>
-<h2>Audio revision scripts</h2><div class="grid"><div class="card"><a href="audio_scripts/ch00.md">Chapter 0 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch01.md">Chapter 1 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch02.md">Chapter 2 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch03.md">Chapter 3 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch04.md">Chapter 4 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch05.md">Chapter 5 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch06.md">Chapter 6 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch07.md">Chapter 7 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch08.md">Chapter 8 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch09.md">Chapter 9 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch10.md">Chapter 10 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch11.md">Chapter 11 revision (5 min)</a></div>
-<div class="card"><a href="audio_scripts/ch12.md">Chapter 12 revision (5 min)</a></div></div>
-<h2>QR shortcode directory</h2><div class="grid" id="qrs"><div class="card" data-code="bee00-toolkit"><b>BEE00-TOOLKIT</b> — Ch0 Toolkit quiz<br><a href="quizzes/quiz_ch00.html">open</a></div>
-<div class="card" data-code="bee00-complex"><b>BEE00-COMPLEX</b> — Complex-number adder sim<br><a href="sims/sim_complex_adder.html">open</a></div>
-<div class="card" data-code="bee01-dccircuit"><b>BEE01-DCCIRCUIT</b> — Ch1 quiz<br><a href="quizzes/quiz_ch01.html">open</a></div>
-<div class="card" data-code="bee01-mesh"><b>BEE01-MESH</b> — Two-mesh solver sim<br><a href="sims/sim_mesh_solver.html">open</a></div>
-<div class="card" data-code="bee02-theorem"><b>BEE02-THEOREM</b> — Ch2 quiz<br><a href="quizzes/quiz_ch02.html">open</a></div>
-<div class="card" data-code="bee02-thevenin"><b>BEE02-THEVENIN</b> — Thevenin explorer sim<br><a href="sims/sim_thevenin.html">open</a></div>
-<div class="card" data-code="bee03-transient"><b>BEE03-TRANSIENT</b> — Ch3 quiz<br><a href="quizzes/quiz_ch03.html">open</a></div>
-<div class="card" data-code="bee03-rc"><b>BEE03-RC</b> — RC/RL transient sim<br><a href="sims/sim_rc_transient.html">open</a></div>
-<div class="card" data-code="bee04-phasor"><b>BEE04-PHASOR</b> — Phasor adder sim<br><a href="sims/sim_phasor_adder.html">open</a></div>
-<div class="card" data-code="bee04-acquiz"><b>BEE04-ACQUIZ</b> — Ch4 quiz<br><a href="quizzes/quiz_ch04.html">open</a></div>
-<div class="card" data-code="bee05-resonance"><b>BEE05-RESONANCE</b> — Resonance sweep sim<br><a href="sims/sim_resonance.html">open</a></div>
-<div class="card" data-code="bee05-pfcorrect"><b>BEE05-PFCORRECT</b> — Power-factor correction sim<br><a href="sims/sim_pf_correction.html">open</a></div>
-<div class="card" data-code="bee05-powerquiz"><b>BEE05-POWERQUIZ</b> — Ch5 quiz<br><a href="quizzes/quiz_ch05.html">open</a></div>
-<div class="card" data-code="bee06-threephase"><b>BEE06-THREEPHASE</b> — Three-phase waves sim<br><a href="sims/sim_threephase.html">open</a></div>
-<div class="card" data-code="bee06-quiz"><b>BEE06-QUIZ</b> — Ch6 quiz<br><a href="quizzes/quiz_ch06.html">open</a></div>
-<div class="card" data-code="bee07-bhcurve"><b>BEE07-BHCURVE</b> — B-H saturation sim<br><a href="sims/sim_bh_saturation.html">open</a></div>
-<div class="card" data-code="bee07-quiz"><b>BEE07-QUIZ</b> — Ch7 quiz<br><a href="quizzes/quiz_ch07.html">open</a></div>
-<div class="card" data-code="bee08-transformer"><b>BEE08-TRANSFORMER</b> — Transformer ratio sim<br><a href="sims/sim_transformer.html">open</a></div>
-<div class="card" data-code="bee08-quiz"><b>BEE08-QUIZ</b> — Ch8 quiz<br><a href="quizzes/quiz_ch08.html">open</a></div>
-<div class="card" data-code="bee09-dcmotor"><b>BEE09-DCMOTOR</b> — DC motor torque sim<br><a href="sims/sim_dc_motor.html">open</a></div>
-<div class="card" data-code="bee09-quiz"><b>BEE09-QUIZ</b> — Ch9 quiz<br><a href="quizzes/quiz_ch09.html">open</a></div>
-<div class="card" data-code="bee10-slip"><b>BEE10-SLIP</b> — Induction slip sim<br><a href="sims/sim_induction_slip.html">open</a></div>
-<div class="card" data-code="bee10-quiz"><b>BEE10-QUIZ</b> — Ch10 quiz<br><a href="quizzes/quiz_ch10.html">open</a></div>
-<div class="card" data-code="bee11-sync"><b>BEE11-SYNC</b> — Ch11 quiz<br><a href="quizzes/quiz_ch11.html">open</a></div>
-<div class="card" data-code="bee12-twowatt"><b>BEE12-TWOWATT</b> — Two-wattmeter sim<br><a href="sims/sim_two_wattmeter.html">open</a></div>
-<div class="card" data-code="bee12-quiz"><b>BEE12-QUIZ</b> — Ch12 quiz<br><a href="quizzes/quiz_ch12.html">open</a></div>
-<div class="card" data-code="bee0a-diode"><b>BEE0A-DIODE</b> — Diode and op-amp bridge sim<br><a href="sims/sim_diode_opamp.html">open</a></div></div>
-<p>Printed QR codes encode <code>https://pulkit2393.github.io/fundamentals-ee/?qr=&lt;SHORTCODE&gt;</code> and open the matching simulator, quiz or audio script. The same shortcode also works as a page fragment (#<SHORTCODE>). All content originally authored for this book.</p>
+</style></head><body>
+<header class="topbar">
+<h1>Fundamentals of Electrical Engineering</h1>
+<div class="sub">Interactive QR Edition · First Edition — Companion Portal</div>
+<div><a class="btn pdf" href="./downloads/Fundamentals_of_Electrical_Engineering.pdf">Download Full Textbook PDF (181 Pages)</a></div>
+</header>
+<main>
+<div class="searchbar"><input id="q" type="search" placeholder="Search simulators, quizzes, audio scripts or QR shortcodes (e.g. BEE04-PHASOR)" oninput="filterCards()" aria-label="Search companion content"></div>
+<h2>Chapter Quizzes (13)</h2><div class="grid"><div class="card" data-search="ch 00 chapter 0 — toolkit quiz mathematical and physical toolkit "><span class="badge">CH 00</span><h3>Chapter 0 — Toolkit quiz</h3><p>Mathematical and Physical Toolkit</p><a class="btn" href="quizzes/quiz_ch00.html">Open</a></div>
+<div class="card" data-search="ch 01 chapter 1 — dc laws quiz fundamental laws and dc circuits "><span class="badge">CH 01</span><h3>Chapter 1 — DC laws quiz</h3><p>Fundamental Laws and DC Circuits</p><a class="btn" href="quizzes/quiz_ch01.html">Open</a></div>
+<div class="card" data-search="ch 02 chapter 2 — theorems quiz dc network theorems and systematic analysis "><span class="badge">CH 02</span><h3>Chapter 2 — Theorems quiz</h3><p>DC Network Theorems and Systematic Analysis</p><a class="btn" href="quizzes/quiz_ch02.html">Open</a></div>
+<div class="card" data-search="ch 03 chapter 3 — transients quiz energy storage and transient response "><span class="badge">CH 03</span><h3>Chapter 3 — Transients quiz</h3><p>Energy Storage and Transient Response</p><a class="btn" href="quizzes/quiz_ch03.html">Open</a></div>
+<div class="card" data-search="ch 04 chapter 4 — phasors quiz sinusoidal steady state and phasor analysis "><span class="badge">CH 04</span><h3>Chapter 4 — Phasors quiz</h3><p>Sinusoidal Steady State and Phasor Analysis</p><a class="btn" href="quizzes/quiz_ch04.html">Open</a></div>
+<div class="card" data-search="ch 05 chapter 5 — power and resonance quiz ac power, resonance and frequency response "><span class="badge">CH 05</span><h3>Chapter 5 — Power and resonance quiz</h3><p>AC Power, Resonance and Frequency Response</p><a class="btn" href="quizzes/quiz_ch05.html">Open</a></div>
+<div class="card" data-search="ch 06 chapter 6 — three phase quiz polyphase and three-phase circuits "><span class="badge">CH 06</span><h3>Chapter 6 — Three phase quiz</h3><p>Polyphase and Three-Phase Circuits</p><a class="btn" href="quizzes/quiz_ch06.html">Open</a></div>
+<div class="card" data-search="ch 07 chapter 7 — magnetics quiz magnetic circuits and coupled inductance "><span class="badge">CH 07</span><h3>Chapter 7 — Magnetics quiz</h3><p>Magnetic Circuits and Coupled Inductance</p><a class="btn" href="quizzes/quiz_ch07.html">Open</a></div>
+<div class="card" data-search="ch 08 chapter 8 — transformers quiz single-phase and three-phase transformers "><span class="badge">CH 08</span><h3>Chapter 8 — Transformers quiz</h3><p>Single-Phase and Three-Phase Transformers</p><a class="btn" href="quizzes/quiz_ch08.html">Open</a></div>
+<div class="card" data-search="ch 09 chapter 9 — dc machines quiz electromechanical conversion and dc machines "><span class="badge">CH 09</span><h3>Chapter 9 — DC machines quiz</h3><p>Electromechanical Conversion and DC Machines</p><a class="btn" href="quizzes/quiz_ch09.html">Open</a></div>
+<div class="card" data-search="ch 10 chapter 10 — induction motors quiz induction motors "><span class="badge">CH 10</span><h3>Chapter 10 — Induction motors quiz</h3><p>Induction Motors</p><a class="btn" href="quizzes/quiz_ch10.html">Open</a></div>
+<div class="card" data-search="ch 11 chapter 11 — synchronous machines quiz synchronous machines and special motors "><span class="badge">CH 11</span><h3>Chapter 11 — Synchronous machines quiz</h3><p>Synchronous Machines and Special Motors</p><a class="btn" href="quizzes/quiz_ch11.html">Open</a></div>
+<div class="card" data-search="ch 12 chapter 12 — measurements and safety quiz measurements, installations and safety "><span class="badge">CH 12</span><h3>Chapter 12 — Measurements and safety quiz</h3><p>Measurements, Installations and Safety</p><a class="btn" href="quizzes/quiz_ch12.html">Open</a></div></div>
+<h2>Interactive Simulators (14)</h2><div class="grid"><div class="card" data-search="ch 07 b-h saturation explorer magnetic circuits and coupled inductance simulator · qr bee07-bhcurve "><span class="badge">CH 07</span><h3>B-H Saturation Explorer</h3><p>Magnetic Circuits and Coupled Inductance simulator · QR BEE07-BHCURVE</p><a class="btn" href="sims/sim_bh_saturation.html">Open</a></div>
+<div class="card" data-search="ch 00 complex-number adder mathematical and physical toolkit simulator · qr bee00-complex "><span class="badge">CH 00</span><h3>Complex-Number Adder</h3><p>Mathematical and Physical Toolkit simulator · QR BEE00-COMPLEX</p><a class="btn" href="sims/sim_complex_adder.html">Open</a></div>
+<div class="card" data-search="ch 09 dc motor torque and back-emf electromechanical conversion and dc machines simulator · qr bee09-dcmotor "><span class="badge">CH 09</span><h3>DC Motor Torque and Back-EMF</h3><p>Electromechanical Conversion and DC Machines simulator · QR BEE09-DCMOTOR</p><a class="btn" href="sims/sim_dc_motor.html">Open</a></div>
+<div class="card" data-search="app a diode and op-amp bridge combined beee bridge simulator · qr bee0a-diode "><span class="badge">APP A</span><h3>Diode and Op-Amp Bridge</h3><p>Combined BEEE Bridge simulator · QR BEE0A-DIODE</p><a class="btn" href="sims/sim_diode_opamp.html">Open</a></div>
+<div class="card" data-search="ch 10 induction motor slip induction motors simulator · qr bee10-slip "><span class="badge">CH 10</span><h3>Induction Motor Slip</h3><p>Induction Motors simulator · QR BEE10-SLIP</p><a class="btn" href="sims/sim_induction_slip.html">Open</a></div>
+<div class="card" data-search="ch 01 two-mesh solver fundamental laws and dc circuits simulator · qr bee01-mesh "><span class="badge">CH 01</span><h3>Two-Mesh Solver</h3><p>Fundamental Laws and DC Circuits simulator · QR BEE01-MESH</p><a class="btn" href="sims/sim_mesh_solver.html">Open</a></div>
+<div class="card" data-search="ch 05 power-factor correction ac power, resonance and frequency response simulator · qr bee05-pfcorrect "><span class="badge">CH 05</span><h3>Power-Factor Correction</h3><p>AC Power, Resonance and Frequency Response simulator · QR BEE05-PFCORRECT</p><a class="btn" href="sims/sim_pf_correction.html">Open</a></div>
+<div class="card" data-search="ch 04 phasor adder sinusoidal steady state and phasor analysis simulator · qr bee04-phasor "><span class="badge">CH 04</span><h3>Phasor Adder</h3><p>Sinusoidal Steady State and Phasor Analysis simulator · QR BEE04-PHASOR</p><a class="btn" href="sims/sim_phasor_adder.html">Open</a></div>
+<div class="card" data-search="ch 03 rc/rl transient response energy storage and transient response simulator · qr bee03-rc "><span class="badge">CH 03</span><h3>RC/RL Transient Response</h3><p>Energy Storage and Transient Response simulator · QR BEE03-RC</p><a class="btn" href="sims/sim_rc_transient.html">Open</a></div>
+<div class="card" data-search="ch 05 series resonance sweep ac power, resonance and frequency response simulator · qr bee05-resonance "><span class="badge">CH 05</span><h3>Series Resonance Sweep</h3><p>AC Power, Resonance and Frequency Response simulator · QR BEE05-RESONANCE</p><a class="btn" href="sims/sim_resonance.html">Open</a></div>
+<div class="card" data-search="ch 02 thevenin explorer dc network theorems and systematic analysis simulator · qr bee02-thevenin "><span class="badge">CH 02</span><h3>Thevenin Explorer</h3><p>DC Network Theorems and Systematic Analysis simulator · QR BEE02-THEVENIN</p><a class="btn" href="sims/sim_thevenin.html">Open</a></div>
+<div class="card" data-search="ch 06 three-phase waveforms polyphase and three-phase circuits simulator · qr bee06-threephase "><span class="badge">CH 06</span><h3>Three-Phase Waveforms</h3><p>Polyphase and Three-Phase Circuits simulator · QR BEE06-THREEPHASE</p><a class="btn" href="sims/sim_threephase.html">Open</a></div>
+<div class="card" data-search="ch 08 transformer turns ratio single-phase and three-phase transformers simulator · qr bee08-transformer "><span class="badge">CH 08</span><h3>Transformer Turns Ratio</h3><p>Single-Phase and Three-Phase Transformers simulator · QR BEE08-TRANSFORMER</p><a class="btn" href="sims/sim_transformer.html">Open</a></div>
+<div class="card" data-search="ch 12 two-wattmeter method measurements, installations and safety simulator · qr bee12-twowatt "><span class="badge">CH 12</span><h3>Two-Wattmeter Method</h3><p>Measurements, Installations and Safety simulator · QR BEE12-TWOWATT</p><a class="btn" href="sims/sim_two_wattmeter.html">Open</a></div></div>
+<h2>Audio Revision Scripts (13)</h2><p>Read each 5-minute revision script, or press Play to hear it with your browser voice. No audio files needed.</p><div class="grid"><div class="card" data-search="ch 00 chapter 0 revision script mathematical and physical toolkit — read or listen (5 min) "><span class="badge">CH 00</span><h3>Chapter 0 Revision Script</h3><p>Mathematical and Physical Toolkit — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch00.html">Open</a></div>
+<div class="card" data-search="ch 01 chapter 1 revision script fundamental laws and dc circuits — read or listen (5 min) "><span class="badge">CH 01</span><h3>Chapter 1 Revision Script</h3><p>Fundamental Laws and DC Circuits — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch01.html">Open</a></div>
+<div class="card" data-search="ch 02 chapter 2 revision script dc network theorems and systematic analysis — read or listen (5 min) "><span class="badge">CH 02</span><h3>Chapter 2 Revision Script</h3><p>DC Network Theorems and Systematic Analysis — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch02.html">Open</a></div>
+<div class="card" data-search="ch 03 chapter 3 revision script energy storage and transient response — read or listen (5 min) "><span class="badge">CH 03</span><h3>Chapter 3 Revision Script</h3><p>Energy Storage and Transient Response — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch03.html">Open</a></div>
+<div class="card" data-search="ch 04 chapter 4 revision script sinusoidal steady state and phasor analysis — read or listen (5 min) "><span class="badge">CH 04</span><h3>Chapter 4 Revision Script</h3><p>Sinusoidal Steady State and Phasor Analysis — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch04.html">Open</a></div>
+<div class="card" data-search="ch 05 chapter 5 revision script ac power, resonance and frequency response — read or listen (5 min) "><span class="badge">CH 05</span><h3>Chapter 5 Revision Script</h3><p>AC Power, Resonance and Frequency Response — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch05.html">Open</a></div>
+<div class="card" data-search="ch 06 chapter 6 revision script polyphase and three-phase circuits — read or listen (5 min) "><span class="badge">CH 06</span><h3>Chapter 6 Revision Script</h3><p>Polyphase and Three-Phase Circuits — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch06.html">Open</a></div>
+<div class="card" data-search="ch 07 chapter 7 revision script magnetic circuits and coupled inductance — read or listen (5 min) "><span class="badge">CH 07</span><h3>Chapter 7 Revision Script</h3><p>Magnetic Circuits and Coupled Inductance — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch07.html">Open</a></div>
+<div class="card" data-search="ch 08 chapter 8 revision script single-phase and three-phase transformers — read or listen (5 min) "><span class="badge">CH 08</span><h3>Chapter 8 Revision Script</h3><p>Single-Phase and Three-Phase Transformers — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch08.html">Open</a></div>
+<div class="card" data-search="ch 09 chapter 9 revision script electromechanical conversion and dc machines — read or listen (5 min) "><span class="badge">CH 09</span><h3>Chapter 9 Revision Script</h3><p>Electromechanical Conversion and DC Machines — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch09.html">Open</a></div>
+<div class="card" data-search="ch 10 chapter 10 revision script induction motors — read or listen (5 min) "><span class="badge">CH 10</span><h3>Chapter 10 Revision Script</h3><p>Induction Motors — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch10.html">Open</a></div>
+<div class="card" data-search="ch 11 chapter 11 revision script synchronous machines and special motors — read or listen (5 min) "><span class="badge">CH 11</span><h3>Chapter 11 Revision Script</h3><p>Synchronous Machines and Special Motors — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch11.html">Open</a></div>
+<div class="card" data-search="ch 12 chapter 12 revision script measurements, installations and safety — read or listen (5 min) "><span class="badge">CH 12</span><h3>Chapter 12 Revision Script</h3><p>Measurements, Installations and Safety — read or listen (5 min)</p><a class="btn" href="audio_scripts/ch12.html">Open</a></div></div>
+<h2>QR Shortcode Directory (27)</h2><div class="grid" id="qrs"><div class="card" data-search="bee00-toolkit ch0 toolkit quiz"><span class="badge">CH 00</span><div class="slug">BEE00-TOOLKIT</div><p>Ch0 Toolkit quiz</p><a class="btn" href="quizzes/quiz_ch00.html">Open</a></div>
+<div class="card" data-search="bee00-complex complex-number adder sim"><span class="badge">CH 00</span><div class="slug">BEE00-COMPLEX</div><p>Complex-number adder sim</p><a class="btn" href="sims/sim_complex_adder.html">Open</a></div>
+<div class="card" data-search="bee01-dccircuit ch1 quiz"><span class="badge">CH 01</span><div class="slug">BEE01-DCCIRCUIT</div><p>Ch1 quiz</p><a class="btn" href="quizzes/quiz_ch01.html">Open</a></div>
+<div class="card" data-search="bee01-mesh two-mesh solver sim"><span class="badge">CH 01</span><div class="slug">BEE01-MESH</div><p>Two-mesh solver sim</p><a class="btn" href="sims/sim_mesh_solver.html">Open</a></div>
+<div class="card" data-search="bee02-theorem ch2 quiz"><span class="badge">CH 02</span><div class="slug">BEE02-THEOREM</div><p>Ch2 quiz</p><a class="btn" href="quizzes/quiz_ch02.html">Open</a></div>
+<div class="card" data-search="bee02-thevenin thevenin explorer sim"><span class="badge">CH 02</span><div class="slug">BEE02-THEVENIN</div><p>Thevenin explorer sim</p><a class="btn" href="sims/sim_thevenin.html">Open</a></div>
+<div class="card" data-search="bee03-transient ch3 quiz"><span class="badge">CH 03</span><div class="slug">BEE03-TRANSIENT</div><p>Ch3 quiz</p><a class="btn" href="quizzes/quiz_ch03.html">Open</a></div>
+<div class="card" data-search="bee03-rc rc/rl transient sim"><span class="badge">CH 03</span><div class="slug">BEE03-RC</div><p>RC/RL transient sim</p><a class="btn" href="sims/sim_rc_transient.html">Open</a></div>
+<div class="card" data-search="bee04-phasor phasor adder sim"><span class="badge">CH 04</span><div class="slug">BEE04-PHASOR</div><p>Phasor adder sim</p><a class="btn" href="sims/sim_phasor_adder.html">Open</a></div>
+<div class="card" data-search="bee04-acquiz ch4 quiz"><span class="badge">CH 04</span><div class="slug">BEE04-ACQUIZ</div><p>Ch4 quiz</p><a class="btn" href="quizzes/quiz_ch04.html">Open</a></div>
+<div class="card" data-search="bee05-resonance resonance sweep sim"><span class="badge">CH 05</span><div class="slug">BEE05-RESONANCE</div><p>Resonance sweep sim</p><a class="btn" href="sims/sim_resonance.html">Open</a></div>
+<div class="card" data-search="bee05-pfcorrect power-factor correction sim"><span class="badge">CH 05</span><div class="slug">BEE05-PFCORRECT</div><p>Power-factor correction sim</p><a class="btn" href="sims/sim_pf_correction.html">Open</a></div>
+<div class="card" data-search="bee05-powerquiz ch5 quiz"><span class="badge">CH 05</span><div class="slug">BEE05-POWERQUIZ</div><p>Ch5 quiz</p><a class="btn" href="quizzes/quiz_ch05.html">Open</a></div>
+<div class="card" data-search="bee06-threephase three-phase waves sim"><span class="badge">CH 06</span><div class="slug">BEE06-THREEPHASE</div><p>Three-phase waves sim</p><a class="btn" href="sims/sim_threephase.html">Open</a></div>
+<div class="card" data-search="bee06-quiz ch6 quiz"><span class="badge">CH 06</span><div class="slug">BEE06-QUIZ</div><p>Ch6 quiz</p><a class="btn" href="quizzes/quiz_ch06.html">Open</a></div>
+<div class="card" data-search="bee07-bhcurve b-h saturation sim"><span class="badge">CH 07</span><div class="slug">BEE07-BHCURVE</div><p>B-H saturation sim</p><a class="btn" href="sims/sim_bh_saturation.html">Open</a></div>
+<div class="card" data-search="bee07-quiz ch7 quiz"><span class="badge">CH 07</span><div class="slug">BEE07-QUIZ</div><p>Ch7 quiz</p><a class="btn" href="quizzes/quiz_ch07.html">Open</a></div>
+<div class="card" data-search="bee08-transformer transformer ratio sim"><span class="badge">CH 08</span><div class="slug">BEE08-TRANSFORMER</div><p>Transformer ratio sim</p><a class="btn" href="sims/sim_transformer.html">Open</a></div>
+<div class="card" data-search="bee08-quiz ch8 quiz"><span class="badge">CH 08</span><div class="slug">BEE08-QUIZ</div><p>Ch8 quiz</p><a class="btn" href="quizzes/quiz_ch08.html">Open</a></div>
+<div class="card" data-search="bee09-dcmotor dc motor torque sim"><span class="badge">CH 09</span><div class="slug">BEE09-DCMOTOR</div><p>DC motor torque sim</p><a class="btn" href="sims/sim_dc_motor.html">Open</a></div>
+<div class="card" data-search="bee09-quiz ch9 quiz"><span class="badge">CH 09</span><div class="slug">BEE09-QUIZ</div><p>Ch9 quiz</p><a class="btn" href="quizzes/quiz_ch09.html">Open</a></div>
+<div class="card" data-search="bee10-slip induction slip sim"><span class="badge">CH 10</span><div class="slug">BEE10-SLIP</div><p>Induction slip sim</p><a class="btn" href="sims/sim_induction_slip.html">Open</a></div>
+<div class="card" data-search="bee10-quiz ch10 quiz"><span class="badge">CH 10</span><div class="slug">BEE10-QUIZ</div><p>Ch10 quiz</p><a class="btn" href="quizzes/quiz_ch10.html">Open</a></div>
+<div class="card" data-search="bee11-sync ch11 quiz"><span class="badge">CH 11</span><div class="slug">BEE11-SYNC</div><p>Ch11 quiz</p><a class="btn" href="quizzes/quiz_ch11.html">Open</a></div>
+<div class="card" data-search="bee12-twowatt two-wattmeter sim"><span class="badge">CH 12</span><div class="slug">BEE12-TWOWATT</div><p>Two-wattmeter sim</p><a class="btn" href="sims/sim_two_wattmeter.html">Open</a></div>
+<div class="card" data-search="bee12-quiz ch12 quiz"><span class="badge">CH 12</span><div class="slug">BEE12-QUIZ</div><p>Ch12 quiz</p><a class="btn" href="quizzes/quiz_ch12.html">Open</a></div>
+<div class="card" data-search="bee0a-diode diode and op-amp bridge sim"><span class="badge">APP A</span><div class="slug">BEE0A-DIODE</div><p>Diode and op-amp bridge sim</p><a class="btn" href="sims/sim_diode_opamp.html">Open</a></div></div>
+</main>
+<footer>Printed QR codes encode <code>https://pulkit2393.github.io/fundamentals-ee/?qr=&lt;SHORTCODE&gt;</code>; the same shortcode also works as <code>#&lt;SHORTCODE&gt;</code>. All content originally authored for this book.</footer>
 <script>
-function filterCards(){const q=document.getElementById('q').value.toLowerCase();
-document.querySelectorAll('#qrs .card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none';});}
+function filterCards(){const q=document.getElementById('q').value.toLowerCase().trim();
+document.querySelectorAll('.card').forEach(c=>{c.style.display=(!q||(c.dataset.search||'').includes(q))?'':'none';});}
 </script>
 <script>
 const QR_MAP = {
@@ -215,17 +235,13 @@ const QR_MAP = {
   banner.id = 'qr-banner';
   document.body.prepend(banner);
   if(!entry){
-    banner.textContent = 'QR code ' + code + ' was not recognised. Browse the simulators and quizzes below.';
+    banner.className = 'bad';
+    banner.textContent = 'QR code "' + code + '" was not recognised. Please check the shortcode and search or browse below.';
     return;
   }
-  banner.textContent = 'Opened from print QR ' + code.toUpperCase() + ': ' + entry.title;
-  const file = entry.file.split('/').pop();
-  const link = document.querySelector('a[href$="' + file + '"]');
-  if(!link) return;
-  const target = link.closest('.card') || link;
-  target.classList.add('qr-highlight');
-  target.scrollIntoView({behavior:'smooth', block:'center'});
-  link.addEventListener('click', function(){ target.classList.remove('qr-highlight'); });
+  banner.className = 'good';
+  banner.textContent = 'Opening ' + entry.title + ' (' + code.toUpperCase() + ') ...';
+  window.location.replace('./' + entry.file);
 })();
 </script>
 </body></html>
