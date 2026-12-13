@@ -17,7 +17,7 @@ stepped, every numerical value was verified computationally (SymPy) before print
 and a full laboratory manual plus formula handbook with answer key are bound in.
 
 **Read / download:** [Interactive Edition PDF](docs/downloads/Fundamentals_of_Electrical_Engineering_Interactive_Edition.pdf)
-· **Companion portal:** <https://pulkittiwari.github.io/fundamentals-ee/>
+· **Companion portal:** <https://pulkit2393.github.io/fundamentals-ee/>
 (scan any chapter QR code — it deep-links with `?qr=SHORTCODE`)
 
 ## Coverage
@@ -101,7 +101,7 @@ codes, refreshes the manifest, recompiles the PDF, and re-copies the download.
 
 > Tiwari, Pulkit (2027). *Fundamentals of Electrical Engineering: First-Principles
 > Theory, Electromechanical Systems & Interactive Circuit Labs.* Interactive
-> Edition. https://pulkittiwari.github.io/fundamentals-ee/
+> Edition. https://pulkit2393.github.io/fundamentals-ee/
 
 BibTeX:
 
@@ -112,7 +112,7 @@ BibTeX:
                Electromechanical Systems \& Interactive Circuit Labs},
   edition   = {Interactive Edition},
   year      = {2027},
-  url       = {https://pulkittiwari.github.io/fundamentals-ee/},
+  url       = {https://pulkit2393.github.io/fundamentals-ee/},
   note      = {Book: CC BY-NC-ND 4.0; code: MIT}
 }
 ```

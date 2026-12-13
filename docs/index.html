@@ -83,7 +83,7 @@ a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minma
 <div class="card" data-code="bee12-twowatt"><b>BEE12-TWOWATT</b> — Two-wattmeter sim<br><a href="sims/sim_two_wattmeter.html">open</a></div>
 <div class="card" data-code="bee12-quiz"><b>BEE12-QUIZ</b> — Ch12 quiz<br><a href="quizzes/quiz_ch12.html">open</a></div>
 <div class="card" data-code="bee0a-diode"><b>BEE0A-DIODE</b> — Diode and op-amp bridge sim<br><a href="sims/sim_diode_opamp.html">open</a></div></div>
-<p>Printed QR codes encode <code>https://bee2027.local/q/&lt;SHORTCODE&gt;</code>. Replace the host with your publishing URL and regenerate with scripts/09_build_companion_and_qr.py. All content originally authored for this book.</p>
+<p>Printed QR codes encode <code>https://pulkit2393.github.io/fundamentals-ee/?qr=&lt;SHORTCODE&gt;</code> and open the matching simulator, quiz or audio script. The same shortcode also works as a page fragment (#<SHORTCODE>). All content originally authored for this book.</p>
 <script>
 function filterCards(){const q=document.getElementById('q').value.toLowerCase();
 document.querySelectorAll('#qrs .card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none';});}
@@ -200,7 +200,7 @@ const QR_MAP = {
  }
 };
 (function(){
-  const code = new URLSearchParams(location.search).get('qr');
+  const code = new URLSearchParams(location.search).get('qr') || (location.hash ? decodeURIComponent(location.hash.slice(1)) : null);
   if(!code) return;
   const entry = QR_MAP[code.toUpperCase()];
   const banner = document.createElement('div');

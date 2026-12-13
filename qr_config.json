@@ -1,5 +1,6 @@
 {
-  "PORTAL_BASE_URL": "https://pulkittiwari.github.io/fundamentals-ee",
+  "PORTAL_BASE_URL": "https://pulkit2393.github.io/fundamentals-ee",
+  "REPO_URL": "https://github.com/Pulkit2393/fundamentals-ee",
   "qr_url_template": "{PORTAL_BASE_URL}/?qr={SHORTCODE}",
   "notes": "Single source of truth for all 27 printed QR codes. After changing PORTAL_BASE_URL, run: python3 update_qr_and_rebuild.py (regenerates QR PNG/SVG files, updates QR_CONTENT_MANIFEST.json, recompiles the textbook PDF, and refreshes docs/downloads/)."
 }

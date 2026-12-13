@@ -5,7 +5,7 @@ Reads PORTAL_BASE_URL from qr_config.json (this folder), regenerates all 27 QR
 PNG/SVG files in 06_BOOK_ASSETS/qrcodes/, rewrites each entry URL in
 08_FINAL_BOOK_BUILD/QR_CONTENT_MANIFEST.json, recompiles the textbook PDF via
 scripts/11_compile_textbook_pdf.py, and copies the result to
-docs/downloads/Fundamentals_of_Electrical_Engineering_Interactive_Edition.pdf.
+docs/downloads/Fundamentals_of_Electrical_Engineering.pdf.
 
 Usage (from anywhere):  python3 09_GITHUB_PUBLISH_BUNDLE/update_qr_and_rebuild.py
 Requires: qrcode + segno (pip install qrcode segno) if the project .pylibs is absent.
@@ -25,8 +25,8 @@ if PYLIBS.exists():
 
 QRDIR = ROOT / "06_BOOK_ASSETS" / "qrcodes"
 MANIFEST = ROOT / "08_FINAL_BOOK_BUILD" / "QR_CONTENT_MANIFEST.json"
-OUT_PDF = ROOT / "08_FINAL_BOOK_BUILD" / "BEE_2027_COMPLETE_TEXTBOOK.pdf"
-DOWNLOAD_PDF = BUNDLE / "docs" / "downloads" / "Fundamentals_of_Electrical_Engineering_Interactive_Edition.pdf"
+OUT_PDF = ROOT / "08_FINAL_BOOK_BUILD" / "Fundamentals_of_Electrical_Engineering.pdf"
+DOWNLOAD_PDF = BUNDLE / "docs" / "downloads" / "Fundamentals_of_Electrical_Engineering.pdf"
 
 
 def main() -> int:
@@ -61,6 +61,10 @@ def main() -> int:
         return r.returncode
 
     DOWNLOAD_PDF.parent.mkdir(parents=True, exist_ok=True)
+    for stale in DOWNLOAD_PDF.parent.glob("*.pdf"):
+        if stale.name != DOWNLOAD_PDF.name:
+            stale.unlink()
+            print(f"removed stale download {stale.name}")
     shutil.copy2(OUT_PDF, DOWNLOAD_PDF)
     print(f"PDF rebuilt and copied to {DOWNLOAD_PDF.relative_to(ROOT)} "
           f"({DOWNLOAD_PDF.stat().st_size} bytes)")
