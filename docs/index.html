@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>BEE 2027 Companion Portal</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+
+.qr-highlight{outline:3px solid #b7791f!important;background:#fff7e6!important;box-shadow:0 0 0 6px rgba(183,121,31,.18)}
+#qr-banner{border:2px solid #b7791f;background:#fff7e6;border-radius:10px;padding:.8rem 1rem;margin:1rem 0;font-weight:600}
+</style></head><body>
+<h1>Basic Electrical Engineering 2027 — Companion Portal</h1>
+<p>Offline DIKSHA-style companion. Search QR shortcodes (e.g. BEE04-PHASOR), browse chapters, run simulators, take quizzes, read 5-minute audio revision scripts.</p>
+<label>Search shortcode or title: <input id="q" oninput="filterCards()" placeholder="BEE04-PHASOR"></label>
+<h2>Chapters &amp; quizzes</h2><div class="grid"><div class="card"><a href="quizzes/quiz_ch00.html">Chapter 0 — Toolkit</a></div>
+<div class="card"><a href="quizzes/quiz_ch01.html">Chapter 1 — DC laws</a></div>
+<div class="card"><a href="quizzes/quiz_ch02.html">Chapter 2 — Theorems</a></div>
+<div class="card"><a href="quizzes/quiz_ch03.html">Chapter 3 — Transients</a></div>
+<div class="card"><a href="quizzes/quiz_ch04.html">Chapter 4 — Phasors</a></div>
+<div class="card"><a href="quizzes/quiz_ch05.html">Chapter 5 — Power and resonance</a></div>
+<div class="card"><a href="quizzes/quiz_ch06.html">Chapter 6 — Three phase</a></div>
+<div class="card"><a href="quizzes/quiz_ch07.html">Chapter 7 — Magnetics</a></div>
+<div class="card"><a href="quizzes/quiz_ch08.html">Chapter 8 — Transformers</a></div>
+<div class="card"><a href="quizzes/quiz_ch09.html">Chapter 9 — DC machines</a></div>
+<div class="card"><a href="quizzes/quiz_ch10.html">Chapter 10 — Induction motors</a></div>
+<div class="card"><a href="quizzes/quiz_ch11.html">Chapter 11 — Synchronous machines</a></div>
+<div class="card"><a href="quizzes/quiz_ch12.html">Chapter 12 — Measurements and safety</a></div></div>
+<h2>Simulators (14)</h2><div class="grid"><div class="card"><a href="sims/sim_bh_saturation.html">bh saturation</a></div>
+<div class="card"><a href="sims/sim_complex_adder.html">complex adder</a></div>
+<div class="card"><a href="sims/sim_dc_motor.html">dc motor</a></div>
+<div class="card"><a href="sims/sim_diode_opamp.html">diode opamp</a></div>
+<div class="card"><a href="sims/sim_induction_slip.html">induction slip</a></div>
+<div class="card"><a href="sims/sim_mesh_solver.html">mesh solver</a></div>
+<div class="card"><a href="sims/sim_pf_correction.html">pf correction</a></div>
+<div class="card"><a href="sims/sim_phasor_adder.html">phasor adder</a></div>
+<div class="card"><a href="sims/sim_rc_transient.html">rc transient</a></div>
+<div class="card"><a href="sims/sim_resonance.html">resonance</a></div>
+<div class="card"><a href="sims/sim_thevenin.html">thevenin</a></div>
+<div class="card"><a href="sims/sim_threephase.html">threephase</a></div>
+<div class="card"><a href="sims/sim_transformer.html">transformer</a></div>
+<div class="card"><a href="sims/sim_two_wattmeter.html">two wattmeter</a></div></div>
+<h2>Audio revision scripts</h2><div class="grid"><div class="card"><a href="audio_scripts/ch00.md">Chapter 0 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch01.md">Chapter 1 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch02.md">Chapter 2 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch03.md">Chapter 3 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch04.md">Chapter 4 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch05.md">Chapter 5 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch06.md">Chapter 6 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch07.md">Chapter 7 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch08.md">Chapter 8 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch09.md">Chapter 9 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch10.md">Chapter 10 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch11.md">Chapter 11 revision (5 min)</a></div>
+<div class="card"><a href="audio_scripts/ch12.md">Chapter 12 revision (5 min)</a></div></div>
+<h2>QR shortcode directory</h2><div class="grid" id="qrs"><div class="card" data-code="bee00-toolkit"><b>BEE00-TOOLKIT</b> — Ch0 Toolkit quiz<br><a href="quizzes/quiz_ch00.html">open</a></div>
+<div class="card" data-code="bee00-complex"><b>BEE00-COMPLEX</b> — Complex-number adder sim<br><a href="sims/sim_complex_adder.html">open</a></div>
+<div class="card" data-code="bee01-dccircuit"><b>BEE01-DCCIRCUIT</b> — Ch1 quiz<br><a href="quizzes/quiz_ch01.html">open</a></div>
+<div class="card" data-code="bee01-mesh"><b>BEE01-MESH</b> — Two-mesh solver sim<br><a href="sims/sim_mesh_solver.html">open</a></div>
+<div class="card" data-code="bee02-theorem"><b>BEE02-THEOREM</b> — Ch2 quiz<br><a href="quizzes/quiz_ch02.html">open</a></div>
+<div class="card" data-code="bee02-thevenin"><b>BEE02-THEVENIN</b> — Thevenin explorer sim<br><a href="sims/sim_thevenin.html">open</a></div>
+<div class="card" data-code="bee03-transient"><b>BEE03-TRANSIENT</b> — Ch3 quiz<br><a href="quizzes/quiz_ch03.html">open</a></div>
+<div class="card" data-code="bee03-rc"><b>BEE03-RC</b> — RC/RL transient sim<br><a href="sims/sim_rc_transient.html">open</a></div>
+<div class="card" data-code="bee04-phasor"><b>BEE04-PHASOR</b> — Phasor adder sim<br><a href="sims/sim_phasor_adder.html">open</a></div>
+<div class="card" data-code="bee04-acquiz"><b>BEE04-ACQUIZ</b> — Ch4 quiz<br><a href="quizzes/quiz_ch04.html">open</a></div>
+<div class="card" data-code="bee05-resonance"><b>BEE05-RESONANCE</b> — Resonance sweep sim<br><a href="sims/sim_resonance.html">open</a></div>
+<div class="card" data-code="bee05-pfcorrect"><b>BEE05-PFCORRECT</b> — Power-factor correction sim<br><a href="sims/sim_pf_correction.html">open</a></div>
+<div class="card" data-code="bee05-powerquiz"><b>BEE05-POWERQUIZ</b> — Ch5 quiz<br><a href="quizzes/quiz_ch05.html">open</a></div>
+<div class="card" data-code="bee06-threephase"><b>BEE06-THREEPHASE</b> — Three-phase waves sim<br><a href="sims/sim_threephase.html">open</a></div>
+<div class="card" data-code="bee06-quiz"><b>BEE06-QUIZ</b> — Ch6 quiz<br><a href="quizzes/quiz_ch06.html">open</a></div>
+<div class="card" data-code="bee07-bhcurve"><b>BEE07-BHCURVE</b> — B-H saturation sim<br><a href="sims/sim_bh_saturation.html">open</a></div>
+<div class="card" data-code="bee07-quiz"><b>BEE07-QUIZ</b> — Ch7 quiz<br><a href="quizzes/quiz_ch07.html">open</a></div>
+<div class="card" data-code="bee08-transformer"><b>BEE08-TRANSFORMER</b> — Transformer ratio sim<br><a href="sims/sim_transformer.html">open</a></div>
+<div class="card" data-code="bee08-quiz"><b>BEE08-QUIZ</b> — Ch8 quiz<br><a href="quizzes/quiz_ch08.html">open</a></div>
+<div class="card" data-code="bee09-dcmotor"><b>BEE09-DCMOTOR</b> — DC motor torque sim<br><a href="sims/sim_dc_motor.html">open</a></div>
+<div class="card" data-code="bee09-quiz"><b>BEE09-QUIZ</b> — Ch9 quiz<br><a href="quizzes/quiz_ch09.html">open</a></div>
+<div class="card" data-code="bee10-slip"><b>BEE10-SLIP</b> — Induction slip sim<br><a href="sims/sim_induction_slip.html">open</a></div>
+<div class="card" data-code="bee10-quiz"><b>BEE10-QUIZ</b> — Ch10 quiz<br><a href="quizzes/quiz_ch10.html">open</a></div>
+<div class="card" data-code="bee11-sync"><b>BEE11-SYNC</b> — Ch11 quiz<br><a href="quizzes/quiz_ch11.html">open</a></div>
+<div class="card" data-code="bee12-twowatt"><b>BEE12-TWOWATT</b> — Two-wattmeter sim<br><a href="sims/sim_two_wattmeter.html">open</a></div>
+<div class="card" data-code="bee12-quiz"><b>BEE12-QUIZ</b> — Ch12 quiz<br><a href="quizzes/quiz_ch12.html">open</a></div>
+<div class="card" data-code="bee0a-diode"><b>BEE0A-DIODE</b> — Diode and op-amp bridge sim<br><a href="sims/sim_diode_opamp.html">open</a></div></div>
+<p>Printed QR codes encode <code>https://bee2027.local/q/&lt;SHORTCODE&gt;</code>. Replace the host with your publishing URL and regenerate with scripts/09_build_companion_and_qr.py. All content originally authored for this book.</p>
+<script>
+function filterCards(){const q=document.getElementById('q').value.toLowerCase();
+document.querySelectorAll('#qrs .card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none';});}
+</script>
+<script>
+const QR_MAP = {
+ "BEE00-TOOLKIT": {
+  "file": "quizzes/quiz_ch00.html",
+  "title": "Ch0 Toolkit quiz"
+ },
+ "BEE00-COMPLEX": {
+  "file": "sims/sim_complex_adder.html",
+  "title": "Complex-number adder sim"
+ },
+ "BEE01-DCCIRCUIT": {
+  "file": "quizzes/quiz_ch01.html",
+  "title": "Ch1 quiz"
+ },
+ "BEE01-MESH": {
+  "file": "sims/sim_mesh_solver.html",
+  "title": "Two-mesh solver sim"
+ },
+ "BEE02-THEOREM": {
+  "file": "quizzes/quiz_ch02.html",
+  "title": "Ch2 quiz"
+ },
+ "BEE02-THEVENIN": {
+  "file": "sims/sim_thevenin.html",
+  "title": "Thevenin explorer sim"
+ },
+ "BEE03-TRANSIENT": {
+  "file": "quizzes/quiz_ch03.html",
+  "title": "Ch3 quiz"
+ },
+ "BEE03-RC": {
+  "file": "sims/sim_rc_transient.html",
+  "title": "RC/RL transient sim"
+ },
+ "BEE04-PHASOR": {
+  "file": "sims/sim_phasor_adder.html",
+  "title": "Phasor adder sim"
+ },
+ "BEE04-ACQUIZ": {
+  "file": "quizzes/quiz_ch04.html",
+  "title": "Ch4 quiz"
+ },
+ "BEE05-RESONANCE": {
+  "file": "sims/sim_resonance.html",
+  "title": "Resonance sweep sim"
+ },
+ "BEE05-PFCORRECT": {
+  "file": "sims/sim_pf_correction.html",
+  "title": "Power-factor correction sim"
+ },
+ "BEE05-POWERQUIZ": {
+  "file": "quizzes/quiz_ch05.html",
+  "title": "Ch5 quiz"
+ },
+ "BEE06-THREEPHASE": {
+  "file": "sims/sim_threephase.html",
+  "title": "Three-phase waves sim"
+ },
+ "BEE06-QUIZ": {
+  "file": "quizzes/quiz_ch06.html",
+  "title": "Ch6 quiz"
+ },
+ "BEE07-BHCURVE": {
+  "file": "sims/sim_bh_saturation.html",
+  "title": "B-H saturation sim"
+ },
+ "BEE07-QUIZ": {
+  "file": "quizzes/quiz_ch07.html",
+  "title": "Ch7 quiz"
+ },
+ "BEE08-TRANSFORMER": {
+  "file": "sims/sim_transformer.html",
+  "title": "Transformer ratio sim"
+ },
+ "BEE08-QUIZ": {
+  "file": "quizzes/quiz_ch08.html",
+  "title": "Ch8 quiz"
+ },
+ "BEE09-DCMOTOR": {
+  "file": "sims/sim_dc_motor.html",
+  "title": "DC motor torque sim"
+ },
+ "BEE09-QUIZ": {
+  "file": "quizzes/quiz_ch09.html",
+  "title": "Ch9 quiz"
+ },
+ "BEE10-SLIP": {
+  "file": "sims/sim_induction_slip.html",
+  "title": "Induction slip sim"
+ },
+ "BEE10-QUIZ": {
+  "file": "quizzes/quiz_ch10.html",
+  "title": "Ch10 quiz"
+ },
+ "BEE11-SYNC": {
+  "file": "quizzes/quiz_ch11.html",
+  "title": "Ch11 quiz"
+ },
+ "BEE12-TWOWATT": {
+  "file": "sims/sim_two_wattmeter.html",
+  "title": "Two-wattmeter sim"
+ },
+ "BEE12-QUIZ": {
+  "file": "quizzes/quiz_ch12.html",
+  "title": "Ch12 quiz"
+ },
+ "BEE0A-DIODE": {
+  "file": "sims/sim_diode_opamp.html",
+  "title": "Diode and op-amp bridge sim"
+ }
+};
+(function(){
+  const code = new URLSearchParams(location.search).get('qr');
+  if(!code) return;
+  const entry = QR_MAP[code.toUpperCase()];
+  const banner = document.createElement('div');
+  banner.id = 'qr-banner';
+  document.body.prepend(banner);
+  if(!entry){
+    banner.textContent = 'QR code ' + code + ' was not recognised. Browse the simulators and quizzes below.';
+    return;
+  }
+  banner.textContent = 'Opened from print QR ' + code.toUpperCase() + ': ' + entry.title;
+  const file = entry.file.split('/').pop();
+  const link = document.querySelector('a[href$="' + file + '"]');
+  if(!link) return;
+  const target = link.closest('.card') || link;
+  target.classList.add('qr-highlight');
+  target.scrollIntoView({behavior:'smooth', block:'center'});
+  link.addEventListener('click', function(){ target.classList.remove('qr-highlight'); });
+})();
+</script>
+</body></html>

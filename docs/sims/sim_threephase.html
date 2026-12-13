@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three-phase waves (Ch6)</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>Three-phase waves (Ch6)</h1><label>Phase voltage (V rms) <input type="number" id="vph" value="230" min="1" max="1000" step="1"></label> <br><button onclick="draw()">Draw waves</button><canvas id="cv" width="640" height="320"></canvas><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function draw(){const V=+el('vph').value,cv=el('cv'),x=cv.getContext('2d');x.clearRect(0,0,640,320);
+x.strokeStyle='#bbb';x.beginPath();x.moveTo(40,160);x.lineTo(630,160);x.stroke();
+const cols=['red','green','blue'],labs=['R','Y','B'],ph=[0,-120,120];
+for(let k=0;k<3;k++){x.strokeStyle=cols[k];x.lineWidth=2;x.beginPath();
+for(let px=0;px<=590;px+=3){const a=px/590*360+ph[k],py=160-Math.sin(a*Math.PI/180)*(V*0.35);
+px===0?x.moveTo(40,py):x.lineTo(40+px,py);}x.stroke();x.fillStyle=cols[k];x.fillText(labs[k],45+k*18,30);}
+el('out').textContent=`Star: V_L = ${(Math.sqrt(3)*V).toFixed(4)} V (I_L = I_ph). Delta: V_ph = V_L, I_L = sqrt(3) x I_ph.`;}
+draw();</script></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DC motor torque explorer (Ch9)</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>DC motor torque explorer (Ch9)</h1><label>Supply V (V) <input type="number" id="V" value="250" min="10" max="1000" step="1"></label> <label>Back EMF (V) <input type="number" id="Eb" value="190" min="0" max="1000" step="1"></label> <label>Armature R (ohm) <input type="number" id="Ra" value="12" min="0.1" max="100" step="0.1"></label> <label>Speed (rpm) <input type="number" id="Nrpm" value="1000" min="10" max="6000" step="10"></label> <br><button onclick="calc()">Compute</button><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function calc(){const V=+el('V').value,Eb=+el('Eb').value,Ra=+el('Ra').value,N=+el('Nrpm').value;
+const Ia=(V-Eb)/Ra,Pm=Eb*Ia,w=N*2*Math.PI/60,T=w>0?Pm/w:0,Pcu=Ia*Ia*Ra;
+el('out').textContent=`Ia = ${Ia.toFixed(4)} A, P_mech(dev) = ${Pm.toFixed(2)} W, torque = ${T.toFixed(4)} N*m, armature Cu loss = ${Pcu.toFixed(2)} W`;}
+calc();</script></body></html>

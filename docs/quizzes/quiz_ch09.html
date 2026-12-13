@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 9 — DC machines quiz</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>Chapter 9 — DC machines quiz</h1><div id="quiz"></div><button onclick="grade()">Grade me</button><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>const QS=[["Force on a conductor is:", ["B/i l", "B i l", "B l / i", "i/(B l)"], 1], ["At standstill a DC motor needs a starter because:", ["back EMF is zero", "flux is zero", "brushes spark", "speed is zero"], 0], ["Generator EMF grows with:", ["speed and flux", "load current only", "armature resistance", "brush drop"], 0], ["Electromechanical power is:", ["V Ia", "Eb Ia", "Ia^2 Ra", "V^2/Ra"], 1], ["Field weakening in a shunt motor:", ["raises speed", "lowers speed", "reverses direction", "stops the motor"], 0]];
+let H='<ol>';QS.forEach((q,qi)=>{H+='<li>'+q[0]+'<div>';q[1].forEach((o,oi)=>{H+=`<label class="opt"><input type="radio" name="q${qi}" value="${oi}"> ${o}</label>`;});H+='</div></li>';});H+='</ol>';
+document.getElementById('quiz').innerHTML=H;
+function grade(){let s=0;QS.forEach((q,qi)=>{const sel=document.querySelector(`input[name=q${qi}]:checked`);if(sel&&+sel.value===q[2])s++;});document.getElementById('out').textContent=`Score ${s} / ${QS.length}`;}</script></body></html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 4 — Phasors quiz</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>Chapter 4 — Phasors quiz</h1><div id="quiz"></div><button onclick="grade()">Grade me</button><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>const QS=[["Sine form factor is:", ["1.4142", "1.1107", "0.7071", "0.6366"], 1], ["Inductor current relative to voltage:", ["leads 90 deg", "in phase", "lags 90 deg", "lags 45 deg"], 2], ["Series RL |Z| for R=30, XL=40 is:", ["70 ohm", "50 ohm", "10 ohm", "49 ohm"], 1], ["Pure capacitor average power is:", ["maximal", "zero", "negative always", "equal to Q"], 1], ["Phasors of different frequencies:", ["add directly", "never combine directly", "add magnitudes", "cancel"], 1]];
+let H='<ol>';QS.forEach((q,qi)=>{H+='<li>'+q[0]+'<div>';q[1].forEach((o,oi)=>{H+=`<label class="opt"><input type="radio" name="q${qi}" value="${oi}"> ${o}</label>`;});H+='</div></li>';});H+='</ol>';
+document.getElementById('quiz').innerHTML=H;
+function grade(){let s=0;QS.forEach((q,qi)=>{const sel=document.querySelector(`input[name=q${qi}]:checked`);if(sel&&+sel.value===q[2])s++;});document.getElementById('out').textContent=`Score ${s} / ${QS.length}`;}</script></body></html>

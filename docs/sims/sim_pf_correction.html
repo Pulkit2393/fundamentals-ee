@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power-factor correction sizer (Ch5)</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>Power-factor correction sizer (Ch5)</h1><label>Load P (W) <input type="number" id="P" value="5000" min="100" max="50000" step="100"></label> <label>Initial pf lagging <input type="number" id="pf" value="0.8" min="0.3" max="0.99" step="0.01"></label> <label>Supply (V) <input type="number" id="V" value="230" min="50" max="1000" step="1"></label> <label>Frequency (Hz) <input type="number" id="fr" value="50" min="40" max="400" step="1"></label> <br><button onclick="calc()">Size capacitor</button><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function calc(){const P=+el('P').value,pf=+el('pf').value,V=+el('V').value,f=+el('fr').value;
+const phi=Math.acos(pf),Qc=P*Math.tan(phi),C=Qc/(2*Math.PI*f*V*V)*1e6;
+const I0=P/(V*pf),I1=P/V;
+el('out').textContent=`Q_C = ${Qc.toFixed(2)} var, C = ${C.toFixed(3)} uF, I_before = ${I0.toFixed(4)} A, I_after(unity) = ${I1.toFixed(4)} A`;}
+calc();</script></body></html>

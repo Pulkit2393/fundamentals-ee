@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Complex-number adder (Ch0)</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>Complex-number adder (Ch0)</h1><label>z1 real <input type="number" id="a1" value="1.93" min="-10" max="10" step="0.01"></label> <label>z1 imag <input type="number" id="b1" value="2.3" min="-10" max="10" step="0.01"></label> <label>z2 real <input type="number" id="a2" value="3.46" min="-10" max="10" step="0.01"></label> <label>z2 imag <input type="number" id="b2" value="-2.0" min="-10" max="10" step="0.01"></label> <br><button onclick="draw()">Add</button><canvas id="cv" width="640" height="360"></canvas><div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
+function draw(){const a1=+el('a1').value,b1=+el('b1').value,a2=+el('a2').value,b2=+el('b2').value;
+const s=[a1+a2,b1+b2];const cv=el('cv'),x=cv.getContext('2d');x.clearRect(0,0,640,360);
+const ox=120,oy=180,sc=32;x.strokeStyle='#999';x.beginPath();x.moveTo(ox,10);x.lineTo(ox,350);x.moveTo(10,oy);x.lineTo(630,oy);x.stroke();
+vec(x,ox,oy,a1*sc,b1*sc,'blue','z1');vec(x,ox,oy,a2*sc,b2*sc,'orange','z2');vec(x,ox,oy,s[0]*sc,s[1]*sc,'green','sum');
+const mag=Math.hypot(s[0],s[1]),ang=Math.atan2(s[1],s[0])*180/Math.PI;
+el('out').textContent=`sum = ${s[0].toFixed(4)} + j${s[1].toFixed(4)} = ${mag.toFixed(4)} angle ${ang.toFixed(2)} deg`;}
+function el(i){return document.getElementById(i)}
+function vec(x,ox,oy,dx,dy,c,lab){x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+dx,oy-dy);x.stroke();
+x.fillStyle=c;x.fillText(lab,ox+dx+6,oy-dy-6);}
+draw();</script></body></html>

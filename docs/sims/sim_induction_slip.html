@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Induction slip explorer (Ch10)</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{color:#0b5394} h2{color:#0b5394;margin-top:2rem}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0b5394;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0b5394} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+</style></head><body><h1>Induction slip explorer (Ch10)</h1><label>Poles P <input type="number" id="poles" value="4" min="2" max="24" step="2"></label> <label>Supply f (Hz) <input type="number" id="fr" value="50" min="20" max="400" step="1"></label> <div><label>Rotor speed (rpm) <span id="nrv">1440</span></label><br><input type="range" id="nr" min="0" max="3000" step="5" value="1440"></div><label>Gap power Pg (W) <input type="number" id="pg" value="10000" min="0" max="200000" step="100"></label> <div class="readout" id="out"></div><p><a href="../index.html">Back to portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function calc(){const P=+el('poles').value,f=+el('fr').value,nr=+el('nr').value,Pg=+el('pg').value;
+el('nrv').textContent=nr;
+const ns=120*f/P,s=(ns-nr)/ns,ws=ns*2*Math.PI/60,T=ws>0?Pg/ws:0;
+el('out').textContent=`ns = ${ns.toFixed(1)} rpm, slip s = ${s.toFixed(4)} (${(100*s).toFixed(2)}%), rotor freq = ${(s*f).toFixed(3)} Hz, Pm = ${(Pg*(1-s)).toFixed(2)} W, rotor Cu = ${(Pg*s).toFixed(2)} W, T = ${T.toFixed(4)} N*m`;}
+['poles','fr','nr','pg'].forEach(i=>el(i).addEventListener('input',calc));calc();</script></body></html>
