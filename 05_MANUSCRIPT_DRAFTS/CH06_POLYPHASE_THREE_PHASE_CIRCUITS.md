@@ -488,8 +488,8 @@ BEE scope: name the three sets, their rotations, and the rotor-heating consequen
 3. Difference: `W2 − W1 = P·tanφ/√3 = 17107.5 × 0.6197/√3 = 6121.2 W`.
 
 ```
-Solve: W2 = (17107.5 + 6121.2)/2 = 11614.4 W
-W1 = 17107.5 − 11614.4 = 5493.1 W
+Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3 W
+W1 = 17107.4658 − 11614.3403 = 5493.1 W
 ```
 
 4. Both meters read positive: pf above 0.5 (Section 6.4 rules).
@@ -516,13 +516,13 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 
 1. Star load of Worked Example 6.6 (per-phase 16 + j12 Ω) at 415 V: per-phase power via voltage-squared form: `Pph = Vph²·R/|Z|² = 239.6004² × 16/400`.
 
-2. `239.6004² = 57408.35`; per-phase P = `57408.4 × 16/400 = 2296.34 W`.
+2. `Vph² = 415²/3 = 57408.33`; per-phase P = `57408.33 × 16/400 = 2296.33 W`.
 
 3. Three independent routes (line formula, I²R per phase, V²R/|Z|² per phase) converge — the audit habit this book teaches.
 
 4. Reactive twin: `Qph = Vph²·X/|Z|²`, total likewise ×3.
 
-**Engineering check:** Total: `3 × 2296.34 = 6889 W` (exactly 6889 W with unrounded intermediates). ✓ Matches the Worked Example 6.6 line-formula result scaled to 415 V. ✓
+**Engineering check:** Total: `3 × 2296.33 = 6889 W` (exactly 6889 W with unrounded intermediates). ✓ Matches the Worked Example 6.6 line-formula result scaled to 415 V. ✓
 
 **Worked Example 6.18 — feeding a delta load through line impedance.** Every balanced example so far assumed `Zline = 0`; real feeders do not oblige, and the delta load then forces a `Δ→Y` conversion before the per-phase circuit exists.
 

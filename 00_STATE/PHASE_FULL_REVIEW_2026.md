@@ -542,3 +542,28 @@ audit10 reports 88,700 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1 run 8 — 3 rounding findings (QA only), counter remains 0 (script61)
+
+Rotated readers QA CH03/CH06/CH09/CH12, QB CH00/CH07/CH10/App.A,
+QC CH01/CH04/CH08/App.B, QD CH02/CH05/CH11/App.C. QB/QC/QD clean; QA reported
+three last-digit rounding items, all recomputed centrally:
+- CH09 Ex. 9.17 step 3: 158.10836 rad/s = 1509.8236 rpm -> 1509.8 rpm
+  (was 1509.9 rpm).
+- CH06 Ex. 6.15 step 3: W2 = 11614.3403 W -> 11614.3 W (was 11614.4 W from
+  the rounded-intermediate chain); solve block now chains unrounded
+  intermediates (17107.4658, 6121.2148) and W1 = 5493.1 W is unchanged.
+- CH06 Ex. 6.16 steps 1-2 + check: Vph^2 = 415^2/3 = 57408.33 (was 57408.35
+  from 239.6004^2); Pph = 2296.33 W (was 2296.34 W); total 6889 W unchanged.
+script61 rerun made 0 further edits.
+
+Rebuilt after script61: PDF 232 pages, 13,046,066 bytes, SHA-256
+e7658b5c83bb77909d396994649bd1d0af716fba22c4732ffbac45efefcbdfb1; DOCX
+11,707,292 bytes, SHA-256 c0c201a873dd2722513d123c66b704c555819567c1f65b7df05628fc970e982f;
+MD 563,158 bytes, SHA-256 c5c10a3c64146af584cab7de739b22b134893d9f9a81664bf11097e857ca313f.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,702 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

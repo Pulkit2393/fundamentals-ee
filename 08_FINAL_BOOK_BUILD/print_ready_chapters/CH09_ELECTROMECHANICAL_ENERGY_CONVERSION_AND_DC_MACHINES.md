@@ -173,7 +173,7 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 2. From the mechanical equation: `Ia = (50 + 0.02·ω)/1.4069`. Substitute into the electrical equation: `230 = 0.14216·(50 + 0.02·ω) + 1.4069·ω = 7.1078 + 1.4097·ω`.
 
-3. `ω = (230 − 7.1078)/1.40974 = 158.1084 rad/s` (1509.9 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
+3. `ω = (230 − 7.1078)/1.40974 = 158.1084 rad/s` (1509.8 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
 
 4. Electrical time constant: `τe = La/Ra = 0.002/0.2 = 0.01 s`. Mechanical time constant: `τm = J/(B + kΦ^2/Ra) = 0.5/(0.02 + 1.4069^2/0.2) = 0.5/9.917 = 0.0504 s`. The electrical transient is five times faster than the mechanical one (`τe = 0.01 s` against `τm = 0.0504 s`), so the decoupled `τm` formula gives the right order of magnitude — the Engineering check shows it is only rough.
 
