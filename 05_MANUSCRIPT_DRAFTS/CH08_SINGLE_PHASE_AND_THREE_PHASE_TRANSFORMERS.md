@@ -336,7 +336,7 @@ OC and SC tests in Appendix B are their programme reduced to bench practice.
 
 ### 8.8.4 Percent impedance as voltage
 
-Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Sections 8.8.8 and 8.8.17). Regulation estimates (Example 8.8: 9.1962 percent lagging) and fault division (Sections 8.8.9 and 8.8.17 coupling) both consume this single number. Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum. BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
+Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Section 8.8.8). Regulation estimates (Section 8.8.9; Example 8.8: 9.1962 percent lagging) and fault division (Sections 8.8.14 and 8.8.17) both consume this single number. Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum. BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
 
 Percent impedance is simultaneously a regulation figure and a fault-current divider: prospective short-circuit current ≈ rated current ÷ (%Z/100). The Example 8.10 unit at 8 percent passes about 12.5 times rated current into a bolted LV fault.
 Utility transformers specify low %Z for regulation; industrial units may specify higher %Z to limit fault duty on switchgear.

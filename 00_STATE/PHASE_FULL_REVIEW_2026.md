@@ -351,3 +351,26 @@ headless conversion clean); MD 561,739 B d63bca20...50b994. Byte-identical
 build <-> bundle (root + docs/downloads). Gates 28/33/39/14/15/16 all exit 0;
 audit10 88,488 words, 0 warnings 0 failures. script54 rerun: 0 edits.
 Clean-pass counter: 0 of 2 consecutive. Next: full pass 1, then pass 2.
+
+## Pass 1 run 2 — 1 uncertain citation-scope finding (script55)
+
+Sequential readers QA CH00-CH03, QB CH04-CH07, QD CH12/App.A/App.B/App.C:
+NO ERRORS FOUND. QC CH08-CH11: one UNCERTAIN finding in CH08 Sec. 8.8.4.
+The percent-impedance readout parenthetical cited Sections 8.8.8 and 8.8.17,
+while the following clause cited Sections 8.8.9 and 8.8.17 for both regulation
+and fault division. Central recomputation confirmed 40/400*100 = 10%,
+regulation 5*0.8 + 8.6603*0.6 = 9.1962%, and fault multiplier 1/0.08 = 12.5.
+The citations are now scoped explicitly: readout to Section 8.8.8, regulation
+to Section 8.8.9, and fault division to Sections 8.8.14 and 8.8.17. No values
+changed. script55 rerun made 0 further edits.
+
+Rebuilt after script55: PDF 232 pages, 13,043,928 bytes, SHA-256
+e351700283005b60bee03b15378b589d79cba0789ee7415a74a8a6d38c0a167a; DOCX
+11,706,731 bytes, SHA-256 c467556c8ae5ef308a363a561f56367b6c5da9b0b4871b2ba02de4ba76398869;
+MD 561,734 bytes, SHA-256 1c68efc091232e4bbb0b61ef6ed005af9c9ae8f8dc161cb872417e9e872f50bd.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,487 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter remains 0 of 2.
+Next: rerun pass 1; only a clean pass 1 followed by a clean pass 2 can
+satisfy the stopping rule.
