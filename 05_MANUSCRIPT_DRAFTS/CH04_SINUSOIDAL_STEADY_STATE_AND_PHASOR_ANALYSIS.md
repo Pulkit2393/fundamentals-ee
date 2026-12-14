@@ -87,6 +87,8 @@ Susceptance is measured in siemens.
 Lagging current means inductive load.
 Leading current means capacitive load.
 
+**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{**V**·e^(jωt)}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·**V**·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — and products of sinusoids at one frequency behave the same way, so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Convention lock for this book: phasors below are RMS phasors unless a peak value is written explicitly; the reference direction (current leaving the positive terminal, cosine reference) is fixed in Section 4.0 and never changes mid-example.
+
 ## 4.4 Each element alone
 
 ### 4.4.1 Resistor: voltage and current in step
@@ -225,6 +227,42 @@ Magnitudes alone never add unless currents are in phase.
 5. Scalar addition would wrongly give 15 A.
 
 **Engineering check:** Phasor addition gives the true supply current. ✓
+
+**Worked Example 4.17 — AC nodal analysis.**
+
+**Problem:** A 100∠0° V source feeds node A through j10 Ω. Node A connects to ground through 10 Ω and through (5 − j5) Ω in parallel. Find VA and the current in the 10 Ω branch.
+
+**Solution:**
+
+1. Nodal equation at A (currents leaving sum to zero): `(VA − 100)/(j10) + VA/10 + VA/(5 − j5) = 0`.
+
+2. Admittances: `1/10 = 0.1 S`; `1/(5 − j5) = 0.1 + j0.1 S`; source branch `1/(j10) = −j0.1 S`. Total: `0.2 + j0.0 S` — the susceptances cancel exactly.
+
+3. `VA × 0.2 = 100/(j10) = −j10`, so `VA = −j50 = 50∠−90° V`.
+
+4. 10 Ω branch current: `VA/10 = −j5 = 5∠−90° A`. Source-branch current (leaving A toward the source): `(VA − 100)/(j10) = (−100 − j50)/(j10) = −5 + j10 = 11.1803∠116.5651° A`.
+
+**Engineering check:** KCL at A — currents leaving: source branch `(−5 + j10)`, 10 Ω branch `(−j5)`, (5 − j5) branch `VA/(5 − j5) = −j50 × (0.1 + j0.1) = 5 − j5`. Sum: `(−5 + 5) + j(10 − 5 − 5) = 0`. ✓
+
+**Worked Example 4.18 — AC Thevenin equivalent (full steps).**
+
+**Problem:** A 230∠0° V source feeds node A through (2 + j3) Ω; node A connects to neutral through j4 Ω. Find the Thevenin equivalent at A–neutral, then the current in a (4 − j2) Ω load.
+
+**Solution:**
+
+1. Open-circuit voltage (load removed, voltage-divider over the series/shunt pair): `Vth = 230 × j4/(2 + j3 + j4) = 230 × j4/(2 + j7)`.
+
+2. Rationalise: `j4/(2 + j7) = j4(2 − j7)/53 = (28 + j8)/53`. So `Vth = 230 × (28 + j8)/53 = 121.5094 + j34.7170 = 126.3717∠15.9454° V`.
+
+3. Thevenin impedance (source shorted): `Zth = (2 + j3) ∥ (j4) = (2 + j3)(j4)/(2 + j7) = (−12 + j8)/(2 + j7)`.
+
+4. Rationalise: `(−12 + j8)(2 − j7)/53 = (−24 + 56 + j(84 + 16))/53 = (32 + j100)/53 = 0.6038 + j1.8868 Ω`.
+
+5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.7170)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4416∠17.3549° A`.
+
+6. Load power: `P = |I|² × 4 = 753.02 × 4 = 3012.1 W` (using |I| = 27.4416 A).
+
+**Engineering check:** Power-balance audit: source current `Is = (230 − VA)/(2 + j3)` with load voltage `VA = I×(4 − j2) = 121.139 − j19.644 V` gives `Is = 21.281 − j22.100 A`; generated `P = 230 × 21.281 = 4894.7 W` equals losses `|Is|²×2 + 3012.1 = 1882.6 + 3012.1 = 4894.7 W`. ✓
 
 ## 4.7 Phasor-domain systematic analysis `[Advanced Extension]`
 

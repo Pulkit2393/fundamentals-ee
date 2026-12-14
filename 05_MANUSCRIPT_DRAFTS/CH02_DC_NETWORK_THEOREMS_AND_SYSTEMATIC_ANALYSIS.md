@@ -35,6 +35,8 @@ Resistors, inductors and capacitors are linear elements here.
 Diodes and saturated cores are not.
 Appendix A handles device nonlinearity separately.
 
+**Structural proof (superposition).** Linearity means two things: scaling (response to `k·x` is `k` times response to `x`) and adding (response to `x1 + x2` is the sum of responses). Every resistor, source and dependent source in a linear network obeys both, and KCL/KVL are linear equations, so the node-voltage vector of the full circuit is the sum of the node-voltage vectors with each independent source acting alone. Deactivating the other independent sources (shorting voltage sources, opening current sources) is exactly "acting alone" for those elements. Superposition is therefore not a trick: it is linearity read as a solving strategy.
+
 ### 2.1.2 Worked circuit used three times
 
 Sections 2.1 to 2.4 reuse one circuit.
@@ -90,6 +92,8 @@ one voltage source Vth in series with one resistance Rth
 Dependent sources stay alive when `Rth` is measured.
 Then `Rth = V_oc / I_sc` is the safe general definition.
 `I_sc` is the short-circuit current at the terminals.
+
+**Structural proof (Thevenin).** Any linear one-port obeys an affine terminal law `V = a − R·I` (two unknowns, fixed by two measurements: open-circuit voltage and any one loaded point). The Thevenin claim is that this law is the whole behaviour of the port: the port's interior can be replaced by one source `Vth = a` in series with one resistance `Rth = R` without changing any terminal current for any load, because an affine law has exactly two degrees of freedom and the equivalent circuit supplies exactly two. Norton's form is the same line read as `I = Isc − V/Rth`. Substitution (Chapter 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
 ### 2.2.2 Recipe
 
@@ -163,6 +167,10 @@ I = 12 × 0.6667/(0.6667 + 4) = 1.7143 A
 
 **Engineering check:** Three independent routes agreeing is strong verification. ✓
 
+### 2.3.2 Matrix formulation: nodal equations as Gv = i
+
+Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections. Cramer's rule (Chapter 0) solves such systems determinant by determinant — exact but blind; Gaussian elimination solves the same system by operations that scale to large networks. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
+
 ## 2.4 Source transformation
 
 A voltage source `V` in series with `R` equals a current source `V/R` in parallel with `R`.
@@ -221,6 +229,52 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 6. Maximum-power matching matters in small-signal electronics.
 
 **Engineering check:** Appendix A returns to that case. ✓
+
+**Worked Example 2.17 — supernode analysis.**
+
+**Problem:** Node A connects to a 12 V source through 2 Ω and to ground through 8 Ω. Node B connects to ground through 6 Ω. A 4 V source connects directly between A and B (positive terminal at A). Find `VA` and `VB`.
+
+**Solution:**
+
+1. The voltage source ties the nodes: `VA − VB = 4` (supernode constraint). One KCL equation serves both nodes together, since the source current is internal to the pair.
+
+2. Currents leaving the A∪B supernode: through 2 Ω toward the 12 V source `(VA − 12)/2`, through 8 Ω `VA/8`, through 6 Ω `VB/6`. Sum: zero (no independent source injects into the supernode).
+
+3. Substitute `VB = VA − 4`: `(VA − 12)/2 + VA/8 + (VA − 4)/6 = 0`.
+
+4. Multiply by 24: `12(VA − 12) + 3VA + 4(VA − 4) = 0`, so `19VA = 160` and `VA = 8.4211 V`; then `VB = 4.4211 V`.
+
+**Engineering check:** Node currents: `(8.4211 − 12)/2 = −1.7895 A` (actually entering A from the 12 V branch), `8.4211/8 = 1.0526 A` leaving via 8 Ω, `4.4211/6 = 0.7368 A` leaving via 6 Ω; leaving total `1.7895 A` equals entering. ✓
+
+**Worked Example 2.18 — supermesh analysis.**
+
+**Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
+
+**Solution:**
+
+1. Middle-branch current downward equals `i1 − i2` (mesh 1 descends it, mesh 2 ascends it). The source fixes it: `i1 − i2 = 2`.
+
+2. The source voltage `Vm` (top positive) is unknown, so write one supermesh KVL combining both meshes (the source voltage cancels): going clockwise around the outer boundary, drops are `2·i1` (mesh-1 top) and `4·i2` (mesh-2 right arm), rise is 12 V: `2·i1 + 4·i2 = 12`.
+
+3. From step 1, `i1 = i2 + 2`. Substitute: `2(i2 + 2) + 4·i2 = 12`, so `6·i2 = 8` and `i2 = 1.3333 A`; then `i1 = 3.3333 A`.
+
+4. Source voltage from mesh 2 alone: `Vm = 4·i2 = 5.3333 V` (top positive).
+
+**Engineering check:** Outer-boundary audit: drops `2 × 3.3333 + 4 × 1.3333 = 6.6667 + 5.3333 = 12 V` balance the source. ✓
+
+**Worked Example 2.19 — Thevenin resistance by test source (dependent sources only).**
+
+**Problem:** A one-port contains an 8 Ω resistor between terminals A–B in parallel with a dependent current source directed from B to A with value `0.1·VAB` (VAB is the terminal voltage). There are no independent sources. Find `Rth` at the terminals.
+
+**Solution:**
+
+1. Open-circuit test: with no excitation, `VAB = 0`, so the dependent source is also zero: `Voc = 0`. Short-circuit test likewise gives `Isc = 0`. The ratio `Voc/Isc` is `0/0` — undefined, which is exactly why this method is needed.
+
+2. Test-source method: deactivate independent sources (there are none to deactivate), apply `vtest` at A–B, and measure the drawn current `itest`. KCL at A: `itest` supplies the resistor current `vtest/8` minus the upward dependent source `0.1·vtest`: `itest = vtest/8 − 0.1·vtest = 0.025·vtest`.
+
+3. `Rth = vtest/itest = 1/0.025 = 40 Ω`.
+
+**Engineering check:** The dependent source acts as a negative conductance of `−0.1 S` in parallel with the 8 Ω (`0.125 S`): net `0.025 S` is the reciprocal of 40 Ω. ✓
 
 ## 2.6 Dependent sources `[Advanced Extension]`
 

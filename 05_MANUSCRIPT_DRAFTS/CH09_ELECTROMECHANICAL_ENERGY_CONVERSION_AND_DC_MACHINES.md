@@ -61,6 +61,8 @@ Mechanical power `F v` equals electrical power `e i`:
 Both are `B i l v`. Energy conservation holds exactly.
 Every DC machine design is this identity repeated over many conductors.
 
+**Torque from co-energy (bridge to Chapter 7).** The `T = kΦ·Ia` law of this chapter is the conductor-level view of `T = ∂W'm/∂θ` at fixed current (Section 7.6.2): slotted iron teeth moving through the air-gap field change the magnetic co-energy with rotor position, and the derivative is the torque — acting on teeth as well as on the conductors in them. The two views agree numerically; the co-energy view explains why torque persists (with ripple) even when conductor force geometry is awkward, and why reluctance machines (Chapter 11) produce torque with no conductor force at all.
+
 ## 9.2 DC generator
 
 Rotation cuts flux, inducing emf in armature conductors.
@@ -184,6 +186,22 @@ Torque is generated power divided by angular speed. Substituting the EMF from Se
 5. At fixed flux (separately excited or shunt machine below saturation), torque is directly proportional to armature current — the linear control law behind every DC drive.
 
 Exam tip: show the cancellation explicitly. Candidates who substitute numbers first lose the method marks this derivation exists to award.
+
+**Worked Example 9.17 — coupled electromechanical dynamic model.**
+
+**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.05 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3/9.7.21), inertia `J = 0.5 kg·m²`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
+
+**Solution:**
+
+1. Steady state (derivatives zero): `230 = 0.2·Ia + 1.4069·ω` and `1.4069·Ia = 50 + 0.02·ω`.
+
+2. From the mechanical equation: `Ia = (50 + 0.02·ω)/1.4069`. Substitute into the electrical equation: `230 = 0.1421·(50 + 0.02·ω) + 1.4069·ω = 7.1065 + 1.4097·ω`.
+
+3. `ω = (230 − 7.1065)/1.4097 = 158.1084 rad/s` (1509.9 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
+
+4. Electrical time constant: `τe = La/Ra = 0.05/0.2 = 0.25 s`. Mechanical time constant: `τm = J/(B + kΦ²/Ra) = 0.5/(0.02 + 1.4069²/0.2) = 0.5/9.917 = 0.0504 s`.
+
+**Engineering check:** Back-emf audit: `kΦ·ω = 1.4069 × 158.1084 = 222.44 V` plus `Ia·Ra = 7.56 V` equals the 230 V supply. ✓
 
 ## 9.4 Efficiency stages
 

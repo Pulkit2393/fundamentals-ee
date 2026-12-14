@@ -18,6 +18,10 @@ Those two statements are Kirchhoff's current law and Kirchhoff's voltage law.
 This chapter builds both laws from physical definitions.
 It then uses them to solve real circuits by hand.
 
+### 1.0.1 The lumped-circuit idea (why KCL and KVL are allowed)
+
+Circuit laws look like bookkeeping rules, but they rest on a physical idealisation worth stating once. A lumped circuit is one whose every connection is short compared with the wavelength `λ` of the signals it carries (`ℓ << λ`): at 50 Hz, `λ = c/f ≈ 6000 km`, so bench wiring is lumped by an enormous margin, and even at 1 MHz (`λ = 300 m`) a laboratory circuit qualifies. Two consequences follow. Charge cannot accumulate at a node (the `∂q/∂t` displacement term is negligible inside the wiring), so currents entering a node must sum to zero — that is KCL. And the changing flux through any measurement loop is negligible (the `∂Φ/∂t` induction term belongs inside the labelled inductors, not in empty space), so voltage drops around a loop sum to zero — that is KVL. When a circuit stops being lumped (long transmission lines, antennas, high-speed board traces), these gifts expire and fields must be solved directly; everything in this book lives safely inside the lumped idealisation.
+
 ## 1.1 Charge, current, voltage, power and energy
 
 ### 1.1.1 Electric charge and current
@@ -351,80 +355,43 @@ Step four: branch currents follow from Ohm's law on each branch.
 4. Current in the 6 Ω resistor is `10.9091/6 = 1.8182 A` downward.
 
 **Engineering check:** Currents leaving: `(10.9091-20)/4 = -2.2727 A` (meaning 2.2727 A enters), `10.9091/6 = 1.8182 A` leaves, `(10.9091-10)/2 = 0.4545 A` leaves. Sum: `-2.2727 + 1.8182 + 0.4545 = 0` ✓.
-## 1.6 Magnetic circuits: the definitions bridge
+**Worked Example 1.20 — nodal analysis with a current source.**
 
-### 1.6.1 Magnetomotive force, flux and reluctance
-
-A coil of `N` turns carrying current `i` produces magnetomotive force (mmf):
-
-```
-F = N i        unit: ampere-turns (A-t)
-```
-
-The mmf drives magnetic flux `Φ` (weber) around a core.
-Reluctance `R_m` resists flux, exactly as resistance resists current:
-
-```
-F = Φ R_m        R_m = l / (μ A)
-```
-
-Here `l` is mean core length, `A` is cross-sectional area, and `μ` is permeability.
-Permeance is the reciprocal of reluctance.
-Flux density is `B = Φ/A` in tesla.
-Field intensity is `H = F/l = N i / l` in amperes per metre.
-Chapter 7 develops this analogy completely.
-Only the vocabulary is fixed here, because the CSVTU Unit-I syllabus names these terms directly.
-
-### 1.6.2 Leakage, fringing and core losses
-
-Not all flux follows the intended core path.
-Flux straying through air is leakage flux.
-Flux spreading at a gap edge is fringing.
-Both waste mmf without doing useful work.
-Cores also lose energy in two ways.
-Eddy currents swirl in the conducting core.
-Hysteresis repeats magnetisation work every cycle.
-Chapter 7 quantifies both losses.
-Chapter 8 puts them into transformer efficiency.
-
-**Worked Example 1.10 — series magnetic circuit.**
-
-**Problem:** A core has `N = 200` turns, `i = 2 A`, mean length `l = 0.4 m`, relative permeability `μr = 1000`, and area `A = 1.0×10^-3 m²`. Find the mmf, the field intensity H and the flux density B.
+**Problem:** Node A receives 9 V through 3 Ω and a 3 A current source (directed into A); a 6 Ω load connects A to ground. Find `VA`, the load current, and the current in the 9 V branch.
 
 **Solution:**
 
-1. `mmf: F = 200 × 2 = 400 A-t`.
+1. Currents leaving node A: through the load `VA/6`; back through the 3 Ω branch `(VA − 9)/3`. Currents entering A: the 3 A source.
 
-2. `Reluctance: R_m = 0.4 / (4π×10^-7 × 1000 × 10^-3) = 318310 A-t/Wb`.
+2. KCL at A: `(VA − 9)/3 + VA/6 = 3`.
 
-3. `Flux: Φ = 400 / 318310 = 1.257×10^-3 Wb`.
+3. Multiply by 6: `2VA − 18 + VA = 18`, so `3VA = 36` and `VA = 12 V`.
 
-4. Flux density: `B = Φ/A = 1.257 T`.
+4. Load current: `12/6 = 2 A` downward. Source-branch current: `(12 − 9)/3 = 1 A` flowing backward into the 9 V source — the current source drives 1 A back through it.
 
-**Engineering check:** `B = μ H` with `H = Ni/l = 1000 A/m` gives `B = 4π×10^-7 × 1000 × 1000 = 1.257 T` ✓
+5. KCL audit: leaving A: load 2 A plus back-flow 1 A equals the 3 A entering. ✓
 
-## 1.7 Induced emf: first encounter
+**Engineering check:** A negative branch current is information, not an error: the current source is strong enough to reverse-feed the voltage source. ✓
 
-### 1.7.1 Faraday's law in words
+**Worked Example 1.21 — mesh analysis with a current source.**
 
-A changing magnetic flux induces an emf.
-The induced emf equals minus the rate of change of flux linkage.
-The minus sign is Lenz's law.
-Induced effects always oppose their own cause.
-A collapsing field tries to keep the current flowing.
-A growing field tries to stop it starting.
-That opposition is why inductors resist sudden current change.
-Chapter 3 turns this sentence into equations.
+**Problem:** Two meshes share a 3 Ω branch. Mesh 1 contains a 10 V source and its own 2 Ω resistor. Mesh 2 contains its own 4 Ω resistor and a 1 A current source in its outer branch (directed so mesh 2's clockwise current equals the source current). Find both mesh currents and the voltage across the shared 3 Ω resistor.
 
-### 1.7.2 Fleming's rules as memory hooks
+**Solution:**
 
-Fleming's right-hand rule recalls generator action.
-Thumb is motion, first finger is field, second finger is induced emf direction.
-Fleming's left-hand rule recalls motor action.
-Thumb is thrust, first finger is field, second finger is current.
-Use the rules to predict directions quickly.
-Use energy arguments to verify them.
-Chapter 9 uses both rules with machines.
+1. The current source fixes mesh 2 current directly: `i2 = 1 A` clockwise.
+
+2. KVL around mesh 1 (clockwise): rises 10 V; drops `2·i1` in its own resistor and `3·(i1 − i2)` in the shared branch (the two mesh currents oppose there).
+
+3. `2·i1 + 3·(i1 − 1) = 10` gives `5·i1 = 13`, so `i1 = 2.6 A`.
+
+4. Shared-branch current: `i1 − i2 = 1.6 A`, so the shared voltage is `3 × 1.6 = 4.8 V`.
+
+**Engineering check:** Mesh 2 needs no KVL equation — the source dictates its current, and mesh 1 simply feels the 1 A opposition in the shared resistor. ✓
+
+## 1.6 Magnetic vocabulary, deferred to Chapter 7
+
+Magnetomotive force, flux, reluctance, permeability, leakage, fringing, Faraday's law and Fleming's rules are developed completely in Chapter 7, once the circuit laws of this chapter are secure. Only one bridge sentence is needed here: a coil carrying current `i` links flux to current through inductance, defined and used in Chapter 3 for energy storage and in Chapter 7 for magnetic circuits.
 
 ## 1.8 Deep dives
 

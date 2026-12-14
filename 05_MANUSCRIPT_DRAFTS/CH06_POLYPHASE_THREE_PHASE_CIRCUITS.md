@@ -47,6 +47,8 @@ V_line = √3 × V_phase        I_line = I_phase
 
 **Engineering check:** Phase is to neutral. Line is line to line. ✓
 
+**Derivation (line voltage from phase voltages).** With `VR = Vph∠0°`, `VY = Vph∠−120°`, `VB = Vph∠+120°` (balanced positive sequence), subtract phasors: `VRY = VR − VY = Vph·(1 − (−0.5 − j0.866)) = Vph·(1.5 + j0.866) = √3·Vph∠30°`. Magnitude √3 times phase voltage, leading the R-phase voltage by 30° — the origin of every 30° in two-wattmeter work (Section 6.4). Similarly `VYB = √3·Vph∠−90°` and `VBR = √3·Vph∠150°`.
+
 ## 6.2 Delta connection
 
 In delta (Δ), windings join end-to-end in a ring.
@@ -104,6 +106,12 @@ Solve one phase. Multiply power by three. Done.
 1. `I_ph = P/(V_ph × pf) = 10000/(230 × 0.8) = 54.3478 A`.
 
 **Engineering check:** Total load is 30 kW. Line current equals phase current in star. ✓
+
+**Derivation (constant instantaneous power).** Each phase delivers `pR(t) = Vph·Iph·[1 − cos(2ωt − 2φ)]`-type pulsation at twice line frequency, phase-shifted 120° from its sisters. Adding the three (balanced, same φ):
+
+`p3φ(t) = 3·Vph·Iph·cosφ` — constant.
+
+The three `2ωt` terms are phasors 120° apart and cancel identically, for any load angle φ. That cancellation is the deep reason three-phase machines run without torque pulsation (single-phase torque pulsates at 2ω) and why this chapter's title fact — constant power — needs no flywheel smoothing.
 
 ## 6.4 The two-wattmeter method
 
@@ -177,6 +185,24 @@ Delta unbalanced loads hide neutral issues but stress individual branches.
 This book solves balanced cases fully and flags unbalanced practice.
 Chapter 12 covers neutral sizing and load balancing habits.
 Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks.
+
+**Millman's theorem (floating neutral).** For an unbalanced star load whose neutral is NOT wired to the source neutral, the load-star point N shifts by `VNn = (VA/ZA + VB/ZB + VC/ZC) / (1/ZA + 1/ZB + 1/ZC)` (admittance-weighted average of source phase voltages). Each load then sees `VA − VNn` etc., not the nominal phase voltage — the mechanism behind neutral-displacement overvoltage on one phase when another phase opens.
+
+**Worked Example 6.17 — floating-neutral shift.**
+
+**Problem:** Balanced 230 V phase source (phases to source neutral) feeds an unbalanced star load `ZA = 10 Ω`, `ZB = 20 Ω`, `ZC = 30 Ω` with floating neutral. Find the neutral displacement voltage and the three load currents.
+
+**Solution:**
+
+1. Admittances: `1/10 = 0.1`, `1/20 = 0.05`, `1/30 = 0.0333 S`; sum `0.1833 S`.
+
+2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9618) + (−3.8333 + j6.6390) = 13.4167 − j3.3228`.
+
+3. `VNn = (13.4167 − j3.3228)/0.1833 = 73.1818 − j18.1078 = 75.3888∠−13.8979° V`.
+
+4. Load currents (phase voltage minus VNn, over each impedance): `IA = (230 − 73.1818 + j18.1078)/10 = 15.6818 + j1.8108 = 15.7860∠6.5817° A`; `IB = (230∠−120° − VNn)/20 = (−115 − j199.1859 − 73.1818 + j18.1078)/20 = −9.4091 − j9.0539 = 13.0537∠−136.0851° A`; `IC = (230∠120° − VNn)/30 = (−115 + j199.1859 − 73.1818 + j18.1078)/30 = −6.2727 + j7.2431 = 9.5758∠130.8793° A`.
+
+**Engineering check:** Sum `IA + IB + IC = (15.6818 − 9.4091 − 6.2727) + j(1.8108 − 9.0539 + 7.2431) = 0 + j0` — with a floating neutral the three currents must sum to zero, and they do. ✓
 
 ## 6.6 Why three phases save copper (qualitative)
 

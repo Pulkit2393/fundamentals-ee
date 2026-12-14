@@ -72,6 +72,20 @@ Full-wave keeps both half-cycles. Average is `2V_m/π`.
 
 **Engineering check:** Diode drops (2 × 0.7 V full-wave) reduce real values slightly. ✓
 
+**Worked Example A.21 — diode load line (graphical solution).**
+
+**Problem:** A silicon diode in series with 1 kΩ across a 5 V source. Find the operating (Q) point graphically from the load line and the diode curve point VD = 0.70 V.
+
+**Solution:**
+
+1. KVL constraint (the load line): `VD + I·1000 = 5`, i.e. `I = (5 − VD)/1000`.
+
+2. Load-line intercepts: `VD = 0` gives `I = 5 mA` (y-intercept); `I = 0` gives `VD = 5 V` (x-intercept). Every operating point must lie on this line.
+
+3. Intersect with the diode characteristic at the silicon knee `VD = 0.70 V`: `I = (5 − 0.70)/1000 = 4.3 mA`. Q-point: `(0.70 V, 4.3 mA)`.
+
+**Engineering check:** KVL audit: `0.70 + 4.3 mA × 1 kΩ = 0.70 + 4.30 = 5.00 V`. ✓
+
 ## A.2 Bipolar junction transistor `[Combined BEEE Bridge]`
 
 ### A.2.1 Structure and biasing
@@ -165,6 +179,10 @@ Truth tables define each gate completely.
 CMOS gates draw near-zero static power.
 Logic families interface rules (voltages, fan-out) belong to electronics courses.
 BEE bridge scope stops at truth tables, number systems and gate identities.
+
+### A.4.3 MOSFET switch and CMOS inverter `[Combined BEEE Bridge]`
+
+The enhancement MOSFET is a voltage-controlled switch: gate insulated from the channel, so steady gate current is (ideally) zero and drain current is set by gate voltage above threshold. As a switch it drops millivolts when on and blocks the supply when off, dissipating appreciable power only during transitions. Pair a P-channel device (source to +VDD) with an N-channel device (source to ground), gates tied as one input, drains tied as output: the CMOS inverter. Input high turns the N-device on and the P-device off, pulling output low; input low reverses both. Between transitions one device is always off, so static power is leakage-scale — the reason CMOS dominates digital integration. Truth table: Vin 0 → Vout 1; Vin 1 → Vout 0 (logic levels, not volts, in the digital abstraction).
 
 ## A.5 Deep dives
 

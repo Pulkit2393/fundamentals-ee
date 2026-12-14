@@ -74,6 +74,16 @@ Utilities therefore penalise persistently poor power factor.
 
 **Engineering check:** Current at 230 V is `1500/230 = 6.5217 A`. ✓
 
+**Derivation (instantaneous and complex power).** Let `v(t) = Vm·sin(ωt)` and a lagging load draw `i(t) = Im·sin(ωt − φ)`. Multiplying:
+
+`p(t) = v·i = (Vm·Im/2)·[cos φ − cos(2ωt − φ)]`
+
+Expand with `cos(2ωt − φ) = cos2ωt·cosφ + sin2ωt·sinφ` and name `P = Vrms·Irms·cosφ`, `Q = Vrms·Irms·sinφ`:
+
+`p(t) = P·(1 − cos 2ωt) − Q·sin 2ωt`
+
+The oscillation amplitude is `√(P² + Q²) = |S|`, which is why Worked Example 5.7 extrema sit at `P ± |S|`. In phasors, average products pick the conjugate: `**S** = **V**·**I*** = P + jQ`, because `Re{**V**·**I***} = Vrms·Irms·cosφ` while `Im{**V**·**I***} = Vrms·Irms·sinφ` for lagging current — the conjugate is what turns the current angle negative in the product. This one convention (current conjugate, never both) is used book-wide.
+
 ## 5.2 Power-factor correction
 
 A capacitor in parallel supplies lagging vars locally.
@@ -270,10 +280,14 @@ Reactive power is the amplitude of that shuttle.
 ### 5.6.2 Conjugate matching (extension) `[Advanced Extension]`
 
 Maximum average power from a reactive source needs complex conjugate load: `Z_L = R_th - jX_th`. Resistance matches; reactance cancels. For `Z_th = 30 + j40 Ω`, optimal load is `30 - j40 Ω`. Plain `R_L = R_th` rule from DC is the resistive special case. Communications receivers care. Power systems avoid both rules.
+**Derivation (conjugate matching).** With load `ZL = RL + jXL` on a Thevenin source `Zth = Rth + jXth`, average load power is `PL = |Vth|²·RL / [(Rth + RL)² + (Xth + XL)²]`. The denominator is minimised over XL when `XL = −Xth` (reactances cancel; any residue only adds loss). With XL fixed at cancellation, `PL = |Vth|²·RL/(Rth + RL)²`, whose derivative over RL vanishes at `RL = Rth`. Hence `ZL = Rth − jXth = Zth*`: resistance matches for magnitude, reactance conjugates for cancellation. Plain `RL = Rth` (the DC rule) is the special case `Xth = 0`.
+
 
 ### 5.6.3 Reading Bode magnitudes `[Advanced Extension]`
 
-Worked Example 5.8 impedance values convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points. Examiners reward slope reasoning.
+Worked Example 5.8 impedance values convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points.
+Transfer-function view: with `H(jω) = **V**out/**V**in`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic. For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners.
+ Examiners reward slope reasoning.
 
 ### 5.6.4 Pioneer spotlight: Steinmetz system
 

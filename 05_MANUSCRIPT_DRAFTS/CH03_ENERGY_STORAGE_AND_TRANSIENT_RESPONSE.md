@@ -113,6 +113,30 @@ At large `t` it acts like a short circuit (its winding resistance aside).
 
 **Engineering check:** Computer algebra verified that this `i_L(t)` satisfies the circuit equation exactly (residual zero). ✓
 
+### 3.2.2 Combining inductors and capacitors
+
+Inductors combine like resistors when they share current (series) or voltage (parallel): series inductors aiding (fluxes add) give `Leq = L1 + L2`, and aiding flux sign flips for opposing connection (`Leq = L1 + L2 − 2M` with mutual term M, Chapter 7). Parallel inductors give `1/Leq = 1/L1 + 1/L2` (uncoupled). Capacitors combine in the dual way: parallel shares voltage, so `Ceq = C1 + C2`; series shares charge, so `1/Ceq = 1/C1 + 1/C2`. The pairing is worth memorising as a table: inductors in series add like resistors in series; capacitors in series combine reciprocally like resistors in parallel — because the shared variable, not the element, decides.
+
+### 3.2.3 Switching onto AC: the transient term
+
+An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: switching at the voltage peak starts the steady-state current near its own peak in opposition, minimising the transient; switching at voltage zero maximises it.
+
+**Worked Example 3.20 — switched-AC RL transient.**
+
+**Problem:** Series RL: `R = 10 Ω`, `L = 0.1 H`, switched onto `230 V rms, 50 Hz` at the voltage zero crossing, with zero initial current. Find the current expression and the transient magnitude.
+
+**Solution:**
+
+1. Steady-state impedance: `Z = 10 + j31.4159 Ω`, `|Z| = 32.9691 Ω`, angle `72.3432°`. Steady current: `Iss = 230/32.9691 = 6.9762 A rms` lagging by `72.3432°`; peak value `9.8659 A`.
+
+2. Time constant: `τ = L/R = 0.01 s` (decay rate `R/L = 100 s⁻¹`).
+
+3. Complete response: `i(t) = 9.8659·sin(314.1593t − 72.3432°) + K·e^(−100t) A`. Initial condition `i(0+) = 0`: `K = −9.8659·sin(−72.3432°) = +9.4011 A`.
+
+4. So `i(t) = 9.8659·sin(314.1593t − 72.3432°) + 9.4011·e^(−100t) A`: a transient nearly as large as the steady peak, decaying in about 10 ms, is the price of switching at voltage zero.
+
+**Engineering check:** At `t = 0`: `9.8659·sin(−72.3432°) = −9.4011 A` cancels the transient term exactly. ✓
+
 ## 3.3 Non-zero initial energy and complete response
 
 Real switching rarely starts from rest.
@@ -220,6 +244,60 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Engineering check:** Energy sloshes between `L` and `C` while `R` removes it. ✓
 
+**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0² = 1/(LC)` gives the standard form `s² + 2αs + ω0² = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α² − ω0²)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.9 component set `L = 0.1 H`, `C = 100 µF`.
+
+**Worked Example 3.17 — overdamped ring-down worked.**
+
+**Problem:** Series RLC: `R = 2000 Ω`, `L = 0.1 H`, `C = 100 µF`, initial capacitor voltage 10 V, initial current zero. Find α, the characteristic roots, and i(t).
+
+**Solution:**
+
+1. `α = R/(2L) = 2000/0.2 = 10000 s⁻¹`; `ω0² = 1/(LC) = 100000 rad²/s²`. Since α > ω0, overdamped.
+
+2. Roots of `s² + 20000s + 100000 = 0`: `s1 = −5.0013 s⁻¹`, `s2 = −19994.9987 s⁻¹` (both real, negative).
+
+3. Form `i(t) = A1·e^(s1·t) + A2·e^(s2·t)`. Initial current zero: `A1 + A2 = 0`.
+
+4. KVL at t = 0+: `L·di/dt(0+) = −vC(0) = −10`, so `di/dt(0+) = −100 A/s`. Slope condition: `A1·s1 + A2·s2 = −100` with `A2 = −A1`: `A1·(−5.0013 + 19994.9987) = −100` gives `A1 = −0.0050025 A`, `A2 = +0.0050025 A`.
+
+5. `i(t) = 0.0050025·(e^(−19994.9987t) − e^(−5.0013t)) A`: a fast 50 µs spike term dies instantly, leaving the slow `−5.0013 s⁻¹` tail (time constant ≈ 0.2 s).
+
+**Engineering check:** Slow-root dominance: at t = 10 ms the fast exponential is `e^(−200) ≈ 0`, and |i| ≈ `0.0050025·e^(−0.05) = 0.0048 A`. ✓
+
+**Worked Example 3.18 — critically damped ring-down worked.**
+
+**Problem:** Series RLC: `R = 63.2456 Ω`, `L = 0.1 H`, `C = 100 µF`, initial capacitor voltage 10 V, initial current zero. Find α, ω0, and i(t).
+
+**Solution:**
+
+1. `α = 63.2456/0.2 = 316.2278 s⁻¹`; `ω0 = 1/√(0.1 × 100×10⁻⁶) = 316.2278 rad/s`. Equal, so critically damped with repeated root `s = −316.2278 s⁻¹`.
+
+2. Form `i(t) = (A1 + A2·t)·e^(−316.2278t)`. Initial current zero gives `A1 = 0`.
+
+3. Slope at zero: `di/dt(0+) = −vC(0)/L = −10/0.1 = −100 A/s = A2`, so `i(t) = −100·t·e^(−316.2278t) A`.
+
+4. Peak magnitude at `t = 1/α = 3.1623 ms`: `|i| = 100 × 0.0031623 × e^(−1) = 0.1163 A`, negative sign meaning current flows opposite to the assumed passive discharge direction.
+
+**Engineering check:** Critical damping reaches zero fastest without overshoot — the `t·e^(−αt)` shape rises once (in magnitude) and decays, never crossing zero. ✓
+
+**Worked Example 3.19 — forced step response (2nd order).**
+
+**Problem:** Series RLC: `R = 20 Ω`, `L = 0.1 H`, `C = 100 µF` (α = 100 s⁻¹, ωd = 300 rad/s), zero initial conditions. A 10 V DC step is applied at t = 0. Find `vC(t)` and its value at 5 ms.
+
+**Solution:**
+
+1. Particular solution (steady state): capacitor acts open, so `vC(∞) = 10 V`.
+
+2. Homogeneous form: `vC(t) = 10 + e^(−100t)·(C1·cos(300t) + C2·sin(300t))`. Zero initial voltage: `C1 = −10`.
+
+3. Initial current zero means `dvC/dt(0+) = 0` (since `i = C·dvC/dt`). Differentiating: `−100·C1 + 300·C2 = 0`, so `C2 = 100·C1/300 = −3.3333`.
+
+4. `vC(t) = 10 − e^(−100t)·(10·cos(300t) + 3.3333·sin(300t)) V`.
+
+5. At t = 5 ms: `e^(−0.5) = 0.6065`; bracket `10·cos(1.5) + 3.3333·sin(1.5) = 0.7074 + 3.3251 = 4.0325`; `vC = 10 − 0.6065 × 4.0325 = 7.5543 V`.
+
+**Engineering check:** The capacitor voltage overshoots 10 V later in the cycle (underdamped step response), then settles — the sine coefficient C2 is what lets `vC` start flat, as zero initial current requires. ✓
+
 ### 3.4.2 Parallel RLC
 
 A parallel group obeys the dual equation.
@@ -237,6 +315,10 @@ Parallel critical resistance: `R_crit = (1/2)√(L/C)`.
 These set the boundary between ringing and creeping.
 Measurement instruments are designed near critical damping (Chapter 12).
 Surge suppressors exploit the overdamped side.
+
+### 3.4.4 State-space form
+
+Storage elements are states: with `x1 = vC` and `x2 = iL` for the series RLC loop, KVL and the capacitor law give `dx1/dt = x2/C` and `dx2/dt = −(R/L)·x2 − x1/L`, i.e. `ẋ = Ax` with `A = [[−R/L, −1/L], [1/C, 0]]` (source-free; an input adds a `Bu` term). The eigenvalues of A — roots of `det(sI − A) = 0` — are the characteristic roots of Section 3.4: `det(sI − A) = s² + (R/L)s + 1/(LC) = s² + 2αs + ω0²`. For the Section 3.6.9 values (R = 2000 Ω): `s² + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s⁻¹`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
 
 ## 3.5 Step response bookkeeping `[Advanced Extension]`
 

@@ -169,6 +169,8 @@ X_m (LV) = 230/0.9376 = 245.3179 Ω; referred HV: 24531.7876 Ω
 
 **Engineering check:** `P_sc` at rated current is full-load copper loss: 120 W. ✓
 
+**Derivation (equivalent circuits from coupled coils).** Start from the Chapter 7 terminal equations with secondary current referred by the turns ratio. Split each self-inductance into a magnetising part (common flux) and a leakage part (flux not linking the other winding): `L1 = Lm1 + Ll1`, `L2' = Lm2 + Ll2'`, with `M = √(Lm1·Lm2')` for the ideal core. The terminal equations then separate physically: leakage terms stay in series with each winding (the `R1, jX1` and `R2', jX2'` arms), while the common magnetising inductance appears once, as a shunt branch across the internal node — that is the exact T equivalent (Figure 8.2), completed by `Rc` in parallel for core loss. Sliding the shunt branch to the supply end (neglecting the small drop it causes in the primary series arm) gives the cantilever approximation: one series arm `Req = R1 + R2'`, `Xeq = X1 + X2'`, shunt `Rc ∥ jXm` at the far end. Tests in Section 8.4 measure exactly these grouped quantities.
+
 ## 8.5 Voltage regulation
 
 Regulation compares no-load and full-load secondary voltage at fixed primary voltage:
@@ -279,6 +281,24 @@ form three-phase transformers.
 *star-star, star-delta, delta-delta* choice sets phase shift and neutral access.
 Chapter 6 relations apply per phase.
 Rating is `√3 V_L I_L` exactly as for loads.
+
+**Worked Example 8.21 — three-phase Y–Δ transformer currents.**
+
+**Problem:** A three-phase transformer has a delta HV winding (400 V line) and a star LV winding (230 V line). The LV star delivers 20 A line current. Find the per-phase turns ratio, the HV phase current, and the HV line current; verify power balance.
+
+**Solution:**
+
+1. Per-phase voltages: HV delta phase voltage equals line voltage, `400 V`. LV star phase voltage `230/√3 = 132.7906 V`.
+
+2. Per-phase turns ratio: `a = 400/132.7906 = 3.0123`.
+
+3. LV star: phase current equals line current, `20 A`. Referred HV phase current: `20/3.0123 = 6.6395 A`.
+
+4. HV delta: line current is √3 times phase current: `√3 × 6.6395 = 11.5000 A`.
+
+5. Power audit: HV side `√3 × 400 × 11.5000 = 7967.4 W`; LV side `√3 × 230 × 20 = 7967.4 W`. Equal, as an ideal transformer demands.
+
+**Engineering check:** The √3 from the delta line/phase relation and the √3 inside the star ratio conspire to make the line ratio exactly `400:230` while phase quantities differ — always convert to per-phase before applying turns ratios. ✓
 
 ## 8.8 Deep dives
 

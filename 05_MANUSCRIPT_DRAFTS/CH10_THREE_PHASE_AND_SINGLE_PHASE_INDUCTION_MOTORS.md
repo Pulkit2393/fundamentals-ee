@@ -43,6 +43,8 @@ n_s = 120 f / P        rpm, with P = number of poles
 
 **Engineering check:** Pole count is chosen at manufacture and never changes. ✓
 
+**Derivation (traveling MMF wave).** Three stator windings displaced 120° electrically carry balanced currents `im·cos(ωt − k·120°)`. Each winding's fundamental MMF is a standing wave `Fk(θ,t) = Fm·cos(θ − k·120°)·cos(ωt − k·120°)` (θ = electrical angle around the air gap, Fm the peak MMF of one phase). Sum the three with product-to-sum identities: the backward waves cancel and the forward waves add, leaving `F(θ,t) = (3/2)·Fm·cos(θ − ωt)` — a wave of constant amplitude `1.5·Fm` traveling at synchronous speed ω. That 3/2 factor and the single traveling wave are the whole reason the per-phase Steinmetz circuit (Section 10.3) can represent a three-phase machine as one single-phase equivalent.
+
 ## 10.2 Induction and slip
 
 Rotor conductors cut the rotating field.
@@ -101,6 +103,12 @@ That division is exact and worth memorising.
 
 **Engineering check:** `T × ω_r` with `ω_r = 0.96 × 157.0796 = 150.7964` gives `63.662 × 150.7964 = 9600 W` ✓
 
+**Derivation (Steinmetz circuit, torque, breakdown slip).** Per phase, stator resistance `R1` and leakage `jX1` feed a parallel magnetising branch (`Rc` for core loss, `jXm`), then the rotor branch `jX2' + R2'/s` (Figure 10.2). Thevenin-reducing everything left of the rotor branch (voltage **Vth**, impedance `Rth + jXth`) gives air-gap power `Pg = 3·|I2'|²·R2'/s` and torque
+
+`T(s) = (3/ωs)·|Vth|²·(R2'/s) / [(Rth + R2'/s)² + (Xth + X2')²]`.
+
+Setting `dT/ds = 0` yields the exact breakdown slip `sm = R2'/√(Rth² + (Xth + X2')²)`. Letting stator impedance vanish (`Rth, Xth → 0`, the rotor-only textbook limit) collapses this to `sm = R2'/X2'` — a limit, not the general result. Figure 10.3 plots T(s) with starting torque (s = 1), breakdown (s = sm), the rated running region, and synchronous speed (s = 0, T = 0).
+
 ### Exam Derivation — induction motor torque and maximum-torque slip
 
 One rotor equation, one power step, one differentiation. Together they explain running torque, starting torque, and breakdown.
@@ -116,6 +124,22 @@ One rotor equation, one power step, one differentiation. Together they explain r
 5. Substituting sm back gives `Tmax = k·E2²/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
 
 Exam tip: state that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest lost-mark error here.
+
+**Worked Example 10.15 — no-load and blocked-rotor parameter extraction.**
+
+**Problem:** Three-phase motor, 400 V star, 50 Hz. No-load test at 400 V: line current 6 A, total power 900 W. Blocked-rotor test: 120 V line, 30 A line, 2400 W total; stator resistance R1 = 0.4 Ω/phase known. Extract Rc, Xm, R2', and the split of total leakage reactance (assume X1 = X2').
+
+**Solution:**
+
+1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. Core-loss resistance (stator copper at 6 A neglected against the stated 900 W, an approximation to declare): `Rc = Vph²/(900/3) = 53333.3/300 = 177.7778 Ω`.
+
+2. Magnetising current: core component `Ic = 230.9401/177.7778 = 1.2990 A`; magnetising component `Imag = √(6² − 1.2990²) = 5.8577 A`; `Xm = 230.9401/5.8577 = 39.4251 Ω`.
+
+3. Blocked rotor (s = 1): per-phase power `800 W` at 30 A gives `Req = 800/30² = 0.8889 Ω = R1 + R2'`, so `R2' = 0.8889 − 0.4 = 0.4889 Ω`.
+
+4. Blocked-rotor per-phase voltage `120/√3 = 69.2820 V`; `Zeq = 69.2820/30 = 2.3094 Ω`; `Xeq = √(2.3094² − 0.8889²) = 2.1315 Ω = X1 + X2'`, split evenly: `X1 = X2' = 1.0657 Ω`.
+
+**Engineering check:** With `sm = R2'/√(Rth² + (Xth + X2')²)` from the Section 10.3 derivation, these extracted values place breakdown in the usual 15–25% slip band — a plausibility audit on the test arithmetic. ✓
 
 ## 10.4 Cage and wound rotors
 

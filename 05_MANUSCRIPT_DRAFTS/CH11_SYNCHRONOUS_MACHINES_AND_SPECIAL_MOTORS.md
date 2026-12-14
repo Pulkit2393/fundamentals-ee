@@ -76,6 +76,18 @@ Torque: T = 5000/157.0796 = 31.831 N·m
 
 **Engineering check:** Speed does not fall under load. Load angle absorbs the change instead. ✓
 
+### 11.2.3 Power-angle relation (derivation)
+
+Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. Generator convention: **Ef** leads **V** by load angle δ, so `**Ef** = Ef∠δ`, `**V** = V∠0°`. Armature current (out of the machine): `**Ia** = (**Ef** − **V**)/(jXs)`. Complex power (three-phase, Section 5.1 convention `**S** = 3**V**·**Ia***`):
+
+`**S** = 3V·j(Ef∠−δ − V)/Xs = (3VEf/Xs)·sinδ + j(3V/Xs)·(Ef·cosδ − V)`
+
+Reading real and imaginary parts:
+
+`P3φ = (3·V·Ef/Xs)·sinδ`,    `Q3φ = (3V/Xs)·(Ef·cosδ − V)`.
+
+Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost. (2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin. (3) Reactive control: at fixed δ (fixed mechanical load), raising Ef (field current) raises Q delivered — the vertical axis of the V-curves (Figure 11.4) — while P stays put. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(**Ia***) = 3 × 230 × 12` directly.
+
 ## 11.3 Special motors survey
 
 ### 11.3.1 Universal motor
