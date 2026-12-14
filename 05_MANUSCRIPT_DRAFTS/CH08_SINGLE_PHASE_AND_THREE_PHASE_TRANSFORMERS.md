@@ -294,9 +294,9 @@ Rating is `√3 V_L I_L` exactly as for loads.
 
 3. LV star: phase current equals line current, `20 A`. Referred HV phase current: `20/3.0123 = 6.6395 A`.
 
-4. HV delta: line current is √3 times phase current: `√3 × 6.6395 = 11.5000 A`.
+4. HV delta: line current is √3 times phase current: `√3 × 6.6395 = 11.5 A`.
 
-5. Power audit: HV side `√3 × 400 × 11.5000 = 7967.4 W`; LV side `√3 × 230 × 20 = 7967.4 W`. Equal, as an ideal transformer demands.
+5. Power audit: HV side `√3 × 400 × 11.5 = 7967.4 W`; LV side `√3 × 230 × 20 = 7967.4 W`. Equal, as an ideal transformer demands.
 
 **Engineering check:** The √3 from the delta line/phase relation and the √3 inside the star ratio conspire to make the line ratio exactly `400:230` while phase quantities differ — always convert to per-phase before applying turns ratios. ✓
 
@@ -611,19 +611,26 @@ BEE scope: fluent conversion between the three statements (ohms, volts at test, 
 **Section A — conceptual.**
 - **P8.1** Find induced emf for `f = 60 Hz`, `Φ_m = 8 mWb`, `N = 300`. `[A]`
 - **P8.2** Find turns ratio for 11000/110 V. `[A]`
-- **P8.10** Full-load copper loss is 120 W. Find copper loss at half load. `[A]`
+- **P8.3** Full-load copper loss is 120 W. Find copper loss at half load. `[A]`
+- **P8.4** Why is the magnetising branch determined by an open-circuit test rather than a short-circuit test? `[A]`
+- **P8.5** A transformer has core loss 800 W and full-load copper loss 3200 W. At what load fraction is efficiency maximum? Find ηmax at unity pf when full-load output is 50 kW. `[A]`
 
 **Section B — standard.**
-- **P8.3** A step-down unit (ratio 100) draws 2 A at 11000 V. Find secondary current. `[B]`
-- **P8.4** An OC test reads 230 V and 115 W. Find core-loss resistance. `[B]`
-- **P8.5** An SC test on a 5 kVA, 2300 V unit dissipates 150 W at rated current. Find `R_eq` referred to HV. `[B]`
-- **P8.6** Output is 4500 W (5 kVA at pf 0.9). Core loss 90 W, full-load copper loss 110 W. Find full-load efficiency. `[B]`
-- **P8.11** Primary has 1000 turns at 2300 V. Secondary has 100 turns. Find secondary voltage (ideal). `[B]`
+- **P8.6** A step-down unit (ratio 100) draws 2 A at 11000 V. Find secondary current. `[B]`
+- **P8.7** An OC test reads 230 V and 115 W. Find core-loss resistance. `[B]`
+- **P8.8** An SC test on a 5 kVA, 2300 V unit dissipates 150 W at rated current. Find `R_eq` referred to HV. `[B]`
+- **P8.9** Output is 4500 W (5 kVA at pf 0.9). Core loss 90 W, full-load copper loss 110 W. Find full-load efficiency. `[B]`
+- **P8.10** Primary has 1000 turns at 2300 V. Secondary has 100 turns. Find secondary voltage (ideal). `[B]`
+- **P8.11** Two 230 V secondary transformers, `%Z = 5%`, are paralleled with a 0.5% voltage-ratio mismatch. Estimate the circulating current as a percentage of rated. `[B]`
+- **P8.12** Open-circuit test: 230 V applied to LV, no-load current 1 A at 0.2 pf. Find Rc and Xm. `[B]`
+- **P8.13** Short-circuit test: rated 5 A needs only 20 V applied (400 V rated); input 80 W. Find Zeq, Heq, Xeq and %Z. `[B]`
 
 **Section C — extension.**
-- **P8.7** For P8.6 losses, find load fraction for maximum efficiency. `[C]`
-- **P8.8** For P8.6 at pf 0.9, find maximum efficiency. `[C]`
-- **P8.9** A unit has `R% = 2.40`, `X% = 4.3863`. Estimate regulation at pf 0.8 lagging. `[C]`
-- **P8.12** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
+- **P8.14** For P8.6 losses, find load fraction for maximum efficiency. `[C]`
+- **P8.15** For P8.6 at pf 0.9, find maximum efficiency. `[C]`
+- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[B]`
+- **P8.17** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
+- **P8.18** Derive that regulation is maximum when `tanφ = %X/%R` (lagging) and state why a small `%R` transformer regulates worst at a leading pf. `[C]`
+- **P8.19** Design: choose primary turns for a 2300/230 V, 50 Hz transformer with Φmax = 0.004 Wb. `[C]`
 
 Answers to all problems are in Appendix C.

@@ -70,17 +70,17 @@ Total power is three times per-phase power:
 P = 3 V_ph I_ph cos φ = √3 V_L I_L cos φ Q = √3 V_L I_L sin φ        S = √3 V_L I_L
 ```
 
-Either line or phase values may be used, with matching current. Mixing `V<sub>L</sub>` with `I<sub>ph</sub>` is the classic examination trap. Per-phase analysis reduces any balanced problem to Chapter 4. Solve one phase. Multiply power by three. Done.
+Either line or phase values may be used, with matching current. Mixing `V_L` with `I_ph` is the classic examination trap. Per-phase analysis reduces any balanced problem to Chapter 4. Solve one phase. Multiply power by three. Done.
 
 **Worked Example 6.3 — balanced load power.**
 
-**Problem:** `V<sub>L</sub> = 400 V`, `I<sub>L</sub> = 20 A`, power factor 0.8 lagging. Find the total power absorbed by the load.
+**Problem:** `V_L = 400 V`, `I_L = 20 A`, power factor 0.8 lagging. Find the total power absorbed by the load.
 
 **Solution:**
 
 1. `P = √3 × 400 × 20 × 0.8 = 11085.1252 W ≈ 11.0851 kW`.
 
-2. *Check per phase:* `V<sub>ph</sub> = 400/√3 = 230.9401 V`, `I<sub>ph</sub> = I<sub>L</sub> = 20 A` (star).
+2. *Check per phase:* `V_ph = 400/√3 = 230.9401 V`, `I_ph = I_L = 20 A` (star).
 
 **Engineering check:** `3 × 230.9401 × 20 × 0.8 = 11085.1252 W` ✓
 
@@ -90,7 +90,7 @@ Either line or phase values may be used, with matching current. Mixing `V<sub>L<
 
 **Solution:**
 
-1. `I<sub>ph</sub> = P/(V<sub>ph</sub> × pf) = 10000/(230 × 0.8) = 54.3478 A`.
+1. `I_ph = P/(V_ph × pf) = 10000/(230 × 0.8) = 54.3478 A`.
 
 **Engineering check:** Total load is 30 kW. Line current equals phase current in star. ✓
 
@@ -112,11 +112,11 @@ W1 (the R-line meter) reverses (reads negative) when `φ > 60°` lagging, i.e. p
 
 **Worked Example 6.5 — wattmeter pair.**
 
-**Problem:** Balanced three-phase load on a `V<sub>L</sub> = 400 V` line with `I<sub>L</sub> = 20 A` at pf 0.8. Find both wattmeter readings.
+**Problem:** Balanced three-phase load on a `V_L = 400 V` line with `I_L = 20 A` at pf 0.8. Find both wattmeter readings.
 
 **Solution:**
 
-1. Apparent power: `VL·IL = 400 × 20 = 8000 VA`; from pf = 0.8, `φ = cos<sup>-1</sup>(0.8) = 36.87°`.
+1. Apparent power: `VL·IL = 400 × 20 = 8000 VA`; from pf = 0.8, `φ = cos^-1(0.8) = 36.87°`.
 
 ```
 W1 = 8000 cos(30° + 36.8699°) = 8000 cos(66.8699°) = 3142.5626 W
@@ -132,17 +132,17 @@ W2 = 8000 cos(30° - 36.8699°) = 8000 cos(-6.8699°) = 7942.5626 W
 Difference check: √3 × (W2 − W1)/(W1 + W2) = √3 × (7942.5626 − 3142.5626)/11085.1252 = 0.75
 ```
 
-**Engineering check:** `tan<sup>-1</sup>(0.75) = 36.8699°`; both readings are positive because pf exceeds 0.5 lagging. ✓
+**Engineering check:** `tan^-1(0.75) = 36.8699°`; both readings are positive because pf exceeds 0.5 lagging. ✓
 
 ### Core Derivation — two-wattmeter proof for a balanced load
 
 Two wattmeters measure three-phase power with no neutral wire. Figure 6.2 shows the connections used here: W1 has its current coil in the R line and its pressure coil across R–Y; W2 has its current coil in the B line and its pressure coil across B–Y. Phase Y is the common potential node for both pressure coils. A wattmeter reads the real part of its pressure-coil voltage phasor times the conjugate of its current-coil current phasor.
 
-1. Take positive (R–Y–B) sequence with phase voltages `V<sub>R</sub> = Vph∠0°`, `V<sub>Y</sub> = Vph∠−120°`, `V<sub>B</sub> = Vph∠+120°`, where `Vph = VL/√3`. Subtracting phasors: `V<sub>RY</sub> = V<sub>R</sub> − V<sub>Y</sub> = √3·Vph∠30°` (30° ahead of `V<sub>R</sub>`), and `V<sub>BY</sub> = V<sub>B</sub> − V<sub>Y</sub> = √3·Vph∠90°` (30° behind `V<sub>B</sub>`).
+1. Take positive (R–Y–B) sequence with phase voltages `V_R = Vph∠0°`, `V_Y = Vph∠−120°`, `V_B = Vph∠+120°`, where `Vph = VL/√3`. Subtracting phasors: `V_RY = V_R − V_Y = √3·Vph∠30°` (30° ahead of `V_R`), and `V_BY = V_B − V_Y = √3·Vph∠90°` (30° behind `V_B`).
 
-2. For a balanced lagging load each line current lags its own phase voltage by φ: `I<sub>R</sub> = IL∠−φ`, `I<sub>B</sub> = IL∠(120° − φ)`. W1 multiplies `V<sub>RY</sub>` (at +30°) by the conjugate of `I<sub>R</sub>`, so the angle between the multiplied phasors is `(30° + φ)`: `W1 = Re{V<sub>RY</sub>·I<sub>R</sub>*} = VL·IL·cos(30° + φ)`.
+2. For a balanced lagging load each line current lags its own phase voltage by φ: `I_R = IL∠−φ`, `I_B = IL∠(120° − φ)`. W1 multiplies `V_RY` (at +30°) by the conjugate of `I_R`, so the angle between the multiplied phasors is `(30° + φ)`: `W1 = Re{V_RY·I_R*} = VL·IL·cos(30° + φ)`.
 
-3. W2 multiplies `V<sub>BY</sub>` (at +90°) by the conjugate of `I<sub>B</sub>` (at `120° − φ`): the angle is `(30° − φ)`, so `W2 = Re{V<sub>BY</sub>·I<sub>B</sub>*} = VL·IL·cos(30° − φ)`. For lagging loads W2 reads larger; for leading loads the inequality reverses.
+3. W2 multiplies `V_BY` (at +90°) by the conjugate of `I_B` (at `120° − φ`): the angle is `(30° − φ)`, so `W2 = Re{V_BY·I_B*} = VL·IL·cos(30° − φ)`. For lagging loads W2 reads larger; for leading loads the inequality reverses.
 
 4. Add the readings: `W1 + W2 = VL·IL·[cos(30° + φ) + cos(30° − φ)] = VL·IL·2cos30°·cosφ = √3·VL·IL·cosφ`, which is exactly the total three-phase power `P`.
 
@@ -155,7 +155,7 @@ Labelling discipline: state which line each meter sits in and which phase is com
 
 ## 6.5 Unbalanced loads: awareness `[Advanced Extension]`
 
-Real feeders are never perfectly balanced. Neutral current then flows in four-wire star systems. Per-phase analysis still works phase by phase with neutral shift accounted. Delta unbalanced loads hide neutral issues but stress individual branches. This book solves balanced cases fully and flags unbalanced practice. Chapter 12 covers neutral sizing and load balancing habits. Never apply `√3 V<sub>L</sub> I<sub>L</sub>` formulas to unbalanced loads without per-phase checks.
+Real feeders are never perfectly balanced. Neutral current then flows in four-wire star systems. Per-phase analysis still works phase by phase with neutral shift accounted. Delta unbalanced loads hide neutral issues but stress individual branches. This book solves balanced cases fully and flags unbalanced practice. Chapter 12 covers neutral sizing and load balancing habits. Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks.
 
 **Millman's theorem (floating neutral).** For an unbalanced star load whose neutral is NOT wired to the source neutral, the load-star point N shifts by `VNn = (VA/ZA + VB/ZB + VC/ZC) / (1/ZA + 1/ZB + 1/ZC)` (admittance-weighted average of source phase voltages). Each load then sees `VA − VNn` etc., not the nominal phase voltage — the mechanism behind neutral-displacement overvoltage on one phase when another phase opens.
 
@@ -167,11 +167,11 @@ Real feeders are never perfectly balanced. Neutral current then flows in four-wi
 
 1. Admittances: `1/10 = 0.1`, `1/20 = 0.05`, `1/30 = 0.0333 S`; sum `0.1833 S`.
 
-2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9618) + (−3.8333 + j6.6390) = 13.4167 − j3.3228`.
+2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9618) + (−3.8333 + j6.639) = 13.4167 − j3.3228`.
 
 3. `VNn = (13.4167 − j3.3228)/0.1833 = 73.1818 − j18.1078 = 75.3888∠−13.8979° V`.
 
-4. Load currents (phase voltage minus VNn, over each impedance): `IA = (230 − 73.1818 + j18.1078)/10 = 15.6818 + j1.8108 = 15.7860∠6.5817° A`; `IB = (230∠−120° − VNn)/20 = (−115 − j199.1859 − 73.1818 + j18.1078)/20 = −9.4091 − j9.0539 = 13.0537∠−136.0851° A`; `IC = (230∠120° − VNn)/30 = (−115 + j199.1859 − 73.1818 + j18.1078)/30 = −6.2727 + j7.2431 = 9.5758∠130.8793° A`.
+4. Load currents (phase voltage minus VNn, over each impedance): `IA = (230 − 73.1818 + j18.1078)/10 = 15.6818 + j1.8108 = 15.786∠6.5817° A`; `IB = (230∠−120° − VNn)/20 = (−115 − j199.1859 − 73.1818 + j18.1078)/20 = −9.4091 − j9.0539 = 13.0537∠−136.0851° A`; `IC = (230∠120° − VNn)/30 = (−115 + j199.1859 − 73.1818 + j18.1078)/30 = −6.2727 + j7.2431 = 9.5758∠130.8793° A`.
 
 **Engineering check:** Sum `IA + IB + IC = (15.6818 − 9.4091 − 6.2727) + j(1.8108 − 9.0539 + 7.2431) = 0 + j0` — with a floating neutral the three currents must sum to zero, and they do. ✓
 
@@ -185,12 +185,12 @@ For the same transmitted power, distance and loss limits, a three-phase system n
 
 Same 10 kW at pf 0.8:
 - Single-phase at 230 V: `I = 10000/(230 × 0.8) = 54.3478 A` in each of two wires.
-- Three-phase at 400 V line: `I<sub>L</sub> = 10000/(√3 × 400 × 0.8) = 18.0422 A` in each of three wires.
-Higher voltage and three-way sharing slash current. Conductor heating (`I<sup>2</sup>R`) falls dramatically. That arithmetic, repeated at transmission scale, built the grid.
+- Three-phase at 400 V line: `I_L = 10000/(√3 × 400 × 0.8) = 18.0422 A` in each of three wires.
+Higher voltage and three-way sharing slash current. Conductor heating (`I^2R`) falls dramatically. That arithmetic, repeated at transmission scale, built the grid.
 
 ### 6.7.2 Unbalanced neutral current worked `[Advanced Extension]`
 
-Star load, four-wire. Phase currents (rms phasors, R reference): `I<sub>R</sub> = 12∠0° A`, `I<sub>Y</sub> = 8∠-120° A`, `I<sub>B</sub> = 10∠120° A`. Neutral current is their phasor sum: `12 + 8(-0.5 - j0.866) + 10(-0.5 + j0.866) = 3 + j1.7320 A`. Magnitude: `3.4641 A`. Balanced currents would give zero neutral current. Unbalance of a few amperes per phase already drives neutral current. Neutral conductors are therefore sized and protected deliberately (Chapter 12).
+Star load, four-wire. Phase currents (rms phasors, R reference): `I_R = 12∠0° A`, `I_Y = 8∠-120° A`, `I_B = 10∠120° A`. Neutral current is their phasor sum: `12 + 8(-0.5 - j0.866) + 10(-0.5 + j0.866) = 3 + j1.7320 A`. Magnitude: `3.4641 A`. Balanced currents would give zero neutral current. Unbalance of a few amperes per phase already drives neutral current. Neutral conductors are therefore sized and protected deliberately (Chapter 12).
 
 ### 6.7.3 Sequence and rotation
 
@@ -202,7 +202,7 @@ George Westinghouse backed polyphase AC commercially in the early 1890s. Tesla's
 
 ### 6.7.5 Common errors clinic
 
-- **Mixing `V<sub>L</sub>` with `I<sub>ph</sub>`.** Pair line with line, phase with phase.
+- **Mixing `V_L` with `I_ph`.** Pair line with line, phase with phase.
 - **Using √3 formulas unbalanced.** Per-phase analysis only.
 - **Forgetting neutral current.** Balanced formulas hide it; reality has it.
 - **Wattmeter sign blindness.** Negative reading means reverse and subtract.
@@ -233,7 +233,7 @@ George Westinghouse backed polyphase AC commercially in the early 1890s. Tesla's
 Total power: P = 3 × Iph² × R = 3 × 133.3333 × 16 = 6400 W
 ```
 
-4. Reactive power: `3 × Iph<sup>2</sup> × 12 = 4800 var`.
+4. Reactive power: `3 × Iph^2 × 12 = 4800 var`.
 
 5. Apparent power: `√3 × 400 × 11.547 = 8000 VA`.
 
@@ -255,7 +255,7 @@ Total power: P = 3 × Iph² × R = 3 × 133.3333 × 16 = 6400 W
 
 3. Line current: `IL = √3 × 20 = 34.641 A`.
 
-4. Power: `3 × 20<sup>2</sup> × 16 = 19200 W` — triple the star value at identical impedance.
+4. Power: `3 × 20^2 × 16 = 19200 W` — triple the star value at identical impedance.
 
 5. Voltage applied per branch tripled in power terms (voltage doubled-ish, current likewise).
 
@@ -337,7 +337,7 @@ Sequence indicators use miniature three-phase RC networks: lamp brightness revea
 
 Power engineers normalise every quantity to a chosen base: `pu value = actual/base`. Base VA is chosen once per zone; base voltage follows turns ratios; base current and impedance derive from those. Calculations become multiplication-light and machine-independent. A transformer impedance of 8 percent is 0.08 pu on its own base, whatever its kVA rating.
 
-Chapter 8 percent impedance is per-unit thinking in embryo. Fault calculations in power-systems courses live entirely in per-unit. BEE scope: recognise pu statements and convert single values. Conversion rule: `pu<sub>new</sub> = pu<sub>old</sub> × (base<sub>old</sub>/base<sub>new</sub>)` for the same physical quantity, with VA and voltage bases changing together across transformers. Three-phase per-unit uses line quantities consistently; the √3 factors cancel by construction.
+Chapter 8 percent impedance is per-unit thinking in embryo. Fault calculations in power-systems courses live entirely in per-unit. BEE scope: recognise pu statements and convert single values. Conversion rule: `pu_new = pu_old × (base_old/base_new)` for the same physical quantity, with VA and voltage bases changing together across transformers. Three-phase per-unit uses line quantities consistently; the √3 factors cancel by construction.
 
 ### 6.7.15 Two-Wattmeter Pitfalls
 
@@ -363,7 +363,7 @@ Load-flow engineers convert delta loads to star equivalents for single-phase-equ
 
 **Solution:**
 
-1. Branch current: `400/20 = 20 A`. Branch power: `I<sup>2</sup>R = 400 × 16 = 6400 W` per branch.
+1. Branch current: `400/20 = 20 A`. Branch power: `I^2R = 400 × 16 = 6400 W` per branch.
 
 2. Total: `19200 W`. Line current: `34.641 A` (√3 × 20) — cables heat by line current, windings by branch current.
 
@@ -385,7 +385,7 @@ Zero-sequence currents need a neutral/earth return; their presence or absence di
 
 ### 6.7.21 Two-Wattmeter at Pf 0.85
 
-**Worked Example 6.12 — readings for the Example 6.14 motor.**
+**Worked Example 6.12 — readings for the motor example.**
 
 **Problem:** Balanced load absorbs `P = 17107.4658 W` at pf 0.85 (415 V delta motor). Find both wattmeter readings for this load.
 
@@ -421,13 +421,13 @@ Two-wattmeter sums total power correctly on any three-wire load, balanced or not
 
 **Solution:**
 
-1. Star load of Example 6.12 (415 V, per-phase 16 + j12 Ω): per-phase power via voltage-squared form: `Pph = Vph<sup>2</sup>·R/|Z|<sup>2</sup> = 239.6004<sup>2</sup> × 16/400`.
+1. Star load of Example 6.12 (415 V, per-phase 16 + j12 Ω): per-phase power via voltage-squared form: `Pph = Vph^2·R/|Z|^2 = 239.6004^2 × 16/400`.
 
-2. `239.6004<sup>2</sup> = 57408.35`; per-phase P = `57408.4 × 16/400 = 2296.34 W`.
+2. `239.6004^2 = 57408.35`; per-phase P = `57408.4 × 16/400 = 2296.34 W`.
 
 3. Three independent routes (line formula, I<sup>2</sup>R per phase, V<sup>2</sup>R/|Z|<sup>2</sup> per phase) converge — the audit habit this book teaches.
 
-4. Reactive twin: `Qph = Vph<sup>2</sup>·X/|Z|<sup>2</sup>`, total likewise ×3.
+4. Reactive twin: `Qph = Vph^2·X/|Z|^2`, total likewise ×3.
 
 **Engineering check:** Total: `3 × 2296.34 = 6889 W` (6889.0022 with unrounded intermediates). ✓ Matches Examples 6.7/6.12 line-formula results. ✓
 
@@ -437,8 +437,8 @@ Converting delta measurements to star equivalents preserves line quantities only
 
 ## 6.8 Chapter summary
 
-- Star: `V<sub>L</sub> = √3 V<sub>ph</sub>`, `I<sub>L</sub> = I<sub>ph</sub>`. Delta: `V<sub>L</sub> = V<sub>ph</sub>`, `I<sub>L</sub> = √3 I<sub>ph</sub>`.
-- Balanced power: `P = √3 V<sub>L</sub> I<sub>L</sub> cos φ = 3 V<sub>ph</sub> I<sub>ph</sub> cos φ`.
+- Star: `V_L = √3 V_ph`, `I_L = I_ph`. Delta: `V_L = V_ph`, `I_L = √3 I_ph`.
+- Balanced power: `P = √3 V_L I_L cos φ = 3 V_ph I_ph cos φ`.
 - Solve one phase, multiply power by three.
 - Two wattmeters: sum is power; `tan φ = √3(W1-W2)/(W1+W2)`.
 
@@ -447,19 +447,26 @@ Converting delta measurements to star equivalents preserves line quantities only
 **Section A — conceptual.**
 - **P6.1** A balanced star has phase voltage 240 V. Find line voltage. `[A]`
 - **P6.2** A balanced delta at 400 V has 40 Ω per branch. Find phase current. `[A]`
-- **P6.6** A balanced load takes `V<sub>L</sub> = 230 V`, `I<sub>L</sub> = 10 A` at unity pf. Find total power. `[A]`
-- **P6.8** Find the phase angle for power factor 0.6. `[A]`
+- **P6.3** A balanced load takes `V_L = 230 V`, `I_L = 10 A` at unity pf. Find total power. `[A]`
+- **P6.4** Find the phase angle for power factor 0.6. `[A]`
+- **P6.5** At pf 0.5 lagging (φ = 60°), which wattmeter reads zero with the Section 6.4 connections, and why? `[A]`
+- **P6.6** What is the neutral current in a balanced four-wire star load? State the phasor reason. `[A]`
 
 **Section B — standard.**
-- **P6.3** Balanced load: `V<sub>L</sub> = 415 V`, `I<sub>L</sub> = 30 A`, pf 0.85. Find power in kW. `[B]`
-- **P6.4** One phase of a balanced star load absorbs 15 kW at 230 V, pf 0.9. Find phase current. `[B]`
-- **P6.5** A balanced delta branch (50 Ω) sits across 400 V. Find line current. `[B]`
+- **P6.7** Balanced load: `V_L = 415 V`, `I_L = 30 A`, pf 0.85. Find power in kW. `[B]`
+- **P6.8** Two wattmeters on a balanced load (W1 current coil in the R line, common Y node) read `W1 = 1200 W`, `W2 = 3600 W`. Find total power, power factor angle and pf. `[B]`
+- **P6.9** A balanced delta branch (50 Ω) sits across 400 V. Find line current. `[B]`
 - **P6.10** A balanced star has phase voltage 415 V. Find line voltage. `[B]`
-- **P6.12** Find apparent power in kVA for `V<sub>L</sub> = 400 V`, `I<sub>L</sub> = 25 A` balanced. `[B]`
+- **P6.11** Find apparent power in kVA for `V_L = 400 V`, `I_L = 25 A` balanced. `[B]`
+- **P6.12** Open-delta bank: two single-phase transformers each rated 10 kVA are connected V–V. Find the three-phase bank capacity. `[B]`
+- **P6.13** Unbalanced star line currents: `IA = 10∠0° A`, `IB = 10∠−120° A`, `IC = 5∠120° A`. Find the neutral current magnitude. `[B]`
+- **P6.14** Floating neutral: balanced 230 V phases feed `ZA = 10 Ω`, `ZB = 10 Ω`, `ZC = 20 Ω` (resistive). Find the neutral displacement voltage by Millman's formula. `[B]`
 
 **Section C — extension.**
-- **P6.7** A single-phase 5 kW load (pf 0.8) connects between one phase (230 V to neutral) and neutral. Find current in that phase conductor due to this load alone. `[C]`
-- **P6.9** Two wattmeters on a balanced load have `V<sub>L</sub> I<sub>L</sub> = 8000` and pf 0.6. Find both readings and their sum. `[C]`
-- **P6.11** A balanced star load totals 20 kW at pf 0.8 with `V<sub>ph</sub> = 230 V`. Find phase (line) current. `[C]`
+- **P6.15** A single-phase 5 kW load (pf 0.8) connects between one phase (230 V to neutral) and neutral. Find current in that phase conductor due to this load alone. `[C]`
+- **P6.16** Two wattmeters on a balanced load have `V_L I_L = 8000` and pf 0.6. Find both readings and their sum. `[C]`
+- **P6.17** A balanced star load totals 20 kW at pf 0.8 with `V_ph = 230 V`. Find phase (line) current. `[C]`
+- **P6.18** Derive `VL = √3·Vph∠30°` (relative to VR) by phasor subtraction for R–Y–B sequence, and give VL for Vph = 230 V. `[C]`
+- **P6.19** Design: find the line current for a 100 kW three-phase load at 400 V, pf 0.8. `[C]`
 
 Answers to all problems are in Appendix C.

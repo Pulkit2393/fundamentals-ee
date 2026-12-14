@@ -252,17 +252,17 @@ Magnitudes alone never add unless currents are in phase.
 
 1. Open-circuit voltage (load removed, voltage-divider over the series/shunt pair): `Vth = 230 × j4/(2 + j3 + j4) = 230 × j4/(2 + j7)`.
 
-2. Rationalise: `j4/(2 + j7) = j4(2 − j7)/53 = (28 + j8)/53`. So `Vth = 230 × (28 + j8)/53 = 121.5094 + j34.7170 = 126.3717∠15.9454° V`.
+2. Rationalise: `j4/(2 + j7) = j4(2 − j7)/53 = (28 + j8)/53`. So `Vth = 230 × (28 + j8)/53 = 121.5094 + j34.717 = 126.3717∠15.9454° V`.
 
 3. Thevenin impedance (source shorted): `Zth = (2 + j3) ∥ (j4) = (2 + j3)(j4)/(2 + j7) = (−12 + j8)/(2 + j7)`.
 
 4. Rationalise: `(−12 + j8)(2 − j7)/53 = (−24 + 56 + j(84 + 16))/53 = (32 + j100)/53 = 0.6038 + j1.8868 Ω`.
 
-5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.7170)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4416∠17.3549° A`.
+5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.717)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4416∠17.3549° A`.
 
 6. Load power: `P = |I|² × 4 = 753.02 × 4 = 3012.1 W` (using |I| = 27.4416 A).
 
-**Engineering check:** Power-balance audit: source current `Is = (230 − VA)/(2 + j3)` with load voltage `VA = I×(4 − j2) = 121.139 − j19.644 V` gives `Is = 21.281 − j22.100 A`; generated `P = 230 × 21.281 = 4894.7 W` equals losses `|Is|²×2 + 3012.1 = 1882.6 + 3012.1 = 4894.7 W`. ✓
+**Engineering check:** Power-balance audit: source current `Is = (230 − VA)/(2 + j3)` with load voltage `VA = I×(4 − j2) = 121.139 − j19.644 V` gives `Is = 21.281 − j22.1 A`; generated `P = 230 × 21.281 = 4894.7 W` equals losses `|Is|²×2 + 3012.1 = 1882.6 + 3012.1 = 4894.7 W`. ✓
 
 ## 4.7 Phasor-domain systematic analysis `[Advanced Extension]`
 
@@ -573,17 +573,24 @@ Sketch-first discipline closes this chapter's method: draw the phasor diagram wi
 - **P4.2** Find inductive reactance of 50 mH at 50 Hz. `[A]`
 - **P4.3** Find capacitive reactance of 20 µF at 50 Hz. `[A]`
 - **P4.4** A 120 V rms supply feeds a pure 20 Ω resistor. Find current magnitude and phase relative to voltage. `[A]`
+- **P4.5** Limiting case ω → 0: a series RL impedance tends to what? A series RC impedance? `[A]`
+- **P4.6** For a pure capacitor, current leads voltage. By how many degrees, and what is the sign of the reactive power absorbed? `[A]`
 
 **Section B — standard.**
-- **P4.5** Series circuit: `R = 24 Ω`, `X_L = 32 Ω`, 100 V rms. Find `|Z|`, current and power factor. `[B]`
-- **P4.6** Series circuit: `R = 8 Ω`, `X_L = 6 Ω`, `X_C = 14 Ω`, source `50∠0° V`. Find `**Z**` and `**I**` in polar form. `[B]`
-- **P4.7** Find current when 230 V rms, 50 Hz feeds a pure 0.2 H inductor. `[B]`
-- **P4.8** Find current when 230 V rms, 50 Hz feeds a pure 50 µF capacitor. `[B]`
-- **P4.9** For a 200 V peak sine wave, find rms and half-cycle average values. `[B]`
-- **P4.10** Series RL has `R = 15 Ω`, `X_L = 20 Ω`. Source is `100∠0° V` rms. Find current phasor in polar form. `[B]`
+- **P4.7** Series circuit: `R = 24 Ω`, `X_L = 32 Ω`, 100 V rms. Find `|Z|`, current and power factor. `[B]`
+- **P4.8** Series circuit: `R = 8 Ω`, `X_L = 6 Ω`, `X_C = 14 Ω`, source `50∠0° V`. Find `**Z**` and `**I**` in polar form. `[B]`
+- **P4.9** Find current when 230 V rms, 50 Hz feeds a pure 0.2 H inductor. `[B]`
+- **P4.10** Find current when 230 V rms, 50 Hz feeds a pure 50 µF capacitor. `[B]`
+- **P4.11** For a 200 V peak sine wave, find rms and half-cycle average values. `[B]`
+- **P4.12** Series RL has `R = 15 Ω`, `X_L = 20 Ω`. Source is `100∠0° V` rms. Find current phasor in polar form. `[B]`
+- **P4.13** Series RLC at 50 Hz: `R = 30 Ω`, `L = 0.1 H`, `C = 25.3303 µF`, supply 230∠0° V. Find the current magnitude and angle. `[B]`
+- **P4.14** Parallel branches across 100∠0° V: branch 1 is (3 + j4) Ω, branch 2 is (6 − j8) Ω. Find the total line current. `[B]`
+- **P4.15** AC Thevenin: 120∠0° V source via 6 Ω to node A; (3 + j4) Ω from A to neutral. Find Vth and Zth at A, then the current in a (4 − j3) Ω load. `[B]`
 
 **Section C — extension.**
-- **P4.11** Find the resonant frequency of `L = 0.1 H` with `C = 10 µF`. (Method in Chapter 5.) `[C]`
-- **P4.12** A pure 0.1 H inductor takes 230 V rms at 50 Hz. Find reactive power and current. `[C]`
+- **P4.16** Find the resonant frequency of `L = 0.1 H` with `C = 10 µF`. (Method in Chapter 5.) `[C]`
+- **P4.17** AC nodal: a 100∠0° V source feeds node A through (10 + j10) Ω. Node A connects to ground through 20 Ω and through j20 Ω in parallel. Find VA. `[B]`
+- **P4.18** Derive the series RLC impedance angle formula θ = tan⁻¹[(ωL − 1/(ωC))/R] and state its value at resonance. `[C]`
+- **P4.19** Design: choose C so a series loop with `R = 25 Ω`, `L = 0.15 H` is at unity power factor at 50 Hz. `[C]`
 
 Answers to all problems are in Appendix C.

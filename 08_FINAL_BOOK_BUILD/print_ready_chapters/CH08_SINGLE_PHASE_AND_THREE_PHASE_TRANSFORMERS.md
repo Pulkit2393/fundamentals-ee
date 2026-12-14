@@ -59,7 +59,7 @@ Derive the 4.44 from 2π/√2 in the answer; never quote it as a memorised const
 
 ## 8.2 Ideal transformer behaviour
 
-An ideal transformer has no losses and infinite core permeability. Magnetising current vanishes. Ampere-turns balance: `N1 I1 = N2 I2`. Input VA equals output VA. Reflected load impedance scales with `a<sup>2</sup>`:
+An ideal transformer has no losses and infinite core permeability. Magnetising current vanishes. Ampere-turns balance: `N1 I1 = N2 I2`. Input VA equals output VA. Reflected load impedance scales with `a^2`:
 
 ```
 Z_seen_at_primary = a² × Z_load_secondary
@@ -97,7 +97,7 @@ The standard per-phase equivalent circuit has four elements:
 R_c  (core-loss resistance, parallel)     X_m  (magnetising reactance, parallel) R_eq (winding resistance, series)         X_eq (leakage reactance, series)
 ```
 
-Refer all values to one side by `a<sup>2</sup>` scaling. Series elements `R<sub>eq</sub>, X<sub>eq</sub>` cause regulation and copper loss. Shunt elements `R<sub>c</sub>, X<sub>m</sub>` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
+Refer all values to one side by `a^2` scaling. Series elements `R_eq, X_eq` cause regulation and copper loss. Shunt elements `R_c, X_m` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
 
 **Worked Example 8.3 — open-circuit test (LV side).**
 
@@ -105,19 +105,19 @@ Refer all values to one side by `a<sup>2</sup>` scaling. Series elements `R<sub>
 
 **Solution:**
 
-1. `R<sub>c</sub> (LV) = V0<sup>2</sup>/P0 = 230<sup>2</sup>/80 = 661.25 Ω`.
+1. `R_c (LV) = V0^2/P0 = 230^2/80 = 661.25 Ω`.
 
 2. Referred to HV: `661.25 × 100 = 66125 Ω`.
 
 3. Core-loss component: `Iw = 80/230 = 0.3478 A`.
 
-4. Magnetising component: `Im = √(1<sup>2</sup> - 0.3478<sup>2</sup>) = 0.9376 A`.
+4. Magnetising component: `Im = √(1^2 - 0.3478^2) = 0.9376 A`.
 
 ```
 X_m (LV) = 230/0.9376 = 245.3179 Ω; referred HV: 24531.7876 Ω
 ```
 
-**Engineering check:** No-load phase angle: `cos<sup>-1</sup>(80/(230×1)) = 69.6456°`. ✓
+**Engineering check:** No-load phase angle: `cos^-1(80/(230×1)) = 69.6456°`. ✓
 
 **Worked Example 8.4 — short-circuit test (HV side).**
 
@@ -127,17 +127,17 @@ X_m (LV) = 230/0.9376 = 245.3179 Ω; referred HV: 24531.7876 Ω
 
 1. Rated current: `5000/2300 = 2.1739 A`.
 
-2. Readings: `V<sub>sc</sub> = 115 V`, `P<sub>sc</sub> = 120 W`.
+2. Readings: `V_sc = 115 V`, `P_sc = 120 W`.
 
-3. Equivalent impedance: `Z<sub>eq</sub> = 115/2.1739 = 52.90 Ω`.
+3. Equivalent impedance: `Z_eq = 115/2.1739 = 52.90 Ω`.
 
-4. Equivalent resistance: `R<sub>eq</sub> = P<sub>sc</sub>/I<sub>sc</sub><sup>2</sup> = 120/2.1739<sup>2</sup> = 25.392 Ω`.
+4. Equivalent resistance: `R_eq = P_sc/I_sc^2 = 120/2.1739^2 = 25.392 Ω`.
 
-5. Leakage reactance: `X<sub>eq</sub> = √(52.9<sup>2</sup> - 25.392<sup>2</sup>) = 46.4075 Ω`.
+5. Leakage reactance: `X_eq = √(52.9^2 - 25.392^2) = 46.4075 Ω`.
 
-6. Per-unit on rating (rated current and rated voltage both enter): `Z% = I<sub>rated</sub>·Z<sub>eq</sub>/V<sub>rated</sub> × 100 = V<sub>sc</sub>/V<sub>rated</sub> × 100 = 115/2300 × 100 = 5.00%`; `R% = P<sub>sc</sub>/S<sub>rated</sub> × 100 = 120/5000 × 100 = 2.40%`; `X% = √(Z%<sup>2</sup> − R%<sup>2</sup>) = √(25 − 5.76) = 4.3863%`.
+6. Per-unit on rating (rated current and rated voltage both enter): `Z% = I_rated·Z_eq/V_rated × 100 = V_sc/V_rated × 100 = 115/2300 × 100 = 5.00%`; `R% = P_sc/S_rated × 100 = 120/5000 × 100 = 2.40%`; `X% = √(Z%^2 − R%^2) = √(25 − 5.76) = 4.3863%`.
 
-**Engineering check:** `P<sub>sc</sub>` at rated current is full-load copper loss: 120 W. ✓
+**Engineering check:** `P_sc` at rated current is full-load copper loss: 120 W. ✓
 
 **Derivation (equivalent circuits from coupled coils).** Start from the Chapter 7 terminal equations with secondary current referred by the turns ratio. Split each self-inductance into a magnetising part (common flux) and a leakage part (flux not linking the other winding): `L1 = Lm1 + Ll1`, `L2' = Lm2 + Ll2'`, with `M = √(Lm1·Lm2')` for the ideal core. The terminal equations then separate physically: leakage terms stay in series with each winding (the `R1, jX1` and `R2', jX2'` arms), while the common magnetising inductance appears once, as a shunt branch across the internal node — that is the exact T equivalent (Figure 8.2), completed by `Rc` in parallel for core loss. Sliding the shunt branch to the supply end (neglecting the small drop it causes in the primary series arm) gives the cantilever approximation: one series arm `Req = R1 + R2'`, `Xeq = X1 + X2'`, shunt `Rc ∥ jXm` at the far end. Tests in Section 8.4 measure exactly these grouped quantities.
 
@@ -173,11 +173,11 @@ Regulation is the no-load-to-full-load voltage rise. The approximate formula dro
 
 1. Refer everything to one side. Let V2<sub>0</sub> be the no-load secondary voltage (fixed by the applied primary voltage) and let the load draw I2 at power factor cosφ.
 
-2. On load, the internal drops subtract phasorially: `V2 = V2<sub>0</sub> − I2·(R2 + jX2)` for lagging current, so the magnitude falls by approximately the in-phase component of the drops.
+2. On load, the internal drops subtract phasorially: `V2 = V2_0 − I2·(R2 + jX2)` for lagging current, so the magnitude falls by approximately the in-phase component of the drops.
 
-3. Resolving the drop along the voltage axis: `V2<sub>0</sub> − V2 ≈ I2·R2·cosφ + I2·X2·sinφ` for lagging power factor. For leading power factor the reactive term changes sign: `I2·R2·cosφ − I2·X2·sinφ`.
+3. Resolving the drop along the voltage axis: `V2_0 − V2 ≈ I2·R2·cosφ + I2·X2·sinφ` for lagging power factor. For leading power factor the reactive term changes sign: `I2·R2·cosφ − I2·X2·sinφ`.
 
-4. Divide by the rated secondary voltage and multiply by 100, defining `R% = I<sub>rated</sub>·R2/V<sub>rated</sub> × 100` and `X% = I<sub>rated</sub>·X2/V<sub>rated</sub> × 100`: `%R ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. Rated secondary voltage equals the no-load voltage at rated primary voltage, so the rating base and the no-load base coincide; Section 8.5 defines percent regulation on the full-load voltage, and that basis is used consistently here and in Worked Examples 8.4-8.5.
+4. Divide by the rated secondary voltage and multiply by 100, defining `R% = I_rated·R2/V_rated × 100` and `X% = I_rated·X2/V_rated × 100`: `%R ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. Rated secondary voltage equals the no-load voltage at rated primary voltage, so the rating base and the no-load base coincide; Section 8.5 defines percent regulation on the full-load voltage, and that basis is used consistently here and in Worked Examples 8.4-8.5.
 
 The ± sign carries the physics. State that the approximation neglects the quadrature drop's second-order effect on magnitude, exact by phasor geometry when needed.
 
@@ -228,7 +228,7 @@ Losses: 80 + 0.8165² × 120 = 160 W
 
 ## 8.7 Autotransformer and three-phase units
 
-An autotransformer shares one winding between input and output. Only the differing turns transform power magnetically. Winding VA rating is `S × (1 - V<sub>lower</sub>/V<sub>higher</sub>)`. Copper saving is large for ratios near unity. Isolation is lost: primary and secondary share a conductor. Short-circuit currents rise. Protection must respect that.
+An autotransformer shares one winding between input and output. Only the differing turns transform power magnetically. Winding VA rating is `S × (1 - V_lower/V_higher)`. Copper saving is large for ratios near unity. Isolation is lost: primary and secondary share a conductor. Short-circuit currents rise. Protection must respect that.
 
 **Worked Example 8.7 — autotransformer saving.**
 
@@ -244,7 +244,7 @@ An autotransformer shares one winding between input and output. Only the differi
 
 Three single-phase units, or one three-phase core with three limb pairs, form three-phase transformers.
 *star-star, star-delta, delta-delta* choice sets phase shift and neutral access.
-Chapter 6 relations apply per phase. Rating is `√3 V<sub>L</sub> I<sub>L</sub>` exactly as for loads.
+Chapter 6 relations apply per phase. Rating is `√3 V_L I_L` exactly as for loads.
 
 **Worked Example 8.8 — three-phase Y–Δ transformer currents.**
 
@@ -258,9 +258,9 @@ Chapter 6 relations apply per phase. Rating is `√3 V<sub>L</sub> I<sub>L</sub>
 
 3. LV star: phase current equals line current, `20 A`. Referred HV phase current: `20/3.0123 = 6.6395 A`.
 
-4. HV delta: line current is √3 times phase current: `√3 × 6.6395 = 11.5000 A`.
+4. HV delta: line current is √3 times phase current: `√3 × 6.6395 = 11.5 A`.
 
-5. Power audit: HV side `√3 × 400 × 11.5000 = 7967.4 W`; LV side `√3 × 230 × 20 = 7967.4 W`. Equal, as an ideal transformer demands.
+5. Power audit: HV side `√3 × 400 × 11.5 = 7967.4 W`; LV side `√3 × 230 × 20 = 7967.4 W`. Equal, as an ideal transformer demands.
 
 **Engineering check:** The √3 from the delta line/phase relation and the √3 inside the star ratio conspire to make the line ratio exactly `400:230` while phase quantities differ — always convert to per-phase before applying turns ratios. ✓
 
@@ -285,7 +285,7 @@ Willard Gibbs mathematically founded transformer theory in 1884. William Stanley
 ### 8.8.5 Common errors clinic
 
 - **OC test at rated current.** Wrong. OC is rated voltage; SC is rated current.
-- **Referring impedances without `a<sup>2</sup>`.** HV referral multiplies ohms by `a<sup>2</sup>`.
+- **Referring impedances without `a^2`.** HV referral multiplies ohms by `a^2`.
 - **Efficiency with VA instead of W.** Output must be watts (VA × pf).
 - **Maximum efficiency at full load always.** Only when losses happen to match there.
 - **Autotransformer isolation assumed.** Shared winding means no isolation.
@@ -307,7 +307,7 @@ Willard Gibbs mathematically founded transformer theory in 1884. William Stanley
 
 1. Open-circuit test at 400 V: `I0 = 1.50 A`, `P0 = 120 W`.
 
-2. Core-loss resistance: `Rc = V<sup>2</sup>/P0 = 160000/120 = 1333.3333 Ω`.
+2. Core-loss resistance: `Rc = V^2/P0 = 160000/120 = 1333.3333 Ω`.
 
 3. Magnetising reactance (approx., neglect Rc branch current detail): `Xm ≈ V/I0 = 266.6667 Ω`.
 
@@ -317,7 +317,7 @@ Willard Gibbs mathematically founded transformer theory in 1884. William Stanley
 
 6. Equivalent impedance: `Zeq = 40/10 = 4 Ω`.
 
-7. Equivalent resistance: `Req = Psc/Isc<sup>2</sup> = 200/100 = 2 Ω`.
+7. Equivalent resistance: `Req = Psc/Isc^2 = 200/100 = 2 Ω`.
 
 8. Leakage reactance: `Xeq = √(16 − 4) = 3.4641 Ω`.
 
@@ -514,28 +514,35 @@ Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V
 ## 8.9 Chapter summary
 
 - `E = 4.44 f Φ_m N`. Ratio `E1/E2 = N1/N2`.
-- OC test gives `R<sub>c</sub>, X<sub>m</sub>` (HV referral ×a<sup>2</sup>). SC test gives `R<sub>eq</sub>, X<sub>eq</sub>`.
+- OC test gives `R_c, X_m` (HV referral ×a<sup>2</sup>). SC test gives `R_eq, X_eq`.
 - Regulation ≈ `R% cos φ ± X% sin φ`.
-- `η = P<sub>out</sub>/(P<sub>out</sub> + P<sub>core</sub> + x<sup>2</sup>P<sub>cu</sub>,FL)`. Maximum when `x<sup>2</sup>P<sub>cu</sub>,FL = P<sub>core</sub>`.
+- `η = P_out/(P_out + P_core + x^2P_cu,FL)`. Maximum when `x^2P_cu,FL = P_core`.
 
 ## 8.10 Problems
 
 **Section A — conceptual.**
 - **P8.1** Find induced emf for `f = 60 Hz`, `Φ_m = 8 mWb`, `N = 300`. `[A]`
 - **P8.2** Find turns ratio for 11000/110 V. `[A]`
-- **P8.10** Full-load copper loss is 120 W. Find copper loss at half load. `[A]`
+- **P8.3** Full-load copper loss is 120 W. Find copper loss at half load. `[A]`
+- **P8.4** Why is the magnetising branch determined by an open-circuit test rather than a short-circuit test? `[A]`
+- **P8.5** A transformer has core loss 800 W and full-load copper loss 3200 W. At what load fraction is efficiency maximum? Find ηmax at unity pf when full-load output is 50 kW. `[A]`
 
 **Section B — standard.**
-- **P8.3** A step-down unit (ratio 100) draws 2 A at 11000 V. Find secondary current. `[B]`
-- **P8.4** An OC test reads 230 V and 115 W. Find core-loss resistance. `[B]`
-- **P8.5** An SC test on a 5 kVA, 2300 V unit dissipates 150 W at rated current. Find `R<sub>eq</sub>` referred to HV. `[B]`
-- **P8.6** Output is 4500 W (5 kVA at pf 0.9). Core loss 90 W, full-load copper loss 110 W. Find full-load efficiency. `[B]`
-- **P8.11** Primary has 1000 turns at 2300 V. Secondary has 100 turns. Find secondary voltage (ideal). `[B]`
+- **P8.6** A step-down unit (ratio 100) draws 2 A at 11000 V. Find secondary current. `[B]`
+- **P8.7** An OC test reads 230 V and 115 W. Find core-loss resistance. `[B]`
+- **P8.8** An SC test on a 5 kVA, 2300 V unit dissipates 150 W at rated current. Find `R_eq` referred to HV. `[B]`
+- **P8.9** Output is 4500 W (5 kVA at pf 0.9). Core loss 90 W, full-load copper loss 110 W. Find full-load efficiency. `[B]`
+- **P8.10** Primary has 1000 turns at 2300 V. Secondary has 100 turns. Find secondary voltage (ideal). `[B]`
+- **P8.11** Two 230 V secondary transformers, `%Z = 5%`, are paralleled with a 0.5% voltage-ratio mismatch. Estimate the circulating current as a percentage of rated. `[B]`
+- **P8.12** Open-circuit test: 230 V applied to LV, no-load current 1 A at 0.2 pf. Find Rc and Xm. `[B]`
+- **P8.13** Short-circuit test: rated 5 A needs only 20 V applied (400 V rated); input 80 W. Find Zeq, Heq, Xeq and %Z. `[B]`
 
 **Section C — extension.**
-- **P8.7** For P8.6 losses, find load fraction for maximum efficiency. `[C]`
-- **P8.8** For P8.6 at pf 0.9, find maximum efficiency. `[C]`
-- **P8.9** A unit has `R% = 2.40`, `X% = 4.3863`. Estimate regulation at pf 0.8 lagging. `[C]`
-- **P8.12** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
+- **P8.14** For P8.6 losses, find load fraction for maximum efficiency. `[C]`
+- **P8.15** For P8.6 at pf 0.9, find maximum efficiency. `[C]`
+- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[B]`
+- **P8.17** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
+- **P8.18** Derive that regulation is maximum when `tanφ = %X/%R` (lagging) and state why a small `%R` transformer regulates worst at a leading pf. `[C]`
+- **P8.19** Design: choose primary turns for a 2300/230 V, 50 Hz transformer with Φmax = 0.004 Wb. `[C]`
 
 Answers to all problems are in Appendix C.

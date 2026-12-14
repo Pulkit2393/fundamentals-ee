@@ -211,9 +211,9 @@ Low `RE` protects twice: it raises fault current so the breaker or RCD trips fas
 
 **Solution:**
 
-1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.9010 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9091 Ω`.
+1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.901 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9091 Ω`.
 
-2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.9010) = 19.3261 A`; `Vtouch = 19.3261 × 9.9010 = 191.3478 V`; `Ibody = 191.3478/1000 = 191.35 mA`.
+2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.901) = 19.3261 A`; `Vtouch = 19.3261 × 9.901 = 191.3478 V`; `Ibody = 191.3478/1000 = 191.35 mA`.
 
 3. RE = 100 Ω: `Ifault = 230/(2.0 + 90.9091) = 2.4755 A`; `Vtouch = 2.4755 × 90.9091 = 225.0489 V`; `Ibody = 225.05 mA`.
 
@@ -623,21 +623,28 @@ The three-line format (quantity build-up, rate application, contingency statemen
 ## 12.9 Problems
 
 **Section A — conceptual.**
-- **P12.1** Movement `I_m = 1 mA`, `R_m = 50 Ω`. Find shunt for a 5 A range. `[A]`
-- **P12.2** Movement `I_m = 1 mA`, `R_m = 100 Ω`. Find multiplier for a 100 V range. `[A]`
-- **P12.11** Movement `I_m = 1 mA`, `R_m = 100 Ω`. Find multiplier in kilohms for a 500 V range. `[A]`
+- **P12.1** Find the sensitivity (Ω/V) of a PMMC movement rated 50 Ω, 1 mA full-scale. `[A]`
+- **P12.2** A 50 Ω, 1 mA movement is to read up to 5 A. Find the shunt resistance. `[A]`
+- **P12.3** A 300/5 A CT feeds a 5 A meter. Primary current is 281.25 A. Find the secondary current. `[B]`
+- **P12.4** Why does a moving-iron meter read RMS current regardless of waveform polarity, while a PMMC meter does not? `[A]`
+- **P12.5** Why is a PMMC scale essentially uniform (linear) while a moving-iron scale is cramped at the low end? `[A]`
 
 **Section B — standard.**
-- **P12.3** A wattmeter sees 230 V, 10 A, pf 0.866. Find its reading. `[B]`
-- **P12.4** A meter (K = 1200 rev/kWh) disc makes 240 revolutions. Find energy. `[B]`
-- **P12.5** Find load current for 1500 W at 230 V. State a suitable fuse reasoning. `[B]`
-- **P12.8** Balanced three-phase load: `V_ph = 230 V`, `I_ph = 5 A`, pf 0.9. Find total power. `[B]`
-- **P12.9** Meter constant 1000 rev/kWh. A 2 kW load runs 1.5 hours. Find disc revolutions. `[B]`
+- **P12.6** A wattmeter sees 230 V, 10 A, pf 0.866. Find its reading. `[B]`
+- **P12.7** Prospective fault current at a socket is 50 A. Touch voltage must not exceed 25 V. Using `Vt ≈ If·RE`, find the maximum permissible earth resistance RE. `[B]`
+- **P12.8** Find load current for 1500 W at 230 V. State a suitable fuse reasoning. `[B]`
+- **P12.9** Balanced three-phase load: `V_ph = 230 V`, `I_ph = 5 A`, pf 0.9. Find total power. `[B]`
+- **P12.10** Meter constant 1000 rev/kWh. A 2 kW load runs 1.5 hours. Find disc revolutions. `[B]`
+- **P12.11** Wheatstone bridge at balance with `Rx = P·S/R`, where `P = 100 Ω`, `S = 470 Ω`, `R = 100.4 Ω`. Find Rx. `[B]`
+- **P12.12** Multiplier: a 50 Ω, 1 mA movement is to measure 250 V DC. Find the series multiplier resistance. `[B]`
+- **P12.13** Running cost: a 1 kW heater runs for 0.3 h. Find the energy used, in kWh. `[B]`
 
 **Section C — extension.**
-- **P12.6** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω. Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
-- **P12.7** A 2300 W load at 230 V: find load current and justify a 16 A fuse choice over 10 A. `[C]`
-- **P12.10** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω. Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
-- **P12.12** Two-wattmeter sum check: `V_L = 400 V`, `I_L = 5 A`, pf 0.8 balanced. Find total power. `[C]`
+- **P12.14** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω. Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
+- **P12.15** A lamp emits 2000 lumens isotropically. Find the illuminance at 2 m. `[B]`
+- **P12.16** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω. Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
+- **P12.17** Two-wattmeter sum check: `V_L = 400 V`, `I_L = 5 A`, pf 0.8 balanced. Find total power. `[C]`
+- **P12.18** Derive PMMC deflection torque `Td = N·B·A·l·I` (N turns, coil area A = l·w) from the force on a current-carrying conductor, and evaluate for N = 100, B = 0.2 T, A = 2×10⁻⁴ m², I = 1 mA. `[C]`
+- **P12.19** Design: scale the 50 Ω, 1 mA movement to a 20 A ammeter. Find the shunt. `[C]`
 
 Answers to all problems are in Appendix C.

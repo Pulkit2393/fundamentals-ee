@@ -793,21 +793,28 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 ## 0.13 Problems
 
 **Section A — conceptual.**
-- **P0.1** Convert `100∠30°` to rectangular form. `[A]`
+- **P0.1** Convert $40\angle-70°$ to rectangular form. `[A]`
 - **P0.2** Write `(3 + j4)(0.12 - j0.16)` without brackets and state the result. `[A]`
 - **P0.3** A cosine has `cos θ = 0.5` and `sin θ = 0.866`. Find `θ` in degrees. `[A]`
 - **P0.4** Find (a) the rms value of a 50 V peak sine wave, (b) the peak value of a 230 V rms sine wave. `[A]`
+- **P0.5** Limiting case: as `ω → ∞`, what happens to `XL = ωL` and `XC = 1/(ωC)`? What does a series RC impedance tend to? `[A]`
+- **P0.6** A phasor has magnitude M = 0. What is its angle θ? Why is the static angle meaningless here? `[A]`
 
 **Section B — standard.**
-- **P0.5** Add `6∠-40°` and `8∠70°`. Give the sum in rectangular and polar form. `[B]`
-- **P0.6** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
-- **P0.7** Solve `3x + 2y = 12` and `x + 4y = 12` by Cramer's rule. `[B]`
-- **P0.8** Solve `2x + y = 7` and `x + 3y = 11` by Cramer's rule. `[B]`
-- **P0.9** For `v(t) = 5 sin(20t)` volts, find `dv/dt` at `t = 0.1 s`. `[B]`
-- **P0.10** Evaluate the definite integral of `4 cos(10t)` from `t = 0` to `t = 0.5`. `[B]`
+- **P0.7** Add `6∠-40°` and `8∠70°`. Give the sum in rectangular and polar form. `[B]`
+- **P0.8** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
+- **P0.9** Solve by Cramer's rule: `3x + 2y = 16`; `x + 4y = 14`. Find x and y. `[B]`
+- **P0.10** Solve `2x + y = 7` and `x + 3y = 11` by Cramer's rule. `[B]`
+- **P0.11** A quantity has dimensions `[M L² T⁻³ I⁻²]`. Name the electrical quantity and give its unit symbol. `[A]`
+- **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm² cross-section (`ρ = 1.72×10⁻⁸ Ω·m`). State whether the result is milliohms or ohms. `[A]`
+- **P0.13** Convert `(5 + j12)` to polar form, then divide by `(3∠40°)`. Give magnitude and angle. `[B]`
+- **P0.14** Current `i(t) = 8e^(−50t) A` flows in L = 0.2 H. Find vL at t = 0. `[B]`
+- **P0.15** Solve by determinant: `2x − y = 5`; `x + 3y = 10`. Find x and y. `[B]`
 
 **Section C — extension.**
-- **P0.11** An RC circuit has `R = 10 kΩ` and `C = 2 µF`. Find the time constant in seconds, and the fraction of the total change completed after one time constant. `[C]`
-- **P0.12** A series RLC circuit has `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find `α`, `ω0` and `ωd`, and state the damping regime. `[C]`
+- **P0.16** An RC circuit has `R = 10 kΩ` and `C = 2 µF`. Find the time constant in seconds, and the fraction of the total change completed after one time constant. `[C]`
+- **P0.17** A series RLC circuit has `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find `α`, `ω0` and `ωd`, and state the damping regime. `[C]`
+- **P0.18** Derive magnitude and angle formulae for a series RL impedance `Z = R + jωL` from rectangular form. `[C]`
+- **P0.19** Design: choose one E12 pair (R in kΩ, C in µF) giving a time constant τ = RC = 2 ms. State the pair and verify τ. `[C]`
 
 Answers to all problems are in Appendix C.

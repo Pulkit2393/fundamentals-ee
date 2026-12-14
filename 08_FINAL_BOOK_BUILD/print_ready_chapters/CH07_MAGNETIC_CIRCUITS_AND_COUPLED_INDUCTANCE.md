@@ -41,15 +41,15 @@ Series paths add reluctances. Parallel paths add permeances. Exactly like resist
 
 **Worked Example 7.1 — reluctance first steps.**
 
-**Problem:** Core: `l = 0.4 m`, `μr = 1000`, `A = 1.0×10<sup>-3</sup> m<sup>2</sup>`, `N = 200`, `i = 2 A`. Find the reluctance, the mmf, H and B.
+**Problem:** Core: `l = 0.4 m`, `μr = 1000`, `A = 1.0×10^-3 m^2`, `N = 200`, `i = 2 A`. Find the reluctance, the mmf, H and B.
 
 **Solution:**
 
 1. `F = 400 A-t`.
 
-2. `R<sub>m</sub> = 0.4/(4π×10<sup>-7</sup> × 1000 × 10<sup>-3</sup>) = 318309.8862 A-t/Wb`.
+2. `R_m = 0.4/(4π×10^-7 × 1000 × 10^-3) = 318309.8862 A-t/Wb`.
 
-3. `Without a gap, Φ = 400/318309.8862 = 1.2566×10<sup>-3</sup> Wb`.
+3. `Without a gap, Φ = 400/318309.8862 = 1.2566×10^-3 Wb`.
 
 **Engineering check:** `B = 1.2566 T`, as found in Chapter 1. ✓
 
@@ -64,7 +64,7 @@ With `B = μH` uniform over cross-section `A`, total flux `Φ = B·A = μ·A·Ni
 
 ## 7.3 The air-gap lesson
 
-Cut a 1 mm gap into the Worked Example 7.1 core. Flux must cross air. Gap reluctance: `R<sub>gap</sub> = 0.001/(4π×10<sup>-7</sup> × 10<sup>-3</sup>) = 795774.7155 A-t/Wb`. Total reluctance: `318309.8862 + 795774.7155 = 1114084.6016 A-t/Wb`. New flux: `Φ = 400/1114084.6016 = 3.5908×10<sup>-4</sup> Wb`. New density: `B = 0.3590 T`. Gap share of reluctance: `795774.7155/1114084.6016 = 71.4286%`. One millimetre of air outweighs 400 mm of iron. Field intensity in the gap: `B/μ0 = 285714.2857 A/m`. In the iron: `B/(μ0 μr) = 285.7143 A/m`. Same `B`, thousandfold different `H`. Design moral: whoever controls the gap controls the flux.
+Cut a 1 mm gap into the Worked Example 7.1 core. Flux must cross air. Gap reluctance: `R_gap = 0.001/(4π×10^-7 × 10^-3) = 795774.7155 A-t/Wb`. Total reluctance: `318309.8862 + 795774.7155 = 1114084.6016 A-t/Wb`. New flux: `Φ = 400/1114084.6016 = 3.5908×10^-4 Wb`. New density: `B = 0.3590 T`. Gap share of reluctance: `795774.7155/1114084.6016 = 71.4286%`. One millimetre of air outweighs 400 mm of iron. Field intensity in the gap: `B/μ0 = 285714.2857 A/m`. In the iron: `B/(μ0 μr) = 285.7143 A/m`. Same `B`, thousandfold different `H`. Design moral: whoever controls the gap controls the flux.
 
 **Worked Example 7.2 — gap mmf share.**
 
@@ -72,9 +72,9 @@ Cut a 1 mm gap into the Worked Example 7.1 core. Flux must cross air. Gap reluct
 
 **Solution:**
 
-1. Gap mmf: `B × l<sub>gap</sub>/μ0 = 0.359 × 0.001/(4π×10<sup>-7</sup>) = 285.7143 A-t`.
+1. Gap mmf: `B × l_gap/μ0 = 0.359 × 0.001/(4π×10^-7) = 285.7143 A-t`.
 
-2. Iron mmf: `0.359 × 0.4/(4π×10<sup>-7</sup> × 1000) = 114.2857 A-t`.
+2. Iron mmf: `0.359 × 0.4/(4π×10^-7 × 1000) = 114.2857 A-t`.
 
 3. Sum: `400 A-t`, the applied mmf.
 
@@ -87,23 +87,23 @@ Chapter 8 quantifies the consequence. Hysteresis is the lag of `B` behind `H` ar
 
 **Worked Example 7.3 — B-H load-line operating point.**
 
-**Problem:** Core: mean iron path `le = 0.4 m`, air gap `lg = 0.5 mm`, cross-section `A = 4×10<sup>-4</sup> m<sup>2</sup>`, coil `N = 200` carrying `i = 5 A`. The B-H curve is bilinear: relative permeability 1000 up to B = 1.0 T, then incremental μr = 50 beyond the knee. Find the operating flux density and flux.
+**Problem:** Core: mean iron path `le = 0.4 m`, air gap `lg = 0.5 mm`, cross-section `A = 4×10^-4 m^2`, coil `N = 200` carrying `i = 5 A`. The B-H curve is bilinear: relative permeability 1000 up to B = 1.0 T, then incremental μr = 50 beyond the knee. Find the operating flux density and flux.
 
 **Solution:**
 
-1. Applied mmf: `F = N·i = 200 × 5 = 1000 A-t`. Load line: `F = H<sub>iron</sub>·le + H<sub>gap</sub>·lg` with `H<sub>gap</sub> = B/μ0`.
+1. Applied mmf: `F = N·i = 200 × 5 = 1000 A-t`. Load line: `F = H_iron·le + H_gap·lg` with `H_gap = B/μ0`.
 
 2. At the knee (B = 1.0 T): iron `H = 1.0/(μ0×1000) = 795.77 A/m`, mmf share `795.77 × 0.4 = 318.31 A-t`; gap `H = 1.0/μ0 = 795774.7 A/m`, share `795774.7 × 0.0005 = 397.89 A-t`. Knee mmf total: `716.20 A-t < 1000` — operating point is past the knee (saturated segment).
 
 3. Above the knee each extra tesla costs `(le/(μ0·50) + lg/μ0) = (6366.20 + 397.89) = 6764.09 A-t/T`. Excess mmf: `1000 − 716.20 = 283.80 A-t`, so `ΔB = 283.80/6764.09 = 0.04196 T`.
 
-4. Operating point: `B = 1.0420 T`; flux `Φ = B·A = 1.0420 × 4×10<sup>-4</sup> = 4.168×10<sup>-4</sup> Wb (0.4168 mWb)`.
+4. Operating point: `B = 1.042 T`; flux `Φ = B·A = 1.042 × 4×10^-4 = 4.168×10^-4 Wb (0.4168 mWb)`.
 
 **Engineering check:** Linear extrapolation would have predicted B = 1.396 T; saturation absorbs the excess mmf at 13× the incremental cost, leaving B just past the knee. ✓
 
 ## 7.5 Inductance from geometry
 
-Flux linkage of an `N`-turn coil is `λ = NΦ`. Inductance is linkage per ampere: `L = λ/i = N<sup>2</sup>/R<sub>m</sub>`. Substituting reluctance gives the design formula:
+Flux linkage of an `N`-turn coil is `λ = NΦ`. Inductance is linkage per ampere: `L = λ/i = N^2/R_m`. Substituting reluctance gives the design formula:
 
 ```
 L = N² μ A / l
@@ -111,13 +111,13 @@ L = N² μ A / l
 
 **Worked Example 7.4 — solenoid inductance and stored energy.**
 
-**Problem:** Coil: `N = 500`, `l = 0.25 m`, `A = 2.0×10<sup>-3</sup> m<sup>2</sup>`, `μr = 800`. Find the inductance of the coil.
+**Problem:** Coil: `N = 500`, `l = 0.25 m`, `A = 2.0×10^-3 m^2`, `μr = 800`. Find the inductance of the coil.
 
 **Solution:**
 
-1. `L = 500<sup>2</sup> × (4π×10<sup>-7</sup> × 800) × (2.0×10<sup>-3</sup>) / 0.25 = 2.0106 H`.
+1. `L = 500^2 × (4π×10^-7 × 800) × (2.0×10^-3) / 0.25 = 2.0106 H`.
 
-2. At `i = 1.5 A`, stored energy is `(1/2) L i<sup>2</sup> = 2.2619 J`.
+2. At `i = 1.5 A`, stored energy is `(1/2) L i^2 = 2.2619 J`.
 
 3. At `i = 2 A` stored energy is `4.0212 J`.
 
@@ -173,7 +173,7 @@ plus signs when both currents enter dotted terminals (aiding), minus when one en
 
 2. Mesh equations (self + mutual terms, dots aiding): `(5 + j31.4159)·i1 + j6.2832·i2 = 100`; `j6.2832·i1 + (10 + j15.7079)·i2 = 0`.
 
-3. Solving the pair: `i1 = 0.6705 − j3.2363 = 3.3051∠−78.2900° A`; `i2 = −0.7773 + j0.7997 = 1.1152∠134.1907° A` (secondary mesh direction; delivered load current magnitude 1.1152 A).
+3. Solving the pair: `i1 = 0.6705 − j3.2363 = 3.3051∠−78.29° A`; `i2 = −0.7773 + j0.7997 = 1.1152∠134.1907° A` (secondary mesh direction; delivered load current magnitude 1.1152 A).
 
 4. Load voltage magnitude: `|Vout| = 1.1152 × 10 = 11.1521 V`. Primary current lags the supply by 78.29° — most of the 3.3051 A is magnetising current through L1, not load current.
 
@@ -181,9 +181,9 @@ plus signs when both currents enter dotted terminals (aiding), minus when one en
 
 ### 7.6.2 Magnetic co-energy, force and torque
 
-Chapter 3 priced stored magnetic energy as `(1/2)Li<sup>2</sup>` for a linear inductor. The generalisation that powers every rotating machine in Chapters 9 to 11 is co-energy: `W'm(i, θ) = ∫λ di` at fixed rotor position θ, the area under the flux-linkage curve. For a linear inductor the integral evaluates to the familiar `(1/2)Li<sup>2</sup>` — but the value of the definition is its derivative. Electromechanical torque is `T = ∂W'm/∂θ` at constant current.
+Chapter 3 priced stored magnetic energy as `(1/2)Li^2` for a linear inductor. The generalisation that powers every rotating machine in Chapters 9 to 11 is co-energy: `W'm(i, θ) = ∫λ di` at fixed rotor position θ, the area under the flux-linkage curve. For a linear inductor the integral evaluates to the familiar `(1/2)Li^2` — but the value of the definition is its derivative. Electromechanical torque is `T = ∂W'm/∂θ` at constant current.
 
-If inductance varies with rotor position, `W'm = (1/2)L(θ)i<sup>2</sup>` gives `T = (1/2)i<sup>2</sup>·dL/dθ`: torque appears wherever saliency makes inductance position-dependent, pulling the rotor toward minimum reluctance (maximum inductance at fixed current). Switched reluctance machines are this equation with segmented excitation; synchronous reluctance operation is the same derivative in sinusoidal dress.
+If inductance varies with rotor position, `W'm = (1/2)L(θ)i^2` gives `T = (1/2)i^2·dL/dθ`: torque appears wherever saliency makes inductance position-dependent, pulling the rotor toward minimum reluctance (maximum inductance at fixed current). Switched reluctance machines are this equation with segmented excitation; synchronous reluctance operation is the same derivative in sinusoidal dress.
 
 Even the classical machines sit inside the formula: with excitation holding flux linkage instead of current, the companion energy `W = ∫i dλ` differentiates to the same torque with the roles exchanged — DC and synchronous torque from moving conductors one way, reluctance torque from moving iron the other. One derivative rule, three machine families: that unification is why analytical-extension syllabi teach co-energy early.
 
@@ -193,13 +193,13 @@ Even the classical machines sit inside the formula: with excitation holding flux
 
 **Solution:**
 
-1. Co-energy at fixed current: `W'm = (1/2)·L(x)·i<sup>2</sup>`.
+1. Co-energy at fixed current: `W'm = (1/2)·L(x)·i^2`.
 
-2. Force: `F = ∂W'm/∂x|i = (1/2)·i<sup>2</sup>·dL/dx = 0.5 × 9 × 2 = 9.0 N`, independent of x in this linear model — the pull is set by current and inductance gradient, not by remaining travel.
+2. Force: `F = ∂W'm/∂x|i = (1/2)·i^2·dL/dx = 0.5 × 9 × 2 = 9.0 N`, independent of x in this linear model — the pull is set by current and inductance gradient, not by remaining travel.
 
 3. At x = 0.02 m: `W'm = 0.5 × (0.05 + 0.04) × 9 = 0.405 J`.
 
-**Engineering check:** Force scales with `i<sup>2</sup>`: doubling current to 6 A quadruples pull to 36 N — the same square law as the moving-iron instrument (Chapter 12). ✓
+**Engineering check:** Force scales with `i^2`: doubling current to 6 A quadruples pull to 36 N — the same square law as the moving-iron instrument (Chapter 12). ✓
 
 ## 7.7 Deep dives
 
@@ -223,7 +223,7 @@ Even the classical machines sit inside the formula: with excitation holding flux
 
 ### 7.7.2 Loss scaling rules
 
-Eddy-current loss scales as `f<sup>2</sup> B<sub>m</sub><sup>2</sup> t<sup>2</sup>/ρ`, where `t` is lamination thickness. Doubling frequency quadruples eddy loss at fixed flux density. Halving lamination thickness quarters it. That is why cores are laminated and why 400 Hz aircraft transformers are delicate. Hysteresis loss scales roughly with frequency and `B<sub>m</sub><sup>1</sup>.6` (Steinmetz form). Both losses heat cores even at no load. Chapter 8 OC tests measure their sum.
+Eddy-current loss scales as `f^2 B_m^2 t^2/ρ`, where `t` is lamination thickness. Doubling frequency quadruples eddy loss at fixed flux density. Halving lamination thickness quarters it. That is why cores are laminated and why 400 Hz aircraft transformers are delicate. Hysteresis loss scales roughly with frequency and `B_m^1.6` (Steinmetz form). Both losses heat cores even at no load. Chapter 8 OC tests measure their sum.
 
 ### 7.7.3 Force between conductors (preview) `[Advanced Extension]`
 
@@ -243,9 +243,9 @@ Michael Faraday (1791–1867) found electromagnetic induction in 1831. Moving a 
 
 ### 7.7.6 Concept check
 
-**Q1.** Gap reluctance formula? *Answer:* `l<sub>gap</sub>/(μ0 A)`.
-**Q2.** Inductance proportional to N how? *Answer:* `N<sup>2</sup>`.
-**Q3.** Eddy loss frequency scaling? *Answer:* `f<sup>2</sup>`.
+**Q1.** Gap reluctance formula? *Answer:* `l_gap/(μ0 A)`.
+**Q2.** Inductance proportional to N how? *Answer:* `N^2`.
+**Q3.** Eddy loss frequency scaling? *Answer:* `f^2`.
 **Q4.** Perfect coupling means `k` equals? *Answer:* 1.
 
 ### 7.7.7 Gapped-Core Inductance Worked
@@ -262,9 +262,9 @@ Michael Faraday (1791–1867) found electromagnetic induction in 1831. Moving a 
 ℛ_gap = g/(μ0A) = 10⁻³/(4π×10⁻⁷ × 5×10⁻⁴) = 1.5915×10⁶ A-t/Wb
 ```
 
-2. Inductance: `L = N<sup>2</sup>/ℛ = 40000/1.5915×10<sup>6</sup> = 0.0251 H` (25.1327 mH after rounding care).
+2. Inductance: `L = N^2/ℛ = 40000/1.5915×10^6 = 0.0251 H` (25.1327 mH after rounding care).
 
-3. Direct: `L = N<sup>2</sup>μ0A/g = 0.0251 H` (0.0251327 H).
+3. Direct: `L = N^2μ0A/g = 0.0251 H` (0.0251327 H).
 
 ```
 At 1 A: flux Φ = LI/N = 0.0251327/200 = 1.2566×10⁻⁴ Wb
@@ -295,7 +295,7 @@ At 1 A: flux Φ = LI/N = 0.0251327/200 = 1.2566×10⁻⁴ Wb
 
 5. State dots on the diagram before writing any equation.
 
-6. Perfect coupling (k = 1) gives `L<sub>aiding</sub> = (√L1 + √L2)<sup>2</sup>`.
+6. Perfect coupling (k = 1) gives `L_aiding = (√L1 + √L2)^2`.
 
 7. Real air/laminated cores run k between 0.5 and 0.99 depending on geometry.
 
@@ -303,7 +303,7 @@ At 1 A: flux Φ = LI/N = 0.0251327/200 = 1.2566×10⁻⁴ Wb
 
 ### 7.7.9 Energy in Coupled Coils `[Advanced Extension]`
 
-Stored energy: `W = ½L1i1<sup>2</sup> + ½L2i2<sup>2</sup> ± Mi1i2`. Sign follows flux aiding or opposing. At k = 1 all flux links both coils; no leakage energy exists separately. With k < 1, leakage flux stores energy uncoupled from the other coil. Leakage behaves as series inductance in transformer equivalent circuits. Short-circuit tests (Chapter 8) measure leakage directly. Open-circuit tests measure magnetising (coupled) behaviour. Two bench tests thus separate what one equation mixes. Elegant.
+Stored energy: `W = ½L1i1^2 + ½L2i2^2 ± Mi1i2`. Sign follows flux aiding or opposing. At k = 1 all flux links both coils; no leakage energy exists separately. With k < 1, leakage flux stores energy uncoupled from the other coil. Leakage behaves as series inductance in transformer equivalent circuits. Short-circuit tests (Chapter 8) measure leakage directly. Open-circuit tests measure magnetising (coupled) behaviour. Two bench tests thus separate what one equation mixes. Elegant.
 
 ### 7.7.10 B-H Loop Quantities
 
@@ -315,7 +315,7 @@ High-μ enclosures shunt stray flux around sensitive circuits. Shielding effecti
 
 ### 7.7.12 Force and Torque Preview with Numbers `[Advanced Extension]`
 
-Two parallel conductors 0.1 m apart carrying 100 A each attract with: `F/L = μ0·I1·I2/(2πd) = (4π×10<sup>-7</sup> × 10<sup>4</sup>)/(2π × 0.1) = 0.0200 N/m`. At short-circuit currents of 10 kA the same spacing feels 200 N/m. Busbar bracing is sized for that transient, not steady load. Motor torque is conductor force integrated around the rotor. Chapter 9 converts it into `T = Φ·Ia` proportionality. Same physics, three costumes: busbar force, relay attraction, shaft torque. Recognising the family resemblance accelerates every machines chapter.
+Two parallel conductors 0.1 m apart carrying 100 A each attract with: `F/L = μ0·I1·I2/(2πd) = (4π×10^-7 × 10^4)/(2π × 0.1) = 0.0200 N/m`. At short-circuit currents of 10 kA the same spacing feels 200 N/m. Busbar bracing is sized for that transient, not steady load. Motor torque is conductor force integrated around the rotor. Chapter 9 converts it into `T = Φ·Ia` proportionality. Same physics, three costumes: busbar force, relay attraction, shaft torque. Recognising the family resemblance accelerates every machines chapter.
 
 ### 7.7.13 Saturation Check Worked
 
@@ -327,7 +327,7 @@ Two parallel conductors 0.1 m apart carrying 100 A each attract with: `F/L = μ0
 
 1. Field intensity: `H = NI/l = 400/0.4 = 1000 A/m`.
 
-2. Assume (temporarily) `μr = 1000`. Then `B = μ0·μr·H = 4π×10<sup>-7</sup> × 1000 × 1000 = 1.2566 T`.
+2. Assume (temporarily) `μr = 1000`. Then `B = μ0·μr·H = 4π×10^-7 × 1000 × 1000 = 1.2566 T`.
 
 3. That value sits near the knee for typical electrical steel. Now double the drive to 800 A-t. Linear theory predicts B = 2.5133 T, beyond saturation flux (≈1.8–2.0 T for silicon steel). Reality: B barely rises; permeability collapses; reluctance surges; inductance falls.
 
@@ -365,11 +365,11 @@ Motors with surface magnets (Chapter 11 PMSM) live on this load line: air gap re
 
 **Solution:**
 
-1. Gapped core of Example 7.9: `B = 0.2513 T` in a gap of volume `A·g = 5×10<sup>-4</sup> × 10<sup>-3</sup> = 5×10<sup>-7</sup> m<sup>3</sup>`.
+1. Gapped core of Example 7.9: `B = 0.2513 T` in a gap of volume `A·g = 5×10^-4 × 10^-3 = 5×10^-7 m^3`.
 
-2. Energy density in the gap field: `B<sup>2</sup>/(2μ0) = 0.06316/(2.5133×10<sup>-6</sup>) = 25132 J/m<sup>3</sup>` (25.132 kJ/m<sup>3</sup> before volume multiplication).
+2. Energy density in the gap field: `B^2/(2μ0) = 0.06316/(2.5133×10^-6) = 25132 J/m^3` (25.132 kJ/m<sup>3</sup> before volume multiplication).
 
-3. Gap energy: `25132 × 5×10<sup>-7</sup> = 0.0126 J`.
+3. Gap energy: `25132 × 5×10^-7 = 0.0126 J`.
 
 4. Almost all stored energy parks in the tiny gap volume because its reluctance dominates; iron stores comparatively little per unit reluctance share.
 
@@ -377,7 +377,7 @@ Motors with surface magnets (Chapter 11 PMSM) live on this load line: air gap re
 
 6. Saturation and gap fringing refine the estimate in practice.
 
-**Engineering check:** Circuit route: `½LI<sup>2</sup> = 0.5 × 0.0251327 × 1<sup>2</sup> = 0.0126 J`. ✓ Agreement confirms the (gap-dominated) model. ✓
+**Engineering check:** Circuit route: `½LI^2 = 0.5 × 0.0251327 × 1^2 = 0.0126 J`. ✓ Agreement confirms the (gap-dominated) model. ✓
 
 ### 7.7.18 Leakage Flux Management
 
@@ -397,13 +397,13 @@ Unintended air paths between core limbs add parallel reluctances stealing flux f
 
 ### 7.7.22 Permeance Viewpoint `[Advanced Extension]`
 
-Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calculation: permeances `5.0000 µH`-class units (1/200000 = 5.0000×10<sup>-6</sup> Wb/A-t) sum to `8.3333×10<sup>-6</sup>`, inverting to the 120000 equivalent. Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
+Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calculation: permeances `5.0000 µH`-class units (1/200000 = 5.0000×10<sup>-6</sup> Wb/A-t) sum to `8.3333×10^-6`, inverting to the 120000 equivalent. Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
 
 ### 7.7.23 Saturation Ceiling Check
 
 **Worked Example 7.13 — when linear L lies.**
 
-**Problem:** Series path of Examples 7.9/7.16 carries Φ = 0.001 Wb. Suppose pole area `A = 5×10<sup>-4</sup> m<sup>2</sup>` (Example 7.9 core). Find the flux density B and judge saturation against the knee.
+**Problem:** Series path of Examples 7.9/7.16 carries Φ = 0.001 Wb. Suppose pole area `A = 5×10^-4 m^2` (Example 7.9 core). Find the flux density B and judge saturation against the knee.
 
 **Solution:**
 
@@ -417,9 +417,9 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calcul
 
 ## 7.8 Chapter summary
 
-- `F = Ni`, `Φ = F/R<sub>m</sub>`, `R<sub>m</sub> = l/(μA)`, `B = Φ/A`, `H = Ni/l`, `B = μH`.
+- `F = Ni`, `Φ = F/R_m`, `R_m = l/(μA)`, `B = Φ/A`, `H = Ni/l`, `B = μH`.
 - A small air gap dominates reluctance: gap share exceeded 71 percent in Example 7.2.
-- `L = N<sup>2</sup>μA/l`. Stored energy `(1/2)Li<sup>2</sup>`.
+- `L = N^2μA/l`. Stored energy `(1/2)Li^2`.
 - `M = k√(L1L2)`. Aiding `L1+L2+2M`; opposing `L1+L2-2M`.
 - Saturation flattens the B-H curve near 1.5-2 T. Hysteresis and eddy currents are core losses.
 
@@ -427,20 +427,27 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calcul
 
 **Section A — conceptual.**
 - **P7.1** A coil has `N = 300`, `i = 2 A`, mean length 0.3 m, `μr = 1200`. Find `H` and linear-model `B`. Why would a real core differ? `[A]`
-- **P7.2** Find reluctance for `l = 0.5 m`, `μr = 500`, `A = 4×10<sup>-3</sup> m<sup>2</sup>`. `[A]`
-- **P7.7** Find stored energy in `L = 0.1 H` carrying 3 A. `[A]`
+- **P7.2** Find reluctance for `l = 0.5 m`, `μr = 500`, `A = 4×10^-3 m^2`. `[A]`
+- **P7.3** Parallel magnetic paths: reluctances `ℛ1 = 200000` and `ℛ2 = 300000 A-t/Wb` in parallel across an mmf of 600 A-t. Find the equivalent reluctance and total flux. `[B]`
+- **P7.4** Coupled coils `L1 = 0.1 H`, `L2 = 0.05 H`, `M = 0.02 H` in series. Find the equivalent inductance for aiding and for opposing connection. `[A]`
+- **P7.5** Find the mmf dropped across a 1 mm air gap at flux density 0.8 T. `[A]`
 
 **Section B — standard.**
-- **P7.3** Apply 600 A-t to the core of P7.2. Find flux and flux density. `[B]`
-- **P7.4** Find inductance for `N = 400`, `μr = 600`, `A = 10<sup>-3</sup> m<sup>2</sup>`, `l = 0.2 m`. `[B]`
-- **P7.5** Coils have `L1 = 0.2 H`, `L2 = 0.45 H`, `k = 0.9`. Find mutual inductance. `[B]`
-- **P7.8** Flux is 2 mWb through 2×10<sup>-3</sup> m<sup>2</sup>. Find flux density. `[B]`
-- **P7.10** A coil has `N = 100`, `i = 1 A`, `l = 0.3 m`, `μr = 800`, `A = 2×10<sup>-3</sup> m<sup>2</sup>`. Find flux. `[B]`
+- **P7.6** Apply 600 A-t to the core of P7.2. Find flux and flux density. `[B]`
+- **P7.7** Find inductance for `N = 400`, `μr = 600`, `A = 10^-3 m^2`, `l = 0.2 m`. `[B]`
+- **P7.8** Coils have `L1 = 0.2 H`, `L2 = 0.45 H`, `k = 0.9`. Find mutual inductance. `[B]`
+- **P7.9** Flux is 2 mWb through 2×10<sup>-3</sup> m<sup>2</sup>. Find flux density. `[B]`
+- **P7.10** A coil has `N = 100`, `i = 1 A`, `l = 0.3 m`, `μr = 800`, `A = 2×10^-3 m^2`. Find flux. `[B]`
+- **P7.11** Iron path: `l = 0.3 m`, `μr = 800`, `A = 3×10^-4 m^2`. Find the path reluctance. `[B]`
+- **P7.12** Permeances `℘1 = 1/100000` and `℘2 = 1/250000 Wb/A-t` in parallel. Find the equivalent reluctance. `[B]`
+- **P7.13** Gapped core: iron `le = 0.4 m`, `μr = 1000`; gap `lg = 0.5 mm`; `A = 4×10^-4 m^2`; `N = 250`. Find L. `[B]`
 
 **Section C — extension.**
-- **P7.6** For P7.5 coils in series opposition, find total inductance. `[C]`
-- **P7.9** An air gap carries `B = 1 T`. Find `H` in the gap and explain the design consequence. `[C]`
-- **P7.11** `M = 0.12 H`, `L1 = 0.09 H`, `L2 = 0.25 H`. Find `k`. `[C]`
-- **P7.12** The solenoid of Worked Example 7.4 carries 2 A. Find stored energy. `[C]`
+- **P7.14** For P7.5 coils in series opposition, find total inductance. `[C]`
+- **P7.15** An air gap carries `B = 1 T`. Find `H` in the gap and explain the design consequence. `[C]`
+- **P7.16** `M = 0.12 H`, `L1 = 0.09 H`, `L2 = 0.25 H`. Find `k`. `[C]`
+- **P7.17** The solenoid of Worked Example 7.4 carries 2 A. Find stored energy. `[C]`
+- **P7.18** Derive the series-aiding equivalent inductance `Leq = L1 + L2 + 2M` from the coupled terminal equations. `[C]`
+- **P7.19** Design: on the gapped core of the inductance problem (`ℛi + ℛg = 1790493.1098 A-t/Wb`), choose N for L = 10 mH. `[C]`
 
 Answers to all problems are in Appendix C.

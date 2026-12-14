@@ -24,11 +24,11 @@ n_s = 120 f / P        rpm, with P = number of poles
 
 **Solution:**
 
-1. 4 poles: `n<sub>s</sub> = 120 × 50/4 = 1500 rpm`. Angular speed `157.0796 rad/s`.
+1. 4 poles: `n_s = 120 × 50/4 = 1500 rpm`. Angular speed `157.0796 rad/s`.
 
-2. 6 poles: `n<sub>s</sub> = 1000 rpm`.
+2. 6 poles: `n_s = 1000 rpm`.
 
-3. 2 poles: `n<sub>s</sub> = 3000 rpm`.
+3. 2 poles: `n_s = 3000 rpm`.
 
 4. More poles mean slower field.
 
@@ -47,11 +47,11 @@ Rotor conductors cut the rotating field. Emf is induced; rotor currents flow. Ro
 s = (n_s - n_r)/n_s        f_r = s × f
 ```
 
-Rotor speed `n<sub>r</sub>` is always below `n<sub>s</sub>` under load. At `n<sub>r</sub> = n<sub>s</sub>`, relative motion vanishes. Induction vanishes. Torque vanishes. A loaded induction motor must slip to work.
+Rotor speed `n_r` is always below `n_s` under load. At `n_r = n_s`, relative motion vanishes. Induction vanishes. Torque vanishes. A loaded induction motor must slip to work.
 
 **Worked Example 10.2 — slip and rotor frequency.**
 
-**Problem:** `n<sub>s</sub> = 1500 rpm`, `n<sub>r</sub> = 1440 rpm`. Find the slip and the rotor frequency.
+**Problem:** `n_s = 1500 rpm`, `n_r = 1440 rpm`. Find the slip and the rotor frequency.
 
 **Solution:**
 
@@ -63,7 +63,7 @@ Rotor speed `n<sub>r</sub>` is always below `n<sub>s</sub>` under load. At `n<su
 
 ## 10.3 Power flow and torque
 
-Power crosses the air gap magnetically. Call it gap power `P<sub>g</sub>`. Its split is fixed by slip:
+Power crosses the air gap magnetically. Call it gap power `P_g`. Its split is fixed by slip:
 
 ```
 rotor copper loss   P_cu,r = s × P_g mechanical power    P_m = (1 - s) × P_g torque              T = P_g / ω_s
@@ -73,7 +73,7 @@ Torque uses synchronous angular speed, not rotor speed. That division is exact a
 
 **Worked Example 10.3 — gap-power split.**
 
-**Problem:** `P<sub>g</sub> = 10 kW`, `n<sub>s</sub> = 1500 rpm`, slip 4 percent. Find the rotor copper loss, the developed power and the torque.
+**Problem:** `P_g = 10 kW`, `n_s = 1500 rpm`, slip 4 percent. Find the rotor copper loss, the developed power and the torque.
 
 **Solution:**
 
@@ -87,43 +87,43 @@ Torque uses synchronous angular speed, not rotor speed. That division is exact a
 
 **Engineering check:** `T × ω_r` with `ω_r = 0.96 × 157.0796 = 150.7964` gives `63.662 × 150.7964 = 9600 W` ✓
 
-**Derivation (Steinmetz circuit, torque, breakdown slip).** Per phase, stator resistance `R1` and leakage `jX1` feed a parallel magnetising branch (`Rc` for core loss, `jXm`), then the rotor branch `jX2' + R2'/s` (Figure 10.2). Thevenin-reducing everything left of the rotor branch (voltage **Vth**, impedance `Rth + jXth`) gives air-gap power `Pg = 3·|I2'|<sup>2</sup>·R2'/s` and torque
+**Derivation (Steinmetz circuit, torque, breakdown slip).** Per phase, stator resistance `R1` and leakage `jX1` feed a parallel magnetising branch (`Rc` for core loss, `jXm`), then the rotor branch `jX2' + R2'/s` (Figure 10.2). Thevenin-reducing everything left of the rotor branch (voltage **Vth**, impedance `Rth + jXth`) gives air-gap power `Pg = 3·|I2'|^2·R2'/s` and torque
 
-`T(s) = (3/ωs)·|Vth|<sup>2</sup>·(R2'/s) / [(Rth + R2'/s)<sup>2</sup> + (Xth + X2')<sup>2</sup>]`.
+`T(s) = (3/ωs)·|Vth|^2·(R2'/s) / [(Rth + R2'/s)^2 + (Xth + X2')^2]`.
 
-Setting `dT/ds = 0` yields the exact breakdown slip `sm = R2'/√(Rth<sup>2</sup> + (Xth + X2')<sup>2</sup>)`. Letting stator impedance vanish (`Rth, Xth → 0`, the rotor-only textbook limit) collapses this to `sm = R2'/X2'` — a limit, not the general result. Figure 10.3 plots T(s) with starting torque (s = 1), breakdown (s = sm), the rated running region, and synchronous speed (s = 0, T = 0).
+Setting `dT/ds = 0` yields the exact breakdown slip `sm = R2'/√(Rth^2 + (Xth + X2')^2)`. Letting stator impedance vanish (`Rth, Xth → 0`, the rotor-only textbook limit) collapses this to `sm = R2'/X2'` — a limit, not the general result. Figure 10.3 plots T(s) with starting torque (s = 1), breakdown (s = sm), the rated running region, and synchronous speed (s = 0, T = 0).
 
 ### Core Derivation — induction motor torque and maximum-torque slip
 
 One rotor equation, one power step, one differentiation. Together they explain running torque, starting torque, and breakdown.
 
-1. At slip s, the rotor sees a per-phase standstill emf E2 through its own impedance `R2 + jsX2`. Rotor current per phase is therefore `I2 = s·E2/√(R2<sup>2</sup> + (sX2)<sup>2</sup>)`.
+1. At slip s, the rotor sees a per-phase standstill emf E2 through its own impedance `R2 + jsX2`. Rotor current per phase is therefore `I2 = s·E2/√(R2^2 + (sX2)^2)`.
 
-2. Air-gap power crosses to the rotor as `Pg = 3·I2<sup>2</sup>·(R2/s)`, and torque is air-gap power over synchronous angular speed: `T = Pg/ωs`.
+2. Air-gap power crosses to the rotor as `Pg = 3·I2^2·(R2/s)`, and torque is air-gap power over synchronous angular speed: `T = Pg/ωs`.
 
-3. Substituting I2 and collecting constants into `k` (which absorbs the factor 3/ωs and winding factors): `T = k·s·E2<sup>2</sup>·R2 / (R2<sup>2</sup> + (sX2)<sup>2</sup>)`.
+3. Substituting I2 and collecting constants into `k` (which absorbs the factor 3/ωs and winding factors): `T = k·s·E2^2·R2 / (R2^2 + (sX2)^2)`.
 
 4. Maximum torque: differentiate T with respect to s and set the result to zero. The condition reduces to `sm = R2/X2`.
 
-5. Substituting sm back gives `Tmax = k·E2<sup>2</sup>/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
+5. Substituting sm back gives `Tmax = k·E2^2/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
 
 State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest lost-mark error here.
 
 **Worked Example 10.4 — no-load and blocked-rotor parameter extraction.**
 
-**Problem:** Three-phase motor, 400 V star, 50 Hz. No-load test at 400 V: line current 6 A, total power 900 W. Blocked-rotor test: 120 V line, 30 A line, 2400 W total; stator resistance R1 = 0.4 Ω/phase known. Extract Rc, Xm, R2', and the split of total leakage reactance (assume X1 = X2').
+**Problem:** Three-phase motor, 400 V star, 50 Hz. No-load test at 400 V: line current 6 A, total power 900 W. Blocked-rotor test: 120 V line, 30 A line, 2400 W total; stator resistance R1 = 0.4 Ω/phase known. Find Rc, Xm, R2', and the split of total leakage reactance (assume X1 = X2').
 
 **Solution:**
 
-1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. Core-loss resistance (stator copper at 6 A neglected against the stated 900 W, an approximation to declare): `Rc = Vph<sup>2</sup>/(900/3) = 53333.3/300 = 177.7778 Ω`.
+1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. Core-loss resistance (stator copper at 6 A neglected against the stated 900 W, an approximation to declare): `Rc = Vph^2/(900/3) = 53333.3/300 = 177.7778 Ω`.
 
-2. Magnetising current: core component `Ic = 230.9401/177.7778 = 1.2990 A`; magnetising component `Imag = √(6<sup>2</sup> − 1.2990<sup>2</sup>) = 5.8577 A`; `Xm = 230.9401/5.8577 = 39.4251 Ω`.
+2. Magnetising current: core component `Ic = 230.9401/177.7778 = 1.299 A`; magnetising component `Imag = √(6^2 − 1.2990^2) = 5.8577 A`; `Xm = 230.9401/5.8577 = 39.4251 Ω`.
 
-3. Blocked rotor (s = 1): per-phase power `800 W` at 30 A gives `Req = 800/30<sup>2</sup> = 0.8889 Ω = R1 + R2'`, so `R2' = 0.8889 − 0.4 = 0.4889 Ω`.
+3. Blocked rotor (s = 1): per-phase power `800 W` at 30 A gives `Req = 800/30^2 = 0.8889 Ω = R1 + R2'`, so `R2' = 0.8889 − 0.4 = 0.4889 Ω`.
 
-4. Blocked-rotor per-phase voltage `120/√3 = 69.2820 V`; `Zeq = 69.2820/30 = 2.3094 Ω`; `Xeq = √(2.3094<sup>2</sup> − 0.8889<sup>2</sup>) = 2.1315 Ω = X1 + X2'`, split evenly: `X1 = X2' = 1.0657 Ω`.
+4. Blocked-rotor per-phase voltage `120/√3 = 69.282 V`; `Zeq = 69.282/30 = 2.3094 Ω`; `Xeq = √(2.3094^2 − 0.8889^2) = 2.1315 Ω = X1 + X2'`, split evenly: `X1 = X2' = 1.0657 Ω`.
 
-**Engineering check:** With `sm = R2'/√(Rth<sup>2</sup> + (Xth + X2')<sup>2</sup>)` from the Section 10.3 derivation, these extracted values place breakdown in the usual 15–25% slip band — a plausibility audit on the test arithmetic. ✓
+**Engineering check:** With `sm = R2'/√(Rth^2 + (Xth + X2')^2)` from the Section 10.3 derivation, these extracted values place breakdown in the usual 15–25% slip band — a plausibility audit on the test arithmetic. ✓
 
 ## 10.4 Cage and wound rotors
 
@@ -162,7 +162,7 @@ Classical cage-motor speed options are pole changing and voltage variation. Both
 
 ### 10.8.1 Torque-slip shape (model-based) `[Advanced Extension]`
 
-For a cage rotor with resistance `R2 = 0.5 Ω` and standstill reactance `X2 = 3 Ω` (illustrative model), torque follows `T ∝ s·R2 / (R2<sup>2</sup> + (s·X2)<sup>2</sup>)`. Normalising to slip 0.04: slip 0.10 gives 1.9441 times the torque. Slip 0.50 gives 1.3220 times. Slip 1.00 (standstill) gives 0.7146 times. Torque peaks between rated slip and standstill. That peak (breakdown torque) caps overload capability. Full equivalent-circuit theory belongs to machines courses. BEE takeaway: small slip changes cause large torque changes near rating. Speed is stiff.
+For a cage rotor with resistance `R2 = 0.5 Ω` and standstill reactance `X2 = 3 Ω` (illustrative model), torque follows `T ∝ s·R2 / (R2^2 + (s·X2)^2)`. Normalising to slip 0.04: slip 0.10 gives 1.9441 times the torque. Slip 0.50 gives 1.3220 times. Slip 1.00 (standstill) gives 0.7146 times. Torque peaks between rated slip and standstill. That peak (breakdown torque) caps overload capability. Full equivalent-circuit theory belongs to machines courses. BEE takeaway: small slip changes cause large torque changes near rating. Speed is stiff.
 
 ### 10.8.2 Starting methods compared
 
@@ -427,8 +427,8 @@ At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanis
 
 ## 10.9 Chapter summary
 
-- `n<sub>s</sub> = 120f/P`. Rotor runs slower: `s = (n<sub>s</sub>-n<sub>r</sub>)/n<sub>s</sub>`.
-- `P<sub>cu</sub>,r = s P<sub>g</sub>`, `P<sub>m</sub> = (1-s) P<sub>g</sub>`, `T = P<sub>g</sub>/ω_s`.
+- `n_s = 120f/P`. Rotor runs slower: `s = (n_s-n_r)/n_s`.
+- `P_cu,r = s P_g`, `P_m = (1-s) P_g`, `T = P_g/ω_s`.
 - Star start: line current and torque each one third of DOL.
 - Single-phase motors need an auxiliary starting arrangement. Net standstill torque is otherwise zero.
 
@@ -436,21 +436,28 @@ At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanis
 
 **Section A — conceptual.**
 - **P10.1** Find synchronous speed for a 2-pole, 50 Hz motor. `[A]`
-- **P10.2** `n<sub>s</sub> = 1000 rpm`, `n<sub>r</sub> = 960 rpm`. Find slip. `[A]`
-- **P10.8** Find synchronous speed for 8 poles at 50 Hz. `[A]`
+- **P10.2** `n_s = 1000 rpm`, `n_r = 960 rpm`. Find slip. `[A]`
+- **P10.3** Find synchronous speed for 8 poles at 50 Hz. `[A]`
+- **P10.4** A 4-pole 50 Hz induction motor runs at 1450 rpm. Find slip and rotor frequency. `[A]`
+- **P10.5** A 50 Hz motor has synchronous speed 1000 rpm. How many poles? `[A]`
 
 **Section B — standard.**
-- **P10.3** Slip is 0.05 on a 50 Hz system. Find rotor frequency. `[B]`
-- **P10.4** Gap power is 15 kW at `n<sub>s</sub> = 1000 rpm`. Find torque. `[B]`
-- **P10.5** Gap power 15 kW, slip 0.04. Find mechanical power developed. `[B]`
-- **P10.6** Gap power 15 kW, slip 0.04. Find rotor copper loss. `[B]`
-- **P10.9** Slip is 0.03 with `n<sub>s</sub> = 1500 rpm`. Find rotor speed. `[B]`
-- **P10.11** `n<sub>s</sub> = 1500 rpm`, `n<sub>r</sub> = 1455 rpm`. Find slip. `[B]`
+- **P10.6** Slip is 0.05 on a 50 Hz system. Find rotor frequency. `[B]`
+- **P10.7** Gap power is 15 kW at `n_s = 1000 rpm`. Find torque. `[B]`
+- **P10.8** Gap power 15 kW, slip 0.04. Find mechanical power developed. `[B]`
+- **P10.9** Gap power 15 kW, slip 0.04. Find rotor copper loss. `[B]`
+- **P10.10** Slip is 0.03 with `n_s = 1500 rpm`. Find rotor speed. `[B]`
+- **P10.11** `n_s = 1500 rpm`, `n_r = 1455 rpm`. Find slip. `[B]`
+- **P10.12** Find breakdown slip for `R2' = 0.5 Ω`, `Rth = 0.3 Ω`, `Xth + X2' = 2.236 Ω`. `[B]`
+- **P10.13** Torque at s = 0.03 for `Vth = 200 V`, `Rth = 0.5 Ω`, `Xth = 1.2 Ω`, `R2' = 0.4 Ω`, `X2' = 1.0 Ω`, ωs = 157.0796 rad/s. `[B]`
+- **P10.14** Blocked-rotor test referred to primary: 100 V applied gives 40 A at 32° lag. Find the series impedance components. `[B]`
 
 **Section C — extension.**
-- **P10.7** DOL inrush is six times a 15 A full-load current. Find star-start line current. `[C]`
-- **P10.10** Gap power is 5 kW at `n<sub>s</sub> = 1500 rpm`. Find torque. `[C]`
-- **P10.12** Gap power 10000 W, stator losses 1000 W, mechanical/friction losses 400 W, slip 0.04. Find shaft power and overall efficiency. `[C]`
+- **P10.15** DOL inrush is six times a 15 A full-load current. Find star-start line current. `[C]`
+- **P10.16** Gap power is 5 kW at `n_s = 1500 rpm`. Find torque. `[C]`
+- **P10.17** Gap power 10000 W, stator losses 1000 W, mechanical/friction losses 400 W, slip 0.04. Find shaft power and overall efficiency. `[C]`
+- **P10.18** Derive `sm = R2'/√(Rth^2 + (Xth + X2')^2)` by differentiating the Thevenin torque expression with respect to s. `[C]`
+- **P10.19** Design rotor resistance for breakdown (maximum torque) at standstill: `Rth = 0.5 Ω`, `Xth + X2' = 2.2 Ω`. Find R2'. `[C]`
 
 Answers to all problems are in Appendix C.
 

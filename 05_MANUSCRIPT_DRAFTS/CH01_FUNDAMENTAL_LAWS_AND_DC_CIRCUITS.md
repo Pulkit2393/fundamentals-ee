@@ -16,7 +16,7 @@ Charge is conserved at each junction.
 Energy is conserved around each closed loop.
 Those two statements are Kirchhoff's current law and Kirchhoff's voltage law.
 This chapter builds both laws from physical definitions.
-It then uses them to solve real circuits by hand.
+It then uses them to solve real circuits and DC networks by hand.
 
 ### 1.0.1 The lumped-circuit idea (why KCL and KVL are allowed)
 
@@ -625,18 +625,25 @@ Chapter 9 generators obey the same terminal equation with armature resistance in
 - **P1.1** A 48 V source feeds a 12 Ω resistor. Find the current and the power absorbed. `[A]`
 - **P1.2** Find the resistance of 100 m of copper wire of 1 mm² cross-section. (Copper resistivity 1.72×10^-8 Ω·m.) `[A]`
 - **P1.3** A coil is 5 Ω at 20 °C with temperature coefficient 0.004 per °C. Find its resistance at 80 °C. `[A]`
+- **P1.4** Limiting case: a 12 V source with 1 Ω series resistance feeds a variable load R. As `R → 0`, what do supply current and load voltage tend to? `[A]`
+- **P1.5** Current enters the positive terminal of a resistor (passive sign convention). What is the sign of absorbed power, and why? `[A]`
 
 **Section B — standard.**
-- **P1.4** Resistors 5 kΩ and 10 kΩ are in series across 30 V. Find the voltage across the 10 kΩ resistor. `[B]`
-- **P1.5** A total current of 5 A enters parallel resistors of 4 Ω and 8 Ω. Find the current in the 4 Ω resistor. `[B]`
-- **P1.6** A 1 kW heater runs for 5 hours. Find the energy consumed in kilowatt-hours. `[B]`
-- **P1.7** A loop has voltage rises totalling 18 V and one known drop of 6 V. Find the remaining drop voltage. `[B]`
-- **P1.8** A node connects to 20 V through 4 Ω, to ground through 6 Ω, and to 10 V through 2 Ω. Find the node voltage and the current in the 6 Ω resistor. `[B]`
-- **P1.9** A 10 Ω resistor carries 2 A for 60 s. Find the energy dissipated in joules. `[B]`
+- **P1.6** A 10 V source is applied across a 5 kΩ potentiometer track. The wiper is set 40% of the way from the grounded end, and a 10 kΩ load connects wiper to ground (loaded divider). Find the wiper voltage. `[B]`
+- **P1.7** A 12 A source feeds three resistors in parallel: 4 Ω, 6 Ω and 12 Ω. Find each branch current and verify KCL. `[B]`
+- **P1.8** A 1 kW heater runs for 5 hours. Find the energy consumed in kilowatt-hours. `[B]`
+- **P1.9** A loop has voltage rises totalling 18 V and one known drop of 6 V. Find the remaining drop voltage. `[B]`
+- **P1.10** A 24 V source feeds 3 Ω and 6 Ω in series; the junction between them is tapped. Find the tap voltage above the bottom rail. `[B]`
+- **P1.11** A single loop contains a 12 V source aiding, a 4 V source opposing, and 4 Ω and 6 Ω resistors in series. Find the loop current and the voltage across the 6 Ω resistor. `[B]`
+- **P1.12** Two nodes A and B: a 20 V source feeds A through 5 Ω; 10 Ω connects A to B; 5 Ω connects B to ground; a 10 V source feeds B through 10 Ω. Find VA and VB. `[B]`
+- **P1.13** Copper temperature coefficient α = 0.00393 /°C. A winding measures 10 Ω at 20 °C. Find its resistance at 75 °C. `[B]`
+- **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
 
 **Section C — extension.**
-- **P1.10** Five amperes flow for two minutes through a conductor. Find the charge transferred in coulombs. `[C]`
-- **P1.11** Invert Worked Example 1.3: a wire 50 m long with resistance 0.344 Ω has area 2.5 mm². Find its resistivity. `[C]`
-- **P1.12** A magnetic core joins `N = 200` turns carrying 2 A, mean length 0.4 m, `μr = 1000`, area 10^-3 m². Find mmf, flux and flux density. `[C]`
+- **P1.15** Five amperes flow for two minutes through a conductor. Find the charge transferred in coulombs. `[C]`
+- **P1.16** Derive the current-divider rule `I1 = Is·R2/(R1 + R2)` for two parallel resistors from KCL and Ohm's law. `[C]`
+- **P1.17** A heater element rated 1000 W at 230 V (hot resistance) is connected to a 200 V supply. Find its hot resistance and the power drawn, stating the constant-resistance assumption. `[C]`
+- **P1.18** Design a nichrome heater element (ρ = 1.1×10⁻⁶ Ω·m) of 2 m length for 8 Ω hot resistance. Find the required wire diameter. `[C]`
+- **P1.19** Tellegen check (numeric): a 15 V source drives a 5 Ω load. Compute each branch's absorbed power with passive sign convention and show they sum to zero. `[C]`
 
 Answers to all problems are in Appendix C.

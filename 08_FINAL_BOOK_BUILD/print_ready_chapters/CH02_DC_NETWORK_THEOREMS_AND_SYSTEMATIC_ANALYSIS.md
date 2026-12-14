@@ -65,13 +65,13 @@ Any linear two-terminal network behaves, at its terminals, exactly like:
 one voltage source Vth in series with one resistance Rth
 ```
 
-`Vth` is the open-circuit voltage at the terminals. `Rth` is the resistance seen from the terminals with independent sources dead. Dependent sources stay alive when `Rth` is measured. Then `Rth = V<sub>oc</sub> / I<sub>sc</sub>` is the safe general definition. `I<sub>sc</sub>` is the short-circuit current at the terminals.
+`Vth` is the open-circuit voltage at the terminals. `Rth` is the resistance seen from the terminals with independent sources dead. Dependent sources stay alive when `Rth` is measured. Then `Rth = V_oc / I_sc` is the safe general definition. `I_sc` is the short-circuit current at the terminals.
 
 **Structural proof (Thevenin).** Any linear one-port obeys an affine terminal law `V = a − R·I` (two unknowns, fixed by two measurements: open-circuit voltage and any one loaded point). The Thevenin claim is that this law is the whole behaviour of the port: the port's interior can be replaced by one source `Vth = a` in series with one resistance `Rth = R` without changing any terminal current for any load, because an affine law has exactly two degrees of freedom and the equivalent circuit supplies exactly two. Norton's form is the same line read as `I = Isc − V/Rth`. Substitution (Chapter 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
 ### 2.2.2 Recipe
 
-Step one: remove the load branch. Step two: find open-circuit voltage by nodal or mesh analysis. Step three: find `Rth` by deactivation, or by `V<sub>oc</sub>/I<sub>sc</sub>` when dependent sources block deactivation. Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
+Step one: remove the load branch. Step two: find open-circuit voltage by nodal or mesh analysis. Step three: find `Rth` by deactivation, or by `V_oc/I_sc` when dependent sources block deactivation. Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
 
 **Worked Example 2.2 — Thevenin equivalent of the Section 2.1 circuit.**
 
@@ -164,7 +164,7 @@ A voltage source `V` in series with `R` equals a current source `V/R` in paralle
 
 ### 2.5.1 Condition and formula
 
-With Thevenin source `Vth`, series `Rth`, load `RL`, load power is `P = Vth<sup>2</sup> RL / (Rth + RL)<sup>2</sup>`. This is maximum when `RL = Rth`. Maximum load power is:
+With Thevenin source `Vth`, series `Rth`, load `RL`, load power is `P = Vth^2 RL / (Rth + RL)^2`. This is maximum when `RL = Rth`. Maximum load power is:
 
 ```
 P_max = Vth² / (4 Rth)
@@ -316,7 +316,7 @@ transfer impedance is equal in both directions: `z12 = z21`. Response at port 2 
 **Engineering check:** The shared 3 Ω arm is the only coupling path between the ports, which is why the two directions must agree. ✓
 
 
-**Tellegen's theorem.** In any circuit, sum over branches of `v<sub>k</sub> i<sub>k</sub>` = 0 with consistent reference directions.
+**Tellegen's theorem.** In any circuit, sum over branches of `v_k i_k` = 0 with consistent reference directions.
 It is power balance generalised to every branch. Chapter 4 recovers ordinary power balance from it.
 
 ## 2.9 Choosing a method `[Advanced Extension]`
@@ -327,7 +327,7 @@ It is power balance generalised to every branch. Chapter 4 recovers ordinary pow
 | Many parallel branches at one node | Nodal analysis |
 | Planar ladder / few windows | Mesh analysis |
 | Several independent sources only | Superposition |
-| Dependent sources present | Nodal or mesh, then `V<sub>oc</sub>/I<sub>sc</sub>` if Thevenin needed |
+| Dependent sources present | Nodal or mesh, then `V_oc/I_sc` if Thevenin needed |
 | Balanced three-terminal group | Delta-star conversion |
 
 Graph viewpoint (extension): branches and nodes form a graph. A tree spans all nodes with the fewest branches. Tie-set (fundamental loop) matrices write every KVL equation at once. Cut-set matrices write every KCL equation at once. Computer circuit simulators solve exactly those matrix equations. Hand analysis in this book is the same mathematics, done transparently.
@@ -364,7 +364,7 @@ Section 2.1 circuit power audit (values from Worked Example 2.1): 12 V source de
 
 ### 2.10.3 Maximum-power curve shape
 
-For `Vth = 20 V`, `Rth = 8 Ω`: `RL = 4 Ω` gives `P = 400×4/12<sup>2</sup> = 11.1111 W`. `RL = 8 Ω` gives `12.5000 W` (peak). `RL = 16 Ω` gives `11.1111 W`. The curve is symmetric on a log-resistance axis. Half-maximum loads sit well away from match. Efficiency at match is 50 percent. Away from match, efficiency rises toward 100 percent for small loads while delivered power falls. Choose operating points by purpose: signal matching or power efficiency.
+For `Vth = 20 V`, `Rth = 8 Ω`: `RL = 4 Ω` gives `P = 400×4/12^2 = 11.1111 W`. `RL = 8 Ω` gives `12.5000 W` (peak). `RL = 16 Ω` gives `11.1111 W`. The curve is symmetric on a log-resistance axis. Half-maximum loads sit well away from match. Efficiency at match is 50 percent. Away from match, efficiency rises toward 100 percent for small loads while delivered power falls. Choose operating points by purpose: signal matching or power efficiency.
 
 ### 2.10.4 Pioneer spotlight: Kirchhoff
 
@@ -374,7 +374,7 @@ Gustav Kirchhoff (1824–1887) stated the junction and loop laws in 1845 as a st
 
 - **Deactivating dependent sources.** They stay. Always.
 - **Superposing power.** Currents and voltages superpose; squares do not.
-- **Thevenin resistance by deactivation with dependent sources.** Use `V<sub>oc</sub>/I<sub>sc</sub>`.
+- **Thevenin resistance by deactivation with dependent sources.** Use `V_oc/I_sc`.
 - **Maximum power everywhere.** Power systems optimise efficiency and regulation instead.
 - **Delta-star on unbalanced groups with ÷3.** Balanced shortcut only. Unbalanced needs full formulas.
 
@@ -473,8 +473,8 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - Superposition sums responses to independent sources acting alone. Power never superposes.
 - Thevenin: `Vth` open-circuit volts in series with `Rth`. Norton: `IN = Vth/Rth` in parallel.
 - Source transformation swaps series-voltage and parallel-current forms freely.
-- Maximum power: `RL = Rth`, `P<sub>max</sub> = Vth<sup>2</sup>/(4Rth)`, efficiency only 50 percent.
-- Dependent sources stay alive in every theorem. Use `Rth = V<sub>oc</sub>/I<sub>sc</sub>` when deactivation fails.
+- Maximum power: `RL = Rth`, `P_max = Vth^2/(4Rth)`, efficiency only 50 percent.
+- Dependent sources stay alive in every theorem. Use `Rth = V_oc/I_sc` when deactivation fails.
 - Balanced delta to star divides by 3. Star to delta multiplies by 3.
 
 ## 2.12 Problems
@@ -483,18 +483,25 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - **P2.1** A 20 V source feeds a 10 Ω load through 5 Ω. Find load current and load voltage. `[A]`
 - **P2.2** Find the current when 10 V feeds 4 Ω and 6 Ω in series. `[A]`
 - **P2.3** Transform an 18 V source in series with 3 Ω into Norton form. State `IN` and the parallel resistance. `[A]`
+- **P2.4** Limiting case: a port's Rth → 0. What does the port behave like, and what happens to the current into a short circuit? `[A]`
+- **P2.5** In superposition sub-circuits, why do dependent sources stay active in every sub-circuit while independent sources are deactivated one at a time? `[A]`
 
 **Section B — standard.**
-- **P2.4** A 24 V source feeds a node through 6 Ω. The node has a removable 3 Ω resistor to ground. Find the Thevenin equivalent seen by that resistor. `[B]`
-- **P2.5** A balanced delta has three 60 Ω resistors. Find the equivalent balanced star. `[B]`
-- **P2.6** A 30 V source feeds a node through 3 Ω; the node has 6 Ω to ground. Find the node voltage. `[B]`
-- **P2.7** Using single-source analysis, find the node voltage where 9 V feeds through 2 Ω a node with 4 Ω to ground. `[B]`
-- **P2.8** A balanced star has three 10 Ω resistors. Find the equivalent balanced delta. `[B]`
+- **P2.6** A 24 V source feeds a node through 6 Ω. The node has a removable 3 Ω resistor to ground. Find the Thevenin equivalent seen by that resistor. `[B]`
+- **P2.7** Find the Thevenin equivalent at terminals A–B: a 18 V source feeds A through 6 Ω; a 4 Ω resistor connects A to B; a dependent current source `0.25·VA` (VA = terminal voltage) flows from A to B. Find Vth and Rth. `[B]`
+- **P2.8** A 30 V source feeds a node through 3 Ω; the node has 6 Ω to ground. Find the node voltage. `[B]`
+- **P2.9** Using single-source analysis, find the node voltage where 9 V feeds through 2 Ω a node with 4 Ω to ground. `[B]`
+- **P2.10** A balanced star has three 10 Ω resistors. Find the equivalent balanced delta. `[B]`
+- **P2.11** Three-source superposition: node A receives 12 V through 2 Ω and 6 V through 1 Ω; a 3 A source directed into A; load 4 Ω from A to ground. Find VA by nodal equation (superposition sum). `[B]`
+- **P2.12** Norton equivalent at node A of the Section 2.1.2 circuit (12 V via 2 Ω, 6 V via 1 Ω, 4 Ω load removed): find Isc and Rth. `[B]`
+- **P2.13** Reciprocity numeric: T-network with 1 Ω (port-1 arm), 4 Ω shunt, 9 Ω (port-2 arm). With 8 V driving port 1 (port 2 open), find the open-circuit voltage at port 2; repeat reversed (8 V at port 2) and compare transfer impedances. `[B]`
 
 **Section C — extension.**
-- **P2.9** A network has `Vth = 12 V` and `Rth = 8 Ω`. Find the maximum load power and the optimal load. `[C]`
-- **P2.10** Node `A` receives 15 V through 5 Ω, has 10 Ω to ground, and a dependent current source drawing `VA/8` amperes to ground. Find `VA`. `[C]`
-- **P2.11** A network has `Vth = 20 V` and `Rth = 8 Ω`. Find the optimal load resistance and the maximum power. `[C]`
-- **P2.12** In the Worked Example 2.11 T-network (2 Ω, 3 Ω, 5 Ω), verify reciprocity numerically in both directions. `[C]`
+- **P2.14** A network has `Vth = 12 V` and `Rth = 8 Ω`. Find the maximum load power and the optimal load. `[C]`
+- **P2.15** Node `A` receives 15 V through 5 Ω, has 10 Ω to ground, and a dependent current source drawing `VA/8` amperes to ground. Find `VA`. `[C]`
+- **P2.16** Nodes A and B: A connects to ground through 5 Ω; B through 5 Ω; a 10 V source connects directly between A (positive) and B; a 12 V source feeds A through 3 Ω. Find VA and VB (supernode). `[B]`
+- **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[B]`
+- **P2.18** Derive the maximum-power condition RL = Rth for a DC Thevenin source by differentiating `PL = Vth^2·RL/(Rth + RL)^2` with respect to RL. `[C]`
+- **P2.19** Design: a source has Vth = 20 V, Rth = 2 Ω. Choose RL for at least 90% delivery efficiency; find RL and the delivered power at that choice. `[C]`
 
 Answers to all problems are in Appendix C.

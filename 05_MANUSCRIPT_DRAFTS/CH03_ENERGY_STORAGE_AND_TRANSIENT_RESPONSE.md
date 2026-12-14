@@ -548,21 +548,28 @@ Pulsed-power engineers budget shot energy at these landmarks: a discharge bank d
 ## 3.8 Problems
 
 **Section A — conceptual.**
-- **P3.1** Find the time constant of `R = 4.7 kΩ`, `C = 22 µF`. `[A]`
-- **P3.2** Find the time constant of `L = 0.25 H`, `R = 12.5 Ω`. `[A]`
+- **P3.1** RL discharge: `L = 50 mH`, `R = 5 Ω`, initial current 4 A. Find the current at t = 20 ms. `[A]`
+- **P3.2** RC charging: `τ = 5 ms`, `vC(0) = 0`, final voltage 12 V. Find vC at t = 5 ms. `[A]`
 - **P3.3** What fraction of total change completes after two time constants? `[A]`
+- **P3.4** State the two limiting values of a discharging capacitor voltage: at t = 0+ (continuity) and as t → ∞. `[A]`
+- **P3.5** An inductor L = 2 H carries 3 A. How much energy is stored, and where does it go in source-free decay through R? `[A]`
 
 **Section B — standard.**
-- **P3.4** A 5 V source charges `C = 10 µF` through `R = 1 kΩ` from zero. Find `v_C` at 20 ms. `[B]`
-- **P3.5** An inductor `L = 100 mH` discharges through `R = 10 Ω` from 0.8 A. Find current at 5 ms. `[B]`
-- **P3.6** A 12 V source charges through 2 kΩ a 50 µF capacitor initially at 4 V. Find `v_C` after one time constant. `[B]`
-- **P3.7** A 24 V source drives `L = 0.3 H` in series with 6 Ω from rest. Find current after one time constant. `[B]`
+- **P3.6** A 5 V source charges `C = 10 µF` through `R = 1 kΩ` from zero. Find `v_C` at 20 ms. `[B]`
+- **P3.7** An inductor `L = 100 mH` discharges through `R = 10 Ω` from 0.8 A. Find current at 5 ms. `[B]`
+- **P3.8** A 12 V source charges through 2 kΩ a 50 µF capacitor initially at 4 V. Find `v_C` after one time constant. `[B]`
+- **P3.9** A 24 V source drives `L = 0.3 H` in series with 6 Ω from rest. Find current after one time constant. `[B]`
+- **P3.10** Overdamped roots: `R = 500 Ω`, `L = 0.1 H`, `C = 100 µF`. Find the characteristic roots. `[B]`
+- **P3.11** Forced RC step: 5 V step into `R = 1 kΩ`, `C = 10 µF`, zero initial voltage. Find vC at t = 10 ms. `[B]`
+- **P3.12** State-space check: for `R = 20 Ω`, `L = 0.1 H`, `C = 100 µF`, write det(sI − A) = 0 for the series RLC and give its roots. `[B]`
 
 **Section C — extension.**
-- **P3.8** Series RLC has `R = 40 Ω`, `L = 0.1 H`, `C = 100 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
-- **P3.9** Parallel RLC has `R = 250 Ω`, `L = 0.1 H`, `C = 10 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
-- **P3.10** Find the critical series resistance for `L = 0.1 H`, `C = 100 µF`. `[C]`
-- **P3.11** In Worked Example 3.6, replace initial capacitor voltage by 15 V. Find the sine coefficient `A` in the underdamped current. `[C]`
-- **P3.12** A capacitor sees 2 kΩ and 3 kΩ to killed sources. With `C = 10 µF`, find the time constant in milliseconds. `[C]`
+- **P3.13** Series RLC has `R = 40 Ω`, `L = 0.1 H`, `C = 100 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
+- **P3.14** Parallel RLC has `R = 250 Ω`, `L = 0.1 H`, `C = 10 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
+- **P3.15** Series RLC: `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find α, ω0, ωd and name the regime. `[B]`
+- **P3.16** In Worked Example 3.6, replace initial capacitor voltage by 15 V. Find the sine coefficient `A` in the underdamped current. `[C]`
+- **P3.17** Switched RL on DC: 24 V step applied to `R = 8 Ω`, `L = 0.4 H`, initial current 1 A (same direction as final). Write the complete current response and give τ and Iss. `[B]`
+- **P3.18** Derive the RL discharge current from KVL (`L di/dt + Ri = 0`) including how τ = L/R appears. `[C]`
+- **P3.19** Design: choose R for critical damping of a series loop with `L = 0.2 H`, `C = 25 µF`. `[C]`
 
 Answers to all problems are in Appendix C.

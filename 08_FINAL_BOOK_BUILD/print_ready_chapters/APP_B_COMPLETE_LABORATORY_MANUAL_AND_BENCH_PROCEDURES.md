@@ -65,11 +65,11 @@ Parallel pair: measure total current and each branch current.
 
 ## B.4 Experiment L4 — Thevenin and Norton equivalents
 
-**Aim.** Determine `V<sub>th</sub>`, `R<sub>th</sub>` (and `I<sub>N</sub>`) for a two-terminal network.
+**Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
-**Procedure.** Remove the load. Measure open-circuit voltage (`V<sub>th</sub>`).
-Connect a variable load. Adjust it until terminal voltage falls to `V<sub>th</sub>/2`: at that half-voltage point `R<sub>th</sub> = R<sub>L</sub>`. Record two further (V, I) load points and cross-check by slope, `R<sub>th</sub> = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
+**Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
+Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
 | load R | measured I | predicted I from equivalent |
 |---|---|---|
 | 1 |  |  |
@@ -78,7 +78,7 @@ Connect a variable load. Adjust it until terminal voltage falls to `V<sub>th</su
 | 4 |  |  |
 **Calculations.** Percent error per load. Discuss source-resistance effects.
 **Precautions.** Never short the terminals — fault currents damage supplies and meters. The half-voltage and slope methods need no short at all.
-**Viva.** When does deactivation fail to give `R<sub>th</sub>`? (Dependent sources present.)
+**Viva.** When does deactivation fail to give `R_th`? (Dependent sources present.)
 
 ## B.5 Experiment L5 — RC charging transient
 
@@ -86,8 +86,8 @@ Connect a variable load. Adjust it until terminal voltage falls to `V<sub>th</su
 **Apparatus.** DC supply, switch, resistor, capacitor, DSO or data logger, stopwatch.
 **Theory link.** Chapter 3, Section 3.1.
 **Procedure.** Charge from zero. Record voltage at timed instants.
-Plot `v<sub>C</sub>` against `t`. Mark the 63.2 percent point.
-| t (ms) | v<sub>C</sub> (V) |
+Plot `v_C` against `t`. Mark the 63.2 percent point.
+| t (ms) | v_C (V) |
 |---|---|
 | 1 |  |
 | 2 |  |
@@ -104,7 +104,7 @@ Plot `v<sub>C</sub>` against `t`. Mark the 63.2 percent point.
 **Theory link.** Chapter 4, Sections 4.4 to 4.5.
 **Procedure.** Measure supply voltage, element voltages and current.
 Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter direct power reading.
-**Observations.** Tables: `V, V<sub>R</sub>, V<sub>X</sub>, I` and wattmeter reading — Predicted, Measured, % Error columns.
+**Observations.** Tables: `V, V_R, V_X, I` and wattmeter reading — Predicted, Measured, % Error columns.
 **Calculations.** `pf = P/(VI)`. Compare with `R/|Z|`.
 **Precautions.** Isolated supply only. Mind capacitor stored charge.
 **Viva.** Why do element voltages sum vectorially, not arithmetically?
@@ -116,13 +116,13 @@ Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
-| f | I | V<sub>L</sub> | V<sub>C</sub> |
+| f | I | V_L | V_C |
 |---|---|---|---|
 | 1 |  |  |  |
 | 2 |  |  |  |
 | 3 |  |  |  |
 | 4 |  |  |  |
-**Calculations.** `Q = f0/BW`. Voltage magnification `V<sub>L</sub>/V` at resonance.
+**Calculations.** `Q = f0/BW`. Voltage magnification `V_L/V` at resonance.
 **Precautions.** Limit resonant voltage rise. Watch component ratings.
 **Viva.** Why can coil voltage exceed supply voltage safely here?
 
@@ -132,9 +132,9 @@ Plot current against frequency. Read peak (`f0`) and the half-power points (`I =
 **Apparatus.** Single-phase transformer, variac, voltmeters, ammeters, wattmeters.
 **Theory link.** Chapter 8, Sections 8.3 to 8.6.
 **Procedure.** OC test at rated voltage on the LV side: record `V0, I0, P0`.
-SC test: short LV, raise HV until rated current flows: record `V<sub>sc</sub>, I<sub>sc</sub>, P<sub>sc</sub>`.
+SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`.
 **Observations.** Test tables with instrument ranges noted — Predicted, Measured, % Error columns.
-**Calculations.** `R<sub>c</sub>, X<sub>m</sub>` from OC; `R<sub>eq</sub>, X<sub>eq</sub>` from SC; regulation and efficiency.
+**Calculations.** `R_c, X_m` from OC; `R_eq, X_eq` from SC; regulation and efficiency.
 **Precautions.** SC voltage is small: keep hands clear, short link rated for full current.
 **Viva.** Why test OC at rated voltage but SC at rated current?
 
@@ -161,14 +161,14 @@ Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtra
 **Apparatus.** DC motor coupled to brake/generator load, supplies, tachometer.
 **Theory link.** Chapter 9, Sections 9.3 to 9.5.
 **Procedure.** Start through starter steps. Load in steps.
-Record `V, I<sub>a</sub>, N` at each load. Note field rheostat effect on speed.
+Record `V, I_a, N` at each load. Note field rheostat effect on speed.
 | load torque | speed | armature current |
 |---|---|---|
 | 1 |  |  |
 | 2 |  |  |
 | 3 |  |  |
 | 4 |  |  |
-**Calculations.** Developed power `E<sub>b</sub> I<sub>a</sub>`; efficiency stages.
+**Calculations.** Developed power `E_b I_a`; efficiency stages.
 **Precautions.** Never open the field circuit while running (overspeed danger).
 **Viva.** Why does shunt-motor speed fall slightly with load?
 
@@ -212,11 +212,11 @@ Compare DOL and star starting currents with a clamp meter.
 **Apparatus.** Low-voltage AC source, diodes, resistors, BJT, op-amp, DSO, multimeter.
 **Theory link.** Appendix A, Sections A.1 to A.3.
 **Procedure.** (a) Rectifier with resistive load: record average output.
-(b) CE stage: set bias, measure input/output sine amplitudes. (c) Inverting op-amp: vary `R<sub>f</sub>`, record gain.
+(b) CE stage: set bias, measure input/output sine amplitudes. (c) Inverting op-amp: vary `R_f`, record gain.
 **Observations.** Waveform sketches/tables per sub-experiment — Predicted, Measured, % Error columns for each measured quantity.
-**Calculations.** Rectifier averages vs `V<sub>m</sub>/π`, `2V_m/π`. Gains vs formulas.
+**Calculations.** Rectifier averages vs `V_m/π`, `2V_m/π`. Gains vs formulas.
 **Precautions.** Observe diode polarity and op-amp supply rails. Limit input amplitude.
-**Viva.** Why does measured CE gain fall below `-g<sub>m</sub> R<sub>C</sub>` at large signals? (Clipping/saturation.)
+**Viva.** Why does measured CE gain fall below `-g_m R_C` at large signals? (Clipping/saturation.)
 
 ## B.14 Experiment L14 — Range extension and meter loading
 
@@ -405,7 +405,7 @@ With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (Example B.3 m
 
 **Solution:**
 
-1. Bench network τ = 0.47 s → slope `= −1/0.47 = −2.1277 s<sup>-1</sup>`.
+1. Bench network τ = 0.47 s → slope `= −1/0.47 = −2.1277 s^-1`.
 
 2. Students fit the straightedge, read Δ(ln v)/Δt from two distant points, invert for τ.
 
@@ -537,7 +537,7 @@ Expect the first question on aim-in-one-sentence (Section B.0 report discipline)
 
 - State KCL and KVL in one sentence each.
 - When is superposition invalid? (Nonlinear elements present.)
-- Why is `R<sub>th</sub>` by deactivation wrong with dependent sources?
+- Why is `R_th` by deactivation wrong with dependent sources?
 - Give `f0` and `Q` formulas for series resonance.
 - Star-delta starting: current ratio and torque ratio?
 - OC test versus SC test: what does each measure?

@@ -730,7 +730,8 @@ def fig31_bode_curves():
     a.axvline(1000, color="gray", ls=":", lw=1); a.axhline(-3.0103, color="gray", ls=":", lw=1)
     a.set_xscale("log"); a.set_title("RC low-pass magnitude", fontsize=11, color=NAVY)
     a.set_ylabel("magnitude (dB)"); a.grid(alpha=0.3); a.legend(fontsize=9)
-    a.text(120, -2.0, "fc = 1 kHz, −3.01 dB", fontsize=10, color=NAVY)
+    a.text(120, -2.0, "fc = 1 kHz, −3.01 dB", fontsize=10, color=NAVY,
+           bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", pad=2))
     a = axes[0][1]
     a.plot(f, ph_rc, color=COPPER, lw=2)
     a.axvline(1000, color="gray", ls=":", lw=1); a.axhline(-45, color="gray", ls=":", lw=1)
@@ -742,7 +743,8 @@ def fig31_bode_curves():
     a.axvline(f0, color="gray", ls=":", lw=1)
     a.set_xscale("log"); a.set_title("Series RLC band-pass magnitude (across R)", fontsize=11, color=NAVY)
     a.set_ylabel("magnitude (dB)"); a.set_xlabel("frequency (Hz)"); a.grid(alpha=0.3); a.legend(fontsize=9)
-    a.text(13, -11.0, f"f0 = {f0:.0f} Hz, Q = {Q:.2f}", fontsize=10, color=NAVY)
+    a.text(13, -11.0, f"f0 = {f0:.0f} Hz, Q = {Q:.2f}", fontsize=10, color=NAVY,
+           bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", pad=2))
     a = axes[1][1]
     a.plot(f, ph_rlc, color=COPPER, lw=2)
     a.axvline(f0, color="gray", ls=":", lw=1); a.axhline(0, color="gray", ls=":", lw=1)
@@ -912,9 +914,11 @@ def fig35_dc_torque_speed():
     ax.plot([157.0796], [63.3118], "o", color=NAVY, ms=7)
     ax.annotate("shunt rated point\n(157.08 rad/s, 63.31 N·m)", xy=(157.0796, 63.3118),
                 xytext=(118, 82), fontsize=10, color=NAVY,
+                bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", pad=2),
                 arrowprops=dict(arrowstyle="->", color=NAVY))
     ax.annotate("series torque rises steeply\nat low speed (starting)", xy=(86, 128),
                 xytext=(18, 108), fontsize=10, color=COPPER,
+                bbox=dict(facecolor="white", alpha=0.9, edgecolor="none", pad=2),
                 arrowprops=dict(arrowstyle="->", color=COPPER))
     ax.set_xlim(0, 185); ax.set_ylim(0, 140)
     ax.set_xlabel("angular speed ω (rad/s)"); ax.set_ylabel("torque T (N·m)")

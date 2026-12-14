@@ -43,14 +43,14 @@ Light-emitting diodes emit when forward current recombines carriers. Red LEDs dr
 
 1. `R = (5 - 2.0)/0.02 = 150 Ω`.
 
-**Engineering check:** Resistor dissipation: `I<sup>2</sup>R = 0.020<sup>2</sup> × 150 = 0.06 W`. A quarter-watt part is ample. ✓
+**Engineering check:** Resistor dissipation: `I^2R = 0.020^2 × 150 = 0.06 W`. A quarter-watt part is ample. ✓
 
 ![Figure A.2: Bridge rectifier and full-wave output](../../06_BOOK_ASSETS/figures/fig27_bridge_rectifier.png)
 
 
 ### A.1.3 Rectifiers
 
-Half-wave rectification keeps one polarity half-cycle. Average output over a cycle is `V<sub>m</sub>/π`. Full-wave keeps both half-cycles. Average is `2V_m/π`.
+Half-wave rectification keeps one polarity half-cycle. Average output over a cycle is `V_m/π`. Full-wave keeps both half-cycles. Average is `2V_m/π`.
 
 **Worked Example A.3 — rectifier averages.**
 
@@ -58,9 +58,9 @@ Half-wave rectification keeps one polarity half-cycle. Average output over a cyc
 
 **Solution:**
 
-1. Half-wave: `V<sub>dc</sub> = 100/π = 31.831 V`.
+1. Half-wave: `V_dc = 100/π = 31.831 V`.
 
-2. Full-wave: `V<sub>dc</sub> = 200/π = 63.662 V`.
+2. Full-wave: `V_dc = 200/π = 63.662 V`.
 
 **Engineering check:** Diode drops (2 × 0.7 V full-wave) reduce real values slightly. ✓
 
@@ -88,33 +88,33 @@ Half-wave rectification keeps one polarity half-cycle. Average output over a cyc
 
 ### A.2.1 Structure and biasing
 
-An NPN transistor stacks N-P-N regions. Emitter injects carriers. Base controls flow. Collector collects. Forward-active bias: emitter-base forward, collector-base reverse. Small base current `I<sub>B</sub>` controls large collector current `I<sub>C</sub>`. Current gain is `β = I<sub>C</sub>/I<sub>B</sub>` (typically 50 to 300). Total emitter current: `I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub>`.
+An NPN transistor stacks N-P-N regions. Emitter injects carriers. Base controls flow. Collector collects. Forward-active bias: emitter-base forward, collector-base reverse. Small base current `I_B` controls large collector current `I_C`. Current gain is `β = I_C/I_B` (typically 50 to 300). Total emitter current: `I_E = I_C + I_B`.
 
 **Worked Example A.5 — current gain.**
 
-**Problem:** `β = 100`, `I<sub>B</sub> = 20 µA`. Find the collector current IC (and emitter current IE).
+**Problem:** `β = 100`, `I_B = 20 µA`. Find the collector current IC (and emitter current IE).
 
 **Solution:**
 
-1. `I<sub>C</sub> = 100 × 20 µA = 2 mA`.
+1. `I_C = 100 × 20 µA = 2 mA`.
 
-2. `I<sub>E</sub> = 2.02 mA`.
+2. `I_E = 2.02 mA`.
 
 **Engineering check:** Emitter current must exceed collector current by exactly the base current: 2.02 mA = 2 mA + 20 µA, and β = 100 is recovered as 2 mA/20 µA ✓.
 
 ### A.2.2 Transistor as amplifier and as switch
 
-As amplifier (CE configuration), small base variations modulate collector current. Voltage gain is approximately `-g<sub>m</sub> R<sub>C</sub>` with `g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub>`, `V<sub>T</sub> ≈ 25 mV`. As switch, the transistor drives between cutoff (off) and saturation (on). That switching view is exactly how digital inputs are driven.
+As amplifier (CE configuration), small base variations modulate collector current. Voltage gain is approximately `-g_m R_C` with `g_m = I_C/V_T`, `V_T ≈ 25 mV`. As switch, the transistor drives between cutoff (off) and saturation (on). That switching view is exactly how digital inputs are driven.
 
 **Worked Example A.6 — CE voltage gain.**
 
-**Problem:** Bias current `I<sub>C</sub> = 1 mA`. Find the transconductance gm and the voltage gain.
+**Problem:** Bias current `I_C = 1 mA`. Find the transconductance gm and the voltage gain.
 
 **Solution:**
 
-1. `g<sub>m</sub> = 0.001/0.025 = 0.04 S = 40 mS`.
+1. `g_m = 0.001/0.025 = 0.04 S = 40 mS`.
 
-2. Collector resistor `R<sub>C</sub> = 2200 Ω`.
+2. Collector resistor `R_C = 2200 Ω`.
 
 ```
 Gain: A_v = -40×10^-3 × 2200 = -88
@@ -122,7 +122,7 @@ Gain: A_v = -40×10^-3 × 2200 = -88
 
 3. Minus sign means output is inverted relative to input.
 
-**Engineering check:** At `I<sub>C</sub> = 2 mA`, `g<sub>m</sub>` doubles to 80 mS and gain with 1 kΩ load becomes -80. ✓
+**Engineering check:** At `I_C = 2 mA`, `g_m` doubles to 80 mS and gain with 1 kΩ load becomes -80. ✓
 
 ## A.3 Operational amplifiers `[Combined BEEE Bridge]`
 
@@ -132,11 +132,11 @@ An op-amp is a high-gain differential amplifier block. With negative feedback, g
 A_v = -R_f / R_in
 ```
 
-Non-inverting gain is `1 + R<sub>f</sub>/R<sub>1</sub>`. Ideal rules: inputs draw no current; driven inputs hold equal voltage (virtual earth at inverting input).
+Non-inverting gain is `1 + R_f/R_1`. Ideal rules: inputs draw no current; driven inputs hold equal voltage (virtual earth at inverting input).
 
 **Worked Example A.7 — inverting gain.**
 
-**Problem:** `R<sub>f</sub> = 100 kΩ`, `R<sub>in</sub> = 10 kΩ`. Find the voltage gain.
+**Problem:** `R_f = 100 kΩ`, `R_in = 10 kΩ`. Find the voltage gain.
 
 **Solution:**
 
@@ -152,7 +152,7 @@ Non-inverting gain is `1 + R<sub>f</sub>/R<sub>1</sub>`. Ideal rules: inputs dra
 
 ### A.4.1 Binary numbers and codes
 
-Digital signals take two values: 0 and 1. Binary weights are powers of two: 8, 4, 2, 1 for four bits. `1011<sub>2</sub> = 8 + 0 + 2 + 1 = 11<sub>10</sub>`.
+Digital signals take two values: 0 and 1. Binary weights are powers of two: 8, 4, 2, 1 for four bits. `1011_2 = 8 + 0 + 2 + 1 = 11_10`.
 
 ### A.4.2 Logic gates
 
@@ -222,7 +222,7 @@ Students from combined BEEE syllabi will recognise Sections A.2-A.4 immediately.
 
 3. RMS of half-wave output: `Vm/2 = 162.6346 V`.
 
-4. Ripple factor: `√(162.6346<sup>2</sup> − 103.5364<sup>2</sup>)/103.5364 = 1.2114` (121.14 percent).
+4. Ripple factor: `√(162.6346^2 − 103.5364^2)/103.5364 = 1.2114` (121.14 percent).
 
 5. Bridge full-wave: `Vdc = 2Vm/π = 207.0728 V`.
 
@@ -258,7 +258,7 @@ Voltage gain: Av = −RC/re' = −2200/25 = −88
 
 3. Negative sign: collector swings opposite the base.
 
-4. Input resistance at base: `β·(re' + RE<sub>ac</sub>)` — tens of kilohms typically.
+4. Input resistance at base: `β·(re' + RE_ac)` — tens of kilohms typically.
 
 5. Bias stability (Section A.5.1) guarantees IE stays near design despite β spread.
 
@@ -326,7 +326,7 @@ Thermistors, LDRs, strain gauges transduce physical quantities into resistance. 
 
 **Solution:**
 
-1. `Peak-to-peak ripple: Vr(pp) = I/(2fC) = 0.10/(2 × 50 × 470×10<sup>-6</sup>) = 2.1277 V`.
+1. `Peak-to-peak ripple: Vr(pp) = I/(2fC) = 0.10/(2 × 50 × 470×10^-6) = 2.1277 V`.
 
 2. Average DC sits roughly peak minus half the ripple.
 
@@ -462,7 +462,7 @@ Forward voltage falls about 2 mV/°C (Section A.5.2). A 25°C rise shifts a sili
 
 **Solution:**
 
-1. `Ripple factor: √(Vrms<sup>2</sup> − Vdc<sup>2</sup>)/Vdc = √(52900 − 42879.11)/207.0728 = 100.105/207.0728 = 0.4834`.
+1. `Ripple factor: √(Vrms^2 − Vdc^2)/Vdc = √(52900 − 42879.11)/207.0728 = 100.105/207.0728 = 0.4834`.
 
 2. Half-wave counterpart: 1.2114. Full-wave ripple is 2.5× cleaner before any filtering.
 
@@ -524,22 +524,30 @@ Every Example A.11-A.4 output must fit inside rails minus headroom (typically 1�
 
 ## A.6 Appendix summary
 
-- Diode drop ≈0.7 V (Si), ≈2 V (LED). Rectifier averages: half-wave `V<sub>m</sub>/π`, full-wave `2V_m/π`.
-- BJT: `I<sub>C</sub> = β I<sub>B</sub>`. CE gain ≈ `-g<sub>m</sub> R<sub>C</sub>`.
-- Op-amp inverting gain: `-R<sub>f</sub>/R<sub>in</sub>`.
+- Diode drop ≈0.7 V (Si), ≈2 V (LED). Rectifier averages: half-wave `V_m/π`, full-wave `2V_m/π`.
+- BJT: `I_C = β I_B`. CE gain ≈ `-g_m R_C`.
+- Op-amp inverting gain: `-R_f/R_in`.
 - Binary weights 8-4-2-1. Gates: AND, OR, NOT and combinations.
 
 ## A.7 Problems
 
-- **PA.1** 12 V, silicon diode, 560 Ω series. Find diode current. `[B]`
-- **PA.2** Supply 9 V, LED drop 2 V. Find series resistance for 21.2121 mA LED current. `[B]`
-- **PA.3** Full-wave rectifier, secondary peak 170 V. Find ideal DC average. `[B]`
-- **PA.4** `β = 50`, `I<sub>B</sub> = 40 µA`. Find `I<sub>C</sub>`. `[B]`
-- **PA.5** Inverting op-amp: `R<sub>f</sub> = 47 kΩ`, `R<sub>in</sub> = 4.7 kΩ`, input 1.2 V. Find output. `[B]`
-- **PA.6** Inverting op-amp: `R<sub>f</sub> = 33 kΩ`, `R<sub>in</sub> = 2.2 kΩ`. Find gain. `[B]`
-- **PA.7** Convert binary 1011 to decimal. `[A]`
-- **PA.8** Half-wave rectifier, peak 60 V. Find ideal DC average. `[B]`
-- **PA.9** Bias `I<sub>C</sub> = 2 mA`, `V<sub>T</sub> = 25 mV`. Find `g<sub>m</sub>` in mS. `[C]`
-- **PA.10** With `g<sub>m</sub>` from PA.9 and `R<sub>C</sub> = 1000 Ω`, find CE voltage gain. `[C]`
+- **PA.1** Find the unity-gain (corner) frequency of an op-amp integrator with `R = 10 kΩ`, `C = 0.1 µF`. `[A]`
+- **PA.2** State the cut-in (knee) voltage of a silicon diode and an ideal diode, and the approximate forward resistance above the knee. `[A]`
+- **PA.3** Limiting case: as frequency → ∞, what does an ideal op-amp integrator gain tend to, and what practical effect then dominates real integrators? `[A]`
+- **PA.4** Supply 9 V, LED drop 2 V. Find series resistance for 21.2121 mA LED current. `[B]`
+- **PA.5** Full-wave rectifier, secondary peak 170 V. Find ideal DC average. `[B]`
+- **PA.6** `β = 50`, `I_B = 40 µA`. Find `I_C`. `[B]`
+- **PA.7** Inverting op-amp: `R_f = 47 kΩ`, `R_in = 4.7 kΩ`, input 1.2 V. Find output. `[B]`
+- **PA.8** Inverting op-amp: `R_f = 33 kΩ`, `R_in = 2.2 kΩ`. Find gain. `[B]`
+- **PA.9** Common-emitter stage: `β = 100`, `Ic = 1 mA`, `RC = 4.7 kΩ`, emitter fully bypassed. Find the midband voltage gain (VT = 26 mV). `[B]`
+- **PA.10** Half-wave rectifier, peak 60 V. Find ideal DC average. `[B]`
+- **PA.11** Summing amplifier: `Rf = 10 kΩ`, inputs 1 V and 0.5 V through 10 kΩ each. Find the output voltage. `[B]`
+- **PA.12** Zener regulator: `Vs = 12 V`, series `R = 100 Ω`, `Vz = 5.1 V`, minimum zener current 5 mA. Find the minimum load resistance for regulation. `[B]`
+- **PA.13** Differentiator: `R = 10 kΩ`, `C = 0.1 µF`, input ramp 2 V/ms (constant slope). Find the output voltage. `[B]`
+- **PA.14** Half-wave rectifier: peak secondary 325 V, silicon diode drop 0.7 V. Find approximate dc output voltage. `[B]`
+- **PA.15** CE stage input resistance including bias divider: `R1 = 47 kΩ`, `R2 = 10 kΩ`, `β = 100`, `Ic = 1 mA`, `RE = 470 Ω` unbypassed (re = 26 Ω). Find Rin(stage). `[B]`
+- **PA.16** Clipper levels: an ideal-diode clipper has +5 V and −5 V reference rails. Between which voltages does the output follow the input unchanged? `[B]`
+- **PA.17** Derive the bypassed-emitter CE gain `Av = −gm·RC` from the small-signal model (state where RE goes when bypassed). `[C]`
+- **PA.18** Design: choose RC for a bypassed-emitter gain of −200 with `Ic = 1 mA` (VT = 26 mV). `[C]`
 
 Answers are in Appendix C.

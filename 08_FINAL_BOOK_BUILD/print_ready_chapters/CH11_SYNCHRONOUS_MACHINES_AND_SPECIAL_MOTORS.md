@@ -124,9 +124,9 @@ A reluctance motor aligns its rotor to minimum reluctance each cycle. No rotor c
 
 **Solution:**
 
-1. Synchronous impedance `Z<sub>s</sub> = j5 Ω` (illustrative).
+1. Synchronous impedance `Z_s = j5 Ω` (illustrative).
 
-2. Generated emf: `E<sub>g</sub> = V + I<sub>a</sub> Z<sub>s</sub>`.
+2. Generated emf: `E_g = V + I_a Z_s`.
 
 ```
 I_a Z_s = 10∠-36.8699° × 5∠90° = 50∠53.1301° = 30 + j40 V
@@ -402,9 +402,9 @@ Power-system stabilisers inject damping signals into the exciter to suppress hun
 
 1. Reactance drop magnitude: `IXs = 20 × 5 = 100 V`.
 
-2. Current phasor at 0.8 pf lagging: `I = 20∠−36.8699° = 16 − j12 A`. The drop `jXs·I` sits 90° ahead of the current: `j5 × (16 − j12) = 60 + j80 V` (magnitude `√(60<sup>2</sup> + 80<sup>2</sup>) = 100 V`).
+2. Current phasor at 0.8 pf lagging: `I = 20∠−36.8699° = 16 − j12 A`. The drop `jXs·I` sits 90° ahead of the current: `j5 × (16 − j12) = 60 + j80 V` (magnitude `√(60^2 + 80^2) = 100 V`).
 
-3. Generated emf (generator convention): `Eg = V + jXs·I = 230 + 60 + j80 = 290 + j80 V`, so `|Eg| = 300.83 V` at `tan<sup>-1</sup>(80/290) = 15.42°` ahead of terminal voltage — load angle δ = 15.42°.
+3. Generated emf (generator convention): `Eg = V + jXs·I = 230 + 60 + j80 = 290 + j80 V`, so `|Eg| = 300.83 V` at `tan^-1(80/290) = 15.42°` ahead of terminal voltage — load angle δ = 15.42°.
 
 4. At twice Example 11.4's current the emf headroom roughly doubles: field excitation must supply terminal voltage plus this rotating-headroom drop, or the regulator ceiling limits lagging loads.
 
@@ -505,20 +505,27 @@ Pull-in to synchronism after damper-cage run-up requires load angle capture with
 
 **Section A — conceptual.**
 - **P11.1** Find generated frequency: 4 poles at 1500 rpm. `[A]`
-- **P11.2** Find synchronous speed: 8 poles at 50 Hz. `[A]`
-- **P11.3** A variable-reluctance stepper has 12 rotor teeth and 2 phases (unipolar drive). Find the step angle and steps per revolution. `[A]`
+- **P11.2** A round-rotor alternator has `Pmax = 36000 W`. Find the synchronising power coefficient (stiffness) at δ = 30°. `[B]`
+- **P11.3** Variable-reluctance stepper: `m = 3` phases (unipolar drive), `Nr = 12` rotor teeth. Find step angle and steps per revolution. `[A]`
+- **P11.4** Limiting case: as δ → 90°, what happens to the synchronising stiffness dP/dδ, and what does that mean physically? `[A]`
+- **P11.5** Under-excited alternator at fixed load: does it deliver or absorb reactive power? `[A]`
 
 **Section B — standard.**
-- **P11.4** Synchronous motor shaft power 3 kW at 1000 rpm. Find torque. `[B]`
-- **P11.5** The stepper of Worked Example 11.3 (5 degrees per step): find steps per revolution. `[B]`
-- **P11.6** Find frequency: 10 poles at 600 rpm. `[B]`
-- **P11.11** Alternator phase: `f = 50 Hz`, peak flux 0.01 Wb, 200 turns. Find generated emf per phase. `[B]`
-- **P11.12** Find synchronous angular speed for a 2-pole, 50 Hz machine in rad/s. `[B]`
+- **P11.6** Synchronous motor shaft power 3 kW at 1000 rpm. Find torque. `[B]`
+- **P11.7** A generator delivers 500 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`
+- **P11.8** Find frequency: 10 poles at 600 rpm. `[B]`
+- **P11.9** Alternator phase: `f = 50 Hz`, peak flux 0.01 Wb, 200 turns. Find generated emf per phase. `[B]`
+- **P11.10** Find synchronous angular speed for a 2-pole, 50 Hz machine in rad/s. `[B]`
+- **P11.11** Bipolar hybrid stepper: 2 phases, Nr = 50. Find the step angle using the bipolar formula. `[B]`
+- **P11.12** Per phase: `V = 230∠0° V`, `Ef = 300∠30° V`, `Xs = 2 Ω`. Find total reactive power Q3φ. `[B]`
+- **P11.13** Per phase: `V = 230 V`, `Ef = 280 V`, `Xs = 2 Ω`, δ = 20°. Find total active power. `[B]`
 
 **Section C — extension.**
-- **P11.7** Find synchronous speed: 6 poles at 60 Hz. `[C]`
-- **P11.8** Torque is 20 N·m at 1000 rpm. Find mechanical power in kW. `[C]`
-- **P11.9** A bipolar hybrid stepper has 50 rotor teeth and 5 phases. Find the full-step angle. `[C]`
-- **P11.10** For P11.9, find steps per revolution. `[C]`
+- **P11.14** Find synchronous speed: 6 poles at 60 Hz. `[C]`
+- **P11.15** Torque is 20 N·m at 1000 rpm. Find mechanical power in kW. `[C]`
+- **P11.16** A bipolar hybrid stepper has 50 rotor teeth and 5 phases. Find the full-step angle. `[C]`
+- **P11.17** For P11.9, find steps per revolution. `[C]`
+- **P11.18** Derive `P3φ = (3·V·Ef/Xs)·sinδ` from `S = 3·V·I*` with `I = (Ef∠δ − V∠0)/jXs`, and evaluate stiffness at δ = 20° for Pmax = 96600 W. `[C]`
+- **P11.19** Design: choose Xs so that Pmax ≥ 150 kW with `V = 230 V`, `Ef = 280 V` per phase. `[C]`
 
 Answers to all problems are in Appendix C.

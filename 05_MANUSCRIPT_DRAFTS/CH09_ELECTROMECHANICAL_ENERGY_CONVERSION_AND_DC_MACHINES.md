@@ -526,19 +526,26 @@ Examiners swap modes mid-question. Rewrite the balance with mode-appropriate sig
 **Section A — conceptual.**
 - **P9.1** Find force on a conductor: `B = 1.2 T`, `i = 25 A`, `l = 0.3 m`, all perpendicular. `[A]`
 - **P9.2** Find motional emf: `B = 0.9 T`, `v = 15 m/s`, `l = 0.25 m`. `[A]`
-- **P9.10** Armature current is 5 A through 12 Ω. Find armature copper loss. `[A]`
+- **P9.3** Armature current is 5 A through 12 Ω. Find armature copper loss. `[A]`
+- **P9.4** A shunt motor at 230 V, `Ra = 0.5 Ω`, constant flux, runs at 1500 rpm drawing 10 A. At what speed does it run drawing 40 A? `[A]`
+- **P9.5** Field weakening: if flux falls to 0.8 of rated at the same armature voltage drop pattern, by what factor does speed at fixed Eb rise? `[A]`
 
 **Section B — standard.**
-- **P9.3** A generator has `P/A = 1`, `Φ = 0.015 Wb`, `Z = 600`, `N = 1000 rpm`. Find generated emf. `[B]`
-- **P9.4** Motor: `E_b = 180 V`, `I_a = 12 A`, speed 1200 rpm. Find torque. `[B]`
-- **P9.5** Shaft output 3600 W with losses 250 W and 150 W. Find efficiency. `[B]`
-- **P9.7** Motor: `V = 250 V`, `E_b = 190 V`, `R_a = 12 Ω`. Find armature current. `[B]`
-- **P9.8** For P9.7 running condition, find electromechanical power. `[B]`
-- **P9.12** Find force: `B = 0.6 T`, `i = 40 A`, `l = 0.75 m`. `[B]`
+- **P9.6** A generator has `P/A = 1`, `Φ = 0.015 Wb`, `Z = 600`, `N = 1000 rpm`. Find generated emf. `[B]`
+- **P9.7** Motor: `E_b = 180 V`, `I_a = 12 A`, speed 1200 rpm. Find torque. `[B]`
+- **P9.8** Shaft output 3600 W with losses 250 W and 150 W. Find efficiency. `[B]`
+- **P9.9** Motor: `V = 250 V`, `E_b = 190 V`, `R_a = 12 Ω`. Find armature current. `[B]`
+- **P9.10** For P9.7 running condition, find electromechanical power. `[B]`
+- **P9.11** Find force: `B = 0.6 T`, `i = 40 A`, `l = 0.75 m`. `[B]`
+- **P9.12** Field rheostat: a shunt motor has total field resistance 460 Ω at 230 V. Find the extra rheostat resistance needed to halve the field current (flux approximately halves). `[B]`
+- **P9.13** Shunt motor: `V = 230 V`, `Ra = 0.5 Ω`, `Ia = 40 A` at 1500 rpm. Find Eb and kΦ. `[B]`
+- **P9.14** Series motor: `V = 230 V`, `Ra + Rse = 0.8 Ω`, `Ia = 30 A`. Find Eb. `[B]`
 
 **Section C — extension.**
-- **P9.6** Flux falls by 25 percent at fixed armature voltage. Find speed factor. `[C]`
-- **P9.9** Power developed is 950 W at 1000 rpm. Find torque. `[C]`
-- **P9.11** Speed is 1000 rpm. Flux falls 10 percent. Find new speed (resistance drop neglected). `[C]`
+- **P9.15** Flux falls by 25 percent at fixed armature voltage. Find speed factor. `[C]`
+- **P9.16** Power developed is 950 W at 1000 rpm. Find torque. `[C]`
+- **P9.17** Speed is 1000 rpm. Flux falls 10 percent. Find new speed (resistance drop neglected). `[C]`
+- **P9.18** Derive `T = kΦ·Ia` from co-energy (`T = ∂W′m/∂θ|i`) for a slotted machine, and evaluate T for `kΦ = 1.3369`, `Ia = 40 A`. `[C]`
+- **P9.19** Design field control: shunt motor field at 230 V has Rf1 = 230 Ω. Choose total field resistance for 1.10× no-load speed (flux inversely proportional to If). `[C]`
 
 Answers to all problems are in Appendix C.

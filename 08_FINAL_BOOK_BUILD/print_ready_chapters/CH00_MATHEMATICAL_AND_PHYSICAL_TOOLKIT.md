@@ -28,7 +28,7 @@ Physics measurements are built from base units. Only a few base units appear in 
 | electric current | `i` | ampere | A |
 | temperature | `T` | kelvin | K |
 | amount of substance | `n` | mole | mol |
-| luminous intensity | `I<sub>v</sub>` | candela | cd |
+| luminous intensity | `I_v` | candela | cd |
 
 Every other electrical unit is made from these. Voltage is energy per unit charge. Its unit is the volt, symbol V. Resistance is voltage per unit current. Its unit is the ohm, symbol Ω. Power is energy per unit time. Its unit is the watt, symbol W.
 
@@ -85,7 +85,7 @@ Household supply is quoted as an rms value. For a sine wave, rms value means pea
 
 Every physical quantity has dimensions. Length is `L`, time is `T`, and current is `I` in dimension notation. Voltage has dimensions of energy divided by charge. Energy is power times time. Charge is current times time. So voltage dimensions reduce to power divided by current.
 
-With mass `M`, length `L`, time `T` and current `I` as the fundamentals, the five working signatures are: energy `[M L<sup>2</sup> T<sup>-2</sup>]`; charge `[I T]`; voltage `V` = energy/charge = `[M L<sup>2</sup> T<sup>-3</sup> I<sup>-1</sup>]`; resistance `Ω` = V/I = `[M L<sup>2</sup> T<sup>-3</sup> I<sup>-2</sup>]`; power `W` = energy/time = `[M L<sup>2</sup> T<sup>-3</sup>]`; inductance `H` (from `v = L di/dt`) = `[M L<sup>2</sup> T<sup>-2</sup> I<sup>-2</sup>]`; capacitance `F` = charge/voltage = `[M<sup>-1</sup> L<sup>-2</sup> T<sup>4</sup> I<sup>2</sup>]`. Every formula in this book can be audited against these signatures.
+With mass `M`, length `L`, time `T` and current `I` as the fundamentals, the five working signatures are: energy `[M L^2 T^-2]`; charge `[I T]`; voltage `V` = energy/charge = `[M L^2 T^-3 I^-1]`; resistance `Ω` = V/I = `[M L^2 T^-3 I^-2]`; power `W` = energy/time = `[M L^2 T^-3]`; inductance `H` (from `v = L di/dt`) = `[M L^2 T^-2 I^-2]`; capacitance `F` = charge/voltage = `[M^-1 L^-2 T^4 I^2]`. Every formula in this book can be audited against these signatures.
 
 A correct equation has identical dimensions on both sides. This gives a powerful checking habit. After deriving any formula, compare the dimensions of both sides. If they differ, the formula is wrong. No calculation can rescue a dimensionally wrong formula.
 
@@ -103,19 +103,19 @@ A correct equation has identical dimensions on both sides. This gives a powerful
 
 **Worked Example 0.4 — stored energy dimensions.**
 
-**Problem:** An inductor stores energy `w<sub>L</sub> = (1/2) L i<sup>2</sup>`. Find the dimensions of the stored-energy expressions.
+**Problem:** An inductor stores energy `w_L = (1/2) L i^2`. Find the dimensions of the stored-energy expressions.
 
 **Solution:**
 
 1. Inductance has unit henry = volt-second per ampere.
 
-2. So `L i<sup>2</sup>` has units (V·s/A) × A<sup>2</sup> = V·A·s = W·s = J.
+2. So `L i^2` has units (V·s/A) × A<sup>2</sup> = V·A·s = W·s = J.
 
 3. Energy units match on both sides.
 
-4. For `L = 0.5 H` and `i = 2 A`, energy is `(1/2)(0.5)(2<sup>2</sup>) = 1.0 J`.
+4. For `L = 0.5 H` and `i = 2 A`, energy is `(1/2)(0.5)(2^2) = 1.0 J`.
 
-5. A capacitor stores `w<sub>C</sub> = (1/2) C v<sup>2</sup>`.
+5. A capacitor stores `w_C = (1/2) C v^2`.
 
 ```
 For C = 100 µF and v = 100 V, energy is (1/2)(100 × 10^-6)(100^2) = 0.5 J
@@ -133,7 +133,7 @@ A complex number is written `a + jb`. Here `a` is the real part and `b` is the i
 
 ### 0.3.2 Rectangular form and polar form
 
-Rectangular form lists the two parts directly: `a + jb`. Polar form lists a magnitude and an angle: `M∠θ`. The magnitude is `M = √(a<sup>2</sup> + b<sup>2</sup>)`. The angle is `θ = tan<sup>-1</sup>(b/a)`, with care about the quadrant. Conversion back to rectangular form uses:
+Rectangular form lists the two parts directly: `a + jb`. Polar form lists a magnitude and an angle: `M∠θ`. The magnitude is `M = √(a^2 + b^2)`. The angle is `θ = tan^-1(b/a)`, with care about the quadrant. Conversion back to rectangular form uses:
 
 ```
 a = M cos θ        b = M sin θ
@@ -199,9 +199,9 @@ Sum: (1.9284 + 3.4641) + j(2.2981 - 2) = 5.3925 + j0.2981
 
 5. So the product is `5.099∠11.31° = 5 + j1`.
 
-6. Direct expansion confirms it: `(2 + 3j)(1 - j) = 2 - 2j + 3j - 3j<sup>2</sup> = 5 + j`,
+6. Direct expansion confirms it: `(2 + 3j)(1 - j) = 2 - 2j + 3j - 3j^2 = 5 + j`,
 
-**Engineering check:** because `j<sup>2</sup> = -1`. ✓
+**Engineering check:** because `j^2 = -1`. ✓
 
 ### 0.3.4 The conjugate
 
@@ -231,7 +231,7 @@ The conjugate of `a + jb` is `a - jb`. Its angle has the opposite sign. Its magn
 
 ### 0.4.1 From sine wave to phasor
 
-A sinusoid has the form `v(t) = V<sub>m</sub> sin(ωt + θ)`. Here `V<sub>m</sub>` is the peak value. `ω` is the angular frequency in radians per second. `θ` is the phase angle at time zero. The phasor of this sinusoid is `**V** = V<sub>m</sub>∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
+A sinusoid has the form `v(t) = V_m sin(ωt + θ)`. Here `V_m` is the peak value. `ω` is the angular frequency in radians per second. `θ` is the phase angle at time zero. The phasor of this sinusoid is `**V** = V_m∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
 
 A cosine reference is equally common. Since `sin(x) = cos(x - 90°)`, the same physical wave `v(t) = 50 sin(ωt + 30°)` also equals `50 cos(ωt - 60°)`. Its cosine-reference phasor is `50∠-60°`. State the reference once, then never change it mid-problem.
 
@@ -295,7 +295,7 @@ With three unknowns, write the coefficient determinant `D` of the 3×3 array. Re
 
 ### 0.6.1 The derivative as a slope
 
-Differentiation measures how fast a quantity changes. The derivative of `f(t)` is written `df/dt`. For a power, `d(t<sup>n</sup>)/dt = n t<sup>n-1</sup>`. Differentiation is linear. The derivative of a sum is the sum of derivatives. Constants vanish: the derivative of a constant is zero.
+Differentiation measures how fast a quantity changes. The derivative of `f(t)` is written `df/dt`. For a power, `d(t^n)/dt = n t^(n-1)`. Differentiation is linear. The derivative of a sum is the sum of derivatives. Constants vanish: the derivative of a constant is zero.
 
 Three derivative facts carry the whole book:
 
@@ -367,13 +367,13 @@ Result: 0.4 sin(5) = -0.3836
 
 **Worked Example 0.13 — total charge from a decaying current.**
 
-**Problem:** A current `i(t) = 2 e<sup>-t</sup>` amperes flows for `t ≥ 0`. Find the total charge delivered.
+**Problem:** A current `i(t) = 2 e^(-t)` amperes flows for `t ≥ 0`. Find the total charge delivered.
 
 **Solution:**
 
-1. Total charge is `∫ from 0 to infinity of 2 e<sup>-t</sup> dt`.
+1. Total charge is `∫ from 0 to infinity of 2 e^(-t) dt`.
 
-2. The antiderivative is `-2 e<sup>-t</sup>`.
+2. The antiderivative is `-2 e^(-t)`.
 
 3. At infinity this is 0.
 
@@ -397,7 +397,7 @@ A circuit with one inductor or one capacitor changes exponentially. Its governin
 T (dx/dt) + x = x_final
 ```
 
-Here `x` is the current or voltage of interest. `T` is the time constant, measured in seconds. `x<sub>final</sub>` is the value `x` approaches as time grows large. This single shape covers every first-order circuit in Chapter 3.
+Here `x` is the current or voltage of interest. `T` is the time constant, measured in seconds. `x_final` is the value `x` approaches as time grows large. This single shape covers every first-order circuit in Chapter 3.
 
 ### 0.8.2 The standard solution shape
 
@@ -407,7 +407,7 @@ With initial value `x(0) = x0`, the solution is:
 x(t) = x_final + (x0 - x_final) e^(-t/T)
 ```
 
-Read it as three facts. The term `x<sub>final</sub>` is where the quantity is heading. The bracket is the starting gap from that destination. The exponential shrinks the gap smoothly to zero. After one time constant, the gap is `e<sup>-1</sup> = 0.3679` of its start. So the quantity has covered `1 - 0.3679 = 0.6321`, about 63 percent, of the journey.
+Read it as three facts. The term `x_final` is where the quantity is heading. The bracket is the starting gap from that destination. The exponential shrinks the gap smoothly to zero. After one time constant, the gap is `e^-1 = 0.3679` of its start. So the quantity has covered `1 - 0.3679 = 0.6321`, about 63 percent, of the journey.
 
 **Worked Example 0.14 — RL charging, verified by substitution.**
 
@@ -417,7 +417,7 @@ Read it as three facts. The term `x<sub>final</sub>` is where the quantity is he
 
 1. Kirchhoff's law gives `L di/dt + R i = V`.
 
-2. The solution with zero initial current is `i(t) = (V/R)(1 - e<sup>-Rt/L</sup>)`.
+2. The solution with zero initial current is `i(t) = (V/R)(1 - e^(-Rt/L))`.
 
 ```
 Substitute back: di/dt = (V/R)(R/L) e^(-Rt/L) = (V/L) e^(-Rt/L)
@@ -451,7 +451,7 @@ Here `ω0` is the undamped natural angular frequency, in radians per second. `α
 
 ### 0.9.2 Three damping regimes
 
-Compare `α` with `ω0`. If `α > ω0`, the response is overdamped. It decays without crossing the final value. If `α = ω0`, the response is critically damped. It returns fastest without overshoot. If `α < ω0`, the response is underdamped. It oscillates while decaying. The oscillation angular frequency is `ωd = √(ω0<sup>2</sup> - α<sup>2</sup>)`.
+Compare `α` with `ω0`. If `α > ω0`, the response is overdamped. It decays without crossing the final value. If `α = ω0`, the response is critically damped. It returns fastest without overshoot. If `α < ω0`, the response is underdamped. It oscillates while decaying. The oscillation angular frequency is `ωd = √(ω0^2 - α^2)`.
 
 **Worked Example 0.15 — series RLC regime identification.**
 
@@ -459,7 +459,7 @@ Compare `α` with `ω0`. If `α > ω0`, the response is overdamped. It decays wi
 
 **Solution:**
 
-1. For this circuit `α = R/(2L) = 20/(0.2) = 100 s<sup>-1</sup>`.
+1. For this circuit `α = R/(2L) = 20/(0.2) = 100 s^-1`.
 
 ```
 And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
@@ -467,7 +467,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 
 2. Since `α = 100 < ω0 = 316.23`, the response is underdamped.
 
-3. Damped frequency: `ωd = √(316.23<sup>2</sup> - 100<sup>2</sup>) = 300.00 rad/s`.
+3. Damped frequency: `ωd = √(316.23^2 - 100^2) = 300.00 rad/s`.
 
 4. The damped frequency is 300 rad/s, close to ω0 because the damping here is light.
 
@@ -514,7 +514,7 @@ Chapter 2 mesh analysis with three meshes needs a 3×3 solve. The pattern extend
 
 ### 0.11.2 Energy decays twice as fast as voltage
 
-Capacitor voltage decays as `e<sup>-t/T</sup>`. Stored energy `(1/2)Cv<sup>2</sup>` therefore decays as `e<sup>-2t/T</sup>`. Energy halves faster than voltage falls.
+Capacitor voltage decays as `e^(-t/T)`. Stored energy `(1/2)Cv^2` therefore decays as `e^(-2t/T)`. Energy halves faster than voltage falls.
 
 **Worked Example 0.17 — capacitor energy decay.**
 
@@ -522,11 +522,11 @@ Capacitor voltage decays as `e<sup>-t/T</sup>`. Stored energy `(1/2)Cv<sup>2</su
 
 **Solution:**
 
-1. Initial energy: `(1/2)(100×10<sup>-6</sup>)(50<sup>2</sup>) = 0.125 J`.
+1. Initial energy: `(1/2)(100×10^-6)(50^2) = 0.125 J`.
 
-2. After one time constant, voltage is `50 e<sup>-1</sup> = 18.3939 V`.
+2. After one time constant, voltage is `50 e^-1 = 18.3939 V`.
 
-3. Energy then is `0.125 × e<sup>-2</sup> = 0.0169 J`.
+3. Energy then is `0.125 × e^-2 = 0.0169 J`.
 
 4. Voltage kept 36.79 percent. Energy kept only 13.53 percent.
 
@@ -546,11 +546,11 @@ Amplitude ratios use `20 log10`. Power ratios use `10 log10`. Halving an amplitu
 
 1. Time constant: `T = L/R = 0.02 s`.
 
-2. Current: `i(t) = 2 e<sup>-t/0.02</sup>` A.
+2. Current: `i(t) = 2 e^(-t/0.02)` A.
 
 3. At one time constant: `i = 0.7358 A`.
 
-**Engineering check:** The method is Chapter 0, Section 0.8 with `x<sub>final</sub> = 0`. ✓
+**Engineering check:** The method is Chapter 0, Section 0.8 with `x_final = 0`. ✓
 
 ### 0.11.6 Pioneer spotlight: Steinmetz and the phasor
 
@@ -582,7 +582,7 @@ Mega is 10<sup>6</sup>, milli is 10<sup>-3</sup>. `MW` and `mW` differ by 10<sup
 *Answer:* Energy must be joules. Volts alone are joules per coulomb. A charge or current factor is missing.
 
 **Q3.** After two time constants, what fraction of a step remains?
-*Answer:* `e<sup>-2</sup> = 0.1353` remains, so 86.47 percent is complete.
+*Answer:* `e^-2 = 0.1353` remains, so 86.47 percent is complete.
 
 **Q4.** When is Cramer's rule useless?
 *Answer:* When the determinant is zero. Dependent or contradictory equations follow; reinterpret the circuit.
@@ -598,9 +598,9 @@ Mega is 10<sup>6</sup>, milli is 10<sup>-3</sup>. `MW` and `mW` differ by 10<sup
 
 **Solution:**
 
-1. `Expand: 3 - 3j + 4j - 4j<sup>2</sup> = 7 + j`.
+1. `Expand: 3 - 3j + 4j - 4j^2 = 7 + j`.
 
-2. Negative `j<sup>2</sup>` becomes positive real 4. That sign flip is the whole trick.
+2. Negative `j^2` becomes positive real 4. That sign flip is the whole trick.
 
 3. Magnitude: `√(49 + 1) = 7.0711`.
 
@@ -625,31 +625,38 @@ Rule: add and subtract in rectangular. Multiply and divide in polar. Convert onl
 
 - SI prefixes span from pico (10<sup>-12</sup>) to mega (10<sup>6</sup>). Capital `M` and lower-case `m` differ by 10<sup>9</sup>.
 - Dimensions must match on both sides of every equation. Check before calculating.
-- Complex number `a + jb` equals `M∠θ` with `M = √(a<sup>2</sup>+b<sup>2</sup>)` and `a = M cos θ`, `b = M sin θ`.
+- Complex number `a + jb` equals `M∠θ` with `M = √(a^2+b^2)` and `a = M cos θ`, `b = M sin θ`.
 - Add complex numbers in rectangular form. Multiply and divide in polar form.
 - A phasor freezes a sinusoid into magnitude and angle. Differentiation multiplies by `jω`.
 - Cramer's rule solves simultaneous linear equations. Always check by substitution.
 - `∫ i dt` is charge. `∫ p dt` is energy.
-- First-order response: `x(t) = x<sub>final</sub> + (x0 - x<sub>final</sub>) e<sup>-t/T</sup>`.
+- First-order response: `x(t) = x_final + (x0 - x_final) e^(-t/T)`.
 
 ## 0.13 Problems
 
 **Section A — conceptual.**
-- **P0.1** Convert `100∠30°` to rectangular form. `[A]`
+- **P0.1** Convert $40\angle-70°$ to rectangular form. `[A]`
 - **P0.2** Write `(3 + j4)(0.12 - j0.16)` without brackets and state the result. `[A]`
 - **P0.3** A cosine has `cos θ = 0.5` and `sin θ = 0.866`. Find `θ` in degrees. `[A]`
 - **P0.4** Find (a) the rms value of a 50 V peak sine wave, (b) the peak value of a 230 V rms sine wave. `[A]`
+- **P0.5** Limiting case: as `ω → ∞`, what happens to `XL = ωL` and `XC = 1/(ωC)`? What does a series RC impedance tend to? `[A]`
+- **P0.6** A phasor has magnitude M = 0. What is its angle θ? Why is the static angle meaningless here? `[A]`
 
 **Section B — standard.**
-- **P0.5** Add `6∠-40°` and `8∠70°`. Give the sum in rectangular and polar form. `[B]`
-- **P0.6** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
-- **P0.7** Solve `3x + 2y = 12` and `x + 4y = 12` by Cramer's rule. `[B]`
-- **P0.8** Solve `2x + y = 7` and `x + 3y = 11` by Cramer's rule. `[B]`
-- **P0.9** For `v(t) = 5 sin(20t)` volts, find `dv/dt` at `t = 0.1 s`. `[B]`
-- **P0.10** Evaluate the definite integral of `4 cos(10t)` from `t = 0` to `t = 0.5`. `[B]`
+- **P0.7** Add `6∠-40°` and `8∠70°`. Give the sum in rectangular and polar form. `[B]`
+- **P0.8** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
+- **P0.9** Solve by Cramer's rule: `3x + 2y = 16`; `x + 4y = 14`. Find x and y. `[B]`
+- **P0.10** Solve `2x + y = 7` and `x + 3y = 11` by Cramer's rule. `[B]`
+- **P0.11** A quantity has dimensions `[M L^2 T^-3 I^-2]`. Name the electrical quantity and give its unit symbol. `[A]`
+- **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm<sup>2</sup> cross-section (`ρ = 1.72×10^-8 Ω·m`). State whether the result is milliohms or ohms. `[A]`
+- **P0.13** Convert `(5 + j12)` to polar form, then divide by `(3∠40°)`. Give magnitude and angle. `[B]`
+- **P0.14** Current `i(t) = 8e^(−50t) A` flows in L = 0.2 H. Find vL at t = 0. `[B]`
+- **P0.15** Solve by determinant: `2x − y = 5`; `x + 3y = 10`. Find x and y. `[B]`
 
 **Section C — extension.**
-- **P0.11** An RC circuit has `R = 10 kΩ` and `C = 2 µF`. Find the time constant in seconds, and the fraction of the total change completed after one time constant. `[C]`
-- **P0.12** A series RLC circuit has `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find `α`, `ω0` and `ωd`, and state the damping regime. `[C]`
+- **P0.16** An RC circuit has `R = 10 kΩ` and `C = 2 µF`. Find the time constant in seconds, and the fraction of the total change completed after one time constant. `[C]`
+- **P0.17** A series RLC circuit has `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find `α`, `ω0` and `ωd`, and state the damping regime. `[C]`
+- **P0.18** Derive magnitude and angle formulae for a series RL impedance `Z = R + jωL` from rectangular form. `[C]`
+- **P0.19** Design: choose one E12 pair (R in kΩ, C in µF) giving a time constant τ = RC = 2 ms. State the pair and verify τ. `[C]`
 
 Answers to all problems are in Appendix C.

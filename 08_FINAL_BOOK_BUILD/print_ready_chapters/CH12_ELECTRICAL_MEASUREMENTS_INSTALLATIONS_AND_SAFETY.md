@@ -22,7 +22,7 @@ A coil sits in a permanent-magnet field. Current in the coil feels torque propor
 
 A soft-iron vane is drawn into a coil regardless of current direction. Torque is proportional to current squared. Deflection follows the square of rms current. The same instrument reads DC and AC correctly (rms). Scale is nonlinear, crowded at the low end. Moving-iron movements dominate switchboard AC measurement.
 
-**Derivation (moving-iron deflection torque).** Torque from co-energy (Chapter 7, Section 7.6.2): at fixed current, `Td = ∂W'm/∂θ = (1/2)·i<sup>2</sup>·dL/dθ`. No permanent magnet is involved, so the law follows `i<sup>2</sup>` for either polarity — true RMS response on AC and DC alike — at the price of a square-law scale (`θ ∝ i<sup>2</sup>` for shaped vanes) and the `dL/dθ` shaping that vanes provide.
+**Derivation (moving-iron deflection torque).** Torque from co-energy (Chapter 7, Section 7.6.2): at fixed current, `Td = ∂W'm/∂θ = (1/2)·i^2·dL/dθ`. No permanent magnet is involved, so the law follows `i^2` for either polarity — true RMS response on AC and DC alike — at the price of a square-law scale (`θ ∝ i^2` for shaped vanes) and the `dL/dθ` shaping that vanes provide.
 
 ### 12.1.3 Resistance burden
 
@@ -32,7 +32,7 @@ A voltmeter must draw little current. High movement resistance plus multiplier a
 
 ### 12.2.1 Ammeter shunt
 
-A low resistance `R<sub>sh</sub>` in parallel diverts most current around the movement. For full-scale movement current `I<sub>m</sub>`, range `I`, movement resistance `R<sub>m</sub>`:
+A low resistance `R_sh` in parallel diverts most current around the movement. For full-scale movement current `I_m`, range `I`, movement resistance `R_m`:
 
 ```
 R_sh = I_m R_m / (I - I_m)
@@ -40,15 +40,15 @@ R_sh = I_m R_m / (I - I_m)
 
 **Worked Example 12.1 — shunt design.**
 
-**Problem:** Movement: `I<sub>m</sub> = 1 mA`, `R<sub>m</sub> = 100 Ω`. Desired range: 10 A. Find the shunt resistance for a 10 A range.
+**Problem:** Movement: `I_m = 1 mA`, `R_m = 100 Ω`. Desired range: 10 A. Find the shunt resistance for a 10 A range.
 
 **Solution:**
 
-1. `R<sub>sh</sub> = 0.001 × 100/(10 - 0.001) = 0.010001 Ω`.
+1. `R_sh = 0.001 × 100/(10 - 0.001) = 0.010001 Ω`.
 
 2. About ten milliohms carries 9.999 A of the 10 A.
 
-**Engineering check:** Shunt wattage rating must exceed `I<sub>shunt</sub><sup>2</sup> × R<sub>sh</sub>` with margin. ✓
+**Engineering check:** Shunt wattage rating must exceed `I_shunt^2 × R_sh` with margin. ✓
 
 ![Figure 12.1: PMMC versus moving-iron instrument principles](../../06_BOOK_ASSETS/figures/fig24_pmmc_vs_moving_iron.png)
 
@@ -63,11 +63,11 @@ R_mult = V/I_m - R_m
 
 **Worked Example 12.2 — multiplier design.**
 
-**Problem:** Movement: `I<sub>m</sub> = 1 mA`, `R<sub>m</sub> = 50 Ω`. Desired range: 250 V. Find the multiplier resistance for a 250 V range.
+**Problem:** Movement: `I_m = 1 mA`, `R_m = 50 Ω`. Desired range: 250 V. Find the multiplier resistance for a 250 V range.
 
 **Solution:**
 
-1. `R<sub>mult</sub> = 250/0.001 - 50 = 249950 Ω = 249.95 kΩ`.
+1. `R_mult = 250/0.001 - 50 = 249950 Ω = 249.95 kΩ`.
 
 2. Total voltmeter resistance is 250 kΩ.
 
@@ -175,9 +175,9 @@ Low `RE` protects twice: it raises fault current so the breaker or RCD trips fas
 
 **Solution:**
 
-1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.9010 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9091 Ω`.
+1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.901 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9091 Ω`.
 
-2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.9010) = 19.3261 A`; `Vtouch = 19.3261 × 9.9010 = 191.3478 V`; `Ibody = 191.3478/1000 = 191.35 mA`.
+2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.901) = 19.3261 A`; `Vtouch = 19.3261 × 9.901 = 191.3478 V`; `Ibody = 191.3478/1000 = 191.35 mA`.
 
 3. RE = 100 Ω: `Ifault = 230/(2.0 + 90.9091) = 2.4755 A`; `Vtouch = 2.4755 × 90.9091 = 225.0489 V`; `Ibody = 225.05 mA`.
 
@@ -221,7 +221,7 @@ BEE scope needs recognition of each source, its prime mover, and its variability
 
 **Solution:**
 
-1. `E = I/d<sup>2</sup> = 400/16 = 25 lux`.
+1. `E = I/d^2 = 400/16 = 25 lux`.
 
 2. At 8 m: `400/64 = 6.25 lux` (quarter).
 
@@ -233,7 +233,7 @@ BEE scope needs recognition of each source, its prime mover, and its variability
 
 ### 12.7.2 Voltage drop in feeders
 
-Copper loop resistance: `R<sub>loop</sub> = 2ρl/A`. A 30 m run of 2.5 mm<sup>2</sup> copper (ρ = 1.68×10<sup>-8</sup> ohm-m): `R<sub>loop</sub> = 2 × 1.68e-8 × 30 / 2.5e-6 = 0.4032 Ω`. At 16 A the drop is `6.4512 V` (about 2.8 percent of 230 V). Long thin runs eat voltage budget and waste heat. Conductor sizing balances drop, heating and protection together (Chapter 1, Section 12.5).
+Copper loop resistance: `R_loop = 2ρl/A`. A 30 m run of 2.5 mm<sup>2</sup> copper (ρ = 1.68×10<sup>-8</sup> ohm-m): `R_loop = 2 × 1.68e-8 × 30 / 2.5e-6 = 0.4032 Ω`. At 16 A the drop is `6.4512 V` (about 2.8 percent of 230 V). Long thin runs eat voltage budget and waste heat. Conductor sizing balances drop, heating and protection together (Chapter 1, Section 12.5).
 
 ### 12.7.3 Earthing resistance awareness
 
@@ -274,7 +274,7 @@ Shunt: Rs = Rm/(n − 1) = 50/9999 = 0.0050005 Ω (5.0005 mΩ)
 
 2. At 10 A line current the movement branch takes exactly 1 mA (50 mV across the parallel pair); the shunt carries `10 − 0.001 = 9.999 A`.
 
-3. Shunt dissipation at full scale: `P = 9.999<sup>2</sup> × 0.0050005 = 0.50 W`. Real pointer movements are millivolt devices (tens of ohms, milliamps), so a half-watt-class shunt with margin suffices; a hypothetical 1 A movement would demand a 900 W shunt, which is why such movements do not exist.
+3. Shunt dissipation at full scale: `P = 9.999^2 × 0.0050005 = 0.50 W`. Real pointer movements are millivolt devices (tens of ohms, milliamps), so a half-watt-class shunt with margin suffices; a hypothetical 1 A movement would demand a 900 W shunt, which is why such movements do not exist.
 
 4. Temperature coefficient matching (manganin shunts) preserves ratio with heating.
 
@@ -412,7 +412,7 @@ Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any s
 Rseries = (Vrange/Ig) − Rm = (230/0.001) − 100 = 229900 Ω
 ```
 
-3. Multiplier power rating: `I<sup>2</sup>R = (0.001)<sup>2</sup> × 229900 = 0.2299 W` — choose 0.5 W class.
+3. Multiplier power rating: `I^2R = (0.001)^2 × 229900 = 0.2299 W` — choose 0.5 W class.
 
 4. Sensitivity of the resulting voltmeter: S = 1/Ig = 1000 Ω/V for the movement; on the 230 V range the total resistance is `229900 + 100 = 230000 Ω`, and `230000/230 = 1000 Ω/V` confirms it.
 
@@ -434,7 +434,7 @@ Megohmmeters test insulation resistance at elevated voltage (500 V class instrum
 
 **Solution:**
 
-1. Permissible loop impedance: `Zloop = VA/I<sup>2</sup> = 10/25 = 0.40 Ω`.
+1. Permissible loop impedance: `Zloop = VA/I^2 = 10/25 = 0.40 Ω`.
 
 2. That budget must cover meter resistance plus both lead runs plus terminal joints.
 
@@ -460,7 +460,7 @@ Megohmmeters test insulation resistance at elevated voltage (500 V class instrum
 
 2. Panel ammeter scaled 0–1000 A primary reads via that 3 A secondary — dial multiplication by ratio is the operator's constant task.
 
-3. Burden budget: 10 VA at 5 A rated secondary allows a total secondary loop impedance of only `10/5<sup>2</sup> = 0.40 Ω` (CT winding + leads + relay burden). At 3 A operating current the same 0.40 Ω loop absorbs just `3<sup>2</sup> × 0.40 = 3.6 VA`, inside rating — but the permissible loop impedance does not rise: accuracy class is guaranteed only within the rated burden at rated duty, so leads must keep the loop at or below 0.40 Ω however the load varies.
+3. Burden budget: 10 VA at 5 A rated secondary allows a total secondary loop impedance of only `10/5^2 = 0.40 Ω` (CT winding + leads + relay burden). At 3 A operating current the same 0.40 Ω loop absorbs just `3^2 × 0.40 = 3.6 VA`, inside rating — but the permissible loop impedance does not rise: accuracy class is guaranteed only within the rated burden at rated duty, so leads must keep the loop at or below 0.40 Ω however the load varies.
 
 **Engineering check:** Ratio errors grow with burden and with current multiples beyond metering accuracy band — protection cores exist for the high multiples. ✓
 
@@ -472,11 +472,11 @@ Megohmmeters test insulation resistance at elevated voltage (500 V class instrum
 
 **Solution:**
 
-1. Shunt dissipation: `P = 9.999<sup>2</sup> × 0.0050005 = 0.50 W` continuous at full scale for the 50 mV movement.
+1. Shunt dissipation: `P = 9.999^2 × 0.0050005 = 0.50 W` continuous at full scale for the 50 mV movement.
 
 2. Millivolt shunts (50 mV class) dissipate proportionally less burden power but identical division physics: burden voltage at full scale is just the movement's 50 mV.
 
-3. Rating rule: shunt wattage class must exceed worst-case continuous `I<sup>2</sup>Rs` with margin; pulse overloads (faults) ride on thermal time constants.
+3. Rating rule: shunt wattage class must exceed worst-case continuous `I^2Rs` with margin; pulse overloads (faults) ride on thermal time constants.
 
 4. Manganin elements keep ratio stable as the shunt warms through its dissipation — temperature coefficient matching from Section 12.2.1 shunt practice.
 
@@ -526,7 +526,7 @@ Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plu
 ## 12.8 Chapter summary
 
 - PMMC: torque ∝ i, DC only, linear scale. Moving-iron: torque ∝ i<sup>2</sup>, AC/DC rms.
-- Shunt: `R<sub>sh</sub> = I<sub>m</sub> R<sub>m</sub>/(I - I<sub>m</sub>)`. Multiplier: `R<sub>mult</sub> = V/I<sub>m</sub> - R<sub>m</sub>`.
+- Shunt: `R_sh = I_m R_m/(I - I_m)`. Multiplier: `R_mult = V/I_m - R_m`.
 - Wattmeter reads `VI cos φ`. Energy meter: `kWh = revolutions/K`.
 - Protection rating sits between load current and conductor damage current.
 - Touch voltage falls with earth resistance. Maintain earthing; add RCCB protection.
@@ -534,21 +534,28 @@ Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plu
 ## 12.9 Problems
 
 **Section A — conceptual.**
-- **P12.1** Movement `I<sub>m</sub> = 1 mA`, `R<sub>m</sub> = 50 Ω`. Find shunt for a 5 A range. `[A]`
-- **P12.2** Movement `I<sub>m</sub> = 1 mA`, `R<sub>m</sub> = 100 Ω`. Find multiplier for a 100 V range. `[A]`
-- **P12.11** Movement `I<sub>m</sub> = 1 mA`, `R<sub>m</sub> = 100 Ω`. Find multiplier in kilohms for a 500 V range. `[A]`
+- **P12.1** Find the sensitivity (Ω/V) of a PMMC movement rated 50 Ω, 1 mA full-scale. `[A]`
+- **P12.2** A 50 Ω, 1 mA movement is to read up to 5 A. Find the shunt resistance. `[A]`
+- **P12.3** A 300/5 A CT feeds a 5 A meter. Primary current is 281.25 A. Find the secondary current. `[B]`
+- **P12.4** Why does a moving-iron meter read RMS current regardless of waveform polarity, while a PMMC meter does not? `[A]`
+- **P12.5** Why is a PMMC scale essentially uniform (linear) while a moving-iron scale is cramped at the low end? `[A]`
 
 **Section B — standard.**
-- **P12.3** A wattmeter sees 230 V, 10 A, pf 0.866. Find its reading. `[B]`
-- **P12.4** A meter (K = 1200 rev/kWh) disc makes 240 revolutions. Find energy. `[B]`
-- **P12.5** Find load current for 1500 W at 230 V. State a suitable fuse reasoning. `[B]`
-- **P12.8** Balanced three-phase load: `V<sub>ph</sub> = 230 V`, `I<sub>ph</sub> = 5 A`, pf 0.9. Find total power. `[B]`
-- **P12.9** Meter constant 1000 rev/kWh. A 2 kW load runs 1.5 hours. Find disc revolutions. `[B]`
+- **P12.6** A wattmeter sees 230 V, 10 A, pf 0.866. Find its reading. `[B]`
+- **P12.7** Prospective fault current at a socket is 50 A. Touch voltage must not exceed 25 V. Using `Vt ≈ If·RE`, find the maximum permissible earth resistance RE. `[B]`
+- **P12.8** Find load current for 1500 W at 230 V. State a suitable fuse reasoning. `[B]`
+- **P12.9** Balanced three-phase load: `V_ph = 230 V`, `I_ph = 5 A`, pf 0.9. Find total power. `[B]`
+- **P12.10** Meter constant 1000 rev/kWh. A 2 kW load runs 1.5 hours. Find disc revolutions. `[B]`
+- **P12.11** Wheatstone bridge at balance with `Rx = P·S/R`, where `P = 100 Ω`, `S = 470 Ω`, `R = 100.4 Ω`. Find Rx. `[B]`
+- **P12.12** Multiplier: a 50 Ω, 1 mA movement is to measure 250 V DC. Find the series multiplier resistance. `[B]`
+- **P12.13** Running cost: a 1 kW heater runs for 0.3 h. Find the energy used, in kWh. `[B]`
 
 **Section C — extension.**
-- **P12.6** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω. Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
-- **P12.7** A 2300 W load at 230 V: find load current and justify a 16 A fuse choice over 10 A. `[C]`
-- **P12.10** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω. Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
-- **P12.12** Two-wattmeter sum check: `V<sub>L</sub> = 400 V`, `I<sub>L</sub> = 5 A`, pf 0.8 balanced. Find total power. `[C]`
+- **P12.14** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω. Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
+- **P12.15** A lamp emits 2000 lumens isotropically. Find the illuminance at 2 m. `[B]`
+- **P12.16** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω. Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
+- **P12.17** Two-wattmeter sum check: `V_L = 400 V`, `I_L = 5 A`, pf 0.8 balanced. Find total power. `[C]`
+- **P12.18** Derive PMMC deflection torque `Td = N·B·A·l·I` (N turns, coil area A = l·w) from the force on a current-carrying conductor, and evaluate for N = 100, B = 0.2 T, A = 2×10<sup>-4</sup> m<sup>2</sup>, I = 1 mA. `[C]`
+- **P12.19** Design: scale the 50 Ω, 1 mA movement to a 20 A ammeter. Find the shunt. `[C]`
 
 Answers to all problems are in Appendix C.

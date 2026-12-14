@@ -12,27 +12,27 @@ Generation, transmission and use of sinusoidal AC interlock. Sinusoidal signals 
 
 ## 4.1 Producing a sinusoid
 
-A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E<sub>m</sub> = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 9 uses that pole idea for alternators.
+A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 9 uses that pole idea for alternators.
 
 ## 4.2 Peak, rms, average and factors
 
-For `v(t) = V<sub>m</sub> sin(ωt)`:
+For `v(t) = V_m sin(ωt)`:
 
 ```
 peak value        V_m rms value         V_rms = V_m/√2 = 0.7071 V_m half-cycle avg    V_avg = 2V_m/π = 0.6366 V_m form factor       V_rms/V_avg = 1.1107 peak factor       V_m/V_rms = 1.4142
 ```
 
-Rms earns its place through heating. Average power in a resistor is `V<sub>rms</sub> I<sub>rms</sub> cos φ`. Rms values therefore behave like equivalent DC values for power. Average (rectified) value matters for rectifier meters and charge transfer. Form and peak factors describe waveform shape at a glance.
+Rms earns its place through heating. Average power in a resistor is `V_rms I_rms cos φ`. Rms values therefore behave like equivalent DC values for power. Average (rectified) value matters for rectifier meters and charge transfer. Form and peak factors describe waveform shape at a glance.
 
 **Worked Example 4.1 — the four values of one wave.**
 
-**Problem:** `V<sub>m</sub> = 100 V` sine wave. Find Vrms, Vavg, the form factor and the peak factor.
+**Problem:** `V_m = 100 V` sine wave. Find Vrms, Vavg, the form factor and the peak factor.
 
 **Solution:**
 
-1. `V<sub>rms</sub> = 100/√2 = 70.7107 V`.
+1. `V_rms = 100/√2 = 70.7107 V`.
 
-2. `V<sub>avg</sub> = 200/π = 63.662 V`.
+2. `V_avg = 200/π = 63.662 V`.
 
 3. Form factor: `70.7107/63.662 = 1.1107`.
 
@@ -55,13 +55,13 @@ resistor     Z = R inductor     Z = jωL = jX_L          X_L = ωL = 2πfL capac
 
 Admittance `**Y** = 1/**Z**` serves parallel circuits. Conductance `G` and susceptance `B` are its real and imaginary parts. Reactance is measured in ohms. Susceptance is measured in siemens. Lagging current means inductive load. Leading current means capacitive load.
 
-**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{**V**·e<sup>jωt</sup>}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·**V**·e<sup>jωt</sup>}`. Differentiation has become multiplication by `jω` — proved, not asserted — and products of sinusoids at one frequency behave the same way, so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Convention lock for this book: phasors below are RMS phasors unless a peak value is written explicitly; the reference direction (current leaving the positive terminal, cosine reference) is fixed in Section 4.0 and never changes mid-example.
+**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{**V**·e^(jωt)}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·**V**·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — and products of sinusoids at one frequency behave the same way, so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Convention lock for this book: phasors below are RMS phasors unless a peak value is written explicitly; the reference direction (current leaving the positive terminal, cosine reference) is fixed in Section 4.0 and never changes mid-example.
 
 ## 4.4 Each element alone
 
 ### 4.4.1 Resistor: voltage and current in step
 
-Current and voltage peak together. Average power is `P = V<sub>rms</sub> I<sub>rms</sub>`. There is no reactive power.
+Current and voltage peak together. Average power is `P = V_rms I_rms`. There is no reactive power.
 
 **Worked Example 4.2 — pure resistance.**
 
@@ -79,11 +79,11 @@ V_rms = 70.7107 V, I_rms = 3.5355 A
 Power: P = 70.7107 × 3.5355 = 250 W
 ```
 
-**Engineering check:** `V<sub>rms</sub><sup>2</sup>/R = 5000/20 = 250 W` ✓
+**Engineering check:** `V_rms^2/R = 5000/20 = 250 W` ✓
 
 ### 4.4.2 Inductor: current lags by 90 degrees
 
-Inductor voltage leads its current by a quarter cycle. Proof: `v = L di/dt`; differentiating a sine shifts it forward 90 degrees. Average power is zero. Energy swaps between source and field each quarter cycle. Reactive power is `Q = V<sub>rms</sub> I<sub>rms</sub>` (positive inductive convention).
+Inductor voltage leads its current by a quarter cycle. Proof: `v = L di/dt`; differentiating a sine shifts it forward 90 degrees. Average power is zero. Energy swaps between source and field each quarter cycle. Reactive power is `Q = V_rms I_rms` (positive inductive convention).
 
 **Worked Example 4.3 — pure inductance.**
 
@@ -91,7 +91,7 @@ Inductor voltage leads its current by a quarter cycle. Proof: `v = L di/dt`; dif
 
 **Solution:**
 
-1. `Reactance: X<sub>L</sub> = 314.1593 × 0.1 = 31.4159 Ω`.
+1. `Reactance: X_L = 314.1593 × 0.1 = 31.4159 Ω`.
 
 2. Current: `I = 230/31.4159 = 7.3211 A`, lagging voltage by 90°.
 
@@ -101,7 +101,7 @@ Inductor voltage leads its current by a quarter cycle. Proof: `v = L di/dt`; dif
 
 ### 4.4.3 Capacitor: current leads by 90 degrees
 
-Capacitor current leads its voltage by a quarter cycle. Proof: `i = C dv/dt`; differentiating shifts the sine forward. Average power is again zero. Reactive power magnitude uses `X<sub>C</sub> = 1/(ωC)`.
+Capacitor current leads its voltage by a quarter cycle. Proof: `i = C dv/dt`; differentiating shifts the sine forward. Average power is again zero. Reactive power magnitude uses `X_C = 1/(ωC)`.
 
 **Worked Example 4.4 — pure capacitance.**
 
@@ -109,7 +109,7 @@ Capacitor current leads its voltage by a quarter cycle. Proof: `i = C dv/dt`; di
 
 **Solution:**
 
-1. `Reactance: X<sub>C</sub> = 1/(314.1593 × 100×10<sup>-6</sup>) = 31.831 Ω`.
+1. `Reactance: X_C = 1/(314.1593 × 100×10^-6) = 31.831 Ω`.
 
 2. Current: `I = 230/31.831 = 7.2257 A`, leading voltage by 90°.
 
@@ -123,15 +123,15 @@ Series impedances add as complex numbers:
 Z = R + j(X_L - X_C)        |Z| = √(R² + (X_L - X_C)²)        φ = tan^-1((X_L - X_C)/R)
 ```
 
-Current magnitude is `V<sub>rms</sub>/|Z|`. Power factor is `cos φ = R/|Z|`. Lagging when `X<sub>L</sub> > X<sub>C</sub>`. Leading when `X<sub>C</sub> > X<sub>L</sub>`. Unity when reactances cancel (Chapter 5 resonance).
+Current magnitude is `V_rms/|Z|`. Power factor is `cos φ = R/|Z|`. Lagging when `X_L > X_C`. Leading when `X_C > X_L`. Unity when reactances cancel (Chapter 5 resonance).
 
 **Worked Example 4.5 — series RL.**
 
-**Problem:** `R = 30 Ω`, `X<sub>L</sub> = 40 Ω`, supply 230 V rms. Find |Z|, the supply current and the resistor and inductor voltages.
+**Problem:** `R = 30 Ω`, `X_L = 40 Ω`, supply 230 V rms. Find |Z|, the supply current and the resistor and inductor voltages.
 
 **Solution:**
 
-1. `|Z| = √(30<sup>2</sup> + 40<sup>2</sup>) = 50 Ω. Current: 230/50 = 4.6 A`.
+1. `|Z| = √(30^2 + 40^2) = 50 Ω. Current: 230/50 = 4.6 A`.
 
 2. Power factor: `30/50 = 0.6` lagging.
 
@@ -141,11 +141,11 @@ Current magnitude is `V<sub>rms</sub>/|Z|`. Power factor is `cos φ = R/|Z|`. La
 
 5. Voltages add as vectors, never as scalars. Note 138 + 184 would exceed the supply.
 
-**Engineering check:** `√(138<sup>2</sup> + 184<sup>2</sup>) = 230 V` ✓
+**Engineering check:** `√(138^2 + 184^2) = 230 V` ✓
 
 **Worked Example 4.6 — general series RLC.**
 
-**Problem:** `R = 10 Ω`, `X<sub>L</sub> = 50 Ω`, `X<sub>C</sub> = 30 Ω`, source `100∠0° V`. Find the impedance in polar form, the current and the power factor.
+**Problem:** `R = 10 Ω`, `X_L = 50 Ω`, `X_C = 30 Ω`, source `100∠0° V`. Find the impedance in polar form, the current and the power factor.
 
 **Solution:**
 
@@ -167,7 +167,7 @@ Total current is the phasor sum of branch currents. Magnitudes alone never add u
 
 **Worked Example 4.7 — parallel RL branches.**
 
-**Problem:** 230 V feeds a 46 Ω resistor in parallel with a pure inductor (`X<sub>L</sub> = 23 Ω`). Find the branch currents and the total supply current.
+**Problem:** 230 V feeds a 46 Ω resistor in parallel with a pure inductor (`X_L = 23 Ω`). Find the branch currents and the total supply current.
 
 **Solution:**
 
@@ -207,17 +207,17 @@ Total current is the phasor sum of branch currents. Magnitudes alone never add u
 
 1. Open-circuit voltage (load removed, voltage-divider over the series/shunt pair): `Vth = 230 × j4/(2 + j3 + j4) = 230 × j4/(2 + j7)`.
 
-2. Rationalise: `j4/(2 + j7) = j4(2 − j7)/53 = (28 + j8)/53`. So `Vth = 230 × (28 + j8)/53 = 121.5094 + j34.7170 = 126.3717∠15.9454° V`.
+2. Rationalise: `j4/(2 + j7) = j4(2 − j7)/53 = (28 + j8)/53`. So `Vth = 230 × (28 + j8)/53 = 121.5094 + j34.717 = 126.3717∠15.9454° V`.
 
 3. Thevenin impedance (source shorted): `Zth = (2 + j3) ∥ (j4) = (2 + j3)(j4)/(2 + j7) = (−12 + j8)/(2 + j7)`.
 
 4. Rationalise: `(−12 + j8)(2 − j7)/53 = (−24 + 56 + j(84 + 16))/53 = (32 + j100)/53 = 0.6038 + j1.8868 Ω`.
 
-5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.7170)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4416∠17.3549° A`.
+5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.717)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4416∠17.3549° A`.
 
-6. Load power: `P = |I|<sup>2</sup> × 4 = 753.02 × 4 = 3012.1 W` (using |I| = 27.4416 A).
+6. Load power: `P = |I|^2 × 4 = 753.02 × 4 = 3012.1 W` (using |I| = 27.4416 A).
 
-**Engineering check:** Power-balance audit: source current `Is = (230 − VA)/(2 + j3)` with load voltage `VA = I×(4 − j2) = 121.139 − j19.644 V` gives `Is = 21.281 − j22.100 A`; generated `P = 230 × 21.281 = 4894.7 W` equals losses `|Is|<sup>2</sup>×2 + 3012.1 = 1882.6 + 3012.1 = 4894.7 W`. ✓
+**Engineering check:** Power-balance audit: source current `Is = (230 − VA)/(2 + j3)` with load voltage `VA = I×(4 − j2) = 121.139 − j19.644 V` gives `Is = 21.281 − j22.1 A`; generated `P = 230 × 21.281 = 4894.7 W` equals losses `|Is|^2×2 + 3012.1 = 1882.6 + 3012.1 = 4894.7 W`. ✓
 
 ## 4.7 Phasor-domain systematic analysis `[Advanced Extension]`
 
@@ -229,7 +229,7 @@ Mesh equations (Chapter 1) keep their shape with `**Z**` in place of `R` and pha
 
 **Worked Example 4.10 — parallel branches.**
 
-**Problem:** 230 V rms feeds 46 Ω in parallel with capacitance `X<sub>C</sub> = 23 Ω`. Find the branch currents and the total supply current.
+**Problem:** 230 V rms feeds 46 Ω in parallel with capacitance `X_C = 23 Ω`. Find the branch currents and the total supply current.
 
 **Solution:**
 
@@ -308,17 +308,17 @@ RMS value depends on waveform shape, not just peak.
 
 3. Power factor: `cos 53.1301° = 0.60` lagging.
 
-4. Active power: `I<sup>2</sup>R = 21.16 × 30 = 634.80 W`.
+4. Active power: `I^2R = 21.16 × 30 = 634.80 W`.
 
-5. Reactive power: `I<sup>2</sup>XL = 846.40 var`.
+5. Reactive power: `I^2XL = 846.40 var`.
 
 6. Voltage across R: `4.6 × 30 = 138 V`. Across L: `4.6 × 40 = 184 V`.
 
-7. Phasor sum: `√(138<sup>2</sup> + 184<sup>2</sup>) = 230 V`. Component voltages exceed neither law; they add in quadrature.
+7. Phasor sum: `√(138^2 + 184^2) = 230 V`. Component voltages exceed neither law; they add in quadrature.
 
 8. That quadrature (not arithmetic) addition is the chapter's central skill.
 
-**Engineering check:** Apparent power: `230 × 4.6 = 1058 VA`. Check: `√(634.8<sup>2</sup> + 846.4<sup>2</sup>) = 1058.0`. ✓
+**Engineering check:** Apparent power: `230 × 4.6 = 1058 VA`. Check: `√(634.8^2 + 846.4^2) = 1058.0`. ✓
 
 ### 4.8.9 Average Reading Instruments
 
@@ -330,7 +330,7 @@ Current lagging voltage means inductive load dominates. Current leading voltage 
 
 ### 4.8.11 Complex Power Discipline `[Advanced Extension]`
 
-Complex power `S = V·I*` (conjugate current) packages P and Q together. `S = P + jQ` with Q positive for inductive (lagging) loads by convention here. Magnitudes: `|S| = V<sub>rms</sub> × I<sub>rms</sub>`. Angles: angle of S equals voltage angle minus current angle. Conjugate mistakes flip Q sign and invert conclusions. Write the convention on the rough-work page before computing. Capacitor compensation (Chapter 5) subtracts vars algebraically in this language. Power factor correction sizing becomes one subtraction, as Example 5.6 shows.
+Complex power `S = V·I*` (conjugate current) packages P and Q together. `S = P + jQ` with Q positive for inductive (lagging) loads by convention here. Magnitudes: `|S| = V_rms × I_rms`. Angles: angle of S equals voltage angle minus current angle. Conjugate mistakes flip Q sign and invert conclusions. Write the convention on the rough-work page before computing. Capacitor compensation (Chapter 5) subtracts vars algebraically in this language. Power factor correction sizing becomes one subtraction, as Example 5.6 shows.
 
 ### 4.8.12 Frequency Matters
 
@@ -444,7 +444,7 @@ Reactance tables at multiple frequencies belong in every design notebook. An ind
 
 Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`. Branch 2 admittance: `Y2 = 1/(−j40) = +j0.0250 S`. Total: `Y = 0.0120 + j0.0090 S`, magnitude `0.0150 S`, angle `36.8699°`. Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`. ✓ Same answer, reciprocal route.
 
-Conductance 0.0120 S carries all the wattage: `P = V<sup>2</sup>G = 52900 × 0.0120 = 634.8000 W`. ✓ Susceptance net +0.0090 S (capacitive) sets the leading angle. Two independent routes converging is the verification habit of this book. Parallels belong to admittance; series belong to impedance; mixed networks convert once at the boundary.
+Conductance 0.0120 S carries all the wattage: `P = V^2G = 52900 × 0.0120 = 634.8000 W`. ✓ Susceptance net +0.0090 S (capacitive) sets the leading angle. Two independent routes converging is the verification habit of this book. Parallels belong to admittance; series belong to impedance; mixed networks convert once at the boundary.
 
 Sketch-first discipline closes this chapter's method: draw the phasor diagram with lengths to a stated scale and the reference direction marked, predict the quadrant of the result current, and only then substitute numbers. Most sign errors in AC steady-state work are visible on the sketch before any arithmetic exists — a current drawn lagging where the load is capacitive, or a voltage triangle that refuses to close.
 
@@ -452,8 +452,8 @@ The sketch also exposes which quantities the question holds fixed: supply phasor
 
 ## 4.9 Chapter summary
 
-- `V<sub>rms</sub> = V<sub>m</sub>/√2`, `V<sub>avg</sub> = 2V_m/π`, form factor 1.1107, peak factor 1.4142 (sine).
-- `Z<sub>R</sub> = R`, `Z<sub>L</sub> = jωL`, `Z<sub>C</sub> = -j/(ωC)`.
+- `V_rms = V_m/√2`, `V_avg = 2V_m/π`, form factor 1.1107, peak factor 1.4142 (sine).
+- `Z_R = R`, `Z_L = jωL`, `Z_C = -j/(ωC)`.
 - Series: impedances add. Parallel: admittances add. Currents/voltages add as phasors.
 - Power factor `cos φ = R/|Z|` for series RL/RC. Lagging inductive, leading capacitive.
 
@@ -464,17 +464,24 @@ The sketch also exposes which quantities the question holds fixed: supply phasor
 - **P4.2** Find inductive reactance of 50 mH at 50 Hz. `[A]`
 - **P4.3** Find capacitive reactance of 20 µF at 50 Hz. `[A]`
 - **P4.4** A 120 V rms supply feeds a pure 20 Ω resistor. Find current magnitude and phase relative to voltage. `[A]`
+- **P4.5** Limiting case ω → 0: a series RL impedance tends to what? A series RC impedance? `[A]`
+- **P4.6** For a pure capacitor, current leads voltage. By how many degrees, and what is the sign of the reactive power absorbed? `[A]`
 
 **Section B — standard.**
-- **P4.5** Series circuit: `R = 24 Ω`, `X<sub>L</sub> = 32 Ω`, 100 V rms. Find `|Z|`, current and power factor. `[B]`
-- **P4.6** Series circuit: `R = 8 Ω`, `X<sub>L</sub> = 6 Ω`, `X<sub>C</sub> = 14 Ω`, source `50∠0° V`. Find `**Z**` and `**I**` in polar form. `[B]`
-- **P4.7** Find current when 230 V rms, 50 Hz feeds a pure 0.2 H inductor. `[B]`
-- **P4.8** Find current when 230 V rms, 50 Hz feeds a pure 50 µF capacitor. `[B]`
-- **P4.9** For a 200 V peak sine wave, find rms and half-cycle average values. `[B]`
-- **P4.10** Series RL has `R = 15 Ω`, `X<sub>L</sub> = 20 Ω`. Source is `100∠0° V` rms. Find current phasor in polar form. `[B]`
+- **P4.7** Series circuit: `R = 24 Ω`, `X_L = 32 Ω`, 100 V rms. Find `|Z|`, current and power factor. `[B]`
+- **P4.8** Series circuit: `R = 8 Ω`, `X_L = 6 Ω`, `X_C = 14 Ω`, source `50∠0° V`. Find `**Z**` and `**I**` in polar form. `[B]`
+- **P4.9** Find current when 230 V rms, 50 Hz feeds a pure 0.2 H inductor. `[B]`
+- **P4.10** Find current when 230 V rms, 50 Hz feeds a pure 50 µF capacitor. `[B]`
+- **P4.11** For a 200 V peak sine wave, find rms and half-cycle average values. `[B]`
+- **P4.12** Series RL has `R = 15 Ω`, `X_L = 20 Ω`. Source is `100∠0° V` rms. Find current phasor in polar form. `[B]`
+- **P4.13** Series RLC at 50 Hz: `R = 30 Ω`, `L = 0.1 H`, `C = 25.3303 µF`, supply 230∠0° V. Find the current magnitude and angle. `[B]`
+- **P4.14** Parallel branches across 100∠0° V: branch 1 is (3 + j4) Ω, branch 2 is (6 − j8) Ω. Find the total line current. `[B]`
+- **P4.15** AC Thevenin: 120∠0° V source via 6 Ω to node A; (3 + j4) Ω from A to neutral. Find Vth and Zth at A, then the current in a (4 − j3) Ω load. `[B]`
 
 **Section C — extension.**
-- **P4.11** Find the resonant frequency of `L = 0.1 H` with `C = 10 µF`. (Method in Chapter 5.) `[C]`
-- **P4.12** A pure 0.1 H inductor takes 230 V rms at 50 Hz. Find reactive power and current. `[C]`
+- **P4.16** Find the resonant frequency of `L = 0.1 H` with `C = 10 µF`. (Method in Chapter 5.) `[C]`
+- **P4.17** AC nodal: a 100∠0° V source feeds node A through (10 + j10) Ω. Node A connects to ground through 20 Ω and through j20 Ω in parallel. Find VA. `[B]`
+- **P4.18** Derive the series RLC impedance angle formula θ = tan<sup>-1</sup>[(ωL − 1/(ωC))/R] and state its value at resonance. `[C]`
+- **P4.19** Design: choose C so a series loop with `R = 25 Ω`, `L = 0.15 H` is at unity power factor at 50 Hz. `[C]`
 
 Answers to all problems are in Appendix C.

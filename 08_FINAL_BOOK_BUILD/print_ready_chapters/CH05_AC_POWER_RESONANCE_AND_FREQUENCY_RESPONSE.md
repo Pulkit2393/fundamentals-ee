@@ -38,7 +38,7 @@ The star is the conjugate of current (Chapter 0). Positive `Q` means inductive (
 
 3. So `P = 120 W`, `Q = 160 var` inductive, `|S| = 200 VA`, `pf = 0.6` lagging.
 
-**Engineering check:** `I<sup>2</sup>R = 4 × 30 = 120 W` ✓
+**Engineering check:** `I^2R = 4 × 30 = 120 W` ✓
 
 ![Figure 5.1: Series resonance response](../../06_BOOK_ASSETS/figures/fig08_series_resonance.png)
 
@@ -53,7 +53,7 @@ The star is the conjugate of current (Chapter 0). Positive `Q` means inductive (
 
 **Solution:**
 
-1. `S = √(1200<sup>2</sup> + 900<sup>2</sup>) = 1500 VA`.
+1. `S = √(1200^2 + 900^2) = 1500 VA`.
 
 2. `pf = 1200/1500 = 0.8 lagging`.
 
@@ -67,7 +67,7 @@ Expand with `cos(2ωt − φ) = cos2ωt·cosφ + sin2ωt·sinφ` and name `P = V
 
 `p(t) = P·(1 − cos 2ωt) − Q·sin 2ωt`
 
-The oscillation amplitude is `√(P<sup>2</sup> + Q<sup>2</sup>) = |S|`, which is why Worked Example 5.7 extrema sit at `P ± |S|`. In phasors, average products pick the conjugate: `**S** = **V**·**I*** = P + jQ`, because `Re{**V**·**I***} = Vrms·Irms·cosφ` while `Im{**V**·**I***} = Vrms·Irms·sinφ` for lagging current — the conjugate is what turns the current angle negative in the product. This one convention (current conjugate, never both) is used book-wide.
+The oscillation amplitude is `√(P^2 + Q^2) = |S|`, which is why Worked Example 5.7 extrema sit at `P ± |S|`. In phasors, average products pick the conjugate: `**S** = **V**·**I*** = P + jQ`, because `Re{**V**·**I***} = Vrms·Irms·cosφ` while `Im{**V**·**I***} = Vrms·Irms·sinφ` for lagging current — the conjugate is what turns the current angle negative in the product. This one convention (current conjugate, never both) is used book-wide.
 
 ![Figure 5.2: Power triangle](../../06_BOOK_ASSETS/figures/fig14_power_triangle.png)
 
@@ -80,7 +80,7 @@ A capacitor in parallel supplies lagging vars locally. Load watts stay unchanged
 Q_C = P (tan φ1 - tan φ2)
 ```
 
-Fresh symbols: `φ1` before correction, `φ2` after (zero for unity). Capacitance follows from `Q<sub>C</sub> = ω C V<sup>2</sup>`.
+Fresh symbols: `φ1` before correction, `φ2` after (zero for unity). Capacitance follows from `Q_C = ω C V^2`.
 
 **Worked Example 5.3 — correction to unity.**
 
@@ -90,9 +90,9 @@ Fresh symbols: `φ1` before correction, `φ2` after (zero for unity). Capacitanc
 
 1. `tan φ1 = tan(acos 0.8) = 0.75`.
 
-2. `Q<sub>C</sub> = 5000 × 0.75 = 3750 var`.
+2. `Q_C = 5000 × 0.75 = 3750 var`.
 
-3. `C = 3750 / (314.1593 × 230<sup>2</sup>) = 225.645 µF`.
+3. `C = 3750 / (314.1593 × 230^2) = 225.645 µF`.
 
 4. Line current before: `5000/(230 × 0.8) = 27.1739 A`.
 
@@ -143,7 +143,7 @@ High `Q` means sharp peak and narrow bandwidth. Low `Q` means broad, forgiving r
 
 **Solution:**
 
-1. `ω0 = 1/√(0.1 × 10×10<sup>-6</sup>) = 1000 rad/s`.
+1. `ω0 = 1/√(0.1 × 10×10^-6) = 1000 rad/s`.
 
 2. `f0 = 1000/(2π) = 159.1549 Hz`.
 
@@ -161,7 +161,7 @@ High `Q` means sharp peak and narrow bandwidth. Low `Q` means broad, forgiving r
 
 ## 5.4 Parallel resonance
 
-A parallel `LC` tank resonates at the same `f0 = 1/(2π√(LC))`. Ideal tank impedance tends to infinity at `f0`. Real coils carry resistance, so impedance peaks finitely. Parallel quality factor uses loss resistance `R<sub>p</sub>` across the tank:
+A parallel `LC` tank resonates at the same `f0 = 1/(2π√(LC))`. Ideal tank impedance tends to infinity at `f0`. Real coils carry resistance, so impedance peaks finitely. Parallel quality factor uses loss resistance `R_p` across the tank:
 
 ```
 Q_p = R_p / √(L/C)
@@ -171,7 +171,7 @@ At resonance, line current is minimal (losses only). Branch currents circulate a
 
 **Worked Example 5.5 — parallel tank quality.**
 
-**Problem:** Tank: `L = 0.1 H`, `C = 10 µF`, loss modelled as `R<sub>p</sub> = 1000 Ω` across it. Find f0, Q and the dynamic resistance of the tank.
+**Problem:** Tank: `L = 0.1 H`, `C = 10 µF`, loss modelled as `R_p = 1000 Ω` across it. Find f0, Q and the dynamic resistance of the tank.
 
 **Solution:**
 
@@ -187,15 +187,15 @@ Q_p = 1000/100 = 10
 
 ## 5.5 Frequency response `[Advanced Extension]`
 
-Impedance varies with frequency because `X<sub>L</sub>` rises and `X<sub>C</sub>` falls. Plotting magnitude and phase against frequency shows selectivity. Ratios in decibels (Chapter 0, Section 0.10) compress the vertical scale. A Bode plot draws magnitude (dB) and phase versus log frequency. Series RLC current peaks at `f0`. Half-power points sit `BW` apart around the peak.
+Impedance varies with frequency because `X_L` rises and `X_C` falls. Plotting magnitude and phase against frequency shows selectivity. Ratios in decibels (Chapter 0, Section 0.10) compress the vertical scale. A Bode plot draws magnitude (dB) and phase versus log frequency. Series RLC current peaks at `f0`. Half-power points sit `BW` apart around the peak.
 
 **Worked Example 5.6 — impedance versus frequency.**
 
-**Problem:** Series RL: `R = 30 Ω`, `L` giving `X<sub>L</sub> = 40 Ω` at 50 Hz. Find |Z| and the current as the frequency varies.
+**Problem:** Series RL: `R = 30 Ω`, `L` giving `X_L = 40 Ω` at 50 Hz. Find |Z| and the current as the frequency varies.
 
 **Solution:**
 
-1. `At 25 Hz, X<sub>L</sub> = 20 Ω: |Z| = √(30<sup>2</sup> + 20<sup>2</sup>) = 36.0555 Ω`.
+1. `At 25 Hz, X_L = 20 Ω: |Z| = √(30^2 + 20^2) = 36.0555 Ω`.
 
 2. At 50 Hz, `|Z| = 50 Ω`.
 
@@ -215,7 +215,7 @@ Phasors assume one frequency. A distorted source needs one phasor solution per h
 
 ### 5.6.1 Instantaneous power pulsates `[Advanced Extension]`
 
-Average power hides violent oscillation. For `v = V<sub>m</sub> sin(ωt)` and lagging current, instantaneous power swings between positive and negative values. Energy flows to the load, then partly back to the source. Reactive power is the amplitude of that shuttle.
+Average power hides violent oscillation. For `v = V_m sin(ωt)` and lagging current, instantaneous power swings between positive and negative values. Energy flows to the load, then partly back to the source. Reactive power is the amplitude of that shuttle.
 
 **Worked Example 5.7 — pulsation envelope.**
 
@@ -223,13 +223,13 @@ Average power hides violent oscillation. For `v = V<sub>m</sub> sin(ωt)` and la
 
 **Solution:**
 
-1. From Worked Example 5.1: `P = 120 W`, `Q = 160 var`, so `|S| = √(120<sup>2</sup> + 160<sup>2</sup>) = 200 VA` at angle `φs = tan<sup>-1</sup>(160/120) = 53.1301°`.
+1. From Worked Example 5.1: `P = 120 W`, `Q = 160 var`, so `|S| = √(120^2 + 160^2) = 200 VA` at angle `φs = tan^-1(160/120) = 53.1301°`.
 
 2. Instantaneous power regroups as `p(t) = P − |S|·cos(2ωt − φs)`: the oscillation amplitude is |S| itself (derived in Section 5.2). The average over a cycle is P.
 
-3. Peak: `p<sub>max</sub> = P + |S| = 120 + 200 = 320.0 W`, when the cosine equals −1.
+3. Peak: `p_max = P + |S| = 120 + 200 = 320.0 W`, when the cosine equals −1.
 
-4. Minimum: `p<sub>min</sub> = P − |S| = 120 − 200 = −80.0 W`. For part of each cycle the load returns energy to the source.
+4. Minimum: `p_min = P − |S| = 120 − 200 = −80.0 W`. For part of each cycle the load returns energy to the source.
 
 5. Peak-to-average swing explains why rotating machines vibrate at twice supply frequency under unbalanced reactive duty.
 
@@ -239,8 +239,8 @@ Average power hides violent oscillation. For `v = V<sub>m</sub> sin(ωt)` and la
 
 ### 5.6.2 Conjugate matching (extension) `[Advanced Extension]`
 
-Maximum average power from a reactive source needs complex conjugate load: `Z<sub>L</sub> = R<sub>th</sub> - jX<sub>th</sub>`. Resistance matches; reactance cancels. For `Z<sub>th</sub> = 30 + j40 Ω`, optimal load is `30 - j40 Ω`. Plain `R<sub>L</sub> = R<sub>th</sub>` rule from DC is the resistive special case. Communications receivers care. Power systems avoid both rules.
-**Derivation (conjugate matching).** With load `ZL = RL + jXL` on a Thevenin source `Zth = Rth + jXth`, average load power is `PL = |Vth|<sup>2</sup>·RL / [(Rth + RL)<sup>2</sup> + (Xth + XL)<sup>2</sup>]`. The denominator is minimised over XL when `XL = −Xth` (reactances cancel; any residue only adds loss). With XL fixed at cancellation, `PL = |Vth|<sup>2</sup>·RL/(Rth + RL)<sup>2</sup>`, whose derivative over RL vanishes at `RL = Rth`. Hence `ZL = Rth − jXth = Zth*`: resistance matches for magnitude, reactance conjugates for cancellation. Plain `RL = Rth` (the DC rule) is the special case `Xth = 0`.
+Maximum average power from a reactive source needs complex conjugate load: `Z_L = R_th - jX_th`. Resistance matches; reactance cancels. For `Z_th = 30 + j40 Ω`, optimal load is `30 - j40 Ω`. Plain `R_L = R_th` rule from DC is the resistive special case. Communications receivers care. Power systems avoid both rules.
+**Derivation (conjugate matching).** With load `ZL = RL + jXL` on a Thevenin source `Zth = Rth + jXth`, average load power is `PL = |Vth|^2·RL / [(Rth + RL)^2 + (Xth + XL)^2]`. The denominator is minimised over XL when `XL = −Xth` (reactances cancel; any residue only adds loss). With XL fixed at cancellation, `PL = |Vth|^2·RL/(Rth + RL)^2`, whose derivative over RL vanishes at `RL = Rth`. Hence `ZL = Rth − jXth = Zth*`: resistance matches for magnitude, reactance conjugates for cancellation. Plain `RL = Rth` (the DC rule) is the special case `Xth = 0`.
 
 
 ### 5.6.3 Reading Bode magnitudes `[Advanced Extension]`
@@ -258,7 +258,7 @@ Chapter 0 credited Steinmetz with phasors. His 1890s papers made AC design calcu
 - **Printing `Q` in watts.** Reactive power unit is var. Apparent is VA. Only `P` is W.
 - **Correcting pf with series capacitor.** Correction capacitors connect in parallel.
 - **Resonance voltage blindness.** Coil/capacitor voltages can reach `Q` times supply.
-- **Bandwidth in rad/s versus Hz.** `BW<sub>Hz</sub> = f0/Q`. Keep units attached.
+- **Bandwidth in rad/s versus Hz.** `BW_Hz = f0/Q`. Keep units attached.
 - **Mixing frequencies in phasors.** Solve per frequency (Section 5.5.1).
 
 ### 5.6.6 Concept check
@@ -309,7 +309,7 @@ Parallel RLC at resonance: impedance peaks (pure resistance `R` in the parallel-
 
 ### 5.6.11 Coupled Circuits Preview `[Advanced Extension]`
 
-Two coils sharing flux exchange energy at resonance frequencies that split apart. Reflected impedance appears in the primary: `Z<sub>reflected</sub> = (ωM)<sup>2</sup>/Z<sub>secondary</sub>`. Tuned transformers in radio exploited that reflection for selectivity. Power transformers (Chapter 8) operate far from tuning: flat response is the goal. Mutual inductance `M = k√(L1L2)` (Chapter 7) quantifies coupling tightness. Loose coupling (k small) suits signal transfer. Tight coupling (k → 1) suits power. Resonant wireless power transfer revives these equations in modern products. BEE scope stops at recognising reflected reactance/resistance signs.
+Two coils sharing flux exchange energy at resonance frequencies that split apart. Reflected impedance appears in the primary: `Z_reflected = (ωM)^2/Z_secondary`. Tuned transformers in radio exploited that reflection for selectivity. Power transformers (Chapter 8) operate far from tuning: flat response is the goal. Mutual inductance `M = k√(L1L2)` (Chapter 7) quantifies coupling tightness. Loose coupling (k small) suits signal transfer. Tight coupling (k → 1) suits power. Resonant wireless power transfer revives these equations in modern products. BEE scope stops at recognising reflected reactance/resistance signs.
 
 ### 5.6.12 Damping and Transient Resonance Link `[Advanced Extension]`
 
@@ -331,15 +331,15 @@ Rd = L/(R·C) = 0.1/(10 × 25.3303×10⁻⁶) = 394.7841 Ω
 
 2. Supply current at resonance is minimal: line current is just `V/Rd`.
 
-3. The 10 V source fixes the tank voltage at 10 V: parallel elements share the line voltage. What magnifies is branch current: the circulating current is approximately `Q × I<sub>line</sub> = 6.2832 × 25.33 mA = 159.2 mA` round the L–C loop, while the source supplies only the 25.33 mA loss component through Rd.
+3. The 10 V source fixes the tank voltage at 10 V: parallel elements share the line voltage. What magnifies is branch current: the circulating current is approximately `Q × I_line = 6.2832 × 25.33 mA = 159.2 mA` round the L–C loop, while the source supplies only the 25.33 mA loss component through Rd.
 
-4. With coil resistance in the inductive branch, true anti-resonance shifts slightly to `fp = (1/2π)√(1/(LC) − (R/L)<sup>2</sup>) = 98.73 Hz`, just below the ideal 100 Hz; the Rd formula above uses the ideal-frequency approximation.
+4. With coil resistance in the inductive branch, true anti-resonance shifts slightly to `fp = (1/2π)√(1/(LC) − (R/L)^2) = 98.73 Hz`, just below the ideal 100 Hz; the Rd formula above uses the ideal-frequency approximation.
 
 5. That current magnification at fixed voltage is the dual of series behaviour and the working principle of tuned amplifiers and RF tanks.
 
 6. Coil loss caps Rd in practice. Superconducting or air-core coils raise Rd toward the lossless ideal.
 
-**Engineering check:** Cross-checks: `Rd = Q·ω0L = (ω0L)<sup>2</sup>/R` ties Rd, Q and bandwidth together; compute one and verify with another. ✓
+**Engineering check:** Cross-checks: `Rd = Q·ω0L = (ω0L)^2/R` ties Rd, Q and bandwidth together; compute one and verify with another. ✓
 
 ### 5.6.14 Filter Families Survey `[Advanced Extension]`
 
@@ -485,9 +485,9 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 ## 5.7 Chapter summary
 
 - `S = VI* = P + jQ`. `pf = P/|S| = cos φ`.
-- Correction capacitor: `Q<sub>C</sub> = P(tan φ1 - tan φ2)`, `C = Q<sub>C</sub>/(ωV<sup>2</sup>)`.
+- Correction capacitor: `Q_C = P(tan φ1 - tan φ2)`, `C = Q_C/(ωV^2)`.
 - Series resonance: `f0 = 1/(2π√(LC))`, `Q = (1/R)√(L/C)`, `BW = f0/Q`.
-- Parallel resonance peaks impedance; `Q<sub>p</sub> = R<sub>p</sub>/√(L/C)`.
+- Parallel resonance peaks impedance; `Q_p = R_p/√(L/C)`.
 - Solve each frequency separately. Never add phasors of different frequencies.
 
 ## 5.8 Problems
@@ -495,19 +495,26 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 **Section A — conceptual.**
 - **P5.1** A load takes 230 V rms and 5 A rms at power factor 0.85. Find average power. `[A]`
 - **P5.2** Find the phase angle for power factor 0.8. `[A]`
-- **P5.5** Find resonant frequency for `L = 50 mH`, `C = 20 µF`. `[A]`
+- **P5.3** Find resonant frequency for `L = 50 mH`, `C = 20 µF`. `[A]`
+- **P5.4** Limiting case: average power absorbed by a pure inductor over a cycle? And by a pure capacitor? `[A]`
+- **P5.5** At parallel resonance the line current is minimum. Which physical exchange supplies the large branch currents? `[A]`
 
 **Section B — standard.**
-- **P5.3** A load absorbs 3000 W and 4000 var inductive. Find apparent power and power factor. `[B]`
-- **P5.4** Correct a 4 kW, pf 0.8 lagging load at 230 V, 50 Hz to unity power factor. Find capacitance. `[B]`
-- **P5.6** Find `Q` for series `R = 10 Ω`, `L = 50 mH`, `C = 20 µF` at resonance. `[B]`
+- **P5.6** A load absorbs 3000 W and 4000 var inductive. Find apparent power and power factor. `[B]`
+- **P5.7** Correct a 4 kW, pf 0.8 lagging load at 230 V, 50 Hz to unity power factor. Find capacitance. `[B]`
+- **P5.8** Find `Q` for series `R = 10 Ω`, `L = 50 mH`, `C = 20 µF` at resonance. `[B]`
 - **P5.9** Voltage is 50 V rms, current 2 A rms, phase angle 30 degrees (current lagging). Find average power. `[B]`
 - **P5.10** Find reactance and current for 47 µF on 230 V rms, 50 Hz. `[B]`
+- **P5.11** Practical tank: `L = 0.05 H` with series loss `R = 5 Ω` in parallel with `C = 20 µF`. Find f0, Rd and Qp. `[B]`
+- **P5.12** Power-factor correction: a 5 kW load at 0.7 pf lagging on 230 V (50 Hz) is corrected to 0.95. Find the capacitor var rating and capacitance. `[B]`
+- **P5.13** A resonator has f0 = 200 Hz and bandwidth 25 Hz (half-power). Find Q. `[B]`
 
 **Section C — extension.**
-- **P5.7** For the circuit of P5.5 and P5.6 taken together, find resonant bandwidth. `[C]`
-- **P5.8** A series resonant circuit has `Q = 5`. With 20 V rms at resonance, find inductor voltage magnitude. `[C]`
-- **P5.11** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.5. `[C]`
-- **P5.12** A 10 kW load at 230 V has pf 0.7071 lagging. Find supply current before correction and capacitor vars for unity correction. `[C]`
+- **P5.14** For the circuit of P5.5 and P5.6 taken together, find resonant bandwidth. `[C]`
+- **P5.15** A series resonant circuit has `Q = 5`. With 20 V rms at resonance, find inductor voltage magnitude. `[C]`
+- **P5.16** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.5. `[C]`
+- **P5.17** A 10 kW load at 230 V has pf 0.7071 lagging. Find supply current before correction and capacitor vars for unity correction. `[C]`
+- **P5.18** Derive from `p(t) = P(1 − cos2ωt) − Q sin2ωt` that the extrema are `P ± |S|`. `[C]`
+- **P5.19** Design: choose C for a parallel tank with `L = 10 µH` resonant at 1 MHz. `[C]`
 
 Answers to all problems are in Appendix C.

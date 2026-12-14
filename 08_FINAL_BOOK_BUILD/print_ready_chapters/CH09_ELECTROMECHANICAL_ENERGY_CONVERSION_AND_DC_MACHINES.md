@@ -69,7 +69,7 @@ E_g = (P/A) × Φ × Z × N / 60
 
 **Solution:**
 
-1. `E<sub>g</sub> = (4/2) × 0.02 × 500 × 1500/60 = 500 V`.
+1. `E_g = (4/2) × 0.02 × 500 × 1500/60 = 500 V`.
 
 2. Doubling speed doubles emf at fixed flux.
 
@@ -85,7 +85,7 @@ The generated EMF is one conductor's average emf multiplied by the conductors in
 
 1. In one revolution, a single armature conductor cuts every pole once, sweeping flux linkage `P·Φ` (P poles, Φ webers per pole).
 
-2. One revolution takes `60/N` seconds at N rpm, so the average emf per conductor is flux linkage over time: `e<sub>avg</sub> = P·Φ·N/60` volts.
+2. One revolution takes `60/N` seconds at N rpm, so the average emf per conductor is flux linkage over time: `e_avg = P·Φ·N/60` volts.
 
 3. The Z armature conductors are divided into A parallel paths, so each path contains `Z/A` conductors in series.
 
@@ -95,13 +95,13 @@ Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P
 
 ## 9.3 DC motor
 
-Supply voltage drives current into armature conductors. Forces on conductors produce torque. Rotation induces back emf `E<sub>b</sub>` opposing the supply. Armature circuit equation becomes:
+Supply voltage drives current into armature conductors. Forces on conductors produce torque. Rotation induces back emf `E_b` opposing the supply. Armature circuit equation becomes:
 
 ```
 V = E_b + I_a R_a        I_a = (V - E_b)/R_a
 ```
 
-Power flow has three stages. Electrical input: `P<sub>in</sub> = V I<sub>a</sub>`. Armature copper loss: `P<sub>cu</sub> = I<sub>a</sub><sup>2</sup> R<sub>a</sub>`. Electromechanical power: `P<sub>m</sub> = E<sub>b</sub> I<sub>a</sub>`. Shaft power subtracts iron, friction and windage losses. Torque follows from `P<sub>m</sub> = T ω`.
+Power flow has three stages. Electrical input: `P_in = V I_a`. Armature copper loss: `P_cu = I_a^2 R_a`. Electromechanical power: `P_m = E_b I_a`. Shaft power subtracts iron, friction and windage losses. Torque follows from `P_m = T ω`.
 
 **Worked Example 9.4 — torque from back-emf power.**
 
@@ -109,7 +109,7 @@ Power flow has three stages. Electrical input: `P<sub>in</sub> = V I<sub>a</sub>
 
 **Solution:**
 
-1. Mechanical power developed: `P<sub>m</sub> = 200 × 10 = 2000 W`.
+1. Mechanical power developed: `P_m = 200 × 10 = 2000 W`.
 
 2. Angular speed: `ω = 1500 × 2π/60 = 157.0796 rad/s`.
 
@@ -121,21 +121,21 @@ Torque: T = 2000/157.0796 = 12.7324 N·m
 
 ### 9.3.1 Why a starter is mandatory
 
-At standstill, `E<sub>b</sub> = 0`. Direct switching would draw `V/R<sub>a</sub>`, easily ten times rated current. Windings overheat and supply dips. A starter inserts extra resistance at start. Steps are cut out as speed and back emf rise. Modern drives replace the starter rheostat electronically. The physics does not change.
+At standstill, `E_b = 0`. Direct switching would draw `V/R_a`, easily ten times rated current. Windings overheat and supply dips. A starter inserts extra resistance at start. Steps are cut out as speed and back emf rise. Modern drives replace the starter rheostat electronically. The physics does not change.
 
 **Worked Example 9.5 — starting current problem.**
 
-**Problem:** Machine data: `V = 250 V`, `R<sub>a</sub> = 12 Ω` (textbook-scale example). Find the running armature current and the starting current at standstill.
+**Problem:** Machine data: `V = 250 V`, `R_a = 12 Ω` (textbook-scale example). Find the running armature current and the starting current at standstill.
 
 **Solution:**
 
-1. `Running with E<sub>b</sub> = 190 V: I<sub>a</sub> = (250 - 190)/12 = 5 A`.
+1. `Running with E_b = 190 V: I_a = (250 - 190)/12 = 5 A`.
 
-2. At standstill without a starter: `I<sub>a</sub> = 250/12 = 20.8333 A`.
+2. At standstill without a starter: `I_a = 250/12 = 20.8333 A`.
 
 3. Fourfold excess explains the starter requirement.
 
-**Engineering check:** Armature copper loss running: `5<sup>2</sup> × 12 = 300 W`. ✓
+**Engineering check:** Armature copper loss running: `5^2 × 12 = 300 W`. ✓
 
 ![Figure 9.2: DC machine equivalent circuits: separately excited, shunt and series](../../06_BOOK_ASSETS/figures/fig34_dc_equivalents.png)
 
@@ -158,7 +158,7 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 **Worked Example 9.6 — coupled electromechanical dynamic model.**
 
-**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.05 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3/9.7.21), inertia `J = 0.5 kg·m<sup>2</sup>`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
+**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.05 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3/9.7.21), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
 
 **Solution:**
 
@@ -168,7 +168,7 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 3. `ω = (230 − 7.1065)/1.4097 = 158.1084 rad/s` (1509.9 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
 
-4. Electrical time constant: `τe = La/Ra = 0.05/0.2 = 0.25 s`. Mechanical time constant: `τm = J/(B + kΦ<sup>2</sup>/Ra) = 0.5/(0.02 + 1.4069<sup>2</sup>/0.2) = 0.5/9.917 = 0.0504 s`.
+4. Electrical time constant: `τe = La/Ra = 0.05/0.2 = 0.25 s`. Mechanical time constant: `τm = J/(B + kΦ^2/Ra) = 0.5/(0.02 + 1.4069^2/0.2) = 0.5/9.917 = 0.0504 s`.
 
 **Engineering check:** Back-emf audit: `kΦ·ω = 1.4069 × 158.1084 = 222.44 V` plus `Ia·Ra = 7.56 V` equals the 230 V supply. ✓
 
@@ -190,7 +190,7 @@ Generator efficiency: output electrical over input mechanical. Motor efficiency:
 
 ## 9.5 Speed control
 
-Motor speed obeys `N ∝ E<sub>b</sub>/Φ`, and `E<sub>b</sub> ≈ V` when resistance drop is small. Three classical methods follow. Armature-resistance control wastes power in a rheostat. Below-rated speeds only. Field-flux control weakens flux for above-rated speeds. Range is limited by commutation. Armature-voltage control is efficient and wide-range. Modern drives use it.
+Motor speed obeys `N ∝ E_b/Φ`, and `E_b ≈ V` when resistance drop is small. Three classical methods follow. Armature-resistance control wastes power in a rheostat. Below-rated speeds only. Field-flux control weakens flux for above-rated speeds. Range is limited by commutation. Armature-voltage control is efficient and wide-range. Modern drives use it.
 
 **Worked Example 9.8 — field weakening.**
 
@@ -246,7 +246,7 @@ Zénobe Gramme's ring armature (early 1870s) made DC generation practical. Werne
 ### 9.7.5 Common errors clinic
 
 - **Starterless switching.** Standstill current is ruinous (Example 9.5).
-- **Confusing `E<sub>b</sub>` sign.** Back EMF opposes supply in motoring.
+- **Confusing `E_b` sign.** Back EMF opposes supply in motoring.
 - **Torque from shaft speed with electrical power.** Use developed power/synchronous-consistent speed pairs carefully.
 - **Field open-circuit on running shunt motor.** Overspeed danger. Appendix B warns again.
 - **Efficiency stage mixing.** Separate copper, iron, mechanical losses.
@@ -254,7 +254,7 @@ Zénobe Gramme's ring armature (early 1870s) made DC generation practical. Werne
 ### 9.7.6 Concept check
 
 **Q1.** Generator emf proportional to? *Answer:* Flux × speed (with machine constant).
-**Q2.** Motor torque from? *Answer:* `E<sub>b</sub> I<sub>a</sub> / ω`.
+**Q2.** Motor torque from? *Answer:* `E_b I_a / ω`.
 **Q3.** Shunt motor speed on load? *Answer:* Slight fall (armature drop).
 **Q4.** Cumulative compound? *Answer:* Series field aids shunt; flat characteristic.
 
@@ -290,7 +290,7 @@ Torque: T = Pm/ω = 11000/157.0796 = 70.0282 N·m
 
 ### 9.7.8 Series Motor Character
 
-Unsaturated series motor: `Φ ∝ Ia`, so `T ∝ Ia<sup>2</sup>`. Starting torque is enormous for its frame size — traction and hoists love it. Speed inversely tracks load: unload a series motor and it races dangerously. Never belt-drive a series motor where belt breakage means runaway.
+Unsaturated series motor: `Φ ∝ Ia`, so `T ∝ Ia^2`. Starting torque is enormous for its frame size — traction and hoists love it. Speed inversely tracks load: unload a series motor and it races dangerously. Never belt-drive a series motor where belt breakage means runaway.
 
 Saturation softens the square law toward linear at high Ia. Universal motors (Chapter 11) are laminated series motors for AC duty. DC traction heritage: tram, trolleybus, early metro stock. Modern metro stock favours induction drives; series knowledge remains examination core. Speed control by field diverter or armature resistance parallels shunt methods with reversed effect sizes.
 
@@ -336,7 +336,7 @@ Starter steps bound current between a safe peak and a torque-sufficient floor (S
 
 6. Unload the machine toward zero current and flux vanishes with it — speed races toward destruction (Section 9.7.5 clinic). Series motors are never run unloaded or belt-broken.
 
-**Engineering check:** Examinations expect the two proportionalities (`T ∝ Ia<sup>2</sup>` unsaturated; `N ∝ Eb/Φ`) stated before numbers. ✓
+**Engineering check:** Examinations expect the two proportionalities (`T ∝ Ia^2` unsaturated; `N ∝ Eb/Φ`) stated before numbers. ✓
 
 ### 9.7.15 Armature Reaction Effects Recap `[Advanced Extension]`
 
@@ -369,11 +369,11 @@ The droop method of Example 9.13 and the torque identity `T = Eb·Ia/ω` togethe
 
 Reading the ladder: torque is exactly proportional to armature current — `T = kΦ·Ia` with `kΦ = 1.4069 N·m/A` constant at every row — because the speed at each row is the sagging speed `ω(Ia) = ωNL·Eb(Ia)/V`, not a fixed 157.0796 rad/s. Dividing `Eb·Ia` by one constant speed would invent a shrinking `kΦ` that the physics does not contain: as current rises, back EMF falls, speed falls in the same proportion (159.9227 rad/s at 25 A down to 154.9484 rad/s at 60 A), and the two falls cancel in `T = Eb·Ia/ω`. Torque ratios therefore equal current ratios exactly (`42.2079/35.1732 = 1.20`, `63.3118/42.2079 = 1.50`, `84.4158/63.3118 = 1.3333`). One real second-order effect sits outside this table: armature reaction weakens the flux slightly at heavy load, which lowers `Eb` a little and lets the speed sit slightly above the pure `IaRa` droop line — a small correction, not the structure of the table.
 
-Voltage balance audits every row in one line — `V = Eb + IaRa` — which is how the table was built: state flux constancy, compute `Eb` and the sagging `ω`, then power and torque in that order. Heating does not follow the same kindness: armature copper loss `Ia<sup>2</sup>Ra` grows quadratically along the ladder — `125 W` at 25 A, `180 W` at 30 A, `405 W` at 45 A and `720 W` at 60 A — so efficiency peaks mid-ladder and thermal limits, not torque linearity, bound overloads in practice. Series motors bend the same table the other way: doubled current gave torque ratio 3.20 under saturation (Example 9.13), the family contrast in one comparison. Near-linear through origin: shunt; bending quadratic over: series; saturated flattening: series at work or compound compromise.
+Voltage balance audits every row in one line — `V = Eb + IaRa` — which is how the table was built: state flux constancy, compute `Eb` and the sagging `ω`, then power and torque in that order. Heating does not follow the same kindness: armature copper loss `Ia^2Ra` grows quadratically along the ladder — `125 W` at 25 A, `180 W` at 30 A, `405 W` at 45 A and `720 W` at 60 A — so efficiency peaks mid-ladder and thermal limits, not torque linearity, bound overloads in practice. Series motors bend the same table the other way: doubled current gave torque ratio 3.20 under saturation (Example 9.13), the family contrast in one comparison. Near-linear through origin: shunt; bending quadratic over: series; saturated flattening: series at work or compound compromise.
 
 Method summary for ladder questions: first declare the flux assumption (constant for a shunt machine at fixed field), then the back EMF from the voltage balance at the stated current, then the sagging speed from `ω ∝ Eb`, and only then developed power and torque from the energy identity. Reversing that order — torque before back EMF, or torque at a fixed speed — smuggles in a constant-speed assumption that the sagging back EMF contradicts.
 
-The copper-loss column climbs quadratically behind the torque column (`125 W` at 25 A to `720 W` at 60 A, from `Ia<sup>2</sup>Ra` with `Ra = 0.2 Ω`), so efficiency peaks somewhere mid-ladder where copper loss and the roughly fixed stray losses cross — the staged-losses audit in numbers. Continuous ratings sit near that efficiency peak, not at the thermal edge, and service-factor overloads spend the thermal margin the ladder's top rung has already priced.
+The copper-loss column climbs quadratically behind the torque column (`125 W` at 25 A to `720 W` at 60 A, from `Ia^2Ra` with `Ra = 0.2 Ω`), so efficiency peaks somewhere mid-ladder where copper loss and the roughly fixed stray losses cross — the staged-losses audit in numbers. Continuous ratings sit near that efficiency peak, not at the thermal edge, and service-factor overloads spend the thermal margin the ladder's top rung has already priced.
 
 
 ### 9.7.17 Commutator Maintenance Signals
@@ -415,29 +415,36 @@ The same voltage balance reads `V = Eb + IaRa` motoring and `Eg = V + IaRa` gene
 ## 9.8 Chapter summary
 
 - `F = Bil`, `e = Blv`, and `Fv = ei` (conversion identity).
-- Generator: `E<sub>g</sub> = (P/A) Φ Z N/60`.
-- Motor: `V = E<sub>b</sub> + I<sub>a</sub> R<sub>a</sub>`, `P<sub>m</sub> = E<sub>b</sub> I<sub>a</sub> = Tω`.
-- Starting needs a starter because `E<sub>b</sub> = 0` at standstill.
-- Speed follows `N ∝ E<sub>b</sub>/Φ`: rheostat, field, or armature-voltage control.
+- Generator: `E_g = (P/A) Φ Z N/60`.
+- Motor: `V = E_b + I_a R_a`, `P_m = E_b I_a = Tω`.
+- Starting needs a starter because `E_b = 0` at standstill.
+- Speed follows `N ∝ E_b/Φ`: rheostat, field, or armature-voltage control.
 
 ## 9.9 Problems
 
 **Section A — conceptual.**
 - **P9.1** Find force on a conductor: `B = 1.2 T`, `i = 25 A`, `l = 0.3 m`, all perpendicular. `[A]`
 - **P9.2** Find motional emf: `B = 0.9 T`, `v = 15 m/s`, `l = 0.25 m`. `[A]`
-- **P9.10** Armature current is 5 A through 12 Ω. Find armature copper loss. `[A]`
+- **P9.3** Armature current is 5 A through 12 Ω. Find armature copper loss. `[A]`
+- **P9.4** A shunt motor at 230 V, `Ra = 0.5 Ω`, constant flux, runs at 1500 rpm drawing 10 A. At what speed does it run drawing 40 A? `[A]`
+- **P9.5** Field weakening: if flux falls to 0.8 of rated at the same armature voltage drop pattern, by what factor does speed at fixed Eb rise? `[A]`
 
 **Section B — standard.**
-- **P9.3** A generator has `P/A = 1`, `Φ = 0.015 Wb`, `Z = 600`, `N = 1000 rpm`. Find generated emf. `[B]`
-- **P9.4** Motor: `E<sub>b</sub> = 180 V`, `I<sub>a</sub> = 12 A`, speed 1200 rpm. Find torque. `[B]`
-- **P9.5** Shaft output 3600 W with losses 250 W and 150 W. Find efficiency. `[B]`
-- **P9.7** Motor: `V = 250 V`, `E<sub>b</sub> = 190 V`, `R<sub>a</sub> = 12 Ω`. Find armature current. `[B]`
-- **P9.8** For P9.7 running condition, find electromechanical power. `[B]`
-- **P9.12** Find force: `B = 0.6 T`, `i = 40 A`, `l = 0.75 m`. `[B]`
+- **P9.6** A generator has `P/A = 1`, `Φ = 0.015 Wb`, `Z = 600`, `N = 1000 rpm`. Find generated emf. `[B]`
+- **P9.7** Motor: `E_b = 180 V`, `I_a = 12 A`, speed 1200 rpm. Find torque. `[B]`
+- **P9.8** Shaft output 3600 W with losses 250 W and 150 W. Find efficiency. `[B]`
+- **P9.9** Motor: `V = 250 V`, `E_b = 190 V`, `R_a = 12 Ω`. Find armature current. `[B]`
+- **P9.10** For P9.7 running condition, find electromechanical power. `[B]`
+- **P9.11** Find force: `B = 0.6 T`, `i = 40 A`, `l = 0.75 m`. `[B]`
+- **P9.12** Field rheostat: a shunt motor has total field resistance 460 Ω at 230 V. Find the extra rheostat resistance needed to halve the field current (flux approximately halves). `[B]`
+- **P9.13** Shunt motor: `V = 230 V`, `Ra = 0.5 Ω`, `Ia = 40 A` at 1500 rpm. Find Eb and kΦ. `[B]`
+- **P9.14** Series motor: `V = 230 V`, `Ra + Rse = 0.8 Ω`, `Ia = 30 A`. Find Eb. `[B]`
 
 **Section C — extension.**
-- **P9.6** Flux falls by 25 percent at fixed armature voltage. Find speed factor. `[C]`
-- **P9.9** Power developed is 950 W at 1000 rpm. Find torque. `[C]`
-- **P9.11** Speed is 1000 rpm. Flux falls 10 percent. Find new speed (resistance drop neglected). `[C]`
+- **P9.15** Flux falls by 25 percent at fixed armature voltage. Find speed factor. `[C]`
+- **P9.16** Power developed is 950 W at 1000 rpm. Find torque. `[C]`
+- **P9.17** Speed is 1000 rpm. Flux falls 10 percent. Find new speed (resistance drop neglected). `[C]`
+- **P9.18** Derive `T = kΦ·Ia` from co-energy (`T = ∂W′m/∂θ|i`) for a slotted machine, and evaluate T for `kΦ = 1.3369`, `Ia = 40 A`. `[C]`
+- **P9.19** Design field control: shunt motor field at 230 V has Rf1 = 230 Ω. Choose total field resistance for 1.10× no-load speed (flux inversely proportional to If). `[C]`
 
 Answers to all problems are in Appendix C.

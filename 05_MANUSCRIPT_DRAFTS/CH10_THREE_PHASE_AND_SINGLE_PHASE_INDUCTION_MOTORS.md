@@ -127,17 +127,17 @@ State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with
 
 **Worked Example 10.15 — no-load and blocked-rotor parameter extraction.**
 
-**Problem:** Three-phase motor, 400 V star, 50 Hz. No-load test at 400 V: line current 6 A, total power 900 W. Blocked-rotor test: 120 V line, 30 A line, 2400 W total; stator resistance R1 = 0.4 Ω/phase known. Extract Rc, Xm, R2', and the split of total leakage reactance (assume X1 = X2').
+**Problem:** Three-phase motor, 400 V star, 50 Hz. No-load test at 400 V: line current 6 A, total power 900 W. Blocked-rotor test: 120 V line, 30 A line, 2400 W total; stator resistance R1 = 0.4 Ω/phase known. Find Rc, Xm, R2', and the split of total leakage reactance (assume X1 = X2').
 
 **Solution:**
 
 1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. Core-loss resistance (stator copper at 6 A neglected against the stated 900 W, an approximation to declare): `Rc = Vph²/(900/3) = 53333.3/300 = 177.7778 Ω`.
 
-2. Magnetising current: core component `Ic = 230.9401/177.7778 = 1.2990 A`; magnetising component `Imag = √(6² − 1.2990²) = 5.8577 A`; `Xm = 230.9401/5.8577 = 39.4251 Ω`.
+2. Magnetising current: core component `Ic = 230.9401/177.7778 = 1.299 A`; magnetising component `Imag = √(6² − 1.2990²) = 5.8577 A`; `Xm = 230.9401/5.8577 = 39.4251 Ω`.
 
 3. Blocked rotor (s = 1): per-phase power `800 W` at 30 A gives `Req = 800/30² = 0.8889 Ω = R1 + R2'`, so `R2' = 0.8889 − 0.4 = 0.4889 Ω`.
 
-4. Blocked-rotor per-phase voltage `120/√3 = 69.2820 V`; `Zeq = 69.2820/30 = 2.3094 Ω`; `Xeq = √(2.3094² − 0.8889²) = 2.1315 Ω = X1 + X2'`, split evenly: `X1 = X2' = 1.0657 Ω`.
+4. Blocked-rotor per-phase voltage `120/√3 = 69.282 V`; `Zeq = 69.282/30 = 2.3094 Ω`; `Xeq = √(2.3094² − 0.8889²) = 2.1315 Ω = X1 + X2'`, split evenly: `X1 = X2' = 1.0657 Ω`.
 
 **Engineering check:** With `sm = R2'/√(Rth² + (Xth + X2')²)` from the Section 10.3 derivation, these extracted values place breakdown in the usual 15–25% slip band — a plausibility audit on the test arithmetic. ✓
 
@@ -541,19 +541,26 @@ Protection must clear locked-rotor heating within rotor thermal time constants �
 **Section A — conceptual.**
 - **P10.1** Find synchronous speed for a 2-pole, 50 Hz motor. `[A]`
 - **P10.2** `n_s = 1000 rpm`, `n_r = 960 rpm`. Find slip. `[A]`
-- **P10.8** Find synchronous speed for 8 poles at 50 Hz. `[A]`
+- **P10.3** Find synchronous speed for 8 poles at 50 Hz. `[A]`
+- **P10.4** A 4-pole 50 Hz induction motor runs at 1450 rpm. Find slip and rotor frequency. `[A]`
+- **P10.5** A 50 Hz motor has synchronous speed 1000 rpm. How many poles? `[A]`
 
 **Section B — standard.**
-- **P10.3** Slip is 0.05 on a 50 Hz system. Find rotor frequency. `[B]`
-- **P10.4** Gap power is 15 kW at `n_s = 1000 rpm`. Find torque. `[B]`
-- **P10.5** Gap power 15 kW, slip 0.04. Find mechanical power developed. `[B]`
-- **P10.6** Gap power 15 kW, slip 0.04. Find rotor copper loss. `[B]`
-- **P10.9** Slip is 0.03 with `n_s = 1500 rpm`. Find rotor speed. `[B]`
+- **P10.6** Slip is 0.05 on a 50 Hz system. Find rotor frequency. `[B]`
+- **P10.7** Gap power is 15 kW at `n_s = 1000 rpm`. Find torque. `[B]`
+- **P10.8** Gap power 15 kW, slip 0.04. Find mechanical power developed. `[B]`
+- **P10.9** Gap power 15 kW, slip 0.04. Find rotor copper loss. `[B]`
+- **P10.10** Slip is 0.03 with `n_s = 1500 rpm`. Find rotor speed. `[B]`
 - **P10.11** `n_s = 1500 rpm`, `n_r = 1455 rpm`. Find slip. `[B]`
+- **P10.12** Find breakdown slip for `R2' = 0.5 Ω`, `Rth = 0.3 Ω`, `Xth + X2' = 2.236 Ω`. `[B]`
+- **P10.13** Torque at s = 0.03 for `Vth = 200 V`, `Rth = 0.5 Ω`, `Xth = 1.2 Ω`, `R2' = 0.4 Ω`, `X2' = 1.0 Ω`, ωs = 157.0796 rad/s. `[B]`
+- **P10.14** Blocked-rotor test referred to primary: 100 V applied gives 40 A at 32° lag. Find the series impedance components. `[B]`
 
 **Section C — extension.**
-- **P10.7** DOL inrush is six times a 15 A full-load current. Find star-start line current. `[C]`
-- **P10.10** Gap power is 5 kW at `n_s = 1500 rpm`. Find torque. `[C]`
-- **P10.12** Gap power 10000 W, stator losses 1000 W, mechanical/friction losses 400 W, slip 0.04. Find shaft power and overall efficiency. `[C]`
+- **P10.15** DOL inrush is six times a 15 A full-load current. Find star-start line current. `[C]`
+- **P10.16** Gap power is 5 kW at `n_s = 1500 rpm`. Find torque. `[C]`
+- **P10.17** Gap power 10000 W, stator losses 1000 W, mechanical/friction losses 400 W, slip 0.04. Find shaft power and overall efficiency. `[C]`
+- **P10.18** Derive `sm = R2'/√(Rth² + (Xth + X2')²)` by differentiating the Thevenin torque expression with respect to s. `[C]`
+- **P10.19** Design rotor resistance for breakdown (maximum torque) at standstill: `Rth = 0.5 Ω`, `Xth + X2' = 2.2 Ω`. Find R2'. `[C]`
 
 Answers to all problems are in Appendix C.

@@ -129,7 +129,7 @@ Both loss mechanisms return in transformer efficiency.
 
 3. Above the knee each extra tesla costs `(le/(μ0·50) + lg/μ0) = (6366.20 + 397.89) = 6764.09 A-t/T`. Excess mmf: `1000 − 716.20 = 283.80 A-t`, so `ΔB = 283.80/6764.09 = 0.04196 T`.
 
-4. Operating point: `B = 1.0420 T`; flux `Φ = B·A = 1.0420 × 4×10⁻⁴ = 4.168×10⁻⁴ Wb (0.4168 mWb)`.
+4. Operating point: `B = 1.042 T`; flux `Φ = B·A = 1.042 × 4×10⁻⁴ = 4.168×10⁻⁴ Wb (0.4168 mWb)`.
 
 **Engineering check:** Linear extrapolation would have predicted B = 1.396 T; saturation absorbs the excess mmf at 13× the incremental cost, leaving B just past the knee. ✓
 
@@ -216,7 +216,7 @@ plus signs when both currents enter dotted terminals (aiding), minus when one en
 
 2. Mesh equations (self + mutual terms, dots aiding): `(5 + j31.4159)·i1 + j6.2832·i2 = 100`; `j6.2832·i1 + (10 + j15.7079)·i2 = 0`.
 
-3. Solving the pair: `i1 = 0.6705 − j3.2363 = 3.3051∠−78.2900° A`; `i2 = −0.7773 + j0.7997 = 1.1152∠134.1907° A` (secondary mesh direction; delivered load current magnitude 1.1152 A).
+3. Solving the pair: `i1 = 0.6705 − j3.2363 = 3.3051∠−78.29° A`; `i2 = −0.7773 + j0.7997 = 1.1152∠134.1907° A` (secondary mesh direction; delivered load current magnitude 1.1152 A).
 
 4. Load voltage magnitude: `|Vout| = 1.1152 × 10 = 11.1521 V`. Primary current lags the supply by 78.29° — most of the 3.3051 A is magnetising current through L1, not load current.
 
@@ -534,19 +534,26 @@ Picking whichever representation (ℛ for series, permeance for parallel) minimi
 **Section A — conceptual.**
 - **P7.1** A coil has `N = 300`, `i = 2 A`, mean length 0.3 m, `μr = 1200`. Find `H` and linear-model `B`. Why would a real core differ? `[A]`
 - **P7.2** Find reluctance for `l = 0.5 m`, `μr = 500`, `A = 4×10^-3 m²`. `[A]`
-- **P7.7** Find stored energy in `L = 0.1 H` carrying 3 A. `[A]`
+- **P7.3** Parallel magnetic paths: reluctances `ℛ1 = 200000` and `ℛ2 = 300000 A-t/Wb` in parallel across an mmf of 600 A-t. Find the equivalent reluctance and total flux. `[B]`
+- **P7.4** Coupled coils `L1 = 0.1 H`, `L2 = 0.05 H`, `M = 0.02 H` in series. Find the equivalent inductance for aiding and for opposing connection. `[A]`
+- **P7.5** Find the mmf dropped across a 1 mm air gap at flux density 0.8 T. `[A]`
 
 **Section B — standard.**
-- **P7.3** Apply 600 A-t to the core of P7.2. Find flux and flux density. `[B]`
-- **P7.4** Find inductance for `N = 400`, `μr = 600`, `A = 10^-3 m²`, `l = 0.2 m`. `[B]`
-- **P7.5** Coils have `L1 = 0.2 H`, `L2 = 0.45 H`, `k = 0.9`. Find mutual inductance. `[B]`
-- **P7.8** Flux is 2 mWb through 2×10^-3 m². Find flux density. `[B]`
+- **P7.6** Apply 600 A-t to the core of P7.2. Find flux and flux density. `[B]`
+- **P7.7** Find inductance for `N = 400`, `μr = 600`, `A = 10^-3 m²`, `l = 0.2 m`. `[B]`
+- **P7.8** Coils have `L1 = 0.2 H`, `L2 = 0.45 H`, `k = 0.9`. Find mutual inductance. `[B]`
+- **P7.9** Flux is 2 mWb through 2×10^-3 m². Find flux density. `[B]`
 - **P7.10** A coil has `N = 100`, `i = 1 A`, `l = 0.3 m`, `μr = 800`, `A = 2×10^-3 m²`. Find flux. `[B]`
+- **P7.11** Iron path: `l = 0.3 m`, `μr = 800`, `A = 3×10⁻⁴ m²`. Find the path reluctance. `[B]`
+- **P7.12** Permeances `℘1 = 1/100000` and `℘2 = 1/250000 Wb/A-t` in parallel. Find the equivalent reluctance. `[B]`
+- **P7.13** Gapped core: iron `le = 0.4 m`, `μr = 1000`; gap `lg = 0.5 mm`; `A = 4×10⁻⁴ m²`; `N = 250`. Find L. `[B]`
 
 **Section C — extension.**
-- **P7.6** For P7.5 coils in series opposition, find total inductance. `[C]`
-- **P7.9** An air gap carries `B = 1 T`. Find `H` in the gap and explain the design consequence. `[C]`
-- **P7.11** `M = 0.12 H`, `L1 = 0.09 H`, `L2 = 0.25 H`. Find `k`. `[C]`
-- **P7.12** The solenoid of Worked Example 7.3 carries 2 A. Find stored energy. `[C]`
+- **P7.14** For P7.5 coils in series opposition, find total inductance. `[C]`
+- **P7.15** An air gap carries `B = 1 T`. Find `H` in the gap and explain the design consequence. `[C]`
+- **P7.16** `M = 0.12 H`, `L1 = 0.09 H`, `L2 = 0.25 H`. Find `k`. `[C]`
+- **P7.17** The solenoid of Worked Example 7.3 carries 2 A. Find stored energy. `[C]`
+- **P7.18** Derive the series-aiding equivalent inductance `Leq = L1 + L2 + 2M` from the coupled terminal equations. `[C]`
+- **P7.19** Design: on the gapped core of the inductance problem (`ℛi + ℛg = 1790493.1098 A-t/Wb`), choose N for L = 10 mH. `[C]`
 
 Answers to all problems are in Appendix C.

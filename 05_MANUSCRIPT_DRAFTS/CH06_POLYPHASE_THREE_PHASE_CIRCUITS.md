@@ -196,11 +196,11 @@ Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks
 
 1. Admittances: `1/10 = 0.1`, `1/20 = 0.05`, `1/30 = 0.0333 S`; sum `0.1833 S`.
 
-2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9618) + (−3.8333 + j6.6390) = 13.4167 − j3.3228`.
+2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9618) + (−3.8333 + j6.639) = 13.4167 − j3.3228`.
 
 3. `VNn = (13.4167 − j3.3228)/0.1833 = 73.1818 − j18.1078 = 75.3888∠−13.8979° V`.
 
-4. Load currents (phase voltage minus VNn, over each impedance): `IA = (230 − 73.1818 + j18.1078)/10 = 15.6818 + j1.8108 = 15.7860∠6.5817° A`; `IB = (230∠−120° − VNn)/20 = (−115 − j199.1859 − 73.1818 + j18.1078)/20 = −9.4091 − j9.0539 = 13.0537∠−136.0851° A`; `IC = (230∠120° − VNn)/30 = (−115 + j199.1859 − 73.1818 + j18.1078)/30 = −6.2727 + j7.2431 = 9.5758∠130.8793° A`.
+4. Load currents (phase voltage minus VNn, over each impedance): `IA = (230 − 73.1818 + j18.1078)/10 = 15.6818 + j1.8108 = 15.786∠6.5817° A`; `IB = (230∠−120° − VNn)/20 = (−115 − j199.1859 − 73.1818 + j18.1078)/20 = −9.4091 − j9.0539 = 13.0537∠−136.0851° A`; `IC = (230∠120° − VNn)/30 = (−115 + j199.1859 − 73.1818 + j18.1078)/30 = −6.2727 + j7.2431 = 9.5758∠130.8793° A`.
 
 **Engineering check:** Sum `IA + IB + IC = (15.6818 − 9.4091 − 6.2727) + j(1.8108 − 9.0539 + 7.2431) = 0 + j0` — with a floating neutral the three currents must sum to zero, and they do. ✓
 
@@ -475,7 +475,7 @@ BEE scope: name the three sets, their rotations, and the rotor-heating consequen
 
 ### Extended study: two-wattmeter at pf 0.85
 
-**Worked Example 6.15 — readings for the Example 6.14 motor.**
+**Worked Example 6.15 — readings for the motor example.**
 
 **Problem:** Balanced load absorbs `P = 17107.4658 W` at pf 0.85 (415 V delta motor). Find both wattmeter readings for this load.
 
@@ -542,19 +542,26 @@ Branch-current answers drawn from converted equivalents are wrong. Label equival
 **Section A — conceptual.**
 - **P6.1** A balanced star has phase voltage 240 V. Find line voltage. `[A]`
 - **P6.2** A balanced delta at 400 V has 40 Ω per branch. Find phase current. `[A]`
-- **P6.6** A balanced load takes `V_L = 230 V`, `I_L = 10 A` at unity pf. Find total power. `[A]`
-- **P6.8** Find the phase angle for power factor 0.6. `[A]`
+- **P6.3** A balanced load takes `V_L = 230 V`, `I_L = 10 A` at unity pf. Find total power. `[A]`
+- **P6.4** Find the phase angle for power factor 0.6. `[A]`
+- **P6.5** At pf 0.5 lagging (φ = 60°), which wattmeter reads zero with the Section 6.4 connections, and why? `[A]`
+- **P6.6** What is the neutral current in a balanced four-wire star load? State the phasor reason. `[A]`
 
 **Section B — standard.**
-- **P6.3** Balanced load: `V_L = 415 V`, `I_L = 30 A`, pf 0.85. Find power in kW. `[B]`
-- **P6.4** One phase of a balanced star load absorbs 15 kW at 230 V, pf 0.9. Find phase current. `[B]`
-- **P6.5** A balanced delta branch (50 Ω) sits across 400 V. Find line current. `[B]`
+- **P6.7** Balanced load: `V_L = 415 V`, `I_L = 30 A`, pf 0.85. Find power in kW. `[B]`
+- **P6.8** Two wattmeters on a balanced load (W1 current coil in the R line, common Y node) read `W1 = 1200 W`, `W2 = 3600 W`. Find total power, power factor angle and pf. `[B]`
+- **P6.9** A balanced delta branch (50 Ω) sits across 400 V. Find line current. `[B]`
 - **P6.10** A balanced star has phase voltage 415 V. Find line voltage. `[B]`
-- **P6.12** Find apparent power in kVA for `V_L = 400 V`, `I_L = 25 A` balanced. `[B]`
+- **P6.11** Find apparent power in kVA for `V_L = 400 V`, `I_L = 25 A` balanced. `[B]`
+- **P6.12** Open-delta bank: two single-phase transformers each rated 10 kVA are connected V–V. Find the three-phase bank capacity. `[B]`
+- **P6.13** Unbalanced star line currents: `IA = 10∠0° A`, `IB = 10∠−120° A`, `IC = 5∠120° A`. Find the neutral current magnitude. `[B]`
+- **P6.14** Floating neutral: balanced 230 V phases feed `ZA = 10 Ω`, `ZB = 10 Ω`, `ZC = 20 Ω` (resistive). Find the neutral displacement voltage by Millman's formula. `[B]`
 
 **Section C — extension.**
-- **P6.7** A single-phase 5 kW load (pf 0.8) connects between one phase (230 V to neutral) and neutral. Find current in that phase conductor due to this load alone. `[C]`
-- **P6.9** Two wattmeters on a balanced load have `V_L I_L = 8000` and pf 0.6. Find both readings and their sum. `[C]`
-- **P6.11** A balanced star load totals 20 kW at pf 0.8 with `V_ph = 230 V`. Find phase (line) current. `[C]`
+- **P6.15** A single-phase 5 kW load (pf 0.8) connects between one phase (230 V to neutral) and neutral. Find current in that phase conductor due to this load alone. `[C]`
+- **P6.16** Two wattmeters on a balanced load have `V_L I_L = 8000` and pf 0.6. Find both readings and their sum. `[C]`
+- **P6.17** A balanced star load totals 20 kW at pf 0.8 with `V_ph = 230 V`. Find phase (line) current. `[C]`
+- **P6.18** Derive `VL = √3·Vph∠30°` (relative to VR) by phasor subtraction for R–Y–B sequence, and give VL for Vph = 230 V. `[C]`
+- **P6.19** Design: find the line current for a 100 kW three-phase load at 400 V, pf 0.8. `[C]`
 
 Answers to all problems are in Appendix C.

@@ -165,9 +165,30 @@ def title_case(topic: str) -> str:
     return " ".join(out)
 
 
+_SUP_ASCII = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
+_SUB_ASCII = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+def _code_seg_safe(seg: str) -> str:
+    """Inside backticks: no HTML tags (would leak literally into PDF/DOCX);
+    normalise sup/sub to ^/_ ASCII in the code font."""
+    seg = re.sub(r"<sup>([^<]+)</sup>", r"^\1", seg)
+    seg = re.sub(r"<sub>([^<]+)</sub>", r"_\1", seg)
+    seg = re.sub(r"[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group(0).translate(_SUP_ASCII), seg)
+    seg = re.sub(r"(?<=[0-9A-Za-z])[₀₁₂₃₄₅₆₇₈₉]+", lambda m: "_" + m.group(0).translate(_SUB_ASCII), seg)
+    return seg
+
 def typo(line: str) -> str:
     if line.lstrip().startswith("```") or set(line.strip()) <= {"-", "|", ":"}:
         return line
+    if "`" in line:
+        parts = line.split("`")
+        if len(parts) > 2 or (len(parts) == 2 and parts[0] == "" and parts[1] == ""):
+            pass
+        return "`".join(_code_seg_safe(s) if i % 2 == 1 else _typo_body(s)
+                        for i, s in enumerate(parts))
+    return _typo_body(line)
+
+def _typo_body(line: str) -> str:
     # Operators FIRST: replacing >= after <sub> insertion would corrupt '</sub>=' sequences.
     line = line.replace("<=", "≤").replace("~=", "≈").replace("!=", "≠")
     line = re.sub(r"(?<!/sub)(?<!/sup)>=", "≥", line)

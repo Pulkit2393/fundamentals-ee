@@ -10,7 +10,7 @@ Real wiring is warm, drifting, and three-dimensional, yet first analysis pretend
 
 A direct-current (DC) circuit carries current in one fixed direction. These elementary concepts are a prerequisite for every later chapter, from conductor materials and resistivity here to electromagnetism in Chapter 7. Steady DC means every voltage and current is constant in time. That constancy makes DC the right starting point.
 
-Two conservation laws govern every DC circuit. Charge is conserved at each junction. Energy is conserved around each closed loop. Those two statements are Kirchhoff's current law and Kirchhoff's voltage law. This chapter builds both laws from physical definitions. It then uses them to solve real circuits by hand.
+Two conservation laws govern every DC circuit. Charge is conserved at each junction. Energy is conserved around each closed loop. Those two statements are Kirchhoff's current law and Kirchhoff's voltage law. This chapter builds both laws from physical definitions. It then uses them to solve real circuits and DC networks by hand.
 
 ### 1.0.1 The lumped-circuit idea (why KCL and KVL are allowed)
 
@@ -38,7 +38,7 @@ Voltage is energy per unit charge. It is measured in volts, symbol V. One volt m
 
 ### 1.1.3 Power and energy
 
-Power is the rate of energy transfer. It is measured in watts, symbol W. Energy is accumulated power. It is measured in joules, symbol J. In steady DC, `w = p × t`. Electricity billing uses the kilowatt-hour. One kilowatt-hour equals `1000 W × 3600 s = 3.6 × 10<sup>6</sup> J`.
+Power is the rate of energy transfer. It is measured in watts, symbol W. Energy is accumulated power. It is measured in joules, symbol J. In steady DC, `w = p × t`. Electricity billing uses the kilowatt-hour. One kilowatt-hour equals `1000 W × 3600 s = 3.6 × 10^6 J`.
 
 **Worked Example 1.1 — resistor power.**
 
@@ -50,7 +50,7 @@ Power is the rate of energy transfer. It is measured in watts, symbol W. Energy 
 
 2. Power absorbed by the resistor is `V × I = 12 × 3 = 36 W`.
 
-3. *Check by the second form:* `V<sup>2</sup>/R = 144/4 = 36 W`.
+3. *Check by the second form:* `V^2/R = 144/4 = 36 W`.
 
 **Engineering check:** Both forms agree. ✓
 
@@ -63,11 +63,11 @@ Power is the rate of energy transfer. It is measured in watts, symbol W. Energy 
 
 **Solution:**
 
-1. Power is `I<sup>2</sup>R = 4 × 10 = 40 W`.
+1. Power is `I^2R = 4 × 10 = 40 W`.
 
 2. Energy is `40 × 60 = 2400 J`.
 
-3. In kilowatt-hours this is `2400 / 3.6×10<sup>6</sup> = 0.000667 kWh`.
+3. In kilowatt-hours this is `2400 / 3.6×10^6 = 0.000667 kWh`.
 
 **Engineering check:** The joule figure is the useful one for circuit work. ✓
 
@@ -102,7 +102,7 @@ Resistance grows with length. Resistance falls with cross-sectional area. Resist
 R = ρ l / A
 ```
 
-A long thin wire resists strongly. A short thick bar resists weakly. Copper has `ρ ≈ 1.72 × 10<sup>-8</sup> Ω·m` at room temperature.
+A long thin wire resists strongly. A short thick bar resists weakly. Copper has `ρ ≈ 1.72 × 10^-8 Ω·m` at room temperature.
 
 **Worked Example 1.3 — wire resistance.**
 
@@ -110,7 +110,7 @@ A long thin wire resists strongly. A short thick bar resists weakly. Copper has 
 
 **Solution:**
 
-1. `R = (1.72×10<sup>-8</sup> × 50) / (2.5×10<sup>-6</sup>) = 0.344 Ω`.
+1. `R = (1.72×10^-8 × 50) / (2.5×10^-6) = 0.344 Ω`.
 
 2. 0.344 Ω is plausible.
 
@@ -160,7 +160,7 @@ Parallel elements share one voltage. Their currents add. Conductances add:
 G_eq = G1 + G2 + G3 + ...        1/R_eq = 1/R1 + 1/R2 + ...
 ```
 
-For two resistors only, `R<sub>eq</sub> = R1 R2 / (R1 + R2)`. That shortcut is called product-over-sum. The equivalent is always smaller than the smallest branch. That fact is a fast sanity check.
+For two resistors only, `R_eq = R1 R2 / (R1 + R2)`. That shortcut is called product-over-sum. The equivalent is always smaller than the smallest branch. That fact is a fast sanity check.
 
 ### 1.3.3 Voltage division
 
@@ -267,7 +267,7 @@ Mesh analysis assigns one circulating current to each window (mesh). Step one: d
 **Engineering check:** Mesh 1: `5(2.4444) - 2(0.1111) = 12.222 - 0.222 = 12.00` and mesh 2: `-2(2.4444) + 8(0.1111) = -4.889 + 0.889 = -4.00` ✓.
 ### 1.5.2 Nodal analysis in four steps
 
-Nodal analysis assigns one voltage to each essential node. Step one: choose a reference node (ground, 0 V). Step two: write KCL at each remaining node. Currents leaving through resistors are `(V<sub>node</sub> - V<sub>other</sub>)/R`. Step three: solve the simultaneous equations. Step four: branch currents follow from Ohm's law on each branch.
+Nodal analysis assigns one voltage to each essential node. Step one: choose a reference node (ground, 0 V). Step two: write KCL at each remaining node. Currents leaving through resistors are `(V_node - V_other)/R`. Step three: solve the simultaneous equations. Step four: branch currents follow from Ohm's law on each branch.
 
 **Worked Example 1.9 — single-node circuit.**
 
@@ -361,7 +361,7 @@ An aluminium conductor measures 0.403 Ω at 20 °C (`α = 0.00403/°C`). At 120 
 
 ### 1.8.4 Three power forms, one answer
 
-For `V = 48 V`, `I = 4 A`, `R = 12 Ω`: `P = VI = 192 W`. `P = I<sup>2</sup>R = 16 × 12 = 192 W`. `P = V<sup>2</sup>/R = 2304/12 = 192 W`. Three routes, one value. Any correct form gives the same value. Verification uses a second form.
+For `V = 48 V`, `I = 4 A`, `R = 12 Ω`: `P = VI = 192 W`. `P = I^2R = 16 × 12 = 192 W`. `P = V^2/R = 2304/12 = 192 W`. Three routes, one value. Any correct form gives the same value. Verification uses a second form.
 
 ### 1.8.5 Pioneer spotlight: Georg Simon Ohm
 
@@ -448,7 +448,7 @@ I2 = (6×12 + 2×24)/44 = 120/44 = 2.7273 A
 
 ### 1.8.13 Heating Effects Quantified
 
-Joule heating `P = I<sup>2</sup>R` sizes every conductor in this book.
+Joule heating `P = I^2R` sizes every conductor in this book.
 **Worked Example 1.15 — joint heating.**
 
 **Problem:** A joint of 0.5 Ω carrying 10 A. Find the power dissipated in the joint.
@@ -471,23 +471,23 @@ Joule heating `P = I<sup>2</sup>R` sizes every conductor in this book.
 
 ### 1.8.14 Source Internal Resistance `[Advanced Extension]`
 
-Real sources sag under load: `V<sub>terminal</sub> = E - I·r`. A 12 V battery of internal resistance 0.1 Ω feeding 11.9 A shows terminal voltage `12 - 1.19 = 10.81 V`. Short-circuit current is `E/r = 120 A`, which is why terminals are fused. Maximum power transfer (Chapter 2) occurs when load equals internal resistance. Efficiency at that point is only 50 percent. Power systems therefore operate far from matched condition by design. The transformer equivalent circuit (Chapter 8) is this same source model, refined.
+Real sources sag under load: `V_terminal = E - I·r`. A 12 V battery of internal resistance 0.1 Ω feeding 11.9 A shows terminal voltage `12 - 1.19 = 10.81 V`. Short-circuit current is `E/r = 120 A`, which is why terminals are fused. Maximum power transfer (Chapter 2) occurs when load equals internal resistance. Efficiency at that point is only 50 percent. Power systems therefore operate far from matched condition by design. The transformer equivalent circuit (Chapter 8) is this same source model, refined.
 
 ### 1.8.15 Feeder Resistance and Voltage Drop
 
 **Worked Example 1.16 — a 50 m copper run.**
 
-**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm<sup>2</sup>, resistivity `1.68×10<sup>-8</sup> Ω·m`. Find the one-way resistance of the run.
+**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm<sup>2</sup>, resistivity `1.68×10^-8 Ω·m`. Find the one-way resistance of the run.
 
 **Solution:**
 
-1. `One-way resistance: R = ρl/A = 1.68×10<sup>-8</sup> × 50 / 2.5×10<sup>-6</sup> = 0.336 Ω`.
+1. `One-way resistance: R = ρl/A = 1.68×10^-8 × 50 / 2.5×10^-6 = 0.336 Ω`.
 
 2. At 16 A the one-way drop is `0.336 × 16 = 5.376 V`; the loop (go and return) doubles this to 10.752 V, about 4.7 percent of 230 V.
 
 3. That percentage is the real design constraint on long socket circuits, not heating alone. Standards therefore cap circuit voltage drop (commonly 5 percent for power circuits in Indian practice) and force larger conductors on long runs.
 
-4. Heating check: `I<sup>2</sup>R` per conductor is `256 × 0.336 = 86.016 W` dissipated along the run — the economic cost of undersizing, paid forever as energy.
+4. Heating check: `I^2R` per conductor is `256 × 0.336 = 86.016 W` dissipated along the run — the economic cost of undersizing, paid forever as energy.
 
 5. Aluminium feeders appear cheaper per metre but need roughly 1.6 times the cross-section for equal resistance, and jointing demands care. Copper dominates final circuits for exactly these reasons.
 
@@ -506,7 +506,7 @@ Series cells add EMFs and internal resistances together; parallel cells average 
 - Voltage divides with resistance. Current divides against resistance.
 - KCL: currents at a node sum to zero. KVL: voltages around a loop sum to zero.
 - Mesh currents solve loops. Node voltages solve junctions.
-- `F = Ni`, `Φ = F/R<sub>m</sub>`, `B = Φ/A`, `H = Ni/l`.
+- `F = Ni`, `Φ = F/R_m`, `B = Φ/A`, `H = Ni/l`.
 - Induced emf opposes the flux change that caused it (Lenz).
 
 ## 1.10 Problems
@@ -515,18 +515,25 @@ Series cells add EMFs and internal resistances together; parallel cells average 
 - **P1.1** A 48 V source feeds a 12 Ω resistor. Find the current and the power absorbed. `[A]`
 - **P1.2** Find the resistance of 100 m of copper wire of 1 mm<sup>2</sup> cross-section. (Copper resistivity 1.72×10<sup>-8</sup> Ω·m.) `[A]`
 - **P1.3** A coil is 5 Ω at 20 °C with temperature coefficient 0.004 per °C. Find its resistance at 80 °C. `[A]`
+- **P1.4** Limiting case: a 12 V source with 1 Ω series resistance feeds a variable load R. As `R → 0`, what do supply current and load voltage tend to? `[A]`
+- **P1.5** Current enters the positive terminal of a resistor (passive sign convention). What is the sign of absorbed power, and why? `[A]`
 
 **Section B — standard.**
-- **P1.4** Resistors 5 kΩ and 10 kΩ are in series across 30 V. Find the voltage across the 10 kΩ resistor. `[B]`
-- **P1.5** A total current of 5 A enters parallel resistors of 4 Ω and 8 Ω. Find the current in the 4 Ω resistor. `[B]`
-- **P1.6** A 1 kW heater runs for 5 hours. Find the energy consumed in kilowatt-hours. `[B]`
-- **P1.7** A loop has voltage rises totalling 18 V and one known drop of 6 V. Find the remaining drop voltage. `[B]`
-- **P1.8** A node connects to 20 V through 4 Ω, to ground through 6 Ω, and to 10 V through 2 Ω. Find the node voltage and the current in the 6 Ω resistor. `[B]`
-- **P1.9** A 10 Ω resistor carries 2 A for 60 s. Find the energy dissipated in joules. `[B]`
+- **P1.6** A 10 V source is applied across a 5 kΩ potentiometer track. The wiper is set 40% of the way from the grounded end, and a 10 kΩ load connects wiper to ground (loaded divider). Find the wiper voltage. `[B]`
+- **P1.7** A 12 A source feeds three resistors in parallel: 4 Ω, 6 Ω and 12 Ω. Find each branch current and verify KCL. `[B]`
+- **P1.8** A 1 kW heater runs for 5 hours. Find the energy consumed in kilowatt-hours. `[B]`
+- **P1.9** A loop has voltage rises totalling 18 V and one known drop of 6 V. Find the remaining drop voltage. `[B]`
+- **P1.10** A 24 V source feeds 3 Ω and 6 Ω in series; the junction between them is tapped. Find the tap voltage above the bottom rail. `[B]`
+- **P1.11** A single loop contains a 12 V source aiding, a 4 V source opposing, and 4 Ω and 6 Ω resistors in series. Find the loop current and the voltage across the 6 Ω resistor. `[B]`
+- **P1.12** Two nodes A and B: a 20 V source feeds A through 5 Ω; 10 Ω connects A to B; 5 Ω connects B to ground; a 10 V source feeds B through 10 Ω. Find VA and VB. `[B]`
+- **P1.13** Copper temperature coefficient α = 0.00393 /°C. A winding measures 10 Ω at 20 °C. Find its resistance at 75 °C. `[B]`
+- **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
 
 **Section C — extension.**
-- **P1.10** Five amperes flow for two minutes through a conductor. Find the charge transferred in coulombs. `[C]`
-- **P1.11** Invert Worked Example 1.3: a wire 50 m long with resistance 0.344 Ω has area 2.5 mm<sup>2</sup>. Find its resistivity. `[C]`
-- **P1.12** A magnetic core joins `N = 200` turns carrying 2 A, mean length 0.4 m, `μr = 1000`, area 10<sup>-3</sup> m<sup>2</sup>. Find mmf, flux and flux density. `[C]`
+- **P1.15** Five amperes flow for two minutes through a conductor. Find the charge transferred in coulombs. `[C]`
+- **P1.16** Derive the current-divider rule `I1 = Is·R2/(R1 + R2)` for two parallel resistors from KCL and Ohm's law. `[C]`
+- **P1.17** A heater element rated 1000 W at 230 V (hot resistance) is connected to a 200 V supply. Find its hot resistance and the power drawn, stating the constant-resistance assumption. `[C]`
+- **P1.18** Design a nichrome heater element (ρ = 1.1×10<sup>-6</sup> Ω·m) of 2 m length for 8 Ω hot resistance. Find the required wire diameter. `[C]`
+- **P1.19** Tellegen check (numeric): a 15 V source drives a 5 Ω load. Compute each branch's absorbed power with passive sign convention and show they sum to zero. `[C]`
 
 Answers to all problems are in Appendix C.

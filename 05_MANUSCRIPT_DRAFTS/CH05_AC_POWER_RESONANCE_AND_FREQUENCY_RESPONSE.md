@@ -554,19 +554,26 @@ Power-supply LC filters cascade sections for conducted-emission compliance (Sect
 **Section A — conceptual.**
 - **P5.1** A load takes 230 V rms and 5 A rms at power factor 0.85. Find average power. `[A]`
 - **P5.2** Find the phase angle for power factor 0.8. `[A]`
-- **P5.5** Find resonant frequency for `L = 50 mH`, `C = 20 µF`. `[A]`
+- **P5.3** Find resonant frequency for `L = 50 mH`, `C = 20 µF`. `[A]`
+- **P5.4** Limiting case: average power absorbed by a pure inductor over a cycle? And by a pure capacitor? `[A]`
+- **P5.5** At parallel resonance the line current is minimum. Which physical exchange supplies the large branch currents? `[A]`
 
 **Section B — standard.**
-- **P5.3** A load absorbs 3000 W and 4000 var inductive. Find apparent power and power factor. `[B]`
-- **P5.4** Correct a 4 kW, pf 0.8 lagging load at 230 V, 50 Hz to unity power factor. Find capacitance. `[B]`
-- **P5.6** Find `Q` for series `R = 10 Ω`, `L = 50 mH`, `C = 20 µF` at resonance. `[B]`
+- **P5.6** A load absorbs 3000 W and 4000 var inductive. Find apparent power and power factor. `[B]`
+- **P5.7** Correct a 4 kW, pf 0.8 lagging load at 230 V, 50 Hz to unity power factor. Find capacitance. `[B]`
+- **P5.8** Find `Q` for series `R = 10 Ω`, `L = 50 mH`, `C = 20 µF` at resonance. `[B]`
 - **P5.9** Voltage is 50 V rms, current 2 A rms, phase angle 30 degrees (current lagging). Find average power. `[B]`
 - **P5.10** Find reactance and current for 47 µF on 230 V rms, 50 Hz. `[B]`
+- **P5.11** Practical tank: `L = 0.05 H` with series loss `R = 5 Ω` in parallel with `C = 20 µF`. Find f0, Rd and Qp. `[B]`
+- **P5.12** Power-factor correction: a 5 kW load at 0.7 pf lagging on 230 V (50 Hz) is corrected to 0.95. Find the capacitor var rating and capacitance. `[B]`
+- **P5.13** A resonator has f0 = 200 Hz and bandwidth 25 Hz (half-power). Find Q. `[B]`
 
 **Section C — extension.**
-- **P5.7** For the circuit of P5.5 and P5.6 taken together, find resonant bandwidth. `[C]`
-- **P5.8** A series resonant circuit has `Q = 5`. With 20 V rms at resonance, find inductor voltage magnitude. `[C]`
-- **P5.11** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.5. `[C]`
-- **P5.12** A 10 kW load at 230 V has pf 0.7071 lagging. Find supply current before correction and capacitor vars for unity correction. `[C]`
+- **P5.14** For the circuit of P5.5 and P5.6 taken together, find resonant bandwidth. `[C]`
+- **P5.15** A series resonant circuit has `Q = 5`. With 20 V rms at resonance, find inductor voltage magnitude. `[C]`
+- **P5.16** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.5. `[C]`
+- **P5.17** A 10 kW load at 230 V has pf 0.7071 lagging. Find supply current before correction and capacitor vars for unity correction. `[C]`
+- **P5.18** Derive from `p(t) = P(1 − cos2ωt) − Q sin2ωt` that the extrema are `P ± |S|`. `[C]`
+- **P5.19** Design: choose C for a parallel tank with `L = 10 µH` resonant at 1 MHz. `[C]`
 
 Answers to all problems are in Appendix C.

@@ -641,15 +641,23 @@ Rail-to-rail output stages shrink headroom to millivolts at doubled cost class. 
 
 ## A.7 Problems
 
-- **PA.1** 12 V, silicon diode, 560 Ω series. Find diode current. `[B]`
-- **PA.2** Supply 9 V, LED drop 2 V. Find series resistance for 21.2121 mA LED current. `[B]`
-- **PA.3** Full-wave rectifier, secondary peak 170 V. Find ideal DC average. `[B]`
-- **PA.4** `β = 50`, `I_B = 40 µA`. Find `I_C`. `[B]`
-- **PA.5** Inverting op-amp: `R_f = 47 kΩ`, `R_in = 4.7 kΩ`, input 1.2 V. Find output. `[B]`
-- **PA.6** Inverting op-amp: `R_f = 33 kΩ`, `R_in = 2.2 kΩ`. Find gain. `[B]`
-- **PA.7** Convert binary 1011 to decimal. `[A]`
-- **PA.8** Half-wave rectifier, peak 60 V. Find ideal DC average. `[B]`
-- **PA.9** Bias `I_C = 2 mA`, `V_T = 25 mV`. Find `g_m` in mS. `[C]`
-- **PA.10** With `g_m` from PA.9 and `R_C = 1000 Ω`, find CE voltage gain. `[C]`
+- **PA.1** Find the unity-gain (corner) frequency of an op-amp integrator with `R = 10 kΩ`, `C = 0.1 µF`. `[A]`
+- **PA.2** State the cut-in (knee) voltage of a silicon diode and an ideal diode, and the approximate forward resistance above the knee. `[A]`
+- **PA.3** Limiting case: as frequency → ∞, what does an ideal op-amp integrator gain tend to, and what practical effect then dominates real integrators? `[A]`
+- **PA.4** Supply 9 V, LED drop 2 V. Find series resistance for 21.2121 mA LED current. `[B]`
+- **PA.5** Full-wave rectifier, secondary peak 170 V. Find ideal DC average. `[B]`
+- **PA.6** `β = 50`, `I_B = 40 µA`. Find `I_C`. `[B]`
+- **PA.7** Inverting op-amp: `R_f = 47 kΩ`, `R_in = 4.7 kΩ`, input 1.2 V. Find output. `[B]`
+- **PA.8** Inverting op-amp: `R_f = 33 kΩ`, `R_in = 2.2 kΩ`. Find gain. `[B]`
+- **PA.9** Common-emitter stage: `β = 100`, `Ic = 1 mA`, `RC = 4.7 kΩ`, emitter fully bypassed. Find the midband voltage gain (VT = 26 mV). `[B]`
+- **PA.10** Half-wave rectifier, peak 60 V. Find ideal DC average. `[B]`
+- **PA.11** Summing amplifier: `Rf = 10 kΩ`, inputs 1 V and 0.5 V through 10 kΩ each. Find the output voltage. `[B]`
+- **PA.12** Zener regulator: `Vs = 12 V`, series `R = 100 Ω`, `Vz = 5.1 V`, minimum zener current 5 mA. Find the minimum load resistance for regulation. `[B]`
+- **PA.13** Differentiator: `R = 10 kΩ`, `C = 0.1 µF`, input ramp 2 V/ms (constant slope). Find the output voltage. `[B]`
+- **PA.14** Half-wave rectifier: peak secondary 325 V, silicon diode drop 0.7 V. Find approximate dc output voltage. `[B]`
+- **PA.15** CE stage input resistance including bias divider: `R1 = 47 kΩ`, `R2 = 10 kΩ`, `β = 100`, `Ic = 1 mA`, `RE = 470 Ω` unbypassed (re = 26 Ω). Find Rin(stage). `[B]`
+- **PA.16** Clipper levels: an ideal-diode clipper has +5 V and −5 V reference rails. Between which voltages does the output follow the input unchanged? `[B]`
+- **PA.17** Derive the bypassed-emitter CE gain `Av = −gm·RC` from the small-signal model (state where RE goes when bypassed). `[C]`
+- **PA.18** Design: choose RC for a bypassed-emitter gain of −200 with `Ic = 1 mA` (VT = 26 mV). `[C]`
 
 Answers are in Appendix C.
