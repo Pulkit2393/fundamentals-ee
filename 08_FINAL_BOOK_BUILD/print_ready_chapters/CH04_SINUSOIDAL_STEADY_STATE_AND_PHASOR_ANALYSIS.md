@@ -16,7 +16,7 @@ A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) =
 
 ## 4.2 Peak, rms, average and factors
 
-For `v(t) = V_m sin(ωt)`:
+For `v(t) = V_m sin(ωt)` (waveform statistics are reference-free — any sinusoid gives the same factors; the cosine-reference RMS phasor lock of Section 0.4.1 applies from Section 4.3 onward):
 
 ```
 peak value        V_m
@@ -319,27 +319,27 @@ RMS value depends on waveform shape, not just peak.
 
 **Worked Example 4.12 — coil-resistor branch.**
 
-**Problem:** `R = 30 Ω`, `XL = 40 Ω` across 230 V (rms), 50 Hz. Find the impedance and the complex power drawn from the supply.
+**Problem:** `R = 20 Ω`, `XL = 45 Ω` across 230 V (rms), 50 Hz. Find the impedance and the complex power drawn from the supply.
 
 **Solution:**
 
-1. `Impedance: Z = 30 + j40 = 50∠53.1301° Ω`.
+1. `Impedance: Z = 20 + j45 = 49.2443∠66.0375° Ω`.
 
-2. Current: `I = 230/50 = 4.60 A`, lagging voltage by 53.1301°.
+2. Current: `I = 230/49.2443 = 4.6706 A`, lagging voltage by 66.0375°.
 
-3. Power factor: `cos 53.1301° = 0.60` lagging.
+3. Power factor: `cos 66.0375° = 0.4061` lagging.
 
-4. Active power: `I^2R = 21.16 × 30 = 634.80 W`.
+4. Active power: `I^2R = 21.8145 × 20 = 436.29 W`.
 
-5. Reactive power: `I^2XL = 846.40 var`.
+5. Reactive power: `I^2XL = 21.8145 × 45 = 981.65 var`.
 
-6. Voltage across R: `4.6 × 30 = 138 V`. Across L: `4.6 × 40 = 184 V`.
+6. Voltage across R: `4.6706 × 20 = 93.41 V`. Across L: `4.6706 × 45 = 210.18 V`.
 
-7. Phasor sum: `√(138^2 + 184^2) = 230 V`. Component voltages exceed neither law; they add in quadrature.
+7. Phasor sum: `√(93.41^2 + 210.18^2) = 230.0 V`. Component voltages add in quadrature, never arithmetically.
 
 8. That quadrature (not arithmetic) addition is the chapter's central skill.
 
-**Engineering check:** Apparent power: `230 × 4.6 = 1058 VA`. Check: `√(634.8^2 + 846.4^2) = 1058.0`. ✓
+**Engineering check:** Apparent power: `230 × 4.6706 = 1074.24 VA`. Check: `√(436.29^2 + 981.65^2) = 1074.2 VA`. ✓
 
 
 ### 4.8.9 Complex power packaged
@@ -377,14 +377,14 @@ Over-correction is penalised symmetrically at leading pf in many tariffs, and li
 
 **Solution:**
 
-1. Branch 1: `25 + j60 Ω` across 230 V draws `I1 = 230/65 ∠−67.3801° = 3.5385∠−67.3801° A = 1.3611 − j3.2663 A` (starting pf `25/65 = 0.3846` lagging).
+1. Branch 1: `25 + j60 Ω` across 230 V draws `I1 = 230/65 ∠−67.3801° = 3.5385∠−67.3801° A = 1.3609 − j3.2663 A` (starting pf `25/65 = 0.3846` lagging).
 
 2. Branch 2: pure capacitor `XC = 120 Ω` draws `I2 = 230/120 ∠90° = 1.9167∠90° A = j1.9167 A`.
 
-3. Total line current: `I = I1 + I2 = 1.3611 − j1.3496 A`.
+3. Total line current: `I = I1 + I2 = 1.3609 − j1.3496 A`.
 
 ```
-Magnitude: |I| = √(1.3611² + 1.3496²) = 1.9167 A. Angle: atan(−1.3496/1.3611) = −44.7603°
+Magnitude: |I| = √(1.3609² + 1.3496²) = 1.9167 A. Angle: atan(−1.3496/1.3609) = −44.7603°
 ```
 
 4. Power factor improves from 0.3846 to `cos(44.7603°) = 0.7101` lagging without any wattage change (capacitor consumes none).
@@ -442,7 +442,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 4. The 90° lead is the reference direction against which inductive lag is measured in every phasor diagram.
 
-**Engineering check:** Series connection with resistance rotated that pure lead back by 72.5594° of resistive opposition. ✓
+**Engineering check:** Put 100 Ω in series with this capacitor: `Z = 100 − j318.3099 Ω` leads current by `atan(318.3099/100) = 72.5594°` instead of the pure 90° — resistance rotates the lead back by exactly the drop the capacitor's own angle loses. ✓
 
 
 ### 4.8.16 Reactive power circulation
@@ -464,6 +464,26 @@ Conductance 0.0120 S carries all the wattage: `P = V^2G = 52900 × 0.0120 = 634.
 Sketch-first discipline closes this chapter's method: draw the phasor diagram with lengths to a stated scale and the reference direction marked, predict the quadrant of the result current, and only then substitute numbers. Most sign errors in AC steady-state work are visible on the sketch before any arithmetic exists — a current drawn lagging where the load is capacitive, or a voltage triangle that refuses to close.
 
 The sketch also exposes which quantities the question holds fixed: supply phasor, load angle, or branch current. State the held quantity, draw, predict, compute, and finally check the computed phasor against the sketch. That five-step rhythm, applied uniformly, converts phasor analysis from symbol pushing into a verifiable design habit that transfers unchanged to three-phase work.
+
+### 4.8.19 Switching onto AC: the transient term
+
+An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: switching at the voltage peak starts the steady-state current near its own peak in opposition, minimising the transient; switching at voltage zero maximises it.
+
+**Worked Example 4.16 — switched-AC RL transient.**
+
+**Problem:** Series RL: `R = 10 Ω`, `L = 0.1 H`, switched onto `230 V rms, 50 Hz` at the voltage zero crossing, with zero initial current. Find the current expression and the transient magnitude.
+
+**Solution:**
+
+1. Steady-state impedance: `Z = 10 + j31.4159 Ω`, `|Z| = 32.9691 Ω`, angle `72.3432°`. Steady current: `Iss = 230/32.9691 = 6.9762 A rms` lagging by `72.3432°`; peak value `9.8659 A`.
+
+2. Time constant: `τ = L/R = 0.01 s` (decay rate `R/L = 100 s^-1`).
+
+3. Complete response: `i(t) = 9.8659·sin(314.1593t − 1.2626) + K·e^(−100t) A` (the 72.3432° lag written in radians, as a sine argument demands: 72.3432° = 1.2626 rad). Initial condition `i(0+) = 0`: `K = −9.8659·sin(−1.2626) = +9.4011 A`.
+
+4. So `i(t) = 9.8659·sin(314.1593t − 1.2626) + 9.4011·e^(−100t) A`: a transient nearly as large as the steady peak, decaying in about 10 ms, is the price of switching at voltage zero. (The phasor shortcut used in step 1 is formalised in Chapter 4; here it is borrowed arithmetic, flagged as such.)
+
+**Engineering check:** At `t = 0`: `9.8659·sin(−1.2626) = −9.4011 A` cancels the transient term exactly. ✓
 
 ## 4.9 Chapter summary
 

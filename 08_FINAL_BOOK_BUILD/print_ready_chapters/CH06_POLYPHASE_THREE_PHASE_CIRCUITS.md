@@ -193,10 +193,10 @@ Single-phase (two wires): `I1 = P/(VL·pf)`, loss `2·I1^2·ρl/A1`. Three-phase
 
 ### 6.7.1 Single-phase versus three-phase conductor economy
 
-Same 10 kW at pf 0.8:
-- Single-phase at 230 V: `I = 10000/(230 × 0.8) = 54.3478 A` in each of two wires.
+Same 10 kW, same pf 0.8, same 400 V line voltage (the fixed-VL comparison Section 6.6 derives):
+- Single-phase at 400 V: `I = 10000/(400 × 0.8) = 31.25 A` in each of two wires.
 - Three-phase at 400 V line: `I_L = 10000/(√3 × 400 × 0.8) = 18.0422 A` in each of three wires.
-Higher voltage and three-way sharing slash current. Conductor heating (`I^2R`) falls dramatically. That arithmetic, repeated at transmission scale, built the grid.
+Per Section 6.6, equal loss then needs half the cross-section per conductor in three-phase: total metal `3 × A/2 = 1.5A` against `2A` — three-phase carries the same load on 0.75 of the copper. (Comparing 230 V single-phase against 400 V three-phase, as careless texts do, credits the voltage change to the phase count; Section 6.6 warns against exactly that.)
 
 
 ### 6.7.2 Neutral current by phasor sum
@@ -398,37 +398,32 @@ Any unbalanced three-phase set decomposes into three balanced sets: positive seq
 
 Zero-sequence currents need a neutral/earth return; their presence or absence diagnoses earthing arrangements on sight. Fortescue's decomposition is superposition (Chapter 2) applied to phasor sets. That is the whole doorway into the method. BEE scope: name the three sets, their rotations, and the rotor-heating consequence. Numerical decomposition belongs to power-system analysis courses.
 
-Three-phase phasors form a symmetric hexagon on the phasor diagram. Rotating-frame thinking (next courses) rides one phasor and freezes the hexagon. Space-vector methods in drive control are this picture algebraised. Sequence components decompose unbalanced systems into positive, negative and zero rotating sets — each behaving like a balanced system.
-
-Negative-sequence currents heat induction rotors at double frequency effects, which is why phase-loss protection matters (Section 10.6). Zero-sequence currents need a neutral path; their absence or presence diagnoses earthing arrangements. BEE scope stops at naming the three sequence sets and their rotation directions. Recognising decomposition as "balanced systems, solved separately, then added" connects Chapter 2 superposition to Chapter 6 practice in one line.
-
-
 ### 6.7.18 Two-wattmeter at pf 0.85
 
 **Worked Example 6.12 — readings for the motor example.**
 
-**Problem:** Balanced load absorbs `P = 17107.4658 W` at pf 0.85 (415 V, delta-connected motor load). Find both wattmeter readings for this load.
+**Problem:** Balanced load absorbs `P = 17.11 kW` at pf 0.85 (415 V, delta-connected motor load). Find both wattmeter readings for this load.
 
 **Solution:**
 
 1. `Load angle: φ = acos(0.85) = 31.7883°; tanφ = 0.6197`.
 
-2. `Sum: W1 + W2 = 17107.4658 W`.
+2. `Sum: W1 + W2 = 17107.5 W`.
 
-3. Difference: `W2 − W1 = P·tanφ/√3 = 17107.4658 × 0.6197/1.7321 = 6121.2148 W`.
+3. Difference: `W2 − W1 = P·tanφ/√3 = 17107.5 × 0.6197/√3 = 6121.2 W`.
 
 ```
-Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W
-W1 = 17107.4658 − 11614.3403 = 5493.1255 W
+Solve: W2 = (17107.5 + 6121.2)/2 = 11614.4 W
+W1 = 17107.5 − 11614.4 = 5493.1 W
 ```
 
 4. Both meters read positive: pf above 0.5 (Section 6.4 rules).
 
 5. Bench parallel: Appendix B L9 lamp loads at lower voltage rehearse the same connection discipline. Meter-ratio multipliers (CT/VT) scale both readings identically, preserving the ratio — pf recovery survives instrument transformers.
 
-6. Audit: `√3·(W2 − W1)/(W1 + W2) = 1.7321 × 6121.2148/17107.4658 = 0.6197 = tanφ` — the √3 belongs in the difference, and omitting it is the classic arithmetic trap in this calculation.
+6. Audit: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2/17107.5 = 0.6197 = tanφ` — the √3 belongs in the difference, and omitting it is the classic arithmetic trap in this calculation.
 
-**Engineering check:** Audit by ratio: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2148 / 17107.4658 = 0.6197 = tanφ`. ✓
+**Engineering check:** Audit by ratio: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2 / 17107.5 = 0.6197 = tanφ`. ✓
 
 
 Two-wattmeter sums total power correctly on any three-wire load, balanced or not. The tanφ recovery, however, presumes balance. Unbalanced three-wire loads need per-phase products or a three-phase analyser. Four-wire loads add neutral-current products: three wattmeters (one per phase to neutral) are mandatory. Modern analysers sample all channels simultaneously and compute per-phase and total quantities — the algebraic traps of this section become firmware, but connection discipline (CT polarity, neutral reference) remains human responsibility.

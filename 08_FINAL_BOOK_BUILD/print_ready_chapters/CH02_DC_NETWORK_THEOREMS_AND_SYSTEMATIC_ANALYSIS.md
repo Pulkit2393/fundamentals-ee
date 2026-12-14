@@ -10,7 +10,7 @@ Utilities and circuit designers rarely control both sides of an interface: the g
 
 Mesh or nodal analysis (Chapter 1) always works. Theorems exist to shorten repeated work. A good theorem replaces a whole network by two numbers. Then changing one load resistor needs no fresh analysis. Every check in this chapter was verified with computer algebra.
 
-## 2.1 Superposition
+## 2.1 Superposition and systematic analysis
 
 ### 2.1.1 Statement and rules
 
@@ -55,6 +55,51 @@ Sum: VA = 3.4286 + 3.4286 = 6.8571 V
 ![Figure 2.1: Chapter 2 running circuit (node A joins three branches)](../../06_BOOK_ASSETS/figures/fig30_ch2_running_circuit.png)
 
 
+### 2.1.3 Matrix formulation: nodal equations as Gv = i
+
+Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections. Cramer's rule (Chapter 0) solves such systems determinant by determinant — exact but blind; Gaussian elimination solves the same system by operations that scale to large networks.
+
+For larger systems the same matrix is solved by Gaussian elimination (Chapter 0, Section 0.5.2); Modified Nodal Analysis extends it with source currents as extra unknowns where a voltage source meets a node directly. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
+
+
+### 2.1.4 Supernode and supermesh analysis
+
+**Worked Example 2.2 — supernode analysis.**
+
+**Problem:** Node A connects to a 12 V source through 2 Ω and to ground through 8 Ω. Node B connects to ground through 6 Ω. A 4 V source connects directly between A and B (positive terminal at A). Find `VA` and `VB`.
+
+**Solution:**
+
+1. The voltage source ties the nodes: `VA − VB = 4` (supernode constraint). One KCL equation serves both nodes together, since the source current is internal to the pair.
+
+2. Currents leaving the A∪B supernode: through 2 Ω toward the 12 V source `(VA − 12)/2`, through 8 Ω `VA/8`, through 6 Ω `VB/6`. Sum: zero (no independent source injects into the supernode).
+
+3. Substitute `VB = VA − 4`: `(VA − 12)/2 + VA/8 + (VA − 4)/6 = 0`.
+
+4. Multiply by 24: `12(VA − 12) + 3VA + 4(VA − 4) = 0`, so `19VA = 160` and `VA = 8.4211 V`; then `VB = 4.4211 V`.
+
+**Engineering check:** Node currents: `(8.4211 − 12)/2 = −1.7895 A` (actually entering A from the 12 V branch), `8.4211/8 = 1.0526 A` leaving via 8 Ω, `4.4211/6 = 0.7368 A` leaving via 6 Ω; leaving total `1.7895 A` equals entering. ✓
+
+![Figure 2.2: Thevenin equivalent circuit (Vth in series with Rth)](../../06_BOOK_ASSETS/figures/fig29_thevenin_equivalent.png)
+
+
+**Worked Example 2.3 — supermesh analysis.**
+
+**Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
+
+**Solution:**
+
+1. Middle-branch current downward equals `i1 − i2` (mesh 1 descends it, mesh 2 ascends it). The source fixes it: `i1 − i2 = 2`.
+
+2. The source voltage `Vm` (top positive) is unknown, so write one supermesh KVL combining both meshes (the source voltage cancels): going clockwise around the outer boundary, drops are `2·i1` (mesh-1 top) and `4·i2` (mesh-2 right arm), rise is 12 V: `2·i1 + 4·i2 = 12`.
+
+3. From step 1, `i1 = i2 + 2`. Substitute: `2(i2 + 2) + 4·i2 = 12`, so `6·i2 = 8` and `i2 = 1.3333 A`; then `i1 = 3.3333 A`.
+
+4. Source voltage from mesh 2 alone: `Vm = 4·i2 = 5.3333 V` (top positive).
+
+**Engineering check:** Outer-boundary audit: drops `2 × 3.3333 + 4 × 1.3333 = 6.6667 + 5.3333 = 12 V` balance the source. ✓
+
+
 ## 2.2 Thevenin equivalent
 
 ### 2.2.1 Statement
@@ -67,13 +112,13 @@ one voltage source Vth in series with one resistance Rth
 
 `Vth` is the open-circuit voltage at the terminals. `Rth` is the resistance seen from the terminals with independent sources dead. Dependent sources stay alive when `Rth` is measured. Here `I_sc` is the short-circuit current at the terminals. The general method is the external test source: deactivate the independent sources, leave any dependent sources active, apply a test voltage `vtest` at the terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The ratio `Rth = V_oc/I_sc` works only while independent sources remain active in the circuit.
 
-**Structural proof (Thevenin, by superposition and a test source).** Apply superposition at the port. (a) With the port open and the internal independent sources active, the terminal voltage is `V = Voc`. (b) Deactivate every independent source (voltage sources shorted, current sources opened) and drive the port with an external test current source `itest` drawn from the positive terminal: dependent sources stay active, and the port voltage that results is `V = Rth·itest`, where `Rth` is whatever resistance the deactivated interior presents — the external test-source method of Section 2.1.1. (c) Superpose (a) and (b): with the sources live and a load drawing current `I` from the port, `V = Voc − Rth·I`. That affine law is therefore derived, not assumed: `Vth = Voc` and `Rth` from step (b) reproduce every terminal pair the interior can produce, which is exactly the claim of Thevenin's theorem. Norton's form is the same line read as `I = Isc − V/Rth` with `Isc = Voc/Rth`. Substitution (Section 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
+**Structural proof (Thevenin, by superposition and a test source).** Apply superposition at the port. (a) With the port open and the internal independent sources active, the terminal voltage is `V = Voc`. (b) Deactivate every independent source (voltage sources shorted, current sources opened) and draw an external test current `itest` out of the positive terminal: dependent sources stay active. By the passive sign convention, current leaving the positive terminal means the entering current is `−itest`, so the port voltage is `V = −Rth·itest`, where `Rth` is whatever resistance the deactivated interior presents — the external test-source method of Section 2.1.1. (c) Superpose (a) and (b): with the sources live and a load drawing current `I` from the port, `V = Voc − Rth·I`. That affine law is therefore derived, not assumed: `Vth = Voc` and `Rth` from step (b) reproduce every terminal pair the interior can produce, which is exactly the claim of Thevenin's theorem. Norton's form is the same line read as `I = Isc − V/Rth` with `Isc = Voc/Rth`. Substitution (Section 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
 ### 2.2.2 Recipe
 
 Step one: remove the load branch. Step two: find open-circuit voltage by nodal or mesh analysis. Step three: find `Rth` by deactivation, or by the external test-source method (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when dependent sources block deactivation. (`V_oc/I_sc` works only while independent sources remain active.) Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
 
-**Worked Example 2.2 — Thevenin equivalent of the Section 2.1 circuit.**
+**Worked Example 2.4 — Thevenin equivalent of the Section 2.1 circuit.**
 
 **Problem:** Remove the 4 Ω load. Find the Thevenin equivalent (Vth and Rth) at the load terminals.
 
@@ -103,9 +148,6 @@ Load current: I = Vth/(Rth + 4) = 8/4.6667 = 1.7143 A
 
 **Engineering check:** One division replaced a fresh nodal solution. ✓
 
-![Figure 2.2: Thevenin equivalent circuit (Vth in series with Rth)](../../06_BOOK_ASSETS/figures/fig29_thevenin_equivalent.png)
-
-
 ## 2.3 Norton equivalent
 
 ### 2.3.1 Statement
@@ -118,13 +160,13 @@ one current source IN in parallel with one resistance RN
 
 `RN = Rth` always. `IN = Vth/Rth`, directed from the positive terminal out of the network. Thevenin and Norton forms are interchangeable. Choose the form matching the load connection. Series loads favour Thevenin. Parallel loads favour Norton.
 
-**Worked Example 2.3 — Norton equivalent.**
+**Worked Example 2.5 — Norton equivalent.**
 
-**Problem:** From Worked Example 2.2, find the Norton equivalent of the same network.
+**Problem:** From Worked Example 2.4, find the Norton equivalent of the same network.
 
 **Solution:**
 
-1. From Worked Example 2.2: `IN = 8/0.6667 = 12 A`, `RN = 0.6667 Ω`.
+1. From Worked Example 2.4: `IN = 8/0.6667 = 12 A`, `RN = 0.6667 Ω`.
 
 2. Current divider into the 4 Ω load:
 
@@ -136,17 +178,11 @@ I = 12 × 0.6667/(0.6667 + 4) = 1.7143 A
 
 **Engineering check:** Three independent routes agreeing is strong verification. ✓
 
-### 2.3.2 Matrix formulation: nodal equations as Gv = i
-
-Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections. Cramer's rule (Chapter 0) solves such systems determinant by determinant — exact but blind; Gaussian elimination solves the same system by operations that scale to large networks.
-
-For larger systems the same matrix is solved by Gaussian elimination (Chapter 0, Section 0.5.2); Modified Nodal Analysis extends it with source currents as extra unknowns where a voltage source meets a node directly. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
-
 ## 2.4 Source transformation
 
 A voltage source `V` in series with `R` equals a current source `V/R` in parallel with `R`. The two forms are identical at their terminals. Transformation lets you move sources across a circuit to simplify it. Direction matters. The current source arrow points toward the positive terminal of the original voltage source.
 
-**Worked Example 2.4 — transformation.**
+**Worked Example 2.6 — transformation.**
 
 **Problem:** 12 V in series with 2 Ω. Find the equivalent current source.
 
@@ -170,7 +206,7 @@ With Thevenin source `Vth`, series `Rth`, load `RL`, load power is `P = Vth^2 RL
 P_max = Vth² / (4 Rth)
 ```
 
-**Worked Example 2.5 — maximum power.**
+**Worked Example 2.7 — maximum power.**
 
 **Problem:** For the running circuit: `Vth = 8 V`, `Rth = 0.6667 Ω`. Find the load resistance for maximum power transfer and the maximum power.
 
@@ -193,40 +229,6 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 6. Maximum-power matching matters in small-signal electronics.
 
 **Engineering check:** Appendix A returns to that case. ✓
-
-### 2.5.2 Supernode and supermesh analysis
-
-**Worked Example 2.6 — supernode analysis.**
-
-**Problem:** Node A connects to a 12 V source through 2 Ω and to ground through 8 Ω. Node B connects to ground through 6 Ω. A 4 V source connects directly between A and B (positive terminal at A). Find `VA` and `VB`.
-
-**Solution:**
-
-1. The voltage source ties the nodes: `VA − VB = 4` (supernode constraint). One KCL equation serves both nodes together, since the source current is internal to the pair.
-
-2. Currents leaving the A∪B supernode: through 2 Ω toward the 12 V source `(VA − 12)/2`, through 8 Ω `VA/8`, through 6 Ω `VB/6`. Sum: zero (no independent source injects into the supernode).
-
-3. Substitute `VB = VA − 4`: `(VA − 12)/2 + VA/8 + (VA − 4)/6 = 0`.
-
-4. Multiply by 24: `12(VA − 12) + 3VA + 4(VA − 4) = 0`, so `19VA = 160` and `VA = 8.4211 V`; then `VB = 4.4211 V`.
-
-**Engineering check:** Node currents: `(8.4211 − 12)/2 = −1.7895 A` (actually entering A from the 12 V branch), `8.4211/8 = 1.0526 A` leaving via 8 Ω, `4.4211/6 = 0.7368 A` leaving via 6 Ω; leaving total `1.7895 A` equals entering. ✓
-
-**Worked Example 2.7 — supermesh analysis.**
-
-**Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
-
-**Solution:**
-
-1. Middle-branch current downward equals `i1 − i2` (mesh 1 descends it, mesh 2 ascends it). The source fixes it: `i1 − i2 = 2`.
-
-2. The source voltage `Vm` (top positive) is unknown, so write one supermesh KVL combining both meshes (the source voltage cancels): going clockwise around the outer boundary, drops are `2·i1` (mesh-1 top) and `4·i2` (mesh-2 right arm), rise is 12 V: `2·i1 + 4·i2 = 12`.
-
-3. From step 1, `i1 = i2 + 2`. Substitute: `2(i2 + 2) + 4·i2 = 12`, so `6·i2 = 8` and `i2 = 1.3333 A`; then `i1 = 3.3333 A`.
-
-4. Source voltage from mesh 2 alone: `Vm = 4·i2 = 5.3333 V` (top positive).
-
-**Engineering check:** Outer-boundary audit: drops `2 × 3.3333 + 4 × 1.3333 = 6.6667 + 5.3333 = 12 V` balance the source. ✓
 
 ## 2.6 Dependent sources `[Advanced Extension]`
 
@@ -499,6 +501,6 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[C]`
 - **P2.18** Derive the maximum-power condition RL = Rth for a DC Thevenin source by differentiating `PL = Vth^2·RL/(Rth + RL)^2` with respect to RL. `[C]`
 - **P2.19** Design: a source has Vth = 20 V, Rth = 2 Ω. Choose RL for at least 90% delivery efficiency; find RL and the delivered power at that choice. `[C]`
-- **P2.20** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
+- **P2.20** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` opposing clockwise mesh-2 travel, clockwise i2. Find i1 and i2. `[B]`
 
 Answers to all problems are in Appendix C.

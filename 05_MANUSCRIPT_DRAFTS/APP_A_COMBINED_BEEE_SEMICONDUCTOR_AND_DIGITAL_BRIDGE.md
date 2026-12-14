@@ -194,9 +194,9 @@ BEE bridge scope stops at truth tables, number systems and gate identities.
 ### A.4.3 MOSFET switch and CMOS inverter `[Combined BEEE Bridge]`
 
 The enhancement MOSFET is a voltage-controlled switch: gate insulated from the channel, so steady gate current is (ideally) zero and drain current is set by gate voltage above threshold. As a switch it drops millivolts when on and blocks the supply when off, dissipating appreciable power only during transitions. Pair a P-channel device (source to +VDD) with an N-channel device (source to ground), gates tied as one input, drains tied as output: the CMOS inverter. Input high turns the N-device on and the P-device off, pulling output low; input low reverses both. Between transitions one device is always off, so static power is leakage-scale — the reason CMOS dominates digital integration. Truth table: Vin 0 → Vout 1; Vin 1 → Vout 0 (logic levels, not volts, in the digital abstraction).
-Quantitative device equations (the bridge's one MOSFET model): with `k = μCox(W/L)` and threshold `VT`,
-triode: `ID = k[(VGS − VT)VDS − VDS²/2]` (`VDS < VGS − VT`);
-saturation: `ID = (k/2)(VGS − VT)²(1 + λVDS)` (`VDS ≥ VGS − VT`, `λ` the channel-length modulation). On-resistance in deep triode is `≈ 1/[k(VGS − VT)]` — the "millivolts when on" of the switch picture, with its controlling variables named.
+Quantitative device equations (the bridge's one MOSFET model): with `k = μCox(W/L)` and threshold `Vth`,
+triode: `ID = k[(VGS − Vth)VDS − VDS²/2]` (`VDS < VGS − Vth`);
+saturation: `ID = (k/2)(VGS − Vth)²(1 + λVDS)` (`VDS ≥ VGS − Vth`, `λ` the channel-length modulation). On-resistance in deep triode is `≈ 1/[k(VGS − Vth)]` — the "millivolts when on" of the switch picture, with its controlling variables named.
 
 ## A.5 Deep dives
 
@@ -205,20 +205,14 @@ saturation: `ID = (k/2)(VGS − VT)²(1 + λVDS)` (`VDS ≥ VGS − VT`, `λ` th
 
 **Worked Example A.5 — divider bias point.**
 
-**Problem:** 12 V supply. Divider: R1 = 47 kohm (to +12 V), R2 = 10 kohm (to ground). Find the bias point VB, IB and IC.
+**Problem:** 12 V supply. Divider: R1 = 47 kohm (to +12 V), R2 = 10 kohm (to ground). Emitter resistor RE = 1 kohm to ground, β = 100, VBE = 0.7 V. Find the loaded bias point VB, IB and IC.
 
 **Solution:**
 
-1. Base voltage: `VB = 12 × 10/(47+10) = 2.1053 V`.
-
-2. Emitter resistor 1 kohm with `VBE = 0.7 V`: `VE = 1.4053 V`.
-
-3. Emitter current: `IE = 1.4053 mA`.
-
-4. With `β = 100` stated (a bias point without β is unfinished): base current `IB = IE/(β+1) = 1.4053/101 = 0.0139139 mA = 13.9139 µA`, and collector current `IC = β·IB = 1.3914 mA` (approximately `IE`, alpha near 1).
-
-5. Stiff-divider check: divider current `12/(47+10) kΩ = 210.5 µA` is about fifteen times `IB`, so base loading shifts `VB` by under 7 percent — the stiffness rule quantified. (Thevenin view: `Rth = 47∥10 = 8.2456 kΩ` behind `VB,th = 2.1053 V`.)
-
+1. Unloaded divider (Thevenin source for the base loop): `VB,th = 12 × 10/57 = 2.1053 V` behind `Rth = 47∥10 = 8.2456 kΩ`.
+2. Loaded base current (β stated): `IB = (VB,th − VBE)/(Rth + (β+1)·RE) = (2.1053 − 0.7)/(8245.6 + 101000) = 1.4053/109.246 kΩ = 12.8633 µA`.
+3. Collector and emitter currents: `IC = β·IB = 1.2863 mA`; `IE = (β+1)·IB = 1.2992 mA`. Actual base voltage: `VB = VBE + IE·RE = 0.7 + 1.2992 = 1.9992 V` — a 5 percent droop from the unloaded 2.1053 V, quantified rather than assumed away.
+4. Stiff-divider check: divider standing current `12/57000 = 210.5 µA` is about sixteen times `IB`, which is why the droop stays near 5 percent instead of collapsing the bias point.
 **Engineering check:** That stiffness rule is the design lesson. ✓
 
 ### A.5.2 Common errors clinic
@@ -230,7 +224,7 @@ saturation: `ID = (k/2)(VGS − VT)²(1 + λVDS)` (`VDS ≥ VGS − VT`, `λ` th
 
 ### A.5.3 Gain-bandwidth intuition
 
-Op-amp gain-bandwidth product stays roughly constant for internally compensated amplifiers: gain × bandwidth ≈ fixed. The Example A.8 inverting gain of −10.0000 therefore carries five times the closed-loop bandwidth of a −50 design on the same device. Emitter degeneration trades gain for the same conservation (Example A.17 arithmetic). Bridge scope: state the trade in one sentence. Device courses derive it from pole locations.
+Op-amp gain-bandwidth product stays roughly constant for internally compensated amplifiers, but an inverting stage's bandwidth scales with its noise gain `1 + |Av|`, not with `|Av|` itself: gain −10 has noise gain 11 and gain −50 has noise gain 51, so the −10 stage carries `51/11 ≈ 4.64` times the bandwidth — close to five, and the difference is exactly why noise gain, not signal gain, is the design variable. Emitter degeneration trades gain for the same conservation (Example A.17 arithmetic). Bridge scope: state the trade in one sentence. Device courses derive it from pole locations.
 
 
 
@@ -319,21 +313,21 @@ Students from combined BEEE syllabi will recognise Sections A.2-A.4 immediately.
 
 **Worked Example A.7 — small-signal gain.**
 
-**Problem:** Emitter current IE = 1 mA. Thermal voltage 25 mV. Find the emitter resistance re' and the voltage gain.
+**Problem:** Emitter current IE = 0.5 mA. Thermal voltage 25 mV, β = 120. Find re', the voltage gain with RC = 4.7 kΩ (emitter fully bypassed), and Rin(base).
 
 **Solution:**
 
-1. Emitter resistance: `re' = 25/IE = 25 Ω` (with IE in mA).
+1. Emitter resistance: `re' = 25/IE = 25/0.5 = 50 Ω` (with IE in mA).
 
-2. Collector resistor RC = 2.2 kΩ, unbypassed emitter degeneration none.
+2. Collector resistor RC = 4.7 kΩ, emitter fully bypassed (RE_ac = 0).
 
 ```
-Voltage gain: Av = −RC/re' = −2200/25 = −88
+Voltage gain: Av = −RC/re' = −4700/50 = −94
 ```
 
 3. Negative sign: collector swings opposite the base.
 
-4. Input resistance at base: `β·(re' + RE_ac)` — tens of kilohms typically.
+4. Input resistance at base (bypassed): `Rin(base) = β·re' = 120 × 50 = 6000 Ω` (6 kΩ).
 
 5. Bias stability (Section A.5.1) guarantees IE stays near design despite β spread.
 
@@ -512,23 +506,21 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 **Worked Example A.16 — bias stiffness check.**
 
-**Problem:** Divider bias of Section A.5.1: `IE = 1.4053 mA`. Assume β = 100. Find IB and check the divider stiffness against β spread.
+**Problem:** Divider bias of Worked Example A.5 (`VB,th = 2.1053 V`, `Rth = 8.2456 kΩ`, `RE = 1 kΩ`, `VBE = 0.7 V`), but β varies device to device: β = 50, 100, 200. Find IB, IC and VB for each, and judge the stiffness.
 
 **Solution:**
 
-1. Base current: `IB = IE/(β+1) ≈ 1.4053/101 = 0.0139 mA` (13.9 µA; the script-grade division `1.4053/100` gives 0.0141 mA as the common approximation).
+1. Loaded loop each time: `IB = (VB,th − VBE)/(Rth + (β+1)·RE) = 1.4053/(8.2456 + (β+1)) kΩ`.
+2. β = 50: `IB = 23.7193 µA`, `IC = 1.186 mA`, `VB = 0.7 + 51×0.0237193 = 1.9097 V`. β = 100: `IB = 12.8633 µA`, `IC = 1.2863 mA`, `VB = 1.9992 V`. β = 200: `IB = 6.7159 µA`, `IC = 1.3432 mA`, `VB = 2.0499 V`.
+3. Divider standing current is 210.5 µA throughout. IC moves only ±7 percent across a 4:1 β spread while IB moves 3.5-fold — the stiff divider absorbs β variation into the base loop, which is exactly the design intent.
 
-2. Divider standing current: `12/57000 = 0.2105 mA` (Chapter 2 voltage-divider arithmetic, transistor context).
-
-3. Ratio: divider current exceeds base current roughly fifteen-fold — the stiff-divider rule of Section A.5.1 quantified.
-
-**Engineering check:** Beta spread (50–200 across devices) moves IB two-fold while VB barely shifts under stiff bias. That insensitivity is the design intent. ✓
+**Engineering check:** β spread (50–200) moves IB 3.5-fold but IC only ±7 percent under stiff bias — that insensitivity is the design intent, now with numbers. ✓
 
 ### A.5.23 Amplifier input resistance `[Combined BEEE Bridge]`
 
 **Worked Example A.17 — base input resistance, bypassed versus not.**
 
-**Problem:** CE stage of Examples A.7/A.14: β = 100, `re' = 25 Ω`, RC = 2.2 kΩ. Find the input resistance at the base in both cases and the gains.
+**Problem:** CE stage: β = 100, `re' = 25 Ω`, RC = 2.2 kΩ. Find the input resistance at the base in both cases (emitter bypassed and unbypassed, RE = 470 Ω) and the gains.
 
 **Solution:**
 
@@ -550,13 +542,13 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 **Worked Example A.18 — ripple quality numbers.**
 
-**Problem:** Bridge output (no filter) on 230 V rms: Vdc = 207.0728 V, Vrms = 230 V (bridge example above). Find the ripple factor of the unfiltered bridge output.
+**Problem:** Bridge output (no filter) on 110 V rms, two diode drops of 0.7 V each, ideal-diode RMS output 110 V. Find Vdc and the ripple factor.
 
 **Solution:**
 
-1. `Ripple factor: √(Vrms² − Vdc²)/Vdc = √(52900 − 42879.11)/207.0728 = 100.105/207.0728 = 0.4834`.
+1. `Vdc = 2Vm/π − 1.4 = 2×155.5635/π − 1.4 = 97.6348 V`. Ripple factor: `√(Vrms² − Vdc²)/Vdc = √(12100 − 9532.55)/97.6348 = 50.67/97.6348 = 0.519`.
 
-2. Half-wave counterpart: 1.2114. Full-wave ripple is 2.5× cleaner before any filtering.
+2. Half-wave counterpart: 1.2114. For ideal diodes the ripple factor is voltage-scale-free; the fixed 1.4 V of diode drops is what coarsens the ratio at the lower voltage here (0.519 against 0.4834 at 230 V).
 
 3. Capacitor filtering (Example A.10 ripple pp = 2.1277 V at 100 mA/470 µF) then divides ripple by orders of magnitude.
 
@@ -624,7 +616,7 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 - **PA.11** Summing amplifier: `Rf = 10 kΩ`, inputs 1 V and 0.5 V through 10 kΩ each. Find the output voltage. `[B]`
 - **PA.12** Zener regulator: `Vs = 12 V`, series `R = 100 Ω`, `Vz = 5.1 V`, minimum zener current 5 mA. Find the minimum load resistance for regulation. `[B]`
 - **PA.13** Differentiator: `R = 10 kΩ`, `C = 0.1 µF`, input ramp 2 V/ms (constant slope). Find the output voltage. `[B]`
-- **PA.14** Half-wave rectifier: peak secondary 325 V, silicon diode drop 0.7 V. Find approximate dc output voltage. `[B]`
+- **PA.14** Half-wave rectifier: peak secondary 325.2691 V (230 V rms), silicon diode drop 0.7 V. Find approximate dc output voltage. `[B]`
 - **PA.15** CE stage input resistance including bias divider: `R1 = 47 kΩ`, `R2 = 10 kΩ`, `β = 100`, `Ic = 1 mA`, `RE = 470 Ω` unbypassed (re = 25 Ω). Find Rin(stage). `[B]`
 - **PA.16** Clipper levels: an ideal-diode clipper has +5 V and −5 V reference rails. Between which voltages does the output follow the input unchanged? `[B]`
 **Section C — extension.**

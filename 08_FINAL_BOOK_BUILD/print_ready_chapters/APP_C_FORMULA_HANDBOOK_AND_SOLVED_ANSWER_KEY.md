@@ -65,7 +65,7 @@ Part 1 collects every formula in the book, chapter by chapter. Part 2 keys every
 
 ### Chapter 9 — DC machines
 - Force `F=Bil`. Motional emf `e=Blv`. Identity `Fv=ei`.
-- Generator `Eg=(P/A) Φ Z N/60`.
+- Generator `Ef=(P/A) Φ Z N/60`.
 - Motor `V=Eb+Ia Ra`, `Pm=Eb Ia=T ω`.
 
 ### Chapter 10 — Induction motors
@@ -76,7 +76,7 @@ Part 1 collects every formula in the book, chapter by chapter. Part 2 keys every
 ### Chapter 11 — Synchronous and special
 - `f=PN/120`, `N=120f/P`.
 - Stepper step angle: VR/unipolar `360/(m Nr)`; bipolar hybrid `360/(2 m Nr)`.
-- Synchronous phasor: `Eg = V + j Ia Xs` (generator convention).
+- Synchronous phasor: `Ef = V + j Ia Xs` (generator convention).
 - Power-angle: `P3ph = (3 Vph Eph/Xs) sin δ`; stiffness `dP/dδ = Pmax cos δ`.
 
 ### Chapter 12 — Measurements and safety
@@ -220,7 +220,7 @@ The book is engineered so that this checklist, followed honestly, substitutes fo
 
 ### Index of worked examples by chapter
 
-CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1-1.15 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1-3.8 (17). CH04: Worked Examples 4.1–4.15 (15). CH05: Worked Examples 5.1-5.15 (15). CH06: Worked Examples 6.1–6.14 (14). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1-10.10 (12). CH11: Worked Examples 11.1-11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1-B.9 (9). Appendix C: QC1–QC13 (13). Numbering is continuous within each file; use find-on-page in the PDF for any value.
+CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1-1.15 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.16 (16). CH04: Worked Examples 4.1–4.16 (16). CH05: Worked Examples 5.1-5.15 (15). CH06: Worked Examples 6.1–6.14 (14). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1-10.10 (12). CH11: Worked Examples 11.1-11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1-B.9 (9). Appendix C: QC1–QC13 (13). Numbering is continuous within each file; use find-on-page in the PDF for any value.
 
 
 ## C.2 Answer key (all values computed in Python before writing)
@@ -309,9 +309,9 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 - **P1.14**: i1 = 2.2727 A, i2 = 0.4545 A
 1. Formula: Mesh equations (both clockwise, shared 3 Ω): `5i1 − 3i2 = 10` and `−3i1 + 4i2 = −5` (mesh-2 source is a rise in the clockwise direction).
 2. Substitution: from mesh 2, `i1 = (4i2 + 5)/3`; in mesh 1: `5(4i2+5)/3 − 3i2 = 10` gives `11i2 = 5`, `i2 = 0.4545 A`, `i1 = 2.2727 A`
-- **P1.15**: 6.0000 mC; 0.3600 J; 0.5000 s
-1. Formula: Final charge `Q = C·V`; stored energy `W = (1/2)CV^2`; charging time constant `τ = RC`.
-2. Substitution: `Q = 50×10^-6 × 120 = 6.0000 mC`; `W = 0.5 × 50×10^-6 × 120^2 = 0.3600 J`; `τ = 10×10^3 × 50×10^-6 = 0.5000 s`
+- **P1.15**: VL = 11.3684 V; IL = 1.8947 A; PL = 21.5402 W; η = 20.3008%
+1. Formula: Ladder reduction from the load end: `Rdown = 2 + 6 = 8 Ω`; parallel `8∥6 = 3.4286 Ω`; source current `Itot = 24/(2 + 3.4286)`.
+2. Substitution: `Itot = 24/5.4286 = 4.4211 A`; shunt voltage `24 − 2×4.4211 = 15.1579 V`; `IL = 15.1579/8 = 1.8947 A`; `VL = 11.3684 V`; `PL = VL·IL = 21.5402 W`; `η = 21.5402/(24 × 4.4211) = 20.3008%` (the 6 Ω shunt and both 2 Ω arms take the rest).
 - **P1.16**: I1 = Is·R2/(R1 + R2) (e.g. Is = 5 A, R1 = 6 Ω, R2 = 4 Ω: I1 = 2.0000 A)
 1. Formula: Parallel branches share voltage `V`: `I1 = V/R1`, `I2 = V/R2`, `Is = I1 + I2`; eliminate V.
 2. Substitution: `V = Is·(R1R2/(R1+R2))`; `I1 = V/R1 = Is·R2/(R1+R2) = 5×4/10 = 2 A`
@@ -418,7 +418,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 2. Substitution: `τ = 10000×47×10^-6 = 0.4700 s`; `i0 = 24/10000 = 2.4000 mA`; `vC(0.5) = 24e^(−0.5/0.47) = 8.2832 V`
 - **P3.16**: A = -0.5 A
 1. Formula: Underdamped current `i(t) = e^(−αt)(C1·cos ωdt + A·sin ωdt)`. With `i(0) = 0` the cosine coefficient vanishes (`C1 = 0`); `A = −0.5 A` is the sine coefficient, fixed by the slope condition `di/dt(0+) = −vC(0)/L = −150 A/s` divided by `ωd = 300 rad/s`.
-2. Substitution: With vC0 = 15 V in the Example 3.7 circuit, `A = -0.5 A`
+2. Substitution: With vC0 = 15 V in the Example 3.6 circuit, `A = -0.5 A`
 - **P3.17**: i(t) = 3.0000 - 2.0000e<sup>-20t</sup> A; tau = 0.0500 s, Iss = 3.0000 A
 1. Formula: Complete response `i = Iss + (i0 − Iss)e^(−t/τ)`, `τ = L/R`.
 2. Substitution: `Iss = 24/8 = 3 A`; `τ = 0.4/8 = 0.05 s`; `i = 3 − 2e^(−20t) A`
@@ -540,7 +540,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 2. Substitution: `P = √3 × 415 × 30 × 0.85 = 18.3294 kW`
 - **P6.8**: P = 4800.0000 W, φ = 40.8934°, pf = 0.7559 lagging
 1. Formula: Sum `W1 + W2 = P`; `tanφ = √3(W2 − W1)/(W1 + W2)` (W2 is the larger, B-line meter).
-2. Substitution: `tanφ = 1.7321×2400/4800 = 0.8660`; `φ = 40.8934°`; `pf = cosφ = 0.7559`
+2. Substitution: `tanφ = √3×2400/4800 = 0.8660`; `φ = 40.8934°`; `pf = cosφ = 0.7559`
 - **P6.9**: 13.8564 A
 1. Formula: Delta branch current `Iph = VL/R`; line current `IL = √3·Iph`.
 2. Substitution: `IL = √3 × 400/50 = 13.8564 A`
@@ -574,7 +574,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 2. Substitution: `√3 × 230 = 398.3717 V`
 - **P6.19**: IL = 180.4220 A
 1. Formula: `P = √3·VL·IL·cosφ` solved for IL.
-2. Substitution: `IL = 100000/(1.7321×400×0.8) = 180.4220 A`
+2. Substitution: `IL = 100000/(√3×400×0.8) = 180.4220 A`
 ### Chapter 7 problems
 
 - **P7.1**: H = 2000 A/m, B = 3.0159 T (linear model; real core saturates well below this)
@@ -683,8 +683,8 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 - **P9.4**: 1400.0000 rpm
 - **P9.5**: factor 1.2500 (ω = Eb/(kΦ) with Φ × 0.8)
 - **P9.6**: 150.0 V
-1. Formula: Generator EMF: `Eg = (Φ·Z·N/60)·(P/A)`.
-2. Substitution: `Eg = (0.015 × 600 × 1000/60) × 1 = 150.0 V`
+1. Formula: Generator EMF: `Ef = (Φ·Z·N/60)·(P/A)`.
+2. Substitution: `Ef = (0.015 × 600 × 1000/60) × 1 = 150.0 V`
 - **P9.7**: 17.1887 N·m
 1. Formula: Developed power `Pm = Eb·Ia`; torque `T = Pm/ω` with `ω = 2πN/60`.
 2. Substitution: `T = 180 × 12/(1200 × 2π/60) = 17.1887 N·m`
@@ -760,7 +760,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 1. Formula: `Zbr = V/I` magnitude and angle; components from cos/sin of 32°.
 2. Substitution: `|Zbr| = 100/40 = 2.5 Ω` at `+32°` (inductive: current lags voltage); `Req = 2.5cos32° = 2.1201 Ω`, `Xeq = 2.5sin32° = 1.3248 Ω`
 - **P10.15**: 30.0 A; 10.3923 kVA full-load; 20.7846 kVA star-start
-1. Formula: Star connection puts `V/√3` on each winding: line current `Istar = IDOL/3`; input `S = √3·VL·I`; starting torque `∝ Vphase^2` falls to 1/9 of DOL torque while current falls only to 1/3 — torque falls faster than current.
+1. Formula: Star connection puts `V/√3` on each winding: line current `Istar = IDOL/3`; input `S = √3·VL·I`; starting torque `∝ Vphase^2` falls to `(1/√3)^2 = 1/3` of DOL torque — torque and line current both scale by exactly one-third (Chapter 10, Section 10.5).
 2. Substitution: `IDOL = 6 × 15 = 90 A`; `Istar = 90/3 = 30.0 A`; `SFL = √3 × 400 × 15 = 10392.3 VA`; `Sstar = √3 × 400 × 30 = 20784.6 VA`.
 - **P10.16**: 31.831 N·m
 1. Formula: `T = Pg/ωs` at `ns = 1500 rpm`.
@@ -838,7 +838,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 - **P12.7**: RE ≤ 0.5000 Ω
 1. Formula: `RE ≤ Vt,max/If`.
 2. Substitution: `RE ≤ 25/50 = 0.5 Ω`
-- **P12.8**: I = 6.521739 A; choose next standard fuse above load (10 A class), below conductor rating
+- **P12.8**: I = 6.5217 A; choose next standard fuse above load (10 A class), below conductor rating
 1. Formula: Load current `I = P/V`; fuse rating chosen above load current (standard 10 A).
 2. Substitution: `I = 1500/230 = 6.5217 A`; choose next standard fuse above load (10 A)
 - **P12.9**: 3105.0 W
@@ -865,7 +865,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 - **P12.16**: Ifault = 19.4850 A; Vtouch = 191.0299 V; Ibody = 382.0598 mA
 1. Formula: Wet-skin parallel model: `Rpar = RE∥Rbody`; `Ifault = V/(2.0 + Rpar)`; `Vtouch = Ifault·Rpar`; `Ibody = Vtouch/Rbody`.
 2. Substitution: `Rpar = 9.8039 Ω`; `Ifault = 19.4850 A`; `Vtouch = 191.0299 V`; `Ibody = 382.06 mA`
-- **P12.17**: 2771.281292 W
+- **P12.17**: 2771.3 W
 1. Formula: Balanced total power `P = √3·VL·IL·cosφ`.
 2. Substitution: `P = √3 × 400 × 5 × 0.8 = 2771.2813 W`
 

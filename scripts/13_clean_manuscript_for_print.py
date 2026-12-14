@@ -348,7 +348,7 @@ def place_figures(lines, code):
                    "fig35_dc_torque_speed": 9, "fig36_induction_steinmetz": 5,
                    "fig37_induction_torque_speed": 8, "fig38_sync_equivalent": 3,
                    "fig39_sync_phasors": 5, "fig40_power_angle": 9,
-                   "fig20_synchronous_vcurve": 17}
+                   "fig20_synchronous_vcurve": 17, "fig27_bridge_rectifier": 3, "fig18_opamp_inverting": 7, "fig17_bjt_ce_circuit": 6}
     for k, fg in enumerate(figs):
         anchor = ends[min(place_after.get(fg, k + 1) - 1, len(ends) - 1)]
         marker = (f"![Figure {prefix}.{k + 1}: {CAPTIONS[fg]}]"

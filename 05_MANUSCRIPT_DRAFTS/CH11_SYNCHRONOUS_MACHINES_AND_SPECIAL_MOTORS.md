@@ -79,7 +79,7 @@ Torque: T = 5000/157.0796 = 31.831 N·m
 
 ### 11.2.3 Power-angle relation (derivation)
 
-Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. In this chapter **Ef** (field excitation emf) and **Eg** (generated emf) denote the same internal phase emf; both symbols appear below. Generator convention: **Ef** leads **V** by load angle δ, so `Ef = Ef∠δ`, `V = V∠0°`. Armature current (out of the machine): `Ia = (Ef − V)/(jXs)`. Complex power (three-phase, Section 5.1 convention `S = 3V·Ia*`):
+Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. Generator convention: **Ef** leads **V** by load angle δ, so `Ef = Ef∠δ`, `V = V∠0°`. Armature current (out of the machine): `Ia = (Ef − V)/(jXs)`. Complex power (three-phase, Section 5.1 convention `S = 3V·Ia*`):
 
 `S = 3V·j(Ef∠−δ − V)/Xs = (3VEf/Xs)·sinδ + j(3V/Xs)·(Ef·cosδ − V)`
 
@@ -92,7 +92,7 @@ Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at �
 
 ### 11.2.4 Measuring Xs: open-circuit and short-circuit tests
 
-`Xs` is measured, not guessed. Open-circuit test: drive the unloaded alternator at rated speed, vary field current, record terminal voltage — the open-circuit characteristic (OCC). Short-circuit test: short the terminals, vary field current, record armature current — rated current is reached at a field current `If,sc`. At that same field current the OCC gives the internal emf `Ef` that the short-circuit current overcomes, so per phase `Xs = Ef/(√3·Isc,ph)` in star terms `Xs = Ef,ph/Isc` (armature resistance Ra, measured separately by a DC millivolt drop test at standstill, is usually a few percent of Xs and is neglected in the power-angle formulas with the neglect stated). Non-linearity of the OCC (saturation) makes synchronous-reactance values test-dependent; the unsaturated value from the initial slope and the saturated value at rated voltage bracket practice, and nameplate `Xs` states which. This is the alternator counterpart of Chapter 8's open/short-circuit transformer tests: two boundary conditions separate what one equation mixes.
+`Xs` is measured, not guessed. Open-circuit test: drive the unloaded alternator at rated speed, vary field current, record terminal voltage — the open-circuit characteristic (OCC). Short-circuit test: short the terminals, vary field current, record armature current — rated current is reached at a field current `If,sc`. At that same field current the OCC gives the internal emf `Ef` that the short-circuit current overcomes, so for a star-connected stator `Xs = Voc,ph/Isc,ph = Voc,L/(√3·Isc,L)` per phase (armature resistance Ra, measured separately by a DC millivolt drop test at standstill, is usually a few percent of Xs and is neglected in the power-angle formulas with the neglect stated). Non-linearity of the OCC (saturation) makes synchronous-reactance values test-dependent; the unsaturated value from the initial slope and the saturated value at rated voltage bracket practice, and nameplate `Xs` states which. This is the alternator counterpart of Chapter 8's open/short-circuit transformer tests: two boundary conditions separate what one equation mixes.
 
 ## 11.3 Special motors survey
 
@@ -150,7 +150,7 @@ Control electronics replace commutator and brushes entirely.
 
 **Worked Example 11.4 — generated emf behind synchronous impedance.**
 
-**Problem:** Terminal voltage `230∠0° V` rms. Load current `10∠-36.8699° A` (pf 0.8 lagging). Find the generated emf phasor Eg (the Ef of Section 11.2.3 — same internal emf).
+**Problem:** Terminal voltage `230∠0° V` rms. Load current `10∠-36.8699° A` (pf 0.8 lagging). Find the generated emf phasor Ef.
 
 **Solution:**
 
@@ -233,7 +233,7 @@ Naming the correct stability variable for the machine family is the point.
 
 **Engineering check:** Chapter 6 sequence and Chapter 10 rotation both descend from this machine. ✓
 
-Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 1000; 8P → 750; 12P → 500.0000 rpm (`120 × 50/12`).
+Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 1000; 8P → 750; 12P → 500 rpm (`120 × 50/12`).
 Hydro turbines favour high pole counts for low-speed water wheels; steam turbines favour 2-pole simplicity.
 Gearboxes decouple prime-mover speed from pole count where economics prefer (wind turbines, Section 11.4.15 generation mix).
 The formula reverses freely: given rpm and frequency, solve poles. `P = 120f/N` must be reflexive.
@@ -268,7 +268,7 @@ The formula reverses freely: given rpm and frequency, solve poles. `P = 120f/N` 
 ### 11.4.8 Load angle and power transfer `[Advanced Extension]`
 
 Power transferred across synchronous reactance (simplified): `P ∝ (V·E/Xs)·sin δ`.
-δ is the load angle between generated emf `Eg` and terminal voltage `V`. Generator convention (used in this chapter): `Eg` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Eg` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed. Always state the mode before quoting a δ sign.
+δ is the load angle between generated emf `Ef` and terminal voltage `V`. Generator convention (used in this chapter): `Ef` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Ef` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed. Always state the mode before quoting a δ sign.
 Maximum at δ = 90°. Stability margin shrinks beyond it.
 Increasing mechanical input advances δ until synchronising torque balances.
 Pull-out torque is the δ = 90° ceiling.
@@ -514,7 +514,7 @@ Exciter response speed is why synchronous condensers react faster than switched 
 
 **Worked Example 11.11 — volts behind the reactance.**
 
-**Problem:** Machine of Example 11.4: `Xs = 5 Ω` (illustrative), armature current 20 A at 0.8 pf lagging, terminal voltage 230 V. Find the reactance drop phasor and the generated emf `Eg` (same internal emf as Ef, Section 11.2.3).
+**Problem:** Machine of Example 11.4: `Xs = 5 Ω` (illustrative), armature current 20 A at 0.8 pf lagging, terminal voltage 230 V. Find the reactance drop phasor and the generated emf `Ef`.
 
 **Solution:**
 
@@ -522,11 +522,11 @@ Exciter response speed is why synchronous condensers react faster than switched 
 
 2. Current phasor at 0.8 pf lagging: `I = 20∠−36.8699° = 16 − j12 A`. The drop `jXs·I` sits 90° ahead of the current: `j5 × (16 − j12) = 60 + j80 V` (magnitude `√(60² + 80²) = 100 V`).
 
-3. Generated emf (generator convention): `Eg = V + jXs·I = 230 + 60 + j80 = 290 + j80 V`, so `|Eg| = 300.83 V` at `tan⁻¹(80/290) = 15.42°` ahead of terminal voltage — load angle δ = 15.42°.
+3. Generated emf (generator convention): `Ef = V + jXs·I = 230 + 60 + j80 = 290 + j80 V`, so `|Ef| = 300.83 V` at `tan⁻¹(80/290) = 15.42°` ahead of terminal voltage — load angle δ = 15.42°.
 
 4. At twice Example 11.4's current the emf headroom roughly doubles: field excitation must supply terminal voltage plus this rotating-headroom drop, or the regulator ceiling limits lagging loads.
 
-**Engineering check:** The 90°-ahead rule turns 20 A at 0.8 lagging into a 100 V drop at 53.13°, lifting Eg to 300.83 V. ✓
+**Engineering check:** The 90°-ahead rule turns 20 A at 0.8 lagging into a 100 V drop at 53.13°, lifting Ef to 300.83 V. ✓
 
 
 
@@ -562,7 +562,7 @@ BEE scope: vocabulary only (island, black start, cranking path).
 
 **Worked Example 11.13 — eight ohms of synchronous reactance.**
 
-**Problem:** Terminal `V = 230∠0° V`; load current `I = 15∠−36.8699° A` (pf 0.8 lagging); `Xs = 8 Ω` (illustrative). Find the generated emf phasor Eg (the Ef of Section 11.2.3) and the load angle δ.
+**Problem:** Terminal `V = 230∠0° V`; load current `I = 15∠−36.8699° A` (pf 0.8 lagging); `Xs = 8 Ω` (illustrative). Find the generated emf phasor Ef and the load angle δ.
 
 **Solution:**
 
@@ -573,18 +573,18 @@ Reactance drop: I·jXs = (12 − j9)(j8) = 72 + j96 V
 ```
 
 ```
-Generated emf: Eg = 230 + 72 + j96 = 302 + j96 V
+Generated emf: Ef = 230 + 72 + j96 = 302 + j96 V
 ```
 
 ```
-Magnitude: |Eg| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345°
+Magnitude: |Ef| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345°
 ```
 
-2. Compare Example 11.4 (Xs = 5 Ω, I = 10 A): Eg = 263.0589∠8.7462° V. Heavier current through larger reactance inflates Eg far above terminal voltage.
+2. Compare Example 11.4 (Xs = 5 Ω, I = 10 A): Ef = 263.0589∠8.7462° V. Heavier current through larger reactance inflates Ef far above terminal voltage.
 
 3. Field system must sustain that emf at rated lagging load — excitation ceiling sizing starts here.
 
-**Engineering check:** Load angle δ here reads 17.6345° (Eg ahead of V), still on the stable sine slope (Section 11.4.4 hunting and damping). ✓
+**Engineering check:** Load angle δ here reads 17.6345° (Ef ahead of V), still on the stable sine slope (Section 11.4.4 hunting and damping). ✓
 
 
 

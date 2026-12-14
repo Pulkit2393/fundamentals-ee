@@ -160,7 +160,7 @@ At standstill slip is unity. Rotor impedance is low and current demand is high. 
 
 A single stator winding makes a pulsating field, not a rotating one. Pulsation equals two counter-rotating fields. At standstill their torques cancel exactly. Net starting torque is zero. Capacitor-start and split-phase designs unbalance the fields at starting. A second winding displaced in space and phase creates genuine rotation. A centrifugal switch removes the starting winding near full speed. Shaded-pole motors accept weak starting for tiny loads. Fans, pumps and refrigerators rely on these machines daily. Once rotating, the dominant forward field sustains operation. Quantitatively this is the double-revolving-field decomposition: a pulsating MMF of amplitude `F` equals two rotating MMFs of amplitude `F/2` travelling in opposite directions (Section 10.1).
 
-The rotor therefore sees slip `s` against the forward field and slip `2−s` against the backward field, and the single-phase equivalent circuit is the series sum of the two directional rotor branches (`Z = Zf + Zb`, each a magnetising branch in parallel with its slip-scaled rotor branch — `R2'/s` forward, `R2'/(2−s)` backward). At standstill `s = 2−s = 1`: the torques cancel exactly and ZIR-style starting torque is zero, as stated above. Running near `s ≈ 0`, the backward branch sits near blocked-rotor impedance and contributes loss without useful torque — the intrinsic efficiency penalty of single-phase operation, removed only by the auxiliary-winding tricks named above.
+The rotor therefore sees slip `s` against the forward field and slip `2−s` against the backward field, and the single-phase equivalent circuit is the series sum of the two directional rotor branches (`Z = Zf + Zb`, each a magnetising branch in parallel with its slip-scaled rotor branch — `R2'/s` forward, `R2'/(2−s)` backward). At standstill `s = 2−s = 1`: the torques cancel exactly and net starting torque is zero, as stated above. Running near `s ≈ 0`, the backward branch sits near blocked-rotor impedance and contributes loss without useful torque — the intrinsic efficiency penalty of single-phase operation, removed only by the auxiliary-winding tricks named above.
 
 ## 10.7 Speed control awareness `[Advanced Extension]`
 
@@ -225,25 +225,25 @@ Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yie
 
 **Worked Example 10.6 — from shaft speed to rotor hertz.**
 
-**Problem:** Four-pole motor, 50 Hz supply. Find the slip and rotor frequency at 1440 rpm.
+**Problem:** Six-pole motor, 50 Hz supply. Find the slip and rotor frequency at 970 rpm.
 
 **Solution:**
 
-1. Synchronous speed `Ns = 120×50/4 = 1500 rpm`.
+1. Synchronous speed `Ns = 120×50/6 = 1000 rpm`.
 
-2. Measured shaft speed `Nr = 1440 rpm`.
+2. Measured shaft speed `Nr = 970 rpm`.
 
-3. Slip: `s = (1500 − 1440)/1500 = 0.04` (4.00 percent).
+3. Slip: `s = (1000 − 970)/1000 = 0.03` (3.00 percent).
 
-4. Rotor frequency: `f2 = s·f1 = 0.04 × 50 = 2 Hz`.
+4. Rotor frequency: `f2 = s·f1 = 0.03 × 50 = 1.5 Hz`.
 
-5. Rotor currents alternate at 2 Hz: slow enough to image thermally. (The equivalent circuit of Section 10.3 is exactly this `s`-scaling made algebraic.)
+5. Rotor currents alternate at 1.5 Hz: slow enough to image thermally. (The equivalent circuit of Section 10.3 is exactly this `s`-scaling made algebraic.)
 
 6. At standstill s = 1 and rotor frequency equals supply frequency (50 Hz).
 
-7. Rotor reactance at standstill is therefore 25 times its running value — starting torque physics in one line.
+7. Rotor reactance at standstill is therefore about 33 times its running value (50/1.5) — starting torque physics in one line.
 
-8. Deep-bar rotors exploit that scaling: current crowds to bar tops at 50 Hz (high resistance, high starting torque), spreads evenly at 2 Hz (low resistance, efficient running).
+8. Deep-bar rotors exploit that scaling: current crowds to bar tops at 50 Hz (high resistance, high starting torque), spreads evenly at 1.5 Hz (low resistance, efficient running).
 
 9. Speed measurement by stroboscope or tachometer closes the loop on slip.
 
@@ -253,16 +253,16 @@ Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yie
 
 **Worked Example 10.7 — where gap power goes.**
 
-**Problem:** Air-gap power `Pg = 10 kW` at slip 0.04 (the Example 10.6 operating point, heavier load). Find the rotor copper loss and the developed power.
+**Problem:** Air-gap power `Pg = 7.5 kW` at slip 0.03 (the Worked Example 10.6 operating point on a 6-pole, 1000 rpm machine). Find the rotor copper loss, the developed power and the torque.
 
 **Solution:**
 
-1. Rotor copper loss: `s·Pg = 0.04 × 10000 = 400 W`.
+1. Rotor copper loss: `s·Pg = 0.03 × 7500 = 225 W`.
 
-2. Mechanical developed power: `Pm = (1 − s)·Pg = 9600 W`.
+2. Mechanical developed power: `Pm = (1 − s)·Pg = 0.97 × 7500 = 7275 W`.
 
 ```
-Torque check: T = Pg/ωs = 10000/157.0796 = 63.662 N·m
+Torque check: T = Pg/ωs = 7500/104.7198 = 71.6197 N·m
 ```
 
 3. Shaft torque is a little less after friction/windage.
@@ -279,11 +279,11 @@ Torque check: T = Pg/ωs = 10000/157.0796 = 63.662 N·m
 
 **Worked Example 10.8 — starter arithmetic.**
 
-**Problem:** Motor full-load line current 20 A (delta running). DOL starting line current ≈ 6 × 20 = 120 A. Find the star and DOL starting line currents.
+**Problem:** Motor full-load line current 24 A (delta running) on a 400 V supply. DOL starting line current ≈ 6 × 24 = 144 A. Find the DOL and star starting line currents and input kVA in each case.
 
 **Solution:**
 
-1. Star start: line current `= 120/3 = 40 A` (2× FL instead of 6×).
+1. Star start: line current `= 144/3 = 48 A` (2× FL instead of 6×). Input kVA: DOL `√3 × 400 × 144 = 99.77 kVA`; star `√3 × 400 × 48 = 33.26 kVA` — the supply dip scales with these.
 
 2. Starting torque: `1/3` of DOL torque.
 
@@ -471,7 +471,7 @@ Starting-to-rated torque ratios on datasheets answer breakaway questions before 
 - **P10.14** Blocked-rotor test referred to primary: 100 V applied gives 40 A at 32° lag. Find the series impedance components. `[B]`
 
 **Section C — extension.**
-- **P10.15** A 400 V motor takes 15 A full-load; DOL inrush is six times full-load current. Find (a) the star-start line current, (b) the input kVA at full load and at star starting, and (c) why starting torque falls by more than the current ratio suggests. `[C]`
+- **P10.15** A 400 V motor takes 15 A full-load; DOL inrush is six times full-load current. Find (a) the star-start line current, (b) the input kVA at full load and at star starting, and (c) why starting torque and starting line current both fall to one-third of their DOL values. `[C]`
 - **P10.16** Gap power is 5 kW at `n_s = 1500 rpm`. Find torque. `[C]`
 - **P10.17** Gap power 10000 W, stator losses 1000 W, mechanical/friction losses 400 W, slip 0.04. Find shaft power and overall efficiency. `[C]`
 - **P10.18** Derive `sm = R2'/√(Rth^2 + (Xth + X2')^2)` by differentiating the Thevenin torque expression with respect to s. `[C]`

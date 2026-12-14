@@ -187,7 +187,7 @@ That two-sided rule sizes every protective device.
 
 **Solution:**
 
-1. A 2000 W heater on 230 V draws `2000/230 = 8.695652 A`.
+1. A 2000 W heater on 230 V draws `2000/230 = 8.70 A`.
 
 2. Next standard rating above load: 10 A fuse.
 
@@ -199,16 +199,18 @@ Earthing connects exposed metalwork to the general mass of earth.
 During an insulation fault (a live conductor touching the metalwork) the fault loop runs source → line conductor → fault → earth path → back. A person touching the equipment bridges the same two points as the earth electrode, so body resistance `Rbody` stands in PARALLEL with earth-electrode resistance `RE` — not in series with it:
 
 ```
-Ifault = Vph / [Rsource + Rline + Rn + (RE ∥ Rbody)]
+Ifault (TN-S) = Vph / [Rsource + Rline + Rn + (RE ∥ Rbody)]
+Ifault (TT) = Vph / [Rsource + Rline + RB + (RE ∥ Rbody)]
 Vtouch = Ifault × (RE ∥ Rbody) ≈ Ifault × RE   (Rbody >> RE)
 Ibody = Vtouch / Rbody
 ```
 
+Here `Rn` is the TN-S protective-earth return resistance and `RB` the source transformer's earth resistance in the TT loop (the TT fault returns through earth, electrode to electrode, never through a neutral conductor).
 Low `RE` protects twice: it raises fault current so the breaker or RCD trips fast, and it keeps the touch voltage down to the `Ifault × RE` share. A high-resistance earth is doubly dangerous — touch voltage stays high while fault current may stay too small to trip an overcurrent device — which is why residual-current devices (Section 12.4.4) accompany earthing. **TN-S versus TT.** In a TN-S system the fault returns through a low-impedance protective-earth conductor (`RE = 0.5 Ω` with external loop resistance `Rext = 2.0 Ω`): `Ifault = 230/(2.0 + 0.5) = 92 A`, which trips a 16 A Type-B MCB magnetically in under 0.1 s, and the touch voltage stays near `92 × 0.5 = 46 V`. In a TT earth-electrode system (`RE = 10 Ω` or `100 Ω`) the return path is the electrode itself: `Ifault` falls to `19.3 A` or `2.48 A` — neither trips a 32 A MCB — while `Vtouch` remains `191 V` to `225 V`, lethal and persistent. That contrast is why a TT electrode must be paired with a 30 mA RCD, which senses the imbalance directly and clears the fault in milliseconds. The TT loop also carries the source transformer's earth resistance `RB` in series with `RE`, lowering fault current still further and throwing more of the 230 V drop outside the protected installation — one more reason the RCD, not the MCB, carries TT protection duty.
 
 **Worked Example 12.6 — touch voltage versus earth resistance.**
 
-**Problem:** Supply 230 V (phase to earth). Fault-loop resistance outside the body/earth parallel pair (source + line + neutral) totals 2.0 Ω. Body resistance 1000 Ω (dry skin). Find fault current, touch voltage and body current for RE = 10 Ω and for RE = 100 Ω.
+**Problem:** Supply 230 V (phase to earth). Fault-loop resistance outside the body/earth parallel pair (source + line + return path — neutral/PE conductor in TN-S, source-transformer earth `RB` in TT, lumped here as 2.0 Ω) totals 2.0 Ω. Body resistance 1000 Ω (dry skin). Find fault current, touch voltage and body current for RE = 10 Ω and for RE = 100 Ω.
 
 **Solution:**
 
@@ -463,7 +465,7 @@ Carry the habit: every energisation in this book was preceded by a verification 
 
 Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any settlement window. Two consumers with identical kWh pay differently when one's peak is spiky.
 Load factor (average ÷ maximum demand) grades schedule flatness. High load factor amortises infrastructure best.
-Power-factor clauses (Section 4.4 extended study) penalise lagging var carriage.
+Power-factor clauses (Section 4.8.13; Chapter 5) penalise lagging var carriage.
 Time-of-day tariffs shift discretionary load off peaks via price signals.
 Smart meters record interval data enabling all four mechanisms simultaneously.
 BEE scope: definitions and the kWh/kVA separation drill of Example 12.12.
@@ -473,27 +475,28 @@ Industrial energy audits begin from billing analysis before touching hardware.
 
 **Worked Example 12.21 — extending a milliampere movement.**
 
-**Problem:** Movement: `Rm = 100 Ω`, full-scale `Ig = 1 mA` (0.001 A). Find the multiplier resistor to read 230 V full-scale.
+**Problem:** Movement: `Rm = 100 Ω`, full-scale `Ig = 0.5 mA`. Extend it to a dual-range voltmeter: 10 V and 50 V full-scale. Find both multiplier resistors and the sensitivity.
 
 **Solution:**
 
-1. Full-scale movement voltage: `Vg = 0.001 × 100 = 0.10 V`.
+1. Full-scale movement voltage: `Vg = 0.0005 × 100 = 0.05 V`.
 
-2. Target range: 230 V. Multiplier resistor in series:
+2. Multiplier resistors in series, one per range:
 
 ```
-Rseries = (Vrange/Ig) − Rm = (230/0.001) − 100 = 229900 Ω
+R(10 V) = (10/0.0005) − 100 = 19900 Ω
+R(50 V) = (50/0.0005) − 100 = 99900 Ω
 ```
 
-3. Multiplier power rating: `I²R = (0.001)² × 229900 = 0.2299 W` — choose 0.5 W class.
+3. Worst-case multiplier dissipation (50 V range): `I²R = (0.0005)² × 99900 = 0.025 W` — any standard 0.25 W part suffices.
 
-4. Sensitivity of the resulting voltmeter: S = 1/Ig = 1000 Ω/V for the movement; on the 230 V range the total resistance is `229900 + 100 = 230000 Ω`, and `230000/230 = 1000 Ω/V` confirms it.
+4. Sensitivity: `S = 1/Ig = 2000 Ω/V` on both ranges — check: total `20000 Ω / 10 V = 2000 Ω/V`; `100000 Ω / 50 V = 2000 Ω/V` ✓. Sensitivity is a movement property, range-independent.
 
 5. Loading consequence (Appendix B Example B.2): modest sensitivity meters disturb high-resistance nodes. Electronic voltmeters break the trade with active input stages.
 
 6. Dual of shunt extension (Example 12.11): series for volts, parallel for amps. State the dual explicitly in every answer.
 
-**Engineering check:** at 230 V the series chain current is exactly 1 mA; movement drops 0.10 V, multiplier drops 229.90 V. ✓
+**Engineering check:** at 50 V full-scale the chain current is exactly 0.5 mA; movement drops 0.05 V, multiplier drops 49.95 V. ✓
 
 
 ### 12.7.16 Insulation resistance testing
@@ -544,17 +547,17 @@ BEE scope: test purpose, trend habit, life law.
 
 **Worked Example 12.26 — two minutes of revolutions.**
 
-**Problem:** Meter constant 1200 rev/kWh (Example 12.12 family). Observation: 240 revolutions in 120 s. Find the energy consumed and the average power.
+**Problem:** Meter constant 1800 rev/kWh. Observation: 150 revolutions in 90 s. Find the energy consumed and the average power.
 
 **Solution:**
 
-1. Energy: `240/1200 = 0.20 kWh`. Elapsed: `120/3600 = 0.0333 h` (1/30 h).
+1. Energy: `150/1800 = 0.0833 kWh`. Elapsed: `90/3600 = 0.025 h`.
 
-2. Counting error analysis: ±1 revolution counting uncertainty is ±0.42 percent here; longer windows shrink it. Stopwatch reaction (±0.2 s class) adds comparably.
+2. Counting error analysis: ±1 revolution counting uncertainty is ±0.67 percent here; longer windows shrink it. Stopwatch reaction (±0.2 s class) adds comparably.
 
 3. Smart-meter pulse outputs (LED flashes per kWh) are this disc, digitised — same arithmetic, better patience.
 
-**Engineering check:** Average power: `0.20/(1/30) = 6 kW`. ✓ (Same 6 kW class as Example 12.12 — longer window, same load.). ✓
+**Engineering check:** Average power: `0.0833/0.025 = 3.33 kW` — a lighter load than Example 12.12's 6 kW, on a different meter constant; the longer window buys counting accuracy, not the same answer. ✓
 
 ### 12.7.20 Oblique-incidence illuminance
 
@@ -578,7 +581,7 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 
 ### 12.7.21 Modern digital instrumentation
 
-Analog movements (Sections 12.4–12.5) survive in laboratories, but measurement practice is digital, and its error physics differs. An ADC samples a waveform at `fs`; sampling below twice the highest significant frequency aliases components into false low frequencies, so anti-alias filtering or adequate `fs` is a measurement-design decision, not a detail. A digital storage oscilloscope presents `1 MΩ ∥ ~15 pF` at its input: at 50 Hz that parallel pair draws about `230 µA` at 230 V (loading a high-impedance node measurably), and at 10 MHz the 15 pF alone is a `≈1.06 kΩ` shunt — probe compensation (a ×10 probe's 9 MΩ divider trimmed against its own capacitance) exists to keep that load from rewriting the circuit under test, and the compensated probe's effective input is `10 MΩ ∥ ~10–15 pF`. Bench true-RMS digital multimeters compute RMS from samples, so crest factor (Chapter 4) and bandwidth, not form factor, set their accuracy on distorted waves — the average-responding meter's `1.1107` assumption is designed out. Two classical torque laws complete the picture: the electrodynamometer wattmeter develops mean torque proportional to `V·I·cosφ` (hence reads average power directly, Section 12.5's relative), and the induction energy meter's aluminium disc torque follows the same average-power law through eddy currents — both are Chapter 7 co-energy derivatives wearing instrument dress, now mostly replaced by sampled-power arithmetic that computes `Σv(t)·i(t)/N` explicitly.
+Analog movements (Section 12.1) survive in laboratories, but measurement practice is digital, and its error physics differs. An ADC samples a waveform at `fs`; sampling below twice the highest significant frequency aliases components into false low frequencies, so anti-alias filtering or adequate `fs` is a measurement-design decision, not a detail. A digital storage oscilloscope presents `1 MΩ ∥ ~15 pF` at its input: at 50 Hz that parallel pair draws about `230 µA` at 230 V (loading a high-impedance node measurably), and at 10 MHz the 15 pF alone is a `≈1.06 kΩ` shunt — probe compensation (a ×10 probe's 9 MΩ divider trimmed against its own capacitance) exists to keep that load from rewriting the circuit under test, and the compensated probe's effective input is `10 MΩ ∥ ~10–15 pF`. Bench true-RMS digital multimeters compute RMS from samples, so crest factor (Chapter 4) and bandwidth, not form factor, set their accuracy on distorted waves — the average-responding meter's `1.1107` assumption is designed out. Two classical torque laws complete the picture: the electrodynamometer wattmeter develops mean torque `i1·i2·dM/dθ` (Chapter 7 co-energy), hence reads average power directly (Section 12.3.1); the induction energy meter is a different machine — its aluminium disc is driven by eddy-current Lorentz forces (`J×B`) between two phase-shifted fluxes and braked by speed-proportional eddy-current drag, the balance settling disc speed proportional to average power. Both are now mostly replaced by sampled-power arithmetic that computes `Σv(t)·i(t)/N` explicitly.
 
 ## 12.8 Chapter summary
 
@@ -608,9 +611,9 @@ Analog movements (Sections 12.4–12.5) survive in laboratories, but measurement
 - **P12.13** Running cost: a 1 kW heater runs for 0.3 h. Find the energy used, in kWh. `[B]`
 
 **Section C — extension.**
-- **P12.14** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω. Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
+- **P12.14** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω (lumping source + line + `RB`/neutral return, Section 12.4.3). Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
 - **P12.15** A lamp emits 2000 lumens isotropically. Find the illuminance at 2 m. `[C]`
-- **P12.16** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω. Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
+- **P12.16** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω (lumping source + line + `RB`/neutral return, Section 12.4.3). Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
 - **P12.17** Two-wattmeter sum check: `V_L = 400 V`, `I_L = 5 A`, pf 0.8 balanced. Find total power. `[C]`
 - **P12.18** Derive PMMC deflection torque `Td = N·B·A·I` (N turns, coil area A = l·w) from the force on a current-carrying conductor, and evaluate for N = 100, B = 0.2 T, A = 2×10⁻⁴ m², I = 1 mA. `[C]`
 - **P12.19** Design: scale the 50 Ω, 1 mA movement to a 20 A ammeter. Find the shunt. `[C]`

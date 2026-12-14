@@ -99,10 +99,10 @@ R_c  (core-loss resistance, parallel)     X_m  (magnetising reactance, parallel)
 R_eq (winding resistance, series)         X_eq (leakage reactance, series)
 ```
 
-**Derivation (coupled coils to T-equivalent).** Refer the secondary to the primary (`a = N1/N2`, primed quantities, `I2'` flowing out of the positive secondary terminal). Chapter 7's coupled-coil equations, at angular frequency `ω`:
-`V1 = R1I1 + jωL1I1 − jωM·I2'` and `V2' = jωM·I1 − jωL2'I2' − R2'I2'`. Name the magnetising inductance `Lm = M^2/L2` (primary reference) and split each self-inductance as magnetising plus leakage: `L1 = (L1 − Lm) + Lm`, `L2' = (L2' − a^2Lm) + a^2Lm`. With `Im = I1 − I2'` the equations regroup into `V1 = R1I1 + jX1I1 + jXm·Im` and `V2' = jXm·Im − jX2'I2' − R2'I2'`, where `X1 = ω(L1 − Lm)`, `X2' = ω(L2' − a^2Lm)`, `Xm = ωLm`.
+**Derivation (coupled coils to T-equivalent).** Refer the secondary to the primary (`a = N1/N2`, `L2' = a^2L2`, `I2' = I2/a` flowing out of the positive secondary terminal, primed voltage `V2' = a·V2`). Chapter 7's coupled-coil equations become `V1 = R1I1 + jωL1I1 − jω(aM)I2'` and `V2' = jω(aM)I1 − jωL2'I2' − R2'I2'`. Name the magnetising inductance `Lm = aM` and the leakages `Ll1 = L1 − aM`, `Ll2' = L2' − aM`. With magnetising current `Im = I1 − I2'` the equations regroup exactly:
+`V1 = (R1 + jωLl1)I1 + jωLm(I1 − I2')` `V2' = jωLm(I1 − I2') − (R2' + jωLl2')I2'` Read as a circuit: series arms `R1 + jωLl1` and `R2' + jωLl2'` with shunt branch `jωLm` between them carrying `Im` — the T-equivalent, derived rather than narrated.
 
-Read as a circuit: leakage arms `R1 + jX1` and `R2' + jX2'` in series with the shunt branch `jXm` between them — the T-equivalent, derived rather than narrated. (Moving the shunt branch to the primary terminals, neglecting the small drops across it, gives the cantilever approximate circuit of most hand calculations.) Refer all values to one side by `a^2` scaling. Series elements `R_eq, X_eq` cause regulation and copper loss. Shunt elements `R_c, X_m` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
+(Moving the shunt branch to the primary terminals, neglecting the small drop across it, gives the cantilever approximate circuit of most hand calculations.) Refer all values to one side by `a^2` scaling. Series elements `R_eq, X_eq` cause regulation and copper loss. Shunt elements `R_c, X_m` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
 
 **Worked Example 8.3 — open-circuit test (LV side).**
 
@@ -143,8 +143,6 @@ X_m (LV) = 230/0.9376 = 245.3179 Ω; referred HV: 24531.7876 Ω
 6. Per-unit on rating (rated current and rated voltage both enter): `Z% = I_rated·Z_eq/V_rated × 100 = V_sc/V_rated × 100 = 115/2300 × 100 = 5.00%`; `R% = P_sc/S_rated × 100 = 120/5000 × 100 = 2.40%`; `X% = √(Z%^2 − R%^2) = √(25 − 5.76) = 4.3863%`.
 
 **Engineering check:** `P_sc` at rated current is full-load copper loss: 120 W. ✓
-
-**Derivation (equivalent circuits from coupled coils).** Start from the Chapter 7 terminal equations with secondary current referred by the turns ratio. Split each self-inductance into a magnetising part (common flux) and a leakage part (flux not linking the other winding): `L1 = Lm1 + Ll1`, `L2' = Lm2 + Ll2'`, with `M = √(Lm1·Lm2')` for the ideal core. The terminal equations then separate physically: leakage terms stay in series with each winding (the `R1, jX1` and `R2', jX2'` arms), while the common magnetising inductance appears once, as a shunt branch across the internal node — that is the exact T equivalent (Figure 8.2), completed by `Rc` in parallel for core loss. Sliding the shunt branch to the supply end (neglecting the small drop it causes in the primary series arm) gives the cantilever approximation: one series arm `Req = R1 + R2'`, `Xeq = X1 + X2'`, shunt `Rc ∥ jXm` at the far end. Tests in Section 8.4 measure exactly these grouped quantities.
 
 ## 8.5 Voltage regulation
 

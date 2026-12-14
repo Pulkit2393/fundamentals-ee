@@ -531,10 +531,10 @@ Series cells add EMFs and internal resistances together; parallel cells average 
 - **P1.11** A single loop contains a 12 V source aiding, a 4 V source opposing, and 4 Ω and 6 Ω resistors in series. Find the loop current and the voltage across the 6 Ω resistor. `[B]`
 - **P1.12** Two nodes A and B: a 20 V source feeds A through 5 Ω; 10 Ω connects A to B; 5 Ω connects B to ground; a 10 V source feeds B through 10 Ω. Find VA and VB. `[B]`
 - **P1.13** A 48 V DC source feeds a 20 Ω load through 0.8 Ω of cable resistance. Find the load current, the load voltage, and the power wasted in the cable. `[B]`
-- **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and an independent 5 V source (rise in the mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
+- **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and an independent 5 V source opposing clockwise mesh-2 travel (a drop in the clockwise traversal), clockwise i2. Find i1 and i2. `[B]`
 
 **Section C — extension.**
-- **P1.15** A 50 µF capacitor is charged from 120 V through 10 kΩ. Find the final charge, the stored energy, and the time constant. `[C]`
+- **P1.15** Ladder design: a 24 V source feeds a 2 Ω series arm, a 6 Ω shunt arm to ground, a second 2 Ω series arm, and a 6 Ω load to ground. Find the load voltage, load current and load power, the source current, and the delivery efficiency. `[C]`
 - **P1.16** Derive the current-divider rule `I1 = Is·R2/(R1 + R2)` for two parallel resistors from KCL and Ohm's law. `[C]`
 - **P1.17** A heater element rated 1000 W at 230 V (hot resistance) is connected to a 200 V supply. Find its hot resistance and the power drawn, stating the constant-resistance assumption. `[C]`
 - **P1.18** Design a nichrome heater element (ρ = 1.1×10<sup>-6</sup> Ω·m) of 2 m length for 8 Ω hot resistance. Find the required wire diameter. `[C]`

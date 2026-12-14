@@ -26,7 +26,7 @@ Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation
 per independent storage element.
 Chapter 0, Sections 0.8 and 0.9, taught how to solve those equations.
 This chapter applies the recipes to circuits.
-**Zero-input / zero-state view.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). The first-order template `x_final + (x(0+) − x_final)·e^(−t/T)` is exactly that sum: `x_final` is the zero-state steady term and the exponential carries the zero-input decay that enforces the initial condition. Naming the split matters: superposition (Chapter 2) is what licenses it, and second-order circuits below are read the same way.
+**Zero-input / zero-state view, and how it regroups.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). For a first-order circuit settling to `x_final` they are, explicitly: `ZIR = x(0+)·e^(−t/T)` and `ZSR = x_final·(1 − e^(−t/T))`. Their sum regroups into the forced-plus-natural form used all chapter: `x(t) = x_final + (x(0+) − x_final)·e^(−t/T)` — the exponential's amplitude is `(x(0+) − x_final)`, not `x(0+)` alone, which is the single most common slip in this chapter. Superposition (Chapter 2) licenses the split; second-order circuits below are read the same way, with the regrouping done by matching initial conditions on each part.
 
 ## 3.1 RC circuits: charging and discharging
 
@@ -121,26 +121,6 @@ At large `t` it acts like a short circuit (its winding resistance aside).
 ### 3.2.2 Combining inductors and capacitors
 
 Inductors combine like resistors when they share current (series) or voltage (parallel): series inductors aiding (fluxes add) give `Leq = L1 + L2`, and aiding flux sign flips for opposing connection (`Leq = L1 + L2 − 2M` with mutual term M, Chapter 7). Parallel inductors give `1/Leq = 1/L1 + 1/L2` (uncoupled). Capacitors combine in the dual way: parallel shares voltage, so `Ceq = C1 + C2`; series shares charge, so `1/Ceq = 1/C1 + 1/C2`. The pairing is worth memorising as a table: inductors in series add like resistors in series; capacitors in series combine reciprocally like resistors in parallel — because the shared variable, not the element, decides.
-
-### 3.2.3 Switching onto AC: the transient term
-
-An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: switching at the voltage peak starts the steady-state current near its own peak in opposition, minimising the transient; switching at voltage zero maximises it.
-
-**Worked Example 3.20 — switched-AC RL transient.**
-
-**Problem:** Series RL: `R = 10 Ω`, `L = 0.1 H`, switched onto `230 V rms, 50 Hz` at the voltage zero crossing, with zero initial current. Find the current expression and the transient magnitude.
-
-**Solution:**
-
-1. Steady-state impedance: `Z = 10 + j31.4159 Ω`, `|Z| = 32.9691 Ω`, angle `72.3432°`. Steady current: `Iss = 230/32.9691 = 6.9762 A rms` lagging by `72.3432°`; peak value `9.8659 A`.
-
-2. Time constant: `τ = L/R = 0.01 s` (decay rate `R/L = 100 s⁻¹`).
-
-3. Complete response: `i(t) = 9.8659·sin(314.1593t − 1.2626) + K·e^(−100t) A` (the 72.3432° lag written in radians, as a sine argument demands: 72.3432° = 1.2626 rad). Initial condition `i(0+) = 0`: `K = −9.8659·sin(−1.2626) = +9.4011 A`.
-
-4. So `i(t) = 9.8659·sin(314.1593t − 1.2626) + 9.4011·e^(−100t) A`: a transient nearly as large as the steady peak, decaying in about 10 ms, is the price of switching at voltage zero. (The phasor shortcut used in step 1 is formalised in Chapter 4; here it is borrowed arithmetic, flagged as such.)
-
-**Engineering check:** At `t = 0`: `9.8659·sin(−1.2626) = −9.4011 A` cancels the transient term exactly. ✓
 
 ## 3.3 Non-zero initial energy and complete response
 

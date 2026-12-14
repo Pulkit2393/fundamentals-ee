@@ -26,6 +26,8 @@ Each experiment below follows one template: Aim, Apparatus, Theory link, Procedu
 
 **Aim.** Verify `V = IR` for a resistor and estimate wire resistivity.
 **Apparatus.** DC supply, rheostat, resistor/unknown wire, voltmeter, ammeter (moving-coil).
+**Circuit.** Supply → rheostat → ammeter → unknown resistor R → back to supply; voltmeter directly across R only (never across the rheostat).
+**Parts (bench values).** DC supply 0–12 V; rheostat 100 Ω/2 A; unknown wire sample on a 1 m rule, nominal ≈56 Ω (measure, then compute ρ = RA/l); moving-coil meters 0–1 A / 0–5 V.
 **Theory link.** Chapter 1, Sections 1.2.1 to 1.2.2.
 **Procedure.** Connect voltmeter across the resistor, ammeter in series.
 Set five supply voltages with the rheostat. Record `V` and `I` each time. Plot `V` against `I`. Slope is resistance.
@@ -43,6 +45,8 @@ Set five supply voltages with the rheostat. Record `V` and `I` each time. Plot `
 
 **Aim.** Verify Kirchhoff's current and voltage laws on a two-mesh board.
 **Apparatus.** Two DC supplies, resistors, two ammeters, one voltmeter.
+**Circuit.** Node A joins both supplies (via their series resistors), a load resistor to ground, and both ammeter branches; voltmeter across the load. Currents: supply branches in, load branch out.
+**Parts (bench values).** Supplies 6 V and 12 V via 10 Ω and 4.7 Ω series arms; load 22 Ω; ammeters 0–300 mA; voltmeter 0–15 V.
 **Theory link.** Chapter 1, Section 1.4; mesh method Section 1.5.
 **Procedure.** Wire the board with marked nodes and loops.
 Measure every branch current. Sum currents at each node. Walk each mesh with the voltmeter. Sum rises and drops.
@@ -61,6 +65,8 @@ Measure every branch current. Sum currents at each node. Walk each mesh with the
 
 **Aim.** Verify voltage division in series and current division in parallel.
 **Apparatus.** DC supply, resistor sets, voltmeter, ammeter.
+**Circuit.** (a) Series chain R1+R2 across the supply, voltmeter across R1 alone, then across R2 alone. (b) Parallel pair R1∥R2 with ammeter in each branch.
+**Parts (bench values).** Supply 12 V; R1 = 47 Ω, R2 = 100 Ω (series run), same pair paralleled for the current-division run; meters 0–500 mA / 0–15 V.
 **Theory link.** Chapter 1, Section 1.3.
 **Procedure.** Series pair: measure total voltage and each resistor voltage.
 Parallel pair: measure total current and each branch current.
@@ -79,6 +85,8 @@ Parallel pair: measure total current and each branch current.
 
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
+**Circuit.** Two-source network of Worked Example 2.5 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and Isc (node shorted through ammeter).
+**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω (2 W); decade box 0–999 Ω set to 10 Ω increments; meters 0–2 A / 0–20 V.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
 Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
@@ -96,6 +104,8 @@ Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at 
 
 **Aim.** Observe capacitor charging and estimate the time constant.
 **Apparatus.** DC supply, switch, resistor, capacitor, DSO or data logger, stopwatch.
+**Circuit.** Supply → switch → R → C → ground; DSO across C. Close switch to charge (record rise), open to discharge through R (record fall).
+**Parts (bench values).** Supply 10 V DC; R = 10 kΩ; C = 100 µF electrolytic (τ = 1.0 s class — time with stopwatch as cross-check); DSO 1 MΩ input ≫ R.
 **Theory link.** Chapter 3, Section 3.1.
 **Procedure.** Charge from zero. Record voltage at timed instants.
 Plot `v_C` against `t`. Mark the 63.2 percent point.
@@ -113,6 +123,8 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 
 **Aim.** Measure impedance and power factor of series RL and RC circuits.
 **Apparatus.** AC supply (isolated, fused), resistor, coil/capacitor, voltmeters, ammeter, wattmeter.
+**Circuit.** Isolated AC source → ammeter → series R–L (power-factor run) or R–C; voltmeters across the series pair and across the reactive element; wattmeter across the whole pair.
+**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; meters true-rms 0–1 A / 0–30 V.
 **Theory link.** Chapter 4, Sections 4.4 to 4.5.
 **Procedure.** Measure supply voltage, element voltages and current.
 Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter direct power reading.
@@ -131,6 +143,8 @@ Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter
 
 **Aim.** Locate resonance by current maximum and find `Q` and bandwidth.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
+**Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage) and across L–C pair for magnification readings; sweep frequency through resonance.
+**Parts (bench values).** Generator 0.2–20 kHz sine; R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network); ammeter 0–200 mA.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
@@ -148,6 +162,8 @@ Plot current against frequency. Read peak (`f0`) and the half-power points (`I =
 
 **Aim.** Determine equivalent-circuit parameters and efficiency estimate.
 **Apparatus.** Single-phase transformer, variac, voltmeters, ammeters, wattmeters.
+**Circuit.** OC test: LV side open, variac raises HV to rated volts, wattmeter + ammeter + voltmeter on the energised side. SC test: LV shorted through ammeter, variac raised until rated current flows (start near 5% rated voltage).
+**Parts (bench values).** Transformer 1 kVA 230/110 V class; variac 0–260 V/5 A isolated; wattmeter 0–300 V/5 A; meters as listed. Warning: LV terminals barricaded during OC test.
 **Theory link.** Chapter 8, Sections 8.3 to 8.6.
 **Procedure.** OC test at rated voltage on the LV side: record `V0, I0, P0`.
 SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`.
@@ -166,6 +182,8 @@ SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`
 
 **Aim.** Measure balanced three-phase power and power factor.
 **Apparatus.** Three-phase supply (isolated), balanced load, two wattmeters.
+**Circuit.** Three-phase supply → two wattmeters (common line to both current coils, pressure coils to the third line) → balanced resistive/inductive load. Swap one pressure-coil connection to verify sign discipline.
+**Parts (bench values).** Isolated 415 V three-phase via variac pair or transformer; lamp/resistive bank ≈1–3 kW per phase plus inductive ballast for pf ≈0.8 run; wattmeters 0–5 A/500 V.
 **Theory link.** Chapter 6, Section 6.4; Chapter 12, Section 12.3.
 **Procedure.** Connect wattmeters in standard two-wattmeter arrangement.
 Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtract then.
@@ -182,7 +200,9 @@ Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtra
 ## B.10 Experiment L10 — DC shunt motor characteristics
 
 **Aim.** Record speed and torque behaviour of a DC shunt motor.
-**Apparatus.** DC motor coupled to prony-brake/generator load, supplies, tachometer, spring balance. Torque is measured, not inferred: brake torque `T = (W1 − W2)·r` with `W1, W2` the spring-balance readings at brake radius `r` (weigh both hangings with the brake unloaded and loaded).
+**Apparatus.** DC motor coupled to prony-brake/generator load, supplies, tachometer, spring balance.
+**Circuit.** DC supply → starter rheostat → armature (field directly across supply for shunt connection); prony brake on shaft with spring balance read at each load step; record V, Ia, N and brake force.
+**Parts (bench values).** Shunt motor 220 V, ≈0.5–1 kW, 1500 rpm class, Ra ≈ 2 Ω; starter rheostat 100 Ω; prony brake drum radius 0.15 m with spring balance 0–50 N; tachometer 0–3000 rpm. Torque is measured, not inferred: brake torque `T = (W1 − W2)·r` with `W1, W2` the spring-balance readings in newtons at brake radius `r` in metres (if the balance reads kilograms, `T = (m1 − m2)·g·r`). Weigh both hangings with the brake unloaded and loaded.
 **Theory link.** Chapter 9, Sections 9.3 to 9.5.
 **Procedure.** Start through starter steps. Load in steps.
 Record `V, I_a, N` at each load. Note field rheostat effect on speed.
@@ -200,6 +220,8 @@ Record `V, I_a, N` at each load. Note field rheostat effect on speed.
 
 **Aim.** Measure slip under load and observe starting methods.
 **Apparatus.** Cage induction motor, brake load, tachometer, ammeter, star-delta starter.
+**Circuit.** Supply → isolator → star-delta starter → motor stator; brake load on shaft; tachometer on shaft end; clamp meter (peak-hold/inrush mode) on one line for starting-current capture.
+**Parts (bench values).** Cage motor 1–3 kW, 400 V delta, 1440 rpm class; prony/generator brake; optical tachometer; true-rms clamp meter with inrush hold.
 **Theory link.** Chapter 10, Sections 10.2 to 10.5.
 **Procedure.** Run at no load and loaded steps. Record speed each time.
 Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mode — the DOL transient lasts only a few cycles, and a slow averaging clamp understates it badly.
@@ -218,6 +240,8 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 
 **Aim.** Verify the meter constant and measure energy with a known load.
 **Apparatus.** Induction energy meter, known resistive load, wattmeter, stopwatch.
+**Circuit.** Supply → energy meter → calibrated resistive load (heaters); wattmeter in parallel at the load for independent power reading; disc revolutions counted over a timed window.
+**Parts (bench values).** Single-phase induction meter, constant 1200 rev/kWh class (read nameplate); heater load 1–2 kW at 230 V; stopwatch ±0.1 s; wattmeter cross-check.
 **Theory link.** Chapter 12, Section 12.3.2.
 **Procedure.** Run a measured wattage. Count disc revolutions in timed intervals.
 | time | revolutions | wattmeter watts |
@@ -234,6 +258,8 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 
 **Aim.** Observe half/full-wave rectification, CE gain and inverting-amplifier gain.
 **Apparatus.** Low-voltage AC source, diodes, resistors, BJT, op-amp, DSO, multimeter.
+**Circuit.** Three bench sub-circuits on one board: (a) bridge rectifier 12 V AC → 1N4007 bridge → RC load; (b) CE stage 12 V divider-biased with bypassed emitter; (c) op-amp inverting stage ±12 V with RF/Rin = 10.
+**Parts (bench values).** Transformer 230/12 V; bridge 1N4007 ×4, load 220 Ω + 470 µF; BC547-class BJT, divider 47 kΩ/10 kΩ, RE 1 kΩ, RC 2.2 kΩ; 741-class op-amp, Rin 10 kΩ, RF 100 kΩ.
 **Theory link.** Appendix A, Sections A.1 to A.3.
 **Procedure.** (a) Rectifier with resistive load: record average output.
 (b) CE stage: set bias, measure input/output sine amplitudes. (c) Inverting op-amp: vary `R_f`, record gain.
@@ -252,6 +278,8 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 
 **Aim.** Extend a movement's range and quantify loading error.
 **Apparatus.** PMMC movement, shunt stock, multiplier resistors, supplies, reference meters.
+**Circuit.** Movement (50 Ω, 1 mA class) with interchangeable parallel shunts for current ranges and series multipliers for voltage ranges; reference meter in series for calibration runs.
+**Parts (bench values).** PMMC 1 mA/50 Ω (voltmeter sensitivity 1000 Ω/V); manganin shunts 0.005 Ω–5 Ω decade set; multiplier stock 1 kΩ–230 kΩ; reference DMM class 0.5.
 **Theory link.** Chapter 12, Sections 12.1 to 12.2.
 **Procedure.** Build shunt and multiplier ranges.
 Measure a known current/voltage with and without the extended meter in circuit.
@@ -269,6 +297,8 @@ Measure a known current/voltage with and without the extended meter in circuit.
 
 **Aim.** Identify and correctly use laboratory instruments; test R, L and C samples.
 **Apparatus.** Digital multimeter, function generator, DSO, regulated DC supply, decade box samples.
+**Circuit.** DMM and DSO measure the same nodes in turn (loading comparison): decade-box resistor chain DC 0–10 V, then function-generator sine 1 kHz–1 MHz into decade loads.
+**Parts (bench values).** DMM (10 MΩ input class); DSO 1 MΩ∥15 pF, ×1 and ×10 probes; decade box 1 Ω–1 MΩ; generator 2 MHz class.
 **Theory link.** Chapter 12, Sections 12.1 to 12.2.
 **Procedure.** (a) Multimeter: measure DC/AC volts, current, resistance; continuity and diode modes.
 (b) Function generator: set frequency/amplitude; verify on DSO. (c) DSO: measure peak voltage, period, frequency (`f = 1/T`). (d) Test unknown R (colour/resistance mode), L (inductance mode), C (capacitance mode).
@@ -287,6 +317,8 @@ Measure a known current/voltage with and without the extended meter in circuit.
 
 **Aim.** Wire a domestic lighting circuit safely on a training board.
 **Apparatus.** Training board with service-main terminals (isolated supply), energy meter, distribution board with MCBs/fuse, lamps, two-way and three-way switches, earth electrode/pit model, earth tester.
+**Circuit.** Isolated service-main → energy meter → distribution board (main switch, MCBs per circuit) → lighting circuits with two-way (staircase) and three-way switching; earth electrode model with tester leads to board earth bar. No live mains work — all switching observed dead or on the isolated training supply.
+**Parts (bench values).** Training board with 230 V isolated incomer; MCBs 6 A/16 A Type B; earth pit model with adjustable electrode resistance 0.5–100 Ω; two-way switches ×2, three-way ×3 for the staircase sub-circuit.
 **Theory link.** Chapter 12, Section 12.4.
 **Procedure.** Identify service mains, meter board and distribution board connections.
 Wire one-way switching. Rewire for two-way control of one lamp from two points. Extend to three-way (staircase) control. Fit fuse/MCB per circuit; verify ratings. Measure earth resistance of the electrode. Test RCCB (if fitted) with test button.
@@ -305,6 +337,8 @@ Wire one-way switching. Rewire for two-way control of one lamp from two points. 
 
 **Aim.** Determine polarity marks, turns ratio and voltage ratio of a single-phase transformer.
 **Apparatus.** Single-phase transformer, variac (isolated), voltmeters, DC battery with centre-zero galvanometer or AC polarity kit.
+**Circuit.** Ratio: variac raises primary to a measured voltage, secondary open-circuit volts recorded. Polarity: battery pulse (or AC kick) on primary, centre-zero galvanometer on secondary — kick direction gives dot correspondence.
+**Parts (bench values).** Transformer 1 kVA 230/110 V class; variac isolated; DC supply 6 V pulse with push-switch; centre-zero galvanometer 0–50 µA class or LED polarity kit.
 **Theory link.** Chapter 8, Sections 8.1 to 8.2.
 **Procedure.** Ratio: energise primary at reduced voltage; measure both voltages; `a = V1/V2`.
 Polarity (AC method): join one primary terminal to one secondary terminal; apply small AC; compare voltage across the joined pair sum/difference to identify dotted terminals.
@@ -385,7 +419,7 @@ Observation tables carry both predicted and measured columns. Discrepancy beyond
 
 L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.3). Rotation direction is verified with a bump start before coupling loads. Loading steps follow starter discipline: current bounded, brush condition observed. Induction experiments (L11) add sequence verification before first run (Section 6.7.11): reversed rotation on coupled pumps damages seals.
 
-Transformer tests (L17) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher. Instrument transformers in use during machine labs obey the never-open CT rule (CT secondary-readings deep dive, Section 12.7). Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
+Transformer tests (L8) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher. Instrument transformers in use during machine labs obey the never-open CT rule (CT secondary-readings deep dive, Section 12.7). Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
 
 ### B.17.8 Meter Loading Demonstrated
 
@@ -467,7 +501,7 @@ With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spa
 
 ### B.17.14 Settling-Time Reporting
 
-Quote settling as 5τ (99.33 percent) by default (Worked Example 3.14; Section 3.6.12). Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately. State the percentage band with every settling claim. Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
+Quote settling as 5τ (99.33 percent) by default (Worked Example 3.13; Section 3.6.12). Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately. State the percentage band with every settling claim. Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
 
 ### B.17.15 L7 Resonance Bench Design
 
@@ -487,7 +521,7 @@ Quality factor: Q = ω0L/R = (2π × 316.2296 × 0.1)/47 = 4.2275
 
 3. Signal generator sweeps 100 Hz to 1 kHz; current peaks near 316 Hz at `V/R` (resistive).
 
-4. Half-power points near 279 Hz and 354 Hz (74.8 Hz apart, centred log-symmetrically) confirm Q from the trace.
+4. Half-power points near 281.0 Hz and 355.8 Hz (74.8 Hz apart, geometrically centred: product `= f0^2`) confirm Q from the trace — the exact roots of Worked Example B.6, not the arithmetic-symmetric shortcut.
 
 5. Component tolerance (±10 percent capacitors common) shifts f0 by ±5 percent — prediction bands, not points, are honest bench expectations.
 
@@ -573,9 +607,9 @@ Expect the first question on aim-in-one-sentence (Section B.0 report discipline)
 
 **Solution:**
 
-1. Standing current: `I = 12/9000 = 0.0013 A` (1.3333 mA).
+1. Standing current: `I = 12/9000 = 1.33 mA`.
 
-2. Measured node current balance (Example B.7 KCL method) must reproduce 1.3333 mA through both arms at balance of readings.
+2. Measured node current balance (Example B.7 KCL method) must reproduce 1.33 mA through both arms at balance of readings.
 
 3. Meter insertion (ammeter burden resistance) perturbs the standing current measurably in milliampere circuits — loading literacy (Example B.2) quantified once more.
 

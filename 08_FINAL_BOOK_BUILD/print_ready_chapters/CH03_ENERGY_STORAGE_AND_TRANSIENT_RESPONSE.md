@@ -18,7 +18,7 @@ capacitor:   i_C = C dv_C/dt
 ```
 
 Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation per independent storage element. Chapter 0, Sections 0.8 and 0.9, taught how to solve those equations. This chapter applies the recipes to circuits.
-**Zero-input / zero-state view.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). The first-order template `x_final + (x(0+) − x_final)·e^(−t/T)` is exactly that sum: `x_final` is the zero-state steady term and the exponential carries the zero-input decay that enforces the initial condition. Naming the split matters: superposition (Chapter 2) is what licenses it, and second-order circuits below are read the same way.
+**Zero-input / zero-state view, and how it regroups.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). For a first-order circuit settling to `x_final` they are, explicitly: `ZIR = x(0+)·e^(−t/T)` and `ZSR = x_final·(1 − e^(−t/T))`. Their sum regroups into the forced-plus-natural form used all chapter: `x(t) = x_final + (x(0+) − x_final)·e^(−t/T)` — the exponential's amplitude is `(x(0+) − x_final)`, not `x(0+)` alone, which is the single most common slip in this chapter. Superposition (Chapter 2) licenses the split; second-order circuits below are read the same way, with the regrouping done by matching initial conditions on each part.
 
 ## 3.1 RC circuits: charging and discharging
 
@@ -111,26 +111,6 @@ Inductors combine like resistors when they share current (series) or voltage (pa
 
 Capacitors combine in the dual way: parallel shares voltage, so `Ceq = C1 + C2`; series shares charge, so `1/Ceq = 1/C1 + 1/C2`. The pairing is worth memorising as a table: inductors in series add like resistors in series; capacitors in series combine reciprocally like resistors in parallel — because the shared variable, not the element, decides.
 
-### 3.2.3 Switching onto AC: the transient term
-
-An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: switching at the voltage peak starts the steady-state current near its own peak in opposition, minimising the transient; switching at voltage zero maximises it.
-
-**Worked Example 3.4 — switched-AC RL transient.**
-
-**Problem:** Series RL: `R = 10 Ω`, `L = 0.1 H`, switched onto `230 V rms, 50 Hz` at the voltage zero crossing, with zero initial current. Find the current expression and the transient magnitude.
-
-**Solution:**
-
-1. Steady-state impedance: `Z = 10 + j31.4159 Ω`, `|Z| = 32.9691 Ω`, angle `72.3432°`. Steady current: `Iss = 230/32.9691 = 6.9762 A rms` lagging by `72.3432°`; peak value `9.8659 A`.
-
-2. Time constant: `τ = L/R = 0.01 s` (decay rate `R/L = 100 s^-1`).
-
-3. Complete response: `i(t) = 9.8659·sin(314.1593t − 1.2626) + K·e^(−100t) A` (the 72.3432° lag written in radians, as a sine argument demands: 72.3432° = 1.2626 rad). Initial condition `i(0+) = 0`: `K = −9.8659·sin(−1.2626) = +9.4011 A`.
-
-4. So `i(t) = 9.8659·sin(314.1593t − 1.2626) + 9.4011·e^(−100t) A`: a transient nearly as large as the steady peak, decaying in about 10 ms, is the price of switching at voltage zero. (The phasor shortcut used in step 1 is formalised in Chapter 4; here it is borrowed arithmetic, flagged as such.)
-
-**Engineering check:** At `t = 0`: `9.8659·sin(−1.2626) = −9.4011 A` cancels the transient term exactly. ✓
-
 ## 3.3 Non-zero initial energy and complete response
 
 Real switching rarely starts from rest. Continuity fixes the starting value. The standard shape (Chapter 0, Section 0.8) then needs only the final value.
@@ -141,7 +121,7 @@ x(t) = x_final + (x(0+) - x_final) e^(-t/T)
 
 Continuity says `v_C(0+) = v_C(0-)` and `i_L(0+) = i_L(0-)`. Find `x(0-)` from the pre-switch steady circuit. Find `x_final` from the post-switch steady circuit. Find `T` from the resistance seen by the storage element after switching.
 
-**Worked Example 3.5 — charging from a part-charged state.**
+**Worked Example 3.4 — charging from a part-charged state.**
 
 **Problem:** Source 15 V charges `C = 10 µF` through `R = 1 kΩ`, initial capacitor voltage 5 V. Find the time constant and the capacitor voltage response vC(t).
 
@@ -161,7 +141,7 @@ Response: v_C(t) = 15 + (5 - 15) e^(-t/0.01) = 15 - 10 e^(-100t) V
 
 The resistance in `T = RC` or `T = L/R` is the Thevenin resistance seen by the storage element (Chapter 2). Kill independent sources, then measure resistance from the element's terminals. Dependent sources stay alive, so use a test source if deactivation is unclear.
 
-**Worked Example 3.6 — resistance seen by a capacitor.**
+**Worked Example 3.5 — resistance seen by a capacitor.**
 
 **Problem:** From a capacitor's terminals, 2 kΩ and 3 kΩ both lead to killed sources. Find the resistance seen by the capacitor.
 
@@ -191,7 +171,7 @@ L d²q/dt² + R dq/dt + q/C = 0
 
 Regimes follow Chapter 0, Section 0.9. Underdamped current has the form `i(t) = e^(-αt) (A1 cos ωd t + A2 sin ωd t)`. Two initial values fix `A1` and `A2`. Continuity gives `v_C(0+)` directly. KVL at `t = 0+` gives `di/dt(0+)`.
 
-**Worked Example 3.7 — underdamped series ring-down.**
+**Worked Example 3.6 — underdamped series ring-down.**
 
 **Problem:** Loop: `R = 20 Ω`, `L = 0.1 H`, `C = 100 µF`, initial capacitor voltage 10 V, initial current zero. Find α, ω0, ωd and the ring-down current i(t).
 
@@ -231,7 +211,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0^2 = 1/(LC)` gives the standard form `s^2 + 2αs + ω0^2 = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α^2 − ω0^2)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.9 component set `L = 0.1 H`, `C = 100 µF`.
 
-**Worked Example 3.8 — overdamped ring-down worked.**
+**Worked Example 3.7 — overdamped ring-down worked.**
 
 **Problem:** Series RLC: `R = 2000 Ω`, `L = 0.1 H`, `C = 100 µF`, initial capacitor voltage 10 V, initial current zero. Find α, the characteristic roots, and i(t).
 
@@ -249,7 +229,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Engineering check:** Slow-root dominance: at t = 10 ms the fast exponential is `e^(−200) ≈ 0`, and |i| ≈ `0.0050025·e^(−0.05) = 0.0048 A`. ✓
 
-**Worked Example 3.9 — critically damped ring-down worked.**
+**Worked Example 3.8 — critically damped ring-down worked.**
 
 **Problem:** Series RLC: `R = 63.2456 Ω`, `L = 0.1 H`, `C = 100 µF`, initial capacitor voltage 10 V, initial current zero. Find α, ω0, and i(t).
 
@@ -265,7 +245,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Engineering check:** Critical damping reaches zero fastest without overshoot — the `t·e^(−αt)` shape rises once (in magnitude) and decays, never crossing zero. ✓
 
-**Worked Example 3.10 — forced step response (2nd order).**
+**Worked Example 3.9 — forced step response (2nd order).**
 
 **Problem:** Series RLC: `R = 20 Ω`, `L = 0.1 H`, `C = 100 µF` (α = 100 s<sup>-1</sup>, ωd = 300 rad/s), zero initial conditions. A 10 V DC step is applied at t = 0. Find `vC(t)` and its value at 5 ms.
 
@@ -311,7 +291,7 @@ x(t) = x_forced(t) + x_natural(t)
 
 ### 3.6.1 RL discharge and voltage sign
 
-**Worked Example 3.11 — inductor discharge.**
+**Worked Example 3.10 — inductor discharge.**
 
 **Problem:** `L = 0.5 H`, `R = 10 Ω`, initial current 3 A, source removed at `t = 0`. Find the time constant and the decaying current i(t).
 
@@ -333,7 +313,7 @@ x(t) = x_forced(t) + x_natural(t)
 
 ### 3.6.2 Complete response from a negative start
 
-**Worked Example 3.12 — step from below zero.**
+**Worked Example 3.11 — step from below zero.**
 
 **Problem:** A 20 V step drives `R = 1 kΩ`, `C = 47 µF`. Initial capacitor voltage is −5 V. Find the time constant and the capacitor voltage response vC(t).
 
@@ -352,7 +332,7 @@ x(t) = x_forced(t) + x_natural(t)
 
 ### 3.6.3 Resistor-independent discharge energy
 
-**Worked Example 3.13 — resistor-independent energy.**
+**Worked Example 3.12 — resistor-independent energy.**
 
 **Problem:** `C = 100 µF` at 100 V discharges through any resistor. Find the stored energy and state where it goes on discharge.
 
@@ -394,7 +374,7 @@ The Laplace transform turns differential equations into algebra. Replace `d/dt` 
 
 ### 3.6.8 RL step response with numbers
 
-**Worked Example 3.14 — energising a coil.**
+**Worked Example 3.13 — energising a coil.**
 
 **Problem:** `L = 0.5 H`, `R = 10 Ω`, step source 100 V applied at t = 0, initial current zero. Find i(t) and its values at one, three and five time constants.
 
@@ -436,7 +416,7 @@ Probe loading matters: a ×1 probe presents roughly 1 MΩ with large capacitance
 
 ### 3.6.11 Capacitor charge sharing `[Advanced Extension]`
 
-**Worked Example 3.15 — the missing energy.**
+**Worked Example 3.14 — the missing energy.**
 
 **Problem:** Capacitor C1 = 10 µF charged to 100 V connects abruptly to identical uncharged C2 = 10 µF. Find the final common voltage and the energy lost in sharing.
 
@@ -467,7 +447,7 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 | Bench capacitor voltage from 100 V (τ = 0.47 s) | 36.7879 V | 13.5335 V | 4.9787 V | 0.6738 V |
 | Bench inductor current from 10 A (τ = 0.05 s) | 3.6788 A | 1.3534 A | 0.4979 A | 0.0674 A |
 
-**Worked Example 3.16 — half-life and landmarks on the bench RC.**
+**Worked Example 3.15 — half-life and landmarks on the bench RC.**
 
 **Problem:** Bench network of the laboratory time-constant example: `R = 10 kΩ`, `C = 47 µF`, so `τ = 0.47 s`. Find the half-life and read the discharge landmarks.
 
@@ -479,11 +459,11 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 
 **Engineering check:** Charging landmarks are the complements: 63.2 / 86.5 / 95.0 / 99.3 percent reached at 1τ / 2τ / 3τ / 5τ, which is why oscilloscope traces are sanity-checked by eye against these percentages before anything is measured precisely. ✓
 
-Energy landmarks halve twice as fast (square law): a capacitor storing `5 J` falls to `5·e^-2 = 0.6767 J` (13.53 percent) after one τ, because energy squares the voltage ratio (36.79 percent squared). The inductor row tells the same story in amperes, starting from the 10 A steady current under 100 V of Worked Example 3.14: at one τ the freewheel current is `3.6788 A`, at two τ `1.3534 A`, at three τ `0.4979 A`.
+Energy landmarks halve twice as fast (square law): a capacitor storing `5 J` falls to `5·e^-2 = 0.6767 J` (13.53 percent) after one τ, because energy squares the voltage ratio (36.79 percent squared). The inductor row tells the same story in amperes, starting from the 10 A steady current under 100 V of Worked Example 3.13: at one τ the freewheel current is `3.6788 A`, at two τ `1.3534 A`, at three τ `0.4979 A`.
 
 Radioactive decay, capacitor discharge and drug clearance share this landmark vocabulary because the mathematics is identical; the voltage-versus-energy half-life distinction (factor two) is exactly what the table makes unavoidable. Pulsed-power engineers budget shot energy at these landmarks: a discharge bank delivers most of its joules inside the first time constant whatever the resistor — resistance chooses when, not how much. Thermal fusing integrates `I^2R` likewise: energy-based trip curves are this chapter's integrals wearing protection costumes.
 
-**Worked Example 3.17 — parallel RLC step response.** The series examples above have a parallel dual worth one full solution, because tank energy (Chapter 5) is this circuit ringing.
+**Worked Example 3.16 — parallel RLC step response.** The series examples above have a parallel dual worth one full solution, because tank energy (Chapter 5) is this circuit ringing.
 
 **Problem:** Parallel `R = 100 Ω`, `L = 0.1 H`, `C = 25 µF`, all initially relaxed. A 1 A DC current step is applied at `t = 0`. Find `v(t)` and `i_L(t)`.
 
@@ -529,7 +509,7 @@ Radioactive decay, capacitor discharge and drug clearance share this landmark vo
 - **P3.13** Series RLC has `R = 40 Ω`, `L = 0.1 H`, `C = 100 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
 - **P3.14** Parallel RLC has `R = 250 Ω`, `L = 0.1 H`, `C = 10 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
 - **P3.15** A 47 µF capacitor charged to 24 V discharges through a 10 kΩ resistor. Find the time constant, the initial discharge current, and the capacitor voltage after 0.5 s. `[C]`
-- **P3.16** In Worked Example 3.7, replace initial capacitor voltage by 15 V. Find the sine coefficient `A` in the underdamped current. `[C]`
+- **P3.16** In Worked Example 3.6, replace initial capacitor voltage by 15 V. Find the sine coefficient `A` in the underdamped current. `[C]`
 - **P3.17** Switched RL on DC: 24 V step applied to `R = 8 Ω`, `L = 0.4 H`, initial current 1 A (same direction as final). Write the complete current response and give τ and Iss. `[C]`
 - **P3.18** Derive the RL discharge current from KVL (`L di/dt + Ri = 0`) including how τ = L/R appears. `[C]`
 - **P3.19** Design: choose R for critical damping of a series loop with `L = 0.2 H`, `C = 25 µF`. `[C]`

@@ -97,7 +97,7 @@ Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P
 
 A shunt generator needs no external exciter: residual flux in the poles generates a small emf `E0` at speed, that emf drives current through the parallel field winding, the current strengthens the flux, and the strengthened flux generates more emf — voltage bootstraps itself upward along the open-circuit characteristic (OCC) until the field-resistance line `Ef = If·Rf` meets the saturation curve. Two conditions govern whether buildup happens at all. Polarity must aid the residual flux (reverse the field connections or prime the field briefly if it does not).
 
-And `Rf` must lie below the critical resistance `Rcrit`, the slope of the tangent to the OCC at the origin: above `Rcrit` the resistance line never catches the curve and voltage stalls near `E0`; below it, buildup proceeds to the intersection point, where saturation caps further rise. More speed lowers the effective critical resistance in proportion (the OCC stretches vertically with speed while the `Rf` line does not), which is why a machine that builds up at rated speed may fail to build up when cranked slowly. Compounding and separate excitation (Section 9.2.1) are arrangements for controlling exactly this equilibrium.
+And `Rf` must lie below the critical resistance `Rcrit`, the slope of the tangent to the OCC at the origin: above `Rcrit` the resistance line never catches the curve and voltage stalls near `E0`; below it, buildup proceeds to the intersection point, where saturation caps further rise. Higher speed raises the critical resistance in proportion: the OCC stretches vertically with speed at fixed field current, so its initial slope `dE/dIf` steepens and `Rcrit` (that slope) grows with speed — buildup gets easier, not harder, as speed rises, which is why a machine that fails to build up when cranked slowly succeeds at rated speed. Compounding and separate excitation (Section 9.2.1) are arrangements for controlling exactly this equilibrium.
 
 ## 9.3 DC motor
 
@@ -142,7 +142,7 @@ At standstill, `E_b = 0`. Direct switching would draw `V/R_a`, easily ten times 
 
 3. A fortyfold excess explains the starter requirement: Section 9.3's stepped starter inserts resistance that the back emf progressively replaces as speed rises.
 
-**Engineering check:** Armature copper loss running: `5^2 × 1.2 = 30 W` — 0.024 percent of terminal volts dropped in the winding, the realistic scale a `12 Ω` armature (60 V drop at 5 A) would have destroyed. ✓
+**Engineering check:** Armature copper loss running: `5^2 × 1.2 = 30 W` — a 6 V drop on 250 V, i.e. 2.4 percent of terminal volts in the winding, the realistic scale a `12 Ω` armature (60 V drop at 5 A) would have destroyed. ✓
 
 ![Figure 9.2: DC machine equivalent circuits: separately excited, shunt and series](../../06_BOOK_ASSETS/figures/fig34_dc_equivalents.png)
 

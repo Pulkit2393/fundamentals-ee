@@ -232,11 +232,11 @@ The conjugate of `a + jb` is `a - jb`. Its angle has the opposite sign. Its magn
 
 ### 0.4.1 From sine wave to phasor
 
-A sinusoid has the form `v(t) = V_m sin(ωt + θ)`. Chapter 0 keeps the sine reference for waveform bookkeeping; Chapters 4 onward use cosine-reference RMS phasors `v(t) = Re{V e^(jωt)}` (Section 4.3), with `sin(ωt+θ) = cos(ωt+θ−90°)` converting between them. Here `V_m` is the peak value. `ω` is the angular frequency in radians per second.
+A sinusoid has the form `v(t) = V_m cos(ωt + θ)`. Here `V_m` is the peak value, `ω` the angular frequency in radians per second, `θ` the phase angle at time zero. This book locks one phasor convention from here on: cosine reference with RMS values, `v(t) = Re{√2·V·e^(jωt)}` where the RMS phasor is `V = (V_m/√2)∠θ`.
 
-`θ` is the phase angle at time zero. The phasor of this sinusoid is `V = V_m∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
+Sine-written waves convert by `sin(ωt+θ) = cos(ωt+θ−90°)`, so a sine-form wave `V_m sin(ωt+θ)` has RMS phasor `(V_m/√2)∠(θ−90°)`. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
 
-A cosine reference is equally common. Since `sin(x) = cos(x - 90°)`, the same physical wave `v(t) = 50 sin(ωt + 30°)` also equals `50 cos(ωt - 60°)`. Its cosine-reference phasor is `50∠-60°`. State the reference once, then never change it mid-problem.
+Worked conversion: `v(t) = 50 sin(ωt + 30°)` equals `50 cos(ωt − 60°)` (since `sin(x) = cos(x − 90°)`), so its locked RMS phasor is `(50/√2)∠−60° = 35.3553∠−60°`. State the reference once, then never change it mid-problem.
 
 **Worked Example 0.9 — sine phasor to cosine phasor.**
 
@@ -504,7 +504,7 @@ A factor of ten in amplitude is 20 dB. A factor of two is about 6.02 dB. Memoris
 
 ### 0.11.1 Three unknowns by Gaussian elimination
 
-Chapter 2 mesh analysis with three meshes needs a 3×3 solve. The pattern extends directly. Determinant `D` uses all nine coefficients. Replace one column at a time by the constants to get `Dx`, `Dy`, `Dz`.
+Chapter 2 mesh analysis with three meshes needs a 3×3 solve. The pattern extends directly. Three unknowns: stack the equations and eliminate (Section 0.5.2), rather than expanding 3×3 determinants.
 
 **Worked Example 0.16 — three-unknown system.**
 
@@ -638,7 +638,7 @@ Rule: add and subtract in rectangular. Multiply and divide in polar. Convert onl
 - Complex number `a + jb` equals `M∠θ` with `M = √(a^2+b^2)` and `a = M cos θ`, `b = M sin θ`.
 - Add complex numbers in rectangular form. Multiply and divide in polar form.
 - A phasor freezes a sinusoid into magnitude and angle. Differentiation multiplies by `jω`.
-- Cramer's rule solves simultaneous linear equations. Always check by substitution.
+- Two unknowns: Cramer's rule by determinants. Three or more: Gaussian elimination (Section 0.5.2). Always check by substitution.
 - `∫ i dt` is charge. `∫ p dt` is energy.
 - First-order response: `x(t) = x_final + (x0 - x_final) e^(-t/T)`.
 
