@@ -103,17 +103,17 @@ Setting `dT/ds = 0` yields the exact breakdown slip `sm = R2'/√(Rth^2 + (Xth +
 
 One rotor equation, one power step, one differentiation. This is the rotor-only, lossless-stator special case (`Z1 → 0`, so `Rth = Xth = 0` and the exact Steinmetz slip `sm = R2'/√(Rth^2+(Xth+X2')^2)` collapses to `sm = R2/X2`) of the Steinmetz derivation above. Together they explain running torque, starting torque, and breakdown.
 
-1. At slip s, the rotor sees a per-phase standstill emf E2 through its own impedance `R2 + jsX2`. Rotor current per phase is therefore `I2 = s·E2/√(R2^2 + (sX2)^2)`.
+1. At slip s, the rotor sees a per-phase standstill emf `E20` through its own impedance `R2 + jsX2`. Rotor current per phase is therefore `I2 = s·E20/√(R2^2 + (sX2)^2)`.
 
 2. Air-gap power crosses to the rotor as `Pg = 3·I2^2·(R2/s)`, and torque is air-gap power over synchronous angular speed: `T = Pg/ωs`.
 
-3. Substituting I2 and collecting constants into `k` (which absorbs the factor 3/ωs and winding factors): `T = k·s·E2^2·R2 / (R2^2 + (sX2)^2)`.
+3. Substituting I2 and collecting constants into `k` (which absorbs the factor 3/ωs and winding factors): `T = k·s·E20^2·R2 / (R2^2 + (sX2)^2)`.
 
 4. Maximum torque: differentiate T with respect to s and set the result to zero. The condition reduces to `sm = R2/X2`.
 
-5. Substituting sm back gives `Tmax = k·E2^2/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
+5. Substituting sm back gives `Tmax = k·E20^2/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
 
-State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest conceptual error here.
+State that `E20` is the standstill per-phase rotor emf and `E2 = s·E20` the running emf. Confusing the two — applying an extra slip factor — is the commonest conceptual error here.
 
 **Worked Example 10.4 — no-load and blocked-rotor parameter extraction.**
 

@@ -412,9 +412,9 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 1. Excited at 230 V: line current is minimal, `I = 230/394.7841 = 0.5826 A` (ideal-frequency value; at exactly 100 Hz the tank impedance is `394.784 − j62.832 Ω`, `|Z| = 399.75 Ω`, giving `0.5754 A` — Worked Example 5.9 step 4).
 
-2. The same tank at 100 V excitation circulates capacitor-branch current `100/62.8319 = 1.5915 A` and coil-branch current `100/63.6227 = 1.5718 A` (the lossy coil impedance magnitude), while drawing only `100/394.7841 = 0.2533 A` from the source.
+2. The same tank at 100 V excitation circulates capacitor-branch current `100/62.8319 = 1.5915 A` and coil-branch current `100/63.6227 = 1.5718 A` (the lossy coil impedance magnitude), while drawing only `100/394.7841 = 0.2533 A` (ideal-frequency line current; exactly at 100 Hz step 1 gives `100/399.75 = 0.2502 A`) from the source.
 
-3. Circulating-to-line ratio ≈ Q = 6.2832, the parallel dual of series voltage magnification (Section 5.3).
+3. Circulating-to-line ratio ≈ Q = 6.2832 (ideal-frequency values), the parallel dual of series voltage magnification (Section 5.3).
 
 4. Component voltage ratings must respect circulation: capacitors across tanks see full tank voltage continuously.
 
@@ -431,9 +431,9 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 1. Branch circulating current (capacitor branch; the lossy coil branch carries `230/63.623 = 3.6151 A`): `Ibranch = 230/62.8319 = 3.6606 A`.
 
-2. Line current at anti-resonance: `230/394.7841 = 0.5826 A` (Worked Example 5.11).
+2. Line current at anti-resonance: `230/394.7841 = 0.5826 A` (Worked Example 5.11; ideal-frequency value — the exact 100 Hz figure is in step 1 there).
 
-3. Ratio 6.2832 = Q, as duality demands.
+3. Ratio 6.2832 = Q under the ideal-frequency convention, as duality demands (exact single-frequency ratios differ slightly — Worked Example 5.11 step 1; Example 5.9 step 4).
 
 4. Capacitor voltage rating must exceed 230 V peak considerations with margin — the tank sustains full excitation across each element continuously.
 
@@ -487,7 +487,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 1. Circulating reactive power: `230 × 3.6606 = 841.938 var`.
 
-2. The source supplies only `230 × 0.5826 = 133.998 W`-class real power at anti-resonance (resistive component), while internal circulation exceeds 800 var.
+2. The source supplies only `230 × 0.5826 = 133.998 W`-class real power at anti-resonance (resistive component; ideal-frequency value — the exact 100 Hz line current is `0.5754 A`, Worked Example 5.11 step 1), while internal circulation exceeds 800 var.
 
 3. Capacitor var ratings, coil heating ratings and busbar ampacity all follow the 841.938 var circulation, not the line quantities.
 

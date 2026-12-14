@@ -497,7 +497,7 @@ For `V = 48 V`, `I = 4 A`, `R = 12 Ω`: `P = VI = 192 W`. `P = I²R = 16 × 12 =
 Wires of negligible resistance join points at equal potential.
 Collapse each wire-connected group to one node before analysis.
 Chapter 1 nodal analysis already assumes this.
-A perfect short circuit is the limiting case: zero resistance, arbitrary current.
+A perfect short circuit is the limiting case: zero wire resistance, so the current is set entirely by the source EMF and the remaining loop resistance (unbounded for an ideal voltage source shorted directly).
 Real shorts have wire resistance. Worked Example 1.3 quantified wire resistance.
 Short-circuit currents are therefore finite and calculable.
 Protection sizing in Chapter 12 depends on that finiteness.

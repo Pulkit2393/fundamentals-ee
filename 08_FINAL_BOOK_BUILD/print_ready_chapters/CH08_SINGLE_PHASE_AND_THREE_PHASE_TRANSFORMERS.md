@@ -88,7 +88,7 @@ I0² = Im² + Iw²
 Pc = V × Iw
 ```
 
-Core loss `Pc` is hysteresis plus eddy loss at rated flux. It is present whenever the transformer is energised. Copper loss vanishes at no load because load current is zero.
+Core loss `Pc` is hysteresis plus eddy loss at rated flux. It is present whenever the transformer is energised. Copper loss at no load is negligible because the primary draws only the small no-load current `I0`: open-circuit input power is therefore taken as core loss alone.
 
 ## 8.4 Equivalent circuit
 

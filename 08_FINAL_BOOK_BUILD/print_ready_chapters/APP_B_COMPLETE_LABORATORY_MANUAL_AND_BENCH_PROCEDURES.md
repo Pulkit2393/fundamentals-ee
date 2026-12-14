@@ -74,10 +74,10 @@ Parallel pair: measure total current and each branch current.
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
 **Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.4 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
-**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω, wirewound 50 W and 10 W (at the half-voltage point they dissipate 32 W and 4 W); decade box with 0.1 Ω increments covering 0.5–5 Ω, rated at least 25 W (the half-voltage point `RL = Rth = 0.6667 Ω` dissipates 24 W); ammeter 0–2 A for slope points with `RL > 3.33 Ω` and a 0–10 A range for the half-voltage and low-`RL` points (load current 6 A at `RL = 0.6667 Ω`); voltmeter 0–20 V.
+**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω, wirewound 50 W and 10 W (at the half-voltage point they dissipate 32 W and 4 W); decade box with 0.01 Ω increments covering 0.5–5 Ω, rated at least 25 W (the half-voltage point `RL = Rth = 0.6667 Ω` dissipates 24 W; dial 0.67 Ω and trim to exactly `Vth/2` on the voltmeter); ammeter 0–2 A for slope points with `RL > 3.33 Ω` and a 0–10 A range for the half-voltage and low-`RL` points (load current 6 A at `RL = 0.6667 Ω`); voltmeter 0–20 V.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
-Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
+Connect a variable load. Trim it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
 | load R | measured I | predicted I from equivalent |
 |---|---|---|
 | 1 |  |  |

@@ -320,3 +320,34 @@ reported NO ERRORS FOUND after complete reads and python3 recomputation.
 No manuscript changes. Clean-pass counter: 1 of 2 consecutive.
 Pass 2 runs identically from zero after this record commit; "done" is
 declared only if pass 2 also returns zero errors.
+
+## Pass 2 attempt 1 — 6 findings, counter reset to 0 (scripts/54)
+
+Fresh rotated readers (QA: App.B/CH02/CH06/CH08; QB: CH00/CH07/CH04/App.A;
+QC: CH01/CH08/CH11/App.C; QD: CH02/CH03/CH09/CH10). QB clean. 6 findings,
+all verified centrally before fixing:
+- QA1 CONFIRMED App.B L4: 0.1-ohm decade steps cannot dial RL=Rth=0.6667 ohm
+  (nearest settings give 3.7895 V / 4.0976 V, never Vth/2=4.0000 V). Parts now
+  0.01-ohm increments (dial 0.67 ohm, trim to exactly Vth/2); procedure "Trim".
+- QA2 UNCERTAIN CH12 12.7.21: electrodynamometer torque i1*i2*dM/dtheta is
+  instantaneous; sentence now distinguishes instantaneous torque from its
+  cycle mean (dM/dtheta)*<i1*i2> (numerically confirmed: mean = 12.0000).
+- QC1 CONFIRMED CH01 1.7.9: "zero resistance, arbitrary current" replaced —
+  current is set by source EMF and remaining loop resistance (P1.4: 12 A).
+- QC2 UNCERTAIN CH08 8.3: "copper loss vanishes" -> negligible (primary draws
+  I0; I0^2*Req = 0.254 W vs 80 W core loss on the chapter unit).
+- QD1 CONFIRMED CH10 10.3: Core Derivation redefined E2 as standstill emf
+  while the derivation above defines E2 = s*E20 running. Standstill emf
+  renamed E20 in Core Derivation steps 1/3/5 + closing warning. No numbers change.
+- QD2 UNCERTAIN CH05 Ex 5.10/5.12/5.15: ratio 6.2832 mixed the ideal-100 Hz
+  branch current with the Rd anti-resonance line current. Exact values:
+  6.2031 at true fp = 98.7254 Hz; 6.3618 at exactly 100 Hz. Ideal-frequency
+  qualifiers added at the four ratio sites (Ex 5.10 steps 2-3, Ex 5.12 steps
+  2-3, Ex 5.15 step 2); the 100 V exact line current 0.2502 A stated inline.
+
+Rebuilt: PDF 232 pp (was 231; badge updated), 13,043,939 B,
+SHA-256 543e969e...58937; DOCX 11,706,739 B a5a4c182...03b4c (LibreOffice
+headless conversion clean); MD 561,739 B d63bca20...50b994. Byte-identical
+build <-> bundle (root + docs/downloads). Gates 28/33/39/14/15/16 all exit 0;
+audit10 88,488 words, 0 warnings 0 failures. script54 rerun: 0 edits.
+Clean-pass counter: 0 of 2 consecutive. Next: full pass 1, then pass 2.
