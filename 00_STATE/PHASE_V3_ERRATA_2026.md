@@ -108,3 +108,26 @@ conversion (234 pp); PNG proof p.112 (§8.4 derivation) visually inspected.
 - MD 553,208 B · SHA-256 052502ab8019bca8e4745011990c36d4183f6f5ecbfc1cd4886a6c26c9265ab7
 - Byte-identical in build folder and `09_GITHUB_PUBLISH_BUNDLE/docs/downloads/`;
   badge updated to 231 Pages.
+
+## Final targeted cleanup (script42, same day)
+
+Exact edits only, via `scripts/42_final_cleanup.py` (28 edits, idempotent).
+Two v3 substring-guard skips found and completed: §6.6 heading `(qualitative)`
+removal and the Ex.2.10 duplicated sentence (step-5 repeat deleted; count = 1).
+Also: Figure 2.2 moved into §2.2 after Ex.2.4 (script13 `place_after` = 4);
+§4.8.19 leftover parenthetical deleted; §5.6.3 H(s) suffix corrected;
+CH10 stale refs retargeted Ex.10.5→Ex.10.2 in §10.8.5, Ex.10.11 (problem+step 4),
+nameplate-class example, §10.8.17; CH11 remaining `E_g` → `Ef` (2); App.A divider
+header relabelled A.5→A.23 so the A.16 pointer prints as A.8; App.B L4 safety
+wording + form pointer, L5 C=47µF alignment, L7 B.17.15 bench note; App.C Eg
+restored in Ch.9 handbook + P9.6 (Ef kept in Ch.11), P1.14/P2.20 wording aligned
+to stems, C.1 pointer via draft label 2.7 (prints as 2.10).
+Print-index ranges CH01/CH10 fixed at pipeline level: script13 now maps a
+range end by its parenthetical count when present and joins with en-dash, so
+print reads 1.1–1.16 (16) and 10.1–10.12 (12) with draft ends unchanged
+(RC2h + C7b both pass; previously hyphenated ends evaded C7b).
+User verification greps: App.C Ch.9 Ef = 0 ✓; CH11 E_g/Eg = 0 ✓;
+APP_B "shorted through ammeter" = 0 ✓; CH02 dup sentence = 1 ✓.
+Final build: 232 pages; PDF 13,030,055 B (28ab7c6c…e1d), DOCX 11,703,869 B,
+MD 553,261 B; byte-identical build↔bundle; badge 232 Pages. Gates 28/33/39/
+14/15/16/audit10 all pass (87,172 words); DOCX LibreOffice-checked (234 pp).

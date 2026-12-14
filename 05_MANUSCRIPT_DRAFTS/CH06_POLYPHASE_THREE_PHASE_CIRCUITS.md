@@ -207,7 +207,7 @@ Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks
 
 **Engineering check:** Sum `IA + IB + IC = (15.6818 − 9.4091 − 6.2727) + j(1.8108 − 9.0539 + 7.2431) = 0 + j0` — with a floating neutral the three currents must sum to zero, and they do. ✓
 
-## 6.6 Why three phases save copper (qualitative)
+## 6.6 Why three phases save copper
 
 For the same transmitted power, distance and loss limits,
 a three-phase system needs less conductor metal than a single-phase system.

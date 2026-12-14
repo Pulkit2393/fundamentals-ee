@@ -182,7 +182,7 @@ Real feeders are never perfectly balanced. Neutral current then flows in four-wi
 
 **Engineering check:** Sum `IA + IB + IC = (15.6818 − 9.4091 − 6.2727) + j(1.8108 − 9.0539 + 7.2431) = 0 + j0` — with a floating neutral the three currents must sum to zero, and they do. ✓
 
-## 6.6 Why three phases save copper (qualitative)
+## 6.6 Why three phases save copper
 
 For the same transmitted power, distance and loss limits, a three-phase system needs less conductor metal than a single-phase system. Constant instantaneous power also removes torque pulsation in motors. Those two advantages, plus transformer compatibility (Chapter 8), explain the universal choice of three-phase transmission. The copper claim quantifies in four lines. Fix line voltage `VL`, transmitted power `P`, power factor, distance `l`, and allowed loss.
 

@@ -80,9 +80,6 @@ For larger systems the same matrix is solved by Gaussian elimination (Chapter 0,
 
 **Engineering check:** Node currents: `(8.4211 − 12)/2 = −1.7895 A` (actually entering A from the 12 V branch), `8.4211/8 = 1.0526 A` leaving via 8 Ω, `4.4211/6 = 0.7368 A` leaving via 6 Ω; leaving total `1.7895 A` equals entering. ✓
 
-![Figure 2.2: Thevenin equivalent circuit (Vth in series with Rth)](../../06_BOOK_ASSETS/figures/fig29_thevenin_equivalent.png)
-
-
 **Worked Example 2.3 — supermesh analysis.**
 
 **Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
@@ -147,6 +144,9 @@ Load current: I = Vth/(Rth + 4) = 8/4.6667 = 1.7143 A
 5. This matches Sections 2.1 direct analysis.
 
 **Engineering check:** One division replaced a fresh nodal solution. ✓
+
+![Figure 2.2: Thevenin equivalent circuit (Vth in series with Rth)](../../06_BOOK_ASSETS/figures/fig29_thevenin_equivalent.png)
+
 
 ## 2.3 Norton equivalent
 
@@ -283,7 +283,7 @@ Three-terminal resistor groups appear as delta (Δ) or star (Y). Balanced groups
 
 4. Unbalanced groups need the general formulas.
 
-5. Unbalanced groups need the general formulas. With delta branch impedances `ZAB`, `ZBC`, `ZCA` (branches AB, BC, CA), the equivalent star branches are `ZA = ZAB·ZCA/(ZAB+ZBC+ZCA)`, `ZB = ZBC·ZAB/(ZAB+ZBC+ZCA)`, `ZC = ZCA·ZBC/(ZAB+ZBC+ZCA)` — products sharing the corner, over the perimeter sum. Balanced check: all branches `Z` give `Z/3` per star arm, recovering step 2. (The balanced case is the one motor starting in Chapter 10 needs; the general form belongs in every unbalanced analysis and in Appendix C.)
+5. With delta branch impedances `ZAB`, `ZBC`, `ZCA` (branches AB, BC, CA), the equivalent star branches are `ZA = ZAB·ZCA/(ZAB+ZBC+ZCA)`, `ZB = ZBC·ZAB/(ZAB+ZBC+ZCA)`, `ZC = ZCA·ZBC/(ZAB+ZBC+ZCA)` — products sharing the corner, over the perimeter sum. Balanced check: all branches `Z` give `Z/3` per star arm, recovering step 2. (The balanced case is the one motor starting in Chapter 10 needs; the general form belongs in every unbalanced analysis and in Appendix C.)
 
 **Engineering check:** Balanced limit `Z/3` per arm ✓ against step 2 (10 Ω star ↔ 30 Ω delta); the unbalanced corner-product form is verified by terminal resistances agreeing in both conversion directions. ✓
 

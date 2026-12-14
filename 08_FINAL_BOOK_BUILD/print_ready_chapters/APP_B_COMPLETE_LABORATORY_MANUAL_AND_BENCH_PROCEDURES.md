@@ -85,7 +85,7 @@ Parallel pair: measure total current and each branch current.
 
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
-**Circuit.** Two-source network of Worked Example 2.5 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and Isc (node shorted through ammeter).
+**Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.6 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
 **Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω (2 W); decade box 0–999 Ω set to 10 Ω increments; meters 0–2 A / 0–20 V.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
@@ -105,7 +105,7 @@ Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at 
 **Aim.** Observe capacitor charging and estimate the time constant.
 **Apparatus.** DC supply, switch, resistor, capacitor, DSO or data logger, stopwatch.
 **Circuit.** Supply → switch → R → C → ground; DSO across C. Close switch to charge (record rise), open to discharge through R (record fall).
-**Parts (bench values).** Supply 10 V DC; R = 10 kΩ; C = 100 µF electrolytic (τ = 1.0 s class — time with stopwatch as cross-check); DSO 1 MΩ input ≫ R.
+**Parts (bench values).** Supply 10 V DC; R = 10 kΩ; C = 47 µF electrolytic (τ = 0.47 s class — time with stopwatch as cross-check); DSO 1 MΩ input ≫ R.
 **Theory link.** Chapter 3, Section 3.1.
 **Procedure.** Charge from zero. Record voltage at timed instants.
 Plot `v_C` against `t`. Mark the 63.2 percent point.
@@ -144,7 +144,7 @@ Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter
 **Aim.** Locate resonance by current maximum and find `Q` and bandwidth.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
 **Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage) and across L–C pair for magnification readings; sweep frequency through resonance.
-**Parts (bench values).** Generator 0.2–20 kHz sine; R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network); ammeter 0–200 mA.
+**Parts (bench values).** Generator 0.2–20 kHz sine; R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the B.17.15 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.

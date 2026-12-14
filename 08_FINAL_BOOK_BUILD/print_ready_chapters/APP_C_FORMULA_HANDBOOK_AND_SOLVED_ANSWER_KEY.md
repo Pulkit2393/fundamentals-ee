@@ -26,7 +26,7 @@ Part 1 collects every formula in the book, chapter by chapter. Part 2 keys every
 - Max power: `RL=Rth`, `P_max=Vth^2/(4 Rth)`.
 - Source transform: `V` series `R` equals `V/R` parallel `R`.
 - Delta to star divide by 3 (balanced). Star to delta multiply by 3.
-- Unbalanced Δ→Y: `ZA = ZAB·ZCA/(ZAB+ZBC+ZCA)`, `ZB = ZBC·ZAB/(sum)`, `ZC = ZCA·ZBC/(sum)` — corner products over the perimeter sum (Chapter 2, Worked Example 2.14).
+- Unbalanced Δ→Y: `ZA = ZAB·ZCA/(ZAB+ZBC+ZCA)`, `ZB = ZBC·ZAB/(sum)`, `ZC = ZCA·ZBC/(sum)` — corner products over the perimeter sum (Chapter 2, Worked Example 2.10).
 
 ### Chapter 3 — Transients
 - Continuity: `v_C` and `i_L` cannot jump.
@@ -65,7 +65,7 @@ Part 1 collects every formula in the book, chapter by chapter. Part 2 keys every
 
 ### Chapter 9 — DC machines
 - Force `F=Bil`. Motional emf `e=Blv`. Identity `Fv=ei`.
-- Generator `Ef=(P/A) Φ Z N/60`.
+- Generator `Eg=(P/A) Φ Z N/60`.
 - Motor `V=Eb+Ia Ra`, `Pm=Eb Ia=T ω`.
 
 ### Chapter 10 — Induction motors
@@ -220,7 +220,7 @@ The book is engineered so that this checklist, followed honestly, substitutes fo
 
 ### Index of worked examples by chapter
 
-CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1-1.15 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.16 (16). CH04: Worked Examples 4.1–4.16 (16). CH05: Worked Examples 5.1-5.15 (15). CH06: Worked Examples 6.1–6.14 (14). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1-10.10 (12). CH11: Worked Examples 11.1-11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1-B.9 (9). Appendix C: QC1–QC13 (13). Numbering is continuous within each file; use find-on-page in the PDF for any value.
+CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1–1.16 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.16 (16). CH04: Worked Examples 4.1–4.16 (16). CH05: Worked Examples 5.1–5.15 (15). CH06: Worked Examples 6.1–6.14 (14). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1–10.12 (12). CH11: Worked Examples 11.1–11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13). Numbering is continuous within each file; use find-on-page in the PDF for any value.
 
 
 ## C.2 Answer key (all values computed in Python before writing)
@@ -307,7 +307,7 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 1. Formula: Series loop `I = V/(RL + Rcable)`; `VL = I·RL`; `Pcable = I^2·Rcable`.
 2. Substitution: `I = 48/20.8 = 2.3077 A`; `VL = 2.3077×20 = 46.1538 V`; `Pcable = 2.3077^2×0.8 = 4.2604 W`
 - **P1.14**: i1 = 2.2727 A, i2 = 0.4545 A
-1. Formula: Mesh equations (both clockwise, shared 3 Ω): `5i1 − 3i2 = 10` and `−3i1 + 4i2 = −5` (mesh-2 source is a rise in the clockwise direction).
+1. Formula: Mesh equations (both clockwise, shared 3 Ω): `5i1 − 3i2 = 10` and `−3i1 + 4i2 = −5` (mesh-2 source opposes clockwise travel — a drop).
 2. Substitution: from mesh 2, `i1 = (4i2 + 5)/3`; in mesh 1: `5(4i2+5)/3 − 3i2 = 10` gives `11i2 = 5`, `i2 = 0.4545 A`, `i1 = 2.2727 A`
 - **P1.15**: VL = 11.3684 V; IL = 1.8947 A; PL = 21.5402 W; η = 20.3008%
 1. Formula: Ladder reduction from the load end: `Rdown = 2 + 6 = 8 Ω`; parallel `8∥6 = 3.4286 Ω`; source current `Itot = 24/(2 + 3.4286)`.
@@ -377,7 +377,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 1. Formula: Efficiency `η = RL/(RL + Rth) ≥ 0.9` gives `RL ≥ 9·Rth = 18 Ω`; power `PL = Vth^2RL/(Rth+RL)^2`.
 2. Substitution: `PL = 400×18/20^2 = 18.0 W`
 - **P2.20**: i1 = 2.3529 A, i2 = 0.5882 A
-1. Formula: Mesh equations: `5i1 − 3i2 = 10` and `−3i1 + 4i2 + 2i1 = 0` (dependent rise moved to the drop side).
+1. Formula: Mesh equations: `5i1 − 3i2 = 10` and `−3i1 + 4i2 + 2i1 = 0` (dependent source opposes clockwise mesh-2 travel — a drop).
 2. Substitution: `−i1 + 4i2 = 0` gives `i1 = 4i2`; `20i2 − 3i2 = 10` gives `i2 = 0.5882 A`, `i1 = 2.3529 A`
 ### Chapter 3 problems
 
@@ -683,8 +683,8 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 - **P9.4**: 1400.0000 rpm
 - **P9.5**: factor 1.2500 (ω = Eb/(kΦ) with Φ × 0.8)
 - **P9.6**: 150.0 V
-1. Formula: Generator EMF: `Ef = (Φ·Z·N/60)·(P/A)`.
-2. Substitution: `Ef = (0.015 × 600 × 1000/60) × 1 = 150.0 V`
+1. Formula: Generator EMF: `Eg = (Φ·Z·N/60)·(P/A)`.
+2. Substitution: `Eg = (0.015 × 600 × 1000/60) × 1 = 150.0 V`
 - **P9.7**: 17.1887 N·m
 1. Formula: Developed power `Pm = Eb·Ia`; torque `T = Pm/ω` with `ω = 2πN/60`.
 2. Substitution: `T = 180 × 12/(1200 × 2π/60) = 17.1887 N·m`

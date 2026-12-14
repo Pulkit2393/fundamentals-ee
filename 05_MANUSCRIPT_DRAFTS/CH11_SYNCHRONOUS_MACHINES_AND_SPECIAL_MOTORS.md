@@ -156,14 +156,14 @@ Control electronics replace commutator and brushes entirely.
 
 1. Synchronous impedance `Z_s = j5 Ω` (illustrative).
 
-2. Generated emf: `E_g = V + I_a Z_s`.
+2. Generated emf: `Ef = V + I_a Z_s`.
 
 ```
 I_a Z_s = 10∠-36.8699° × 5∠90° = 50∠53.1301° = 30 + j40 V
 ```
 
 ```
-E_g = 260 + j40 = 263.0589∠8.7462° V
+Ef = 260 + j40 = 263.0589∠8.7462° V
 ```
 
 3. Internal emf exceeds terminal voltage under lagging load.

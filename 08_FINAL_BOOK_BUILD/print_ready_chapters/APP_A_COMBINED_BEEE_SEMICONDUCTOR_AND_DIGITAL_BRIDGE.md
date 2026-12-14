@@ -459,7 +459,7 @@ Resistive sensor → divider (Section A.5.1 divider arithmetic) → buffer (gain
 
 **Worked Example A.16 — bias stiffness check.**
 
-**Problem:** Divider bias of Worked Example A.6 (`VB,th = 2.1053 V`, `Rth = 8.2456 kΩ`, `RE = 1 kΩ`, `VBE = 0.7 V`), but β varies device to device: β = 50, 100, 200. Find IB, IC and VB for each, and judge the stiffness.
+**Problem:** Divider bias of Worked Example A.8 (`VB,th = 2.1053 V`, `Rth = 8.2456 kΩ`, `RE = 1 kΩ`, `VBE = 0.7 V`), but β varies device to device: β = 50, 100, 200. Find IB, IC and VB for each, and judge the stiffness.
 
 **Solution:**
 

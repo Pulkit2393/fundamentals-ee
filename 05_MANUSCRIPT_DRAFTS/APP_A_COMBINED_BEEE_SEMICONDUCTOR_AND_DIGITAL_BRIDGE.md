@@ -203,7 +203,7 @@ saturation: `ID = (k/2)(VGS − Vth)²(1 + λVDS)` (`VDS ≥ VGS − Vth`, `λ` 
 
 ### A.5.1 Divider bias worked
 
-**Worked Example A.5 — divider bias point.**
+**Worked Example A.23 — divider bias point.**
 
 **Problem:** 12 V supply. Divider: R1 = 47 kohm (to +12 V), R2 = 10 kohm (to ground). Emitter resistor RE = 1 kohm to ground, β = 100, VBE = 0.7 V. Find the loaded bias point VB, IB and IC.
 
@@ -506,7 +506,7 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 **Worked Example A.16 — bias stiffness check.**
 
-**Problem:** Divider bias of Worked Example A.5 (`VB,th = 2.1053 V`, `Rth = 8.2456 kΩ`, `RE = 1 kΩ`, `VBE = 0.7 V`), but β varies device to device: β = 50, 100, 200. Find IB, IC and VB for each, and judge the stiffness.
+**Problem:** Divider bias of Worked Example A.23 (`VB,th = 2.1053 V`, `Rth = 8.2456 kΩ`, `RE = 1 kΩ`, `VBE = 0.7 V`), but β varies device to device: β = 50, 100, 200. Find IB, IC and VB for each, and judge the stiffness.
 
 **Solution:**
 

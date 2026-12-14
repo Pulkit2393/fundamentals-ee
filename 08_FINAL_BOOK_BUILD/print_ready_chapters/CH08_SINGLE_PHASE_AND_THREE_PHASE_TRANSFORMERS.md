@@ -160,7 +160,7 @@ Approximate formula at load power factor `cos φ`:
 
 **Worked Example 8.5 — regulation at 0.8 pf.**
 
-**Problem:** Unit of Examples 8.3-8.4 at full load, pf 0.8 lagging. Find %R, %X and the full-load regulation at pf 0.8 lagging.
+**Problem:** Unit of Examples 8.3–8.4 at full load, pf 0.8 lagging. Find %R, %X and the full-load regulation at pf 0.8 lagging.
 
 **Solution:**
 
@@ -202,7 +202,7 @@ x = √(P_core / P_cu,FL)
 
 **Worked Example 8.6 — efficiency figures.**
 
-**Problem:** Unit of Examples 8.3-8.5. Losses: core 80 W, full-load copper 120 W. Find the full-load efficiency at pf 0.8.
+**Problem:** Unit of Examples 8.3–8.5. Losses: core 80 W, full-load copper 120 W. Find the full-load efficiency at pf 0.8.
 
 **Solution:**
 
@@ -274,7 +274,7 @@ Chapter 6 relations apply per phase. Rating is `√3 V_L I_L` exactly as for loa
 
 ### 8.8.1 All-day efficiency
 
-Distribution transformers stay energised 24 hours. Core loss runs all day. Copper loss follows load. Example unit (Examples 8.3-8.6): core 80 W always; copper 120 W at full load. Suppose average load is 40 percent (x<sup>2</sup> = 0.16): average copper loss `120 × 0.16 = 19.2000 W`. Average output at pf 0.8: `0.4 × 4000 = 1600 W`. All-day efficiency: `1600/(1600 + 80 + 19.2) = 94.1620%`. Designers therefore bias peak efficiency toward light load for distribution duty. Power transformers peak near full load instead. Duty decides design.
+Distribution transformers stay energised 24 hours. Core loss runs all day. Copper loss follows load. Example unit (Examples 8.3–8.6): core 80 W always; copper 120 W at full load. Suppose average load is 40 percent (x<sup>2</sup> = 0.16): average copper loss `120 × 0.16 = 19.2000 W`. Average output at pf 0.8: `0.4 × 4000 = 1600 W`. All-day efficiency: `1600/(1600 + 80 + 19.2) = 94.1620%`. Designers therefore bias peak efficiency toward light load for distribution duty. Power transformers peak near full load instead. Duty decides design.
 
 ### 8.8.2 Pioneer spotlight: Gibbs and Stanley
 
@@ -373,7 +373,7 @@ Approximate regulation at load fraction x, pf cos φ: `regulation ≈ x·(%R·co
 
 ### 8.8.10 Efficiency curve points
 
-Losses: core 120 W constant; copper 200 W at full load (Worked Examples 8.9-8.10 basis, rescaled here for one consistent unit). Let x = fraction of full load, pf = 0.8, full-load output = 4000 VA × 0.8 = 3200 W.
+Losses: core 120 W constant; copper 200 W at full load (Worked Examples 8.9–8.10 basis, rescaled here for one consistent unit). Let x = fraction of full load, pf = 0.8, full-load output = 4000 VA × 0.8 = 3200 W.
 - x = 0.25: copper `0.0625×200 = 12.5000 W`; output 800 W; η = `800/932.5 = 85.79%`.
 - x = 0.50: copper 50.0000 W; output 1600 W; η = `1600/1770 = 90.3955%`.
 - Maximum-efficiency load: `xmax = √(120/200) = 0.7746` (77.46 percent of full load).
@@ -453,7 +453,7 @@ Distribution-level voltage complaints often trace to a stuck tap position rather
 
 **Worked Example 8.13 — the curve in numbers.**
 
-**Problem:** Unit of Worked Examples 8.9-8.10: core loss 120 W constant, full-load copper loss 200 W, full-load output 3200 W at pf 0.8. Find the efficiency at quarter, three-quarter and full load.
+**Problem:** Unit of Worked Examples 8.9–8.10: core loss 120 W constant, full-load copper loss 200 W, full-load output 3200 W at pf 0.8. Find the efficiency at quarter, three-quarter and full load.
 
 **Solution:**
 
@@ -511,7 +511,7 @@ Distribution-level voltage complaints often trace to a stuck tap position rather
 
 **Worked Example 8.16 — standing loss percentage.**
 
-**Problem:** Unit of Worked Examples 8.9-8.10: core loss 120 W on a 4000 VA rating. Find the standing core loss as a percentage of rated VA.
+**Problem:** Unit of Worked Examples 8.9–8.10: core loss 120 W on a 4000 VA rating. Find the standing core loss as a percentage of rated VA.
 
 **Solution:**
 

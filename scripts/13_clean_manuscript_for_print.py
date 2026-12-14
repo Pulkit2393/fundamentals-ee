@@ -235,11 +235,15 @@ def remap_refs(line: str, maps) -> str:
         out = f"{word} {new1}"
         if n2 is not None:
             p2 = p2raw or p1
-            new2 = lab(p2, n2)
-            if new2 is not None:
-                out += f"-{new2}"
+            cnt_m = re.match(r"\s*\((\d+)\)", m.string[m.end():])
+            if cnt_m:
+                out += f"–{p1}.{cnt_m.group(1)}"
             else:
-                out += m.group(0)[len(f"{word} {p1}.{n1}"):]
+                new2 = lab(p2, n2)
+                if new2 is not None:
+                    out += f"–{new2}"
+                else:
+                    out += m.group(0)[len(f"{word} {p1}.{n1}"): ]
         return out
 
     return REF_RE.sub(repl, line)
@@ -348,7 +352,7 @@ def place_figures(lines, code):
                    "fig35_dc_torque_speed": 9, "fig36_induction_steinmetz": 5,
                    "fig37_induction_torque_speed": 8, "fig38_sync_equivalent": 3,
                    "fig39_sync_phasors": 5, "fig40_power_angle": 9,
-                   "fig20_synchronous_vcurve": 17, "fig27_bridge_rectifier": 3, "fig18_opamp_inverting": 7, "fig17_bjt_ce_circuit": 6}
+                   "fig20_synchronous_vcurve": 17, "fig27_bridge_rectifier": 3, "fig18_opamp_inverting": 7, "fig17_bjt_ce_circuit": 6, "fig29_thevenin_equivalent": 4}
     for k, fg in enumerate(figs):
         anchor = ends[min(place_after.get(fg, k + 1) - 1, len(ends) - 1)]
         marker = (f"![Figure {prefix}.{k + 1}: {CAPTIONS[fg]}]"

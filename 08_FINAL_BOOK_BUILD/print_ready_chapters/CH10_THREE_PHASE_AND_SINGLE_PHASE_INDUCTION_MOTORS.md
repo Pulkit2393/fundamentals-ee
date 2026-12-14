@@ -208,9 +208,9 @@ Mikhail Dolivo-Dobrovolsky built practical three-phase cage motors in the late 1
 
 ### 10.8.5 Speed reading as diagnostics
 
-Nameplate slip (Example 10.6: 4.0000 percent at full load) benchmarks field tachometer readings. Speed sag beyond nameplate under known load indicts supply voltage, overload, or rotor damage — in that diagnostic order. Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed at the motor, not the load.
+Nameplate slip (Example 10.2: 4.0000 percent at full load) benchmarks field tachometer readings. Speed sag beyond nameplate under known load indicts supply voltage, overload, or rotor damage — in that diagnostic order. Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed at the motor, not the load.
 
-Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yields rated slip instantly (Example 10.6). Locked-rotor kVA per horsepower figures on plates feed starter and dip calculations (Section 10.6). Insulation class, duty type (S1 continuous), enclosure codes complete the plate literacy set. Appendix B L11 reads plates before running machines. So should every practitioner.
+Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yields rated slip instantly (Example 10.2). Locked-rotor kVA per horsepower figures on plates feed starter and dip calculations (Section 10.6). Insulation class, duty type (S1 continuous), enclosure codes complete the plate literacy set. Appendix B L11 reads plates before running machines. So should every practitioner.
 
 
 
@@ -337,7 +337,7 @@ Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor coppe
 
 **Worked Example 10.9 — fifteen kilowatts across the gap.**
 
-**Problem:** `Pg = 15 kW` at slip 0.04 (Example 10.6 operating slip). Find the rotor copper loss and the torque.
+**Problem:** `Pg = 15 kW` at slip 0.04 (Example 10.2 operating slip). Find the rotor copper loss and the torque.
 
 **Solution:**
 
@@ -347,7 +347,7 @@ Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor coppe
 
 3. Torque (4-pole, 50 Hz): `T = 15000/157.0796 = 95.493 N·m`.
 
-4. Shaft speed 1440 rpm (Example 10.6). Shaft torque a shade lower after friction/windage.
+4. Shaft speed 1440 rpm (Example 10.2). Shaft torque a shade lower after friction/windage.
 
 5. Rotor heating grows with both Pg and s together (a 20 kW drive at s = 0.05 would dissipate `0.05 × 20000 = 1000 W` in the rotor, against 600 W here). Thermal design follows the product.
 
@@ -381,7 +381,7 @@ At fixed air-gap power the whole slip story is one proportionality: rotor copper
 
 **Worked Example 10.11 — the nameplate point.**
 
-**Problem:** Four-pole motor, 50 Hz, `Pg = 12 kW` at slip `s = 0.04` (the nameplate class of Example 10.6). Find the rotor copper loss and the developed power.
+**Problem:** Four-pole motor, 50 Hz, `Pg = 12 kW` at slip `s = 0.04` (the nameplate class of Example 10.2). Find the rotor copper loss and the developed power.
 
 **Solution:**
 
@@ -413,7 +413,7 @@ Thermal reading of the ladder: cage heating per unit torque rises in direct prop
 
 Duty selection therefore reads the ladder twice — once for torque capability, which is invariant, and once for heat rejection, which is not. Locked-rotor withstand times of seconds, not minutes, are this same column extrapolated to `s = 1`.
 
-At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety. Standstill reactance at 50 Hz rotor frequency (Worked Example 10.6, Section 10.8.7, 25× running reactance) governs starting current magnitude. Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
+At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety. Standstill reactance at 50 Hz rotor frequency (Worked Example 10.2, 25× running reactance) governs starting current magnitude. Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
 
 
 
