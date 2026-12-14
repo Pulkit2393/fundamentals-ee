@@ -59,7 +59,7 @@ Torque: T = 5000/157.0796 = 31.831 N·m
 
 ### 11.2.3 Power-angle relation (derivation)
 
-Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. Generator convention: **Ef** leads **V** by load angle δ, so `Ef = Ef∠δ`, `V = V∠0°`. Armature current (out of the machine): `Ia = (Ef − V)/(jXs)`. Complex power (three-phase, Section 5.1 convention `S = 3V·Ia*`):
+Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. In this chapter **Ef** (field excitation emf) and **Eg** (generated emf) denote the same internal phase emf; both symbols appear below. Generator convention: **Ef** leads **V** by load angle δ, so `Ef = Ef∠δ`, `V = V∠0°`. Armature current (out of the machine): `Ia = (Ef − V)/(jXs)`. Complex power (three-phase, Section 5.1 convention `S = 3V·Ia*`):
 
 `S = 3V·j(Ef∠−δ − V)/Xs = (3VEf/Xs)·sinδ + j(3V/Xs)·(Ef·cosδ − V)`
 
@@ -117,11 +117,10 @@ A reluctance motor aligns its rotor to minimum reluctance each cycle. No rotor c
 
 ## 11.4 Deep dives
 
-### 11.4.1 Synchronous impedance drop worked `[Advanced Extension]`
 
 **Worked Example 11.4 — generated emf behind synchronous impedance.**
 
-**Problem:** Terminal voltage `230∠0° V` rms. Load current `10∠-36.8699° A` (pf 0.8 lagging). Find the generated emf phasor Eg.
+**Problem:** Terminal voltage `230∠0° V` rms. Load current `10∠-36.8699° A` (pf 0.8 lagging). Find the generated emf phasor Eg (the Ef of Section 11.2.3 — same internal emf).
 
 **Solution:**
 
@@ -141,33 +140,33 @@ E_g = 260 + j40 = 263.0589∠8.7462° V
 
 **Engineering check:** Field must supply that excess. Regulation calculations start here. ✓
 
-### 11.4.2 Hunting and damping
-
-Load steps disturb load angle. Rotor oscillates (hunts) about the new steady angle. Damper cage windings induce braking currents during oscillation. They also provide starting torque asynchronous-style. Without dampers, hunting can pull the machine out of step. Grid codes specify damping and synchronising capability accordingly.
-
-### 11.4.3 BLDC and PMSM awareness
-
-Brushless DC motors commutate electronically with position sensing. Permanent-magnet synchronous motors lock rotor magnets to stator field. Both eliminate brushes and commutator wear. Electric vehicles, drones and fans standardised on them. Control complexity replaces mechanical complexity. BEE scope: recognise the architecture and its drive requirements.
-
-### 11.4.4 Pioneer spotlight: Ferraris and Tesla together
+### 11.4.1 Pioneer spotlight: Ferraris and Tesla together
 
 Ferraris in Turin and Tesla in America independently published rotating fields in 1888. Priority disputes aside, industry adopted polyphase synchronously worldwide. Alternators still generate nearly all grid electricity by their principle. Chapter 11 is that principle with governors attached.
 
-### 11.4.5 Common errors clinic
+### 11.4.2 Common errors clinic
 
 - **Slip language on synchronous machines.** No slip in steady state. Load angle moves instead.
 - **V-curve inversion.** Overexcited draws leading current. Check axis labels.
 - **Stepper missed steps invisible.** Open-loop risk. Feedback or margin required.
 - **Universal motor on AC saturation ignored.** Laminated cores mandatory.
 
-### 11.4.6 Concept check
 
-**Q1.** Alternator frequency set by? *Answer:* Poles × speed / 120.
-**Q2.** Overexcited synchronous motor pf? *Answer:* Leading.
-**Q3.** Stepper steps/rev from step angle? *Answer:* `360/step angle`.
-**Q4.** Damper winding purposes? *Answer:* Damping hunting + starting help.
+**Hunting and damping (merged).** Load steps disturb load angle. Rotor oscillates (hunts) about the new steady angle. Damper cage windings induce braking currents during oscillation. They also provide starting torque asynchronous-style. Without dampers, hunting can pull the machine out of step. Grid codes specify damping and synchronising capability accordingly.
 
-### 11.4.7 Alternator Frequency and Speed
+**BLDC and PMSM awareness (merged).** Brushless DC motors commutate electronically with position sensing. Permanent-magnet synchronous motors lock rotor magnets to stator field. Both eliminate brushes and commutator wear. Electric vehicles, drones and fans standardised on them. Control complexity replaces mechanical complexity. BEE scope: recognise the architecture and its drive requirements.
+
+**black-start awareness (merged).** Grid restoration energises blocks from hydro or designated black-start units whose exciters and governors establish voltage/frequency islands. Synchronous condensers and hydro units anchor restoration islands because they synthesise voltage stiffly (Section 11.4.10 exciter note). Inverter-based resources increasingly qualify with grid-forming controls. BEE scope: vocabulary only (island, black start, cranking path).
+
+**starting pull-in conditions (merged).** Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.4.10 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
+
+### 11.4.3 Concept check
+
+**Q1.** Alternator frequency set by? **Answer:** Poles × speed / 120.
+**Q2.** Overexcited synchronous motor pf? **Answer:** Leading.
+**Q3.** Stepper steps/rev from step angle? **Answer:** `360/step angle`.
+**Q4.** Damper winding purposes? **Answer:** Damping hunting + starting help.
+
 
 **Worked Example 11.5 — poles fix the prime mover.**
 
@@ -194,7 +193,7 @@ Ferraris in Turin and Tesla in America independently published rotating fields i
 ![Figure 11.2: Synchronous machine phasors: over-excited and under-excited](../../06_BOOK_ASSETS/figures/fig39_sync_phasors.png)
 
 
-### 11.4.8 V-Curves with Numbers
+### 11.4.4 V-curves with numbers
 
 **Worked Example 11.6 — fixed 5 kW shaft load, varying excitation.**
 
@@ -220,13 +219,12 @@ Ferraris in Turin and Tesla in America independently published rotating fields i
 
 **Engineering check:** Draw the V, mark unity, label lagging/leading halves; examinations end there. ✓
 
-### 11.4.9 Load Angle and Power Transfer `[Advanced Extension]`
+### 11.4.5 load angle and power transfer `[Advanced Extension]`
 
 Power transferred across synchronous reactance (simplified): `P ∝ (V·E/Xs)·sin δ`. δ is the load angle between generated emf `Eg` and terminal voltage `V`. Generator convention (used in this chapter): `Eg` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Eg` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed.
 
 Always state the mode before quoting a δ sign. Maximum at δ = 90°. Stability margin shrinks beyond it. Increasing mechanical input advances δ until synchronising torque balances. Pull-out torque is the δ = 90° ceiling. Rotor swings (hunting, Section 11.4.2) are oscillations in δ. Damper windings and governors damp those swings. Infinite-bus assumptions (fixed V, f) underlie BEE-level analysis. Real grids are stiff but not infinite; stability studies refine the picture.
 
-### 11.4.10 Stepper Motors Resolved
 
 **Worked Example 11.7 — step angle arithmetic.**
 
@@ -252,23 +250,18 @@ Always state the mode before quoting a δ sign. Maximum at δ = 90°. Stability 
 
 **Engineering check:** BEE scope: resolution arithmetic, open-loop risk, application recognition. ✓
 
-### 11.4.11 Universal Motor Deep Look
 
 Series-wound commutator motor with laminated core runs on AC or DC. Current reversal accompanies flux reversal each half-cycle; torque direction persists. Core lamination matters: solid iron would eddy-heat uselessly on AC. Brush sparking worsens on AC; compensating windings help larger units. Speed control by voltage triac chopping (drills) or tapped field. Household appliances standardised on it for a century. Power density is high; brushes wear and noise is the tax. Chapter 9 series-motor laws transfer intact, with AC caveats.
 
-### 11.4.12 Servo Systems Concept
 
 Servo = motor plus position sensor plus controller closing a follow-up loop. Command angle arrives; encoder reports actual angle; drive corrects error. AC servos use induction or permanent-magnet synchronous motors with VFDs. DC servos survive in education kits and legacy equipment. Steps lose count silently; servos never guess. Bandwidth (loop speed) limits how violently the shaft tracks commands. Robot joints, antenna positioners, throttle actuators: all servos. BEE scope: block diagram literacy — command, comparator, drive, motor, feedback. Your laboratory meets an open-loop stepper (Appendix B); contrast its honesty limits.
 
-### 11.4.13 BLDC Commutation Walk-Through
 
-Brushless DC: stator windings energised electronically in sequence. Hall sensors (or back-EMF sensing) report rotor magnet position. Six-step commutation energises two phases at a time. Torque ripple appears as commutation switches between phase pairs. Field-oriented control sinusoidally drives all three phases for smooth torque. Drone motors, e-bike hubs, computer fans: BLDC everywhere. Sensorless startup infers position from back EMF once spinning. Controller silicon replaces brushes; firmware replaces commutator geometry. Examinations now ask BLDC vs brushed comparisons routinely. Reward the contrast table habit.
+Brushless DC: stator windings energised electronically in sequence. Hall sensors (or back-EMF sensing) report rotor magnet position. Six-step commutation energises two phases at a time. Torque ripple appears as commutation switches between phase pairs. Field-oriented control sinusoidally drives all three phases for smooth torque. Drone motors, e-bike hubs, computer fans: BLDC everywhere. Sensorless startup infers position from back EMF once spinning. Controller silicon replaces brushes; firmware replaces commutator geometry. BLDC versus brushed comparisons are asked routinely. Build the contrast-table habit.
 
-### 11.4.14 Reluctance and Synchronous Reluctance Motors `[Advanced Extension]`
 
 Reluctance torque arises from rotor anisotropy: flux prefers low-reluctance axis. Salient rotor aligns its low-reluctance axis with stator field. No rotor currents needed; cage dampers still fitted for starting/damping. Switched reluctance drives pulse stator phases as rotor teeth align. High-speed reliability (no magnets, no rotor conductors) suits aerospace starters/generators. Torque ripple and acoustic noise historically limited adoption. Power electronics maturity revives the family. BEE scope: recognise anisotropy as a torque source distinct from Lorentz force on currents.
 
-### 11.4.15 Motor Selection Matrix
 
 | Need | Usual choice | Why |
 |---|---|---|
@@ -279,17 +272,15 @@ Reluctance torque arises from rotor anisotropy: flux prefers low-reluctance axis
 | Traction legacy | Series DC / induction | Torque character vs maintenance |
 | Precision synchronous | Synchronous motor | Exact speed, pf control |
 
-Start from duty (speed class, control class, environment), finish at machine. Nameplate data (Appendix B L11) validates the choice afterwards. Examinations reward justified selection over memorised lists.
+Start from duty (speed class, control class, environment), finish at machine. Nameplate data (Appendix B L11) validates the choice afterwards. Justified selection earns more than memorised lists.
 
-### 11.4.16 Speed Families Compared
 
 DC shunt: near-constant, field weakening upward (Chapter 9). Induction: slip-dependent, VFD-flexible (Chapter 10). Synchronous: locked to grid; exciter adjusts pf only (this chapter). Universal: series droop, voltage-controlled easily. Stepper: discrete steps; speed is pulse frequency. Servo: whatever the loop commands, within torque/speed envelope. Each family anchors speed to a different physical reference. Confusing references (expecting slip in synchronous machines) is the classic error. State the reference first in every speed-control answer.
 
-### 11.4.17 Generation Mix Awareness
 
 Grid electricity still comes overwhelmingly from synchronous alternators. Hydro, thermal, nuclear and geothermal prime movers all drive them. Wind turbines feed through converters (doubly-fed or full) decoupling shaft speed. Solar PV inverts DC directly; no rotating machine at the panel. Batteries invert likewise. Synchronous inertia from rotating machines historically stabilised frequency. Inverter-dominated grids now synthesise inertia electronically (grid-forming controls). BEE graduates will meet both worlds. Chapter 11 covers the rotating half. Grid codes increasingly specify fault ride-through for converters on par with alternators.
 
-### 11.4.18 Synchronous Motor Worked Numbers
+### 11.4.6 synchronous motor worked numbers
 
 **Worked Example 11.8 — unity-power-factor current.**
 
@@ -309,19 +300,17 @@ Grid electricity still comes overwhelmingly from synchronous alternators. Hydro,
 
 6. Large compressors and mills still specify synchronous drives for pf correction plus exact speed.
 
-**Engineering check:** Unity-pf sizing exercises like this one appear verbatim in university papers. ✓
+**Engineering check:** Unity-pf sizing exercises like this one repay a stated assumption line. ✓
 
-### 11.4.19 Alternator Paralleling Conditions
 
 Synchronising a generator to a live bus demands: same voltage magnitude, same frequency (with slight slip for phase sweeping), same phase sequence, and phase coincidence at contact closure. Lamp methods (dark-lamp and bright-lamp) visualise phase windows on the bench. Modern synchroscopes automate the approach; automatic synchronisers close breakers at the computed instant.
 
 Mismatched voltage causes circulating reactive surges. Wrong sequence parallels two rotating fields opposed — mechanical destruction. Large grids synchronise continuously through power-system stabilisers and governors sharing droop (Section 11.4.7). BEE practical scope is the four conditions and the lamp method logic. Appendix B does not parallel alternators; the theory questions stand alone.
 
-### 11.4.20 Special Motors Selection Recap
 
-Universal motors win handheld tools and appliances where AC supply and speed control matter more than brush life. Steppers win open-loop positioning at modest speeds and torques. Servos win accuracy-critical axes at higher cost. BLDC/PMSM win efficiency-and-life-critical drives (fans, EVs, drones). Reluctance types win extreme-speed reliability niches. Table-reading examinations invert the matrix in Section 11.4.15: given symptoms, name the machine family. Humming induction single-phase (failed capacitor), sparking universal (worn brushes), silent stepper losing counts (overload mid-move): symptom diagnosis is a graduate skill this chapter seeds.
+Universal motors win handheld tools and appliances where AC supply and speed control matter more than brush life. Steppers win open-loop positioning at modest speeds and torques. Servos win accuracy-critical axes at higher cost. BLDC/PMSM win efficiency-and-life-critical drives (fans, EVs, drones). Reluctance types win extreme-speed reliability niches. Table-reading examinations invert the matrix in Section 11.4.10: given symptoms, name the machine family. Humming induction single-phase (failed capacitor), sparking universal (worn brushes), silent stepper losing counts (overload mid-move): symptom diagnosis is a graduate skill this chapter seeds.
 
-### 11.4.21 Power Versus Load Angle `[Advanced Extension]`
+### 11.4.7 power versus load angle `[Advanced Extension]`
 
 **Worked Example 11.9 — the sine law in watts.**
 
@@ -347,31 +336,29 @@ Universal motors win handheld tools and appliances where AC supply and speed con
 
 **Engineering check:** P at a given δ and the pull-out value are two substitutions of the sine law. ✓
 
-![Figure 11.3: Power-angle curve P(δ) with pull-out at δ = 90°](../../06_BOOK_ASSETS/figures/fig40_power_angle.png)
 
-
-
-### 11.4.22 Power-Angle Ladder Consolidated `[Advanced Extension]`
 
 One table replaces the former ladder drills. With `Pmax = 12100.7094 W` (Worked Example 11.9 single-phase skeleton):
 
 | δ | sinδ = P/Pmax | P (W) | dP/dδ = Pmax·cosδ (W/rad) |
 |---|---|---|---|
-| 20° | 0.3420 | 4138.7 | 11368.9 |
-| 30° | 0.5000 | 6050.4 | 10478.9 |
+| 20° | 0.3420 | 4138.7 | 11371.0 |
+| 30° | 0.5000 | 6050.4 | 10479.5 |
 | 45° | 0.7071 | 8556.5 | 8556.5 |
-| 60° | 0.8660 | 10478.9 | 6050.4 |
-| 75° | 0.9659 | 11687.7 | 3131.9 |
+| 60° | 0.8660 | 10479.5 | 6050.4 |
+| 75° | 0.9659 | 11688.4 | 3131.9 |
 | 90° | 1.0000 | 12100.7 | 0 |
 
 Stiffness `dP/dδ` falls to zero at pull-out: the machine is stiffest near δ = 0 and marginal near 90°, which is why operating points sit at modest δ with the margin factor of Worked Example 11.12.
-### 11.4.23 Excitation Systems Survey
 
 Static exciters rectify AC auxiliary power into field DC with fast thyristor control. Brushless exciters mount the rectifier on the shaft, eliminating slip rings at the cost of rotating electronics. Automatic voltage regulators close the loop on terminal voltage, holding schedule against load reactive swings.
 
 Power-system stabilisers inject damping signals into the exciter to suppress hunting oscillations (Section 11.4.2). Field forcing capability (ceiling voltage multiples) determines fault-support depth during grid disturbances. BEE scope: name the blocks (source, rectifier, AVR) and their jobs. Exciter response speed is why synchronous condensers react faster than switched capacitor banks to voltage sags.
 
-### 11.4.24 Microstepping Resolution
+![Figure 11.3: Power-angle curve P(δ) with pull-out at δ = 90°](../../06_BOOK_ASSETS/figures/fig40_power_angle.png)
+
+
+### 11.4.8 microstepping resolution
 
 **Worked Example 11.10 — finer commanded steps.**
 
@@ -393,11 +380,11 @@ Power-system stabilisers inject damping signals into the exciter to suppress hun
 
 **Engineering check:** The division `360/(steps × microsteps)` is one line; the caveat sentence follows it. ✓
 
-### 11.4.25 Synchronous Reactance Drop
+### 11.4.9 synchronous reactance drop
 
 **Worked Example 11.11 — volts behind the reactance.**
 
-**Problem:** Machine of Example 11.4: `Xs = 5 Ω` (illustrative), armature current 20 A at 0.8 pf lagging, terminal voltage 230 V. Find the reactance drop phasor and the generated emf `Eg`.
+**Problem:** Machine of Example 11.4: `Xs = 5 Ω` (illustrative), armature current 20 A at 0.8 pf lagging, terminal voltage 230 V. Find the reactance drop phasor and the generated emf `Eg` (same internal emf as Ef, Section 11.2.3).
 
 **Solution:**
 
@@ -412,11 +399,9 @@ Power-system stabilisers inject damping signals into the exciter to suppress hun
 **Engineering check:** The 90°-ahead rule turns 20 A at 0.8 lagging into a 100 V drop at 53.13°, lifting Eg to 300.83 V. ✓
 
 
-### 11.4.26 Nowhere-Slip Discipline
 
 Synchronous steady state admits zero slip by definition; transient hunting (Section 11.4.2) oscillates δ around equilibrium, averaging zero. Any "slip" quoted for a synchronous machine signals either starting/asynchronous running on damper windings or an error. Induction counterparts slip continuously (Chapter 10). The contrast is worth stating explicitly. Pull-out margins (Example 11.9 sine ceiling) replace slip as the stability language here. Naming the correct stability variable for the machine family is the point.
 
-### 11.4.27 Pull-Out Margin Factor `[Advanced Extension]`
 
 **Worked Example 11.12 — margin at thirty degrees.**
 
@@ -434,15 +419,14 @@ Synchronous steady state admits zero slip by definition; transient hunting (Sect
 
 **Engineering check:** Excitation boost raises E and therefore the whole sine curve (Example 11.9 formula) — pull-out grows with field current until saturation. ✓
 
-### 11.4.28 Black-Start Awareness
 
-Grid restoration energises blocks from hydro or designated black-start units whose exciters and governors establish voltage/frequency islands. Synchronous condensers and hydro units anchor restoration islands because they synthesise voltage stiffly (Section 11.4.23 exciter note). Inverter-based resources increasingly qualify with grid-forming controls. BEE scope: vocabulary only (island, black start, cranking path).
+Grid restoration energises blocks from hydro or designated black-start units whose exciters and governors establish voltage/frequency islands. Synchronous condensers and hydro units anchor restoration islands because they synthesise voltage stiffly (Section 11.4.10 exciter note). Inverter-based resources increasingly qualify with grid-forming controls. BEE scope: vocabulary only (island, black start, cranking path).
 
-### 11.4.29 Generated Emf Behind Larger Reactance `[Advanced Extension]`
+### 11.4.10 generated emf behind larger reactance `[Advanced Extension]`
 
 **Worked Example 11.13 — eight ohms of synchronous reactance.**
 
-**Problem:** Terminal `V = 230∠0° V`; load current `I = 15∠−36.8699° A` (pf 0.8 lagging); `Xs = 8 Ω` (illustrative). Find the generated emf phasor Eg and the load angle δ.
+**Problem:** Terminal `V = 230∠0° V`; load current `I = 15∠−36.8699° A` (pf 0.8 lagging); `Xs = 8 Ω` (illustrative). Find the generated emf phasor Eg (the Ef of Section 11.2.3) and the load angle δ.
 
 **Solution:**
 
@@ -466,11 +450,9 @@ Magnitude: |Eg| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345�
 
 **Engineering check:** Load angle δ here reads 17.6345° (Eg ahead of V), still on the stable sine slope (Section 11.4.2 hunting and damping). ✓
 
-### 11.4.30 Pole-Count Speed Table
 
-Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 1000; 8P → 750 (Example 11.5); 12P → 500.0000 rpm (`120 × 50/12`). Hydro turbines favour high pole counts for low-speed water wheels; steam turbines favour 2-pole simplicity. Gearboxes decouple prime-mover speed from pole count where economics prefer (wind turbines, Section 11.4.17 generation mix). Examiners reverse the formula freely: given rpm and frequency, solve poles. `P = 120f/N` must be reflexive.
+Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 1000; 8P → 750 (Example 11.5); 12P → 500.0000 rpm (`120 × 50/12`). Hydro turbines favour high pole counts for low-speed water wheels; steam turbines favour 2-pole simplicity. Gearboxes decouple prime-mover speed from pole count where economics prefer (wind turbines, Section 11.4.10 generation mix). Examiners reverse the formula freely: given rpm and frequency, solve poles. `P = 120f/N` must be reflexive.
 
-### 11.4.31 Leading-Pf Motor Current
 
 **Worked Example 11.14 — pf 0.9 leading duty.**
 
@@ -488,12 +470,11 @@ Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 
 
 **Engineering check:** V-curve reading (Section 11.4.8): fixed kW, excitation rises through unity minimum into leading territory; current follows the V's right arm. ✓
 
+
+Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.4.10 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
+
 ![Figure 11.4: Synchronous machine V-curves](../../06_BOOK_ASSETS/figures/fig20_synchronous_vcurve.png)
 
-
-### 11.4.32 Starting Pull-in Conditions
-
-Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.4.13 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
 
 ## 11.5 Chapter summary
 
@@ -513,7 +494,7 @@ Pull-in to synchronism after damper-cage run-up requires load angle capture with
 
 **Section B — standard.**
 - **P11.6** Synchronous motor shaft power 3 kW at 1000 rpm. Find torque. `[B]`
-- **P11.7** A generator delivers 15 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`
+- **P11.7** A three-phase generator delivers 15 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`
 - **P11.8** Find frequency: 10 poles at 600 rpm. `[B]`
 - **P11.9** Alternator phase: `f = 50 Hz`, peak flux 0.01 Wb, 200 turns. Find generated emf per phase. `[B]`
 - **P11.10** Find synchronous angular speed for a 2-pole, 50 Hz machine in rad/s. `[B]`

@@ -98,7 +98,7 @@ Either line or phase values may be used, with matching current. Mixing `V_L` wit
 
 **Engineering check:** Total load is 30 kW. Line current equals phase current in star. ✓
 
-**Derivation (constant instantaneous power).** Each phase delivers `pR(t) = Vph·Iph·[1 − cos(2ωt − 2φ)]`-type pulsation at twice line frequency, phase-shifted 120° from its sisters. Adding the three (balanced, same φ):
+**Derivation (constant instantaneous power).** Each phase delivers `pR(t) = Vph·Iph·[cosφ − cos(2ωt − φ)]` pulsation at twice line frequency (the Section 5.1.1 form), phase-shifted 120° from its sisters. Adding the three (balanced, same φ):
 
 `p3φ(t) = 3·Vph·Iph·cosφ` — constant.
 
@@ -188,26 +188,20 @@ For the same transmitted power, distance and loss limits, a three-phase system n
 
 ## 6.7 Deep dives
 
-### 6.7.1 Copper comparison worked
 
 Same 10 kW at pf 0.8:
 - Single-phase at 230 V: `I = 10000/(230 × 0.8) = 54.3478 A` in each of two wires.
 - Three-phase at 400 V line: `I_L = 10000/(√3 × 400 × 0.8) = 18.0422 A` in each of three wires.
 Higher voltage and three-way sharing slash current. Conductor heating (`I^2R`) falls dramatically. That arithmetic, repeated at transmission scale, built the grid.
 
-### 6.7.2 Unbalanced neutral current worked `[Advanced Extension]`
 
 Star load, four-wire. Phase currents (rms phasors, R reference): `I_R = 12∠0° A`, `I_Y = 8∠-120° A`, `I_B = 10∠120° A`. Neutral current is their phasor sum: `12 + 8(-0.5 - j0.866) + 10(-0.5 + j0.866) = 3 + j1.7320 A`. Magnitude: `3.4641 A`. Balanced currents would give zero neutral current. Unbalance of a few amperes per phase already drives neutral current. Neutral conductors are therefore sized and protected deliberately (Chapter 12).
 
-### 6.7.3 Sequence and rotation
-
-Phase sequence R-Y-B reverses when any two leads swap. Induction motor rotation reverses with it (Chapter 10). Modern sequence relays guard rotating machinery against reversed supply. Brightness or rotation checks during commissioning confirm sequence physically. Never assume terminal labels survived maintenance.
-
-### 6.7.4 Pioneer spotlight: Westinghouse and Tesla
+### 6.7.1 Pioneer spotlight: Westinghouse and Tesla
 
 George Westinghouse backed polyphase AC commercially in the early 1890s. Tesla's motor patents gave it a practical load. Niagara-scale hydroelectric transmission proved long-distance AC economics. DC systems of the era could not transform voltage and lost the contest. Chapter 8 transformers are the enabling device in that story.
 
-### 6.7.5 Common errors clinic
+### 6.7.2 Common errors clinic
 
 - **Mixing `V_L` with `I_ph`.** Pair line with line, phase with phase.
 - **Using √3 formulas unbalanced.** Per-phase analysis only.
@@ -215,14 +209,19 @@ George Westinghouse backed polyphase AC commercially in the early 1890s. Tesla's
 - **Wattmeter sign blindness.** Negative reading means reverse and subtract.
 - **Sequence-free wiring.** Labels lie after maintenance. Verify rotation.
 
-### 6.7.6 Concept check
 
-**Q1.** Star line current equals? *Answer:* Phase current.
-**Q2.** Delta branch voltage equals? *Answer:* Line voltage.
-**Q3.** Balanced three-phase instantaneous power? *Answer:* Constant.
-**Q4.** Two-wattmeter difference gives? *Answer:* Reactive-related quantity via tan φ formula.
+**Sequence and rotation (merged).** Phase sequence R-Y-B reverses when any two leads swap. Induction motor rotation reverses with it (Chapter 10). Modern sequence relays guard rotating machinery against reversed supply. Brightness or rotation checks during commissioning confirm sequence physically. Never assume terminal labels survived maintenance.
 
-### 6.7.7 Balanced Star Worked
+**connection conversion caution (merged).** Converting delta measurements to star equivalents preserves line quantities only (Section 6.7.10). Branch currents after conversion are fictitious equivalents, never winding currents. Nameplate dual ratings (deep-dive connection-conversion caution) exist because both connections are real operating modes with different branch stresses. Branch-current answers drawn from converted equivalents are wrong. Label equivalents as equivalents.
+
+### 6.7.3 Concept check
+
+**Q1.** Star line current equals? **Answer:** Phase current.
+**Q2.** Delta branch voltage equals? **Answer:** Line voltage.
+**Q3.** Balanced three-phase instantaneous power? **Answer:** Constant.
+**Q4.** Two-wattmeter difference gives? **Answer:** Reactive-related quantity via tan φ formula.
+
+### 6.7.4 balanced star worked
 
 **Worked Example 6.7 — per-phase reduction.**
 
@@ -248,7 +247,7 @@ Total power: P = 3 × Iph² × R = 3 × 133.3333 × 16 = 6400 W
 
 **Engineering check:** Cross-check by line formula: `√3 × 400 × 11.547 × 0.8 = 6400 W`. ✓
 
-### 6.7.8 Balanced Delta Worked
+### 6.7.5 balanced delta worked
 
 **Worked Example 6.8 — delta branches.**
 
@@ -274,7 +273,7 @@ Total power: P = 3 × Iph² × R = 3 × 133.3333 × 16 = 6400 W
 
 **Engineering check:** That 30° is geometry, not error. ✓
 
-### 6.7.9 Two-Wattmeter Worked
+### 6.7.6 two-wattmeter worked
 
 **Worked Example 6.9 — readings from power and pf.**
 
@@ -305,21 +304,18 @@ W1 = 6400 − 4585.6406 = 1814.3594 W
 
 **Engineering check:** Appendix B L9 performs this experiment with lamp loads. ✓
 
-### 6.7.10 Neutral Displacement `[Advanced Extension]`
 
 Unbalanced star without neutral: the load neutral shifts from supply neutral. Phase voltages at the load become unequal even with balanced supply. Single-phase loads on different phases then see different voltages. That is why distribution uses four-wire systems: neutral clamps displacement to zero. Broken neutral in a four-wire system re-creates displacement violently.
 
 Example: heavy load on R, light on B; B-phase voltage can approach line voltage. Protective devices and balanced phase allocation prevent appliance damage. Per-phase analysis with neutral current phasor sum (Section 6.7.2) handles normal cases. Three-wire unbalanced analysis uses two-wattmeter or mesh methods per phase pair.
 
-### 6.7.11 Three-Phase Power Triangle
 
 `P = √3·VL·IL·cosφ`; `Q = √3·VL·IL·sinφ`; `S = √3·VL·IL`. The triangle scales identically from single-phase arithmetic. Capacitor banks per phase correct Q the same way as Chapter 5. Utility tariffs penalise lagging pf below contractual thresholds. Industrial correction therefore pays twice: lower current, avoided penalties. Delta-connected capacitor banks use smaller capacitances per var at line voltage. Star banks need three times the capacitance rating per unit for the same vars. Always verify bank voltage rating against connection: delta sees VL, star sees Vph.
 
-### 6.7.12 Phase Sequence Detection
 
 Sequence indicators use miniature three-phase RC networks: lamp brightness reveals order. Motor rotation test is the industrial detector: bump-start and observe shaft direction. Electronic sequence relays supervise continuously on critical drives. Reversed sequence on pumps runs them backwards: flow reverses, seals may cavitate. Reversed sequence on compressors can destroy them in seconds. Commissioning checklists therefore include a rotation verification step. Swapping any two supply leads restores correct sequence. Protective relays assume sequence may change after maintenance. So must engineers.
 
-### 6.7.13 Open-Delta (V-V) Connection
+### 6.7.7 open-delta (V-V) connection
 
 **Worked Example 6.10 — two transformers carry three-phase load.**
 
@@ -339,31 +335,27 @@ Sequence indicators use miniature three-phase RC networks: lamp brightness revea
 
 6. Protection settings must adapt: mutual backup between remaining units changes fault shares.
 
-**Engineering check:** Examinations compute the 0.577 factor and state the emergency-duty limitation. Series 6.7.2 neutral-current arithmetic and this capacity question form a favourite pair. ✓
+**Engineering check:** State the 0.577 factor and the emergency-duty limitation together. Series 6.7.2 neutral-current arithmetic and this capacity question form a favourite pair. ✓
 
-### 6.7.14 Per-Unit Thinking Introduction `[Advanced Extension]`
 
 Power engineers normalise every quantity to a chosen base: `pu value = actual/base`. Base VA is chosen once per zone; base voltage follows turns ratios; base current and impedance derive from those. Calculations become multiplication-light and machine-independent. A transformer impedance of 8 percent is 0.08 pu on its own base, whatever its kVA rating.
 
 Chapter 8 percent impedance is per-unit thinking in embryo. Fault calculations in power-systems courses live entirely in per-unit. BEE scope: recognise pu statements and convert single values. Conversion rule: `pu_new = pu_old × (base_old/base_new)` for the same physical quantity, with VA and voltage bases changing together across transformers. Three-phase per-unit uses line quantities consistently; the √3 factors cancel by construction.
 
-### 6.7.15 Two-Wattmeter Pitfalls
 
 The two-wattmeter method assumes a three-wire system. On four-wire systems with loaded neutral, three wattmeters (or per-phase products) are required; two-wattmeter sums then mislead by the neutral-current voltage product term. Connection errors swap W1 and W2 roles and invert the leading/lagging conclusion while leaving total power correct. Mark the meter attached to the middle (common) conductor permanently. At pf below 0.5, one meter reads negative.
 
 Reversing its connections is standard; forgetting the sign correction doubles the error instead of cancelling it. Instrument transformers multiply readings by their ratios; forgetting CT/VT factors is the largest magnification error in switchboard metering. Modern power analysers compute P, Q, pf and harmonics simultaneously from sampled waveforms, retiring manual wattmeter gymnastics in new labs. The two-wattmeter algebra remains examination core because it teaches phasor power geometry.
 
-### 6.7.16 Hexagonal Symmetry Viewpoint `[Advanced Extension]`
 
 Three-phase phasors form a symmetric hexagon on the phasor diagram. Rotating-frame thinking (next courses) rides one phasor and freezes the hexagon. Space-vector methods in drive control are this picture algebraised. Sequence components decompose unbalanced systems into positive, negative and zero rotating sets — each behaving like a balanced system.
 
 Negative-sequence currents heat induction rotors at double frequency effects, which is why phase-loss protection matters (Section 10.6). Zero-sequence currents need a neutral path; their absence or presence diagnoses earthing arrangements. BEE scope stops at naming the three sequence sets and their rotation directions. Recognising decomposition as "balanced systems, solved separately, then added" connects Chapter 2 superposition to Chapter 6 practice in one line.
 
-### 6.7.17 Delta-Star Equivalence Audit `[Advanced Extension]`
 
 Load-flow engineers convert delta loads to star equivalents for single-phase-equivalent network models. The conversion preserves line currents and total power, not branch quantities. Audit trail: line current magnitude, total P, total Q must match before and after conversion. Branch currents deliberately change meaning. Motor nameplates quote both connections with dual current ratings for this reason. Transformer vector groups (Section 8.8) embed conversion plus 30°-class phase shifts. Examination method: convert, solve per-phase, convert back only if branch quantities are asked.
 
-### 6.7.18 Delta Load Audit
+### 6.7.8 delta load audit
 
 **Worked Example 6.11 — branch versus line heating.**
 
@@ -381,17 +373,15 @@ Load-flow engineers convert delta loads to star equivalents for single-phase-equ
 
 **Engineering check:** Nameplate dual-voltage motors (230 Δ / 400 Y class) encode exactly this arithmetic in copper. ✓
 
-### 6.7.19 Supply Stiffness and Dips
 
 Motor starting kVA dips bus voltage by roughly starting-kVA divided by fault-kVA fraction. Weak supplies dip deeply; utilities restrict DOL starting on feeders accordingly (Section 10.7 quantities). Star-delta, soft starters and drives are dip-management technologies as much as motor technologies. Sensitive loads (contactors, electronics) ride through dips per immunity curves; ASD ride-through settings are commissioning data. Voltage dip studies belong to power-quality engineering built on Chapter 6 phasors.
 
-### 6.7.20 Sequence Components in One Page `[Advanced Extension]`
 
 Any unbalanced three-phase set decomposes into three balanced sets: positive sequence (R-Y-B rotation), negative sequence (R-B-Y rotation), and zero sequence (all in phase). Each set is solved with balanced formulas (Section 6.3 per-phase reduction) using sequence impedances of generators, transformers and lines. Negative-sequence currents spin induction rotors backward relative to the field, heating rotor bars at double frequency — the physical root of phase-loss protection urgency.
 
 Zero-sequence currents need a neutral/earth return; their presence or absence diagnoses earthing arrangements on sight. Fortescue's decomposition is superposition (Chapter 2) applied to phasor sets. That is the whole doorway into the method. BEE scope: name the three sets, their rotations, and the rotor-heating consequence. Numerical decomposition belongs to power-system analysis courses.
 
-### 6.7.21 Two-Wattmeter at Pf 0.85
+### 6.7.9 two-wattmeter at pf 0.85
 
 **Worked Example 6.12 — readings for the motor example.**
 
@@ -418,11 +408,10 @@ W1 = 17107.4658 − 11614.3403 = 5493.1255 W
 
 **Engineering check:** Audit by ratio: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2148 / 17107.4658 = 0.6197 = tanφ`. ✓
 
-### 6.7.22 Unbalanced Three-Wire Metering `[Advanced Extension]`
 
 Two-wattmeter sums total power correctly on any three-wire load, balanced or not. The tanφ recovery, however, presumes balance. Unbalanced three-wire loads need per-phase products or a three-phase analyser. Four-wire loads add neutral-current products: three wattmeters (one per phase to neutral) are mandatory. Modern analysers sample all channels simultaneously and compute per-phase and total quantities — the algebraic traps of this section become firmware, but connection discipline (CT polarity, neutral reference) remains human responsibility.
 
-### 6.7.23 Per-Phase Power Audit
+### 6.7.10 per-phase power audit
 
 **Worked Example 6.13 — third route to the same watts.**
 
@@ -439,10 +428,6 @@ Two-wattmeter sums total power correctly on any three-wire load, balanced or not
 4. Reactive twin: `Qph = Vph^2·X/|Z|^2`, total likewise ×3.
 
 **Engineering check:** Total: `3 × 2296.34 = 6889 W` (6889.0022 with unrounded intermediates). ✓ Matches the Worked Example 6.7 line-formula result scaled to 415 V. ✓
-
-### 6.7.24 Connection Conversion Caution
-
-Converting delta measurements to star equivalents preserves line quantities only (Section 6.7.17). Branch currents after conversion are fictitious equivalents, never winding currents. Nameplate dual ratings (deep-dive connection-conversion caution) exist because both connections are real operating modes with different branch stresses. Branch-current answers drawn from converted equivalents are wrong. Label equivalents as equivalents.
 
 ## 6.8 Chapter summary
 

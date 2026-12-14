@@ -213,6 +213,108 @@ for f in sorted(glob.glob(f'{PR}/*.md')) + ['08_FINAL_BOOK_BUILD/Fundamentals_of
     flat_hits.extend(fence_flattened(f))
 check(not flat_hits, f'C5 zero flattened fenced equations in print+exported MD (hits={flat_hits[:5]})')
 
+# C6: structure & hygiene — empty headings, C.2 sorting, deep-dive cap,
+# exam-cram blacklist (full list, draft bodies), VT consistency.
+empty_hits = []
+for f in sorted(glob.glob(f'{PR}/*.md')):
+    ls = open(f, encoding='utf-8').read().splitlines()
+    for i, l in enumerate(ls):
+        mcur = re.match(r'(#{2,3}) ', l)
+        if mcur:
+            j = i + 1
+            while j < len(ls) and not ls[j].strip():
+                j += 1
+            if j < len(ls):
+                mnxt = re.match(r'(#{2,3}) ', ls[j])
+                # empty = next heading at same or higher level (a deeper
+                # heading means this is a parent heading with children)
+                if mnxt and len(mnxt.group(1)) <= len(mcur.group(1)):
+                    empty_hits.append((f.split('/')[-1], i + 1, l.strip()[:60]))
+check(not empty_hits, f'C6a zero empty headings in print chapters (hits={empty_hits[:5]})')
+
+appc_print = open(glob.glob(f'{PR}/APP_C*.md')[0]).read()
+c2 = appc_print.split('## C.2', 1)[1] if '## C.2' in appc_print else ''
+sort_bad = []
+for block in re.split(r'(?m)^### ', c2):
+    nums = [int(m.group(1)) for m in re.finditer(r'(?m)^- \*\*(?:P\d+\.|PA\.)(\d+)\*\*', block)]
+    if nums and nums != sorted(nums):
+        sort_bad.append((block.splitlines()[0][:40] if block.splitlines() else '?', nums))
+check(not sort_bad, f'C6b C.2 entries strictly sequential per chapter (bad={sort_bad[:3]})')
+
+capped = []
+DEEP_PARENTS = {'CH00': '0.11', 'CH01': '1.7', 'CH02': '2.10', 'CH03': '3.6',
+                'CH04': '4.8', 'CH05': '5.6', 'CH06': '6.7', 'CH07': '7.7',
+                'CH08': '8.8', 'CH09': '9.7', 'CH10': '10.8', 'CH11': '11.4',
+                'CH12': '12.7', 'APP_A': 'A.5'}
+for f in sorted(glob.glob(f'{PR}/*.md')):
+    code = f.split('/')[-1][:5]
+    if code not in DEEP_PARENTS:
+        continue
+    parent = DEEP_PARENTS[code]
+    ls = open(f, encoding='utf-8').read().splitlines()
+    pi = next((i for i, l in enumerate(ls)
+               if re.match(rf'## {re.escape(parent)} Deep dives', l)), None)
+    if pi is None:
+        capped.append((code, 'parent missing'))
+        continue
+    end = next((i for i in range(pi + 1, len(ls)) if ls[i].startswith('## ')), len(ls))
+    nch = sum(1 for l in ls[pi:end] if l.startswith('### '))
+    if nch > 10:
+        capped.append((code, nch))
+check(not capped, f'C6c deep-dive count <=10 per chapter/AppA (bad={capped})')
+
+BLACKLIST = ["In examinations", "examiners probe", "examiners reverse",
+             "examiners typically", "Examinations accept", "Examinations compute",
+             "Examinations expect", "Examinations reward", "Examinations now ask",
+             "university papers", "application mark", "lost-mark", "marks leak",
+             "earns marks", "AICTE Module 6", "AICTE lab"]
+bl_hits = []
+for f in sorted(glob.glob(f'{D}/*.md')):
+    if 'APP_C' in f:
+        continue
+    for ln, line in enumerate(open(f, encoding='utf-8').read().splitlines(), 1):
+        for b in BLACKLIST:
+            if b in line:
+                bl_hits.append((f.split('/')[-1], ln, b))
+check(not bl_hits, f'C6d zero exam-cram blacklist in draft bodies (hits={bl_hits[:5]})')
+
+appa_d = open(glob.glob(f'{D}/APP_A*.md')[0]).read()
+check('26 mV' not in appa_d and 'VT = 25 mV' in appa_d,
+      'C6e AppA thermal voltage standardized at 25 mV (no 26 mV)')
+
+c1 = appc_print.split('## C.2')[0]
+ascii_hits = re.findall(r'\bsqrt\b|\balpha\b|omega0|\bint\b|\bPhi\b|\bmu\b', c1)
+check(not ascii_hits, f'C7a zero raw ASCII math words in C.1 (hits={ascii_hits[:5]})')
+
+idx_bad = []
+idx_m = re.search(r'CH00: Worked Examples .*?Appendix C: QC1–QC\d+ \(\d+\)\.', appc_print, re.S)
+if not idx_m:
+    idx_bad.append('index block not found')
+else:
+    for m in re.finditer(r'(CH\d\d|Appendix [ABC]): Worked Examples (?:\d+|A|B)\.1–(?:\d+|A|B)\.(\d+) \((\d+)\)', idx_m.group(0)):
+        lab, last, cnt = m.group(1), int(m.group(2)), int(m.group(3))
+        pf = {'CH00': 'CH00', 'CH01': 'CH01', 'CH02': 'CH02', 'CH03': 'CH03',
+              'CH04': 'CH04', 'CH05': 'CH05', 'CH06': 'CH06', 'CH07': 'CH07',
+              'CH08': 'CH08', 'CH09': 'CH09', 'CH10': 'CH10', 'CH11': 'CH11',
+              'CH12': 'CH12', 'Appendix A': 'APP_A', 'Appendix B': 'APP_B'}[lab]
+        actual = len(re.findall(r'(?m)^\*\*Worked Example ', open(glob.glob(f'{PR}/{pf}*.md')[0]).read()))
+        if actual != cnt or actual != last:
+            idx_bad.append((lab, cnt, actual))
+check(not idx_bad, f'C7b Worked Example Index matches actual print counts (bad={idx_bad[:5]})')
+
+# A15: SymPy-grade numeric audit of surgical corrections (direct recomputation)
+import math as _math
+check(abs(96600*_math.cos(_math.radians(20)) - 90774.3072) < 0.01
+      and '90774.3072' in appc_print,
+      'A15a P11.18 stiffness 96600*cos20 = 90774.3072 in AppC')
+check(abs(9200/11000*100 - 83.6364) < 0.001 and '83.6364%' in appc_print,
+      'A15b P10.17 eta 9200/11000 = 83.6364% in AppC')
+_rin = 49500*(47000*10000/57000)/(49500+47000*10000/57000)
+check(abs(_rin - 7068.2060) < 0.01 and '7068.2060' in appc_print,
+      'A15c PA.15 Rin(beta) = 7068.2060 in AppC')
+check(abs(12100.7094*_math.cos(_math.radians(20)) - 11371.0) < 0.15,
+      'A15d 11.4.22 row20 stiffness recomputes to 11371.0')
+
 print()
 if fails:
     print(f'GATE A/B/C FAILED: {len(fails)}')

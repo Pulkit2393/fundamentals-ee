@@ -8,7 +8,7 @@ Utilities and circuit designers rarely control both sides of an interface: the g
 
 ## 2.0 Why theorems exist
 
-Mesh or nodal analysis (Chapter 1) always works. Theorems exist to shorten repeated work. A good theorem replaces a whole network by two numbers. Then changing one load resistor needs no fresh analysis. This chapter proves each theorem by using it once and checking the answer directly. Every check in this chapter was verified with computer algebra.
+Mesh or nodal analysis (Chapter 1) always works. Theorems exist to shorten repeated work. A good theorem replaces a whole network by two numbers. Then changing one load resistor needs no fresh analysis. Every check in this chapter was verified with computer algebra.
 
 ## 2.1 Superposition
 
@@ -273,13 +273,15 @@ Three-terminal resistor groups appear as delta (Δ) or star (Y). Balanced groups
 
 **Solution:**
 
-1. Conversely, a star of three 10 Ω resistors equals a delta of three 30 Ω resistors.
+1. Delta to star: `R_star = 30/3 = 10 Ω` per arm.
 
-2. Terminal resistances agree in both directions by construction.
+2. Conversely, a star of three 10 Ω resistors equals a delta of three 30 Ω resistors.
 
-3. Unbalanced groups need the general formulas.
+3. Terminal resistances agree in both directions by construction.
 
-4. This book needs only the balanced case for motor starting (Chapter 10).
+4. Unbalanced groups need the general formulas.
+
+5. This book needs only the balanced case for motor starting (Chapter 10).
 
 **Engineering check:** Unbalanced conversion is left as guided reading in Appendix C notes. ✓
 
@@ -382,20 +384,12 @@ Gustav Kirchhoff (1824–1887) stated the junction and loop laws in 1845 as a st
 
 ### 2.10.6 Concept check
 
-**Q1.** Norton resistance versus Thevenin resistance? *Answer:* Always equal.
-**Q2.** Source transformation changes terminal behaviour? *Answer:* No. Identical externally.
-**Q3.** Reciprocity requires which elements? *Answer:* Linear bilateral elements (R, L, C); dependent sources break it.
-**Q4.** Fastest method for repeated load trials? *Answer:* Thevenin equivalent.
+**Q1.** Norton resistance versus Thevenin resistance? **Answer:** Always equal.
+**Q2.** Source transformation changes terminal behaviour? **Answer:** No. Identical externally.
+**Q3.** Reciprocity requires which elements? **Answer:** Linear bilateral elements (R, L, C); dependent sources break it.
+**Q4.** Fastest method for repeated load trials? **Answer:** Thevenin equivalent.
 
-### 2.10.7 Lived example: car battery cranking
-
-A car battery is a Thevenin source: about 12 V behind milliohms. Starter draw near 100 A drops terminals by `100 × 0.02 = 2 V` with 0.02 Ω internal resistance. Terminal voltage during cranking is about 10 V. Lights dim visibly at crank. Thevenin explains why. Jump-starting parallels a second Thevenin source. Internal resistance, not open-circuit voltage, decides cranking strength. Battery testers load the battery precisely to measure `Rth`. Chapter theorems earn their keep outside examinations.
-
-### 2.10.8 Reciprocity and Substitution Checks `[Advanced Extension]`
-
-Reciprocity: swap source and response positions in a linear network; the ratio repeats. Substitution: replace an element with a source that passes identical current at identical voltage; the rest of the network cannot tell. Both are verification tools, not solution recipes. Use reciprocity to cross-check a transfer measurement. Use substitution logic to justify Thevenin replacements rigorously. Linearity is the silent assumption everywhere in this chapter. Saturating iron (Chapter 7) and diodes (Appendix A) break linearity by design.
-
-### 2.10.9 Solving Strategy for Examinations
+### 2.10.7 solving strategy for examinations
 
 1. Count nodes and meshes before calculating anything.
 2. Choose the theorem the question wording hints at.
@@ -404,7 +398,7 @@ Reciprocity: swap source and response positions in a linear network; the ratio r
 5. Verify with KCL at one node and power balance at the end.
 Power balance is the examiner's favourite trap and the student's best audit. Total generated power must equal total absorbed power, to rounding. If it does not, an arithmetic slip exists. Find it before moving on.
 
-### 2.10.10 Norton Equivalent Worked
+### 2.10.8 Norton equivalent worked
 
 **Worked Example 2.13 — current-source form.**
 
@@ -422,9 +416,9 @@ Power balance is the examiner's favourite trap and the student's best audit. Tot
 
 5. Source transformation is reversible and chainable: Thevenin → Norton → Thevenin conversions can walk a source across a network, simplifying as it travels. That walking technique solves ladder networks elegantly.
 
-**Engineering check:** Examinations accept either equivalent provided terminal behaviour matches. State which form you present and keep its resistance attached. ✓
+**Engineering check:** Either equivalent is acceptable provided terminal behaviour matches. State which form you present and keep its resistance attached. ✓
 
-### 2.10.11 The Balanced Bridge
+### 2.10.9 the balanced bridge
 
 **Worked Example 2.14 — null detection.**
 
@@ -445,7 +439,7 @@ Power balance is the examiner's favourite trap and the student's best audit. Tot
 6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Confusing the two is the standard error here.
 
 **Engineering check:** Power balance verification (Section 2.8; Section 2.10.2) closes every network solution: generated equals absorbed, to rounding. ✓
-### 2.10.12 Two-Port Networks `[Advanced Extension]`
+### 2.10.10 two-port networks `[Advanced Extension]`
 
 A two-port (quadripole) describes any network by its port voltages and currents without opening the box: `V1, I1` at the input pair, `V2, I2` at the output pair. Four parameter sets characterise it, chosen by which variables are independent.
 
@@ -495,7 +489,7 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - **P2.9** Using single-source analysis, find the node voltage where 9 V feeds through 2 Ω a node with 4 Ω to ground. `[B]`
 - **P2.10** A balanced star has three 10 Ω resistors. Find the equivalent balanced delta. `[B]`
 - **P2.11** Three-source superposition: node A receives 12 V through 2 Ω and 6 V through 1 Ω; a 3 A source directed into A; load 4 Ω from A to ground. Find VA by nodal equation (superposition sum). `[B]`
-- **P2.12** Norton equivalent at node A of the Section 2.1.2 circuit (12 V via 2 Ω, 6 V via 1 Ω, 4 Ω load removed): find Isc and Rth. `[B]`
+- **P2.12** Node A joins a 20 V source through 4 Ω and a 10 V source through 2 Ω, with a 5 Ω load from A to ground. Find VA by superposition. `[B]`
 - **P2.13** Reciprocity numeric: T-network with 1 Ω (port-1 arm), 4 Ω shunt, 9 Ω (port-2 arm). With 8 V driving port 1 (port 2 open), find the open-circuit voltage at port 2; repeat reversed (8 V at port 2) and compare transfer impedances. `[B]`
 
 **Section C — extension.**

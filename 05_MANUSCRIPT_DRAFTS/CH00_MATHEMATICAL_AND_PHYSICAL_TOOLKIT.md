@@ -642,7 +642,7 @@ Replace one column at a time by the constants to get `Dx`, `Dy`, `Dz`.
 
 1. Computer algebra gives `x = 1`, `y = 2`, `z = 3`.
 
-2. In examinations, write the three determinants explicitly.
+2. Always write the three determinants explicitly.
 
 3. Arithmetic slips, not method slips, cost marks here.
 
@@ -735,19 +735,19 @@ A negative time constant itself signals an algebra slip.
 ### 0.11.7 Concept check (answers inline)
 
 **Q1.** Why does `j` appear in phasor algebra?
-*Answer:* `j` rotates by +90 degrees. Differentiation of a sine is a 90-degree shift, so `jω` performs it algebraically.
+**Answer:** `j` rotates by +90 degrees. Differentiation of a sine is a 90-degree shift, so `jω` performs it algebraically.
 
 **Q2.** A formula gives energy in volts. What is wrong?
-*Answer:* Energy must be joules. Volts alone are joules per coulomb. A charge or current factor is missing.
+**Answer:** Energy must be joules. Volts alone are joules per coulomb. A charge or current factor is missing.
 
 **Q3.** After two time constants, what fraction of a step remains?
-*Answer:* `e^-2 = 0.1353` remains, so 86.47 percent is complete.
+**Answer:** `e^-2 = 0.1353` remains, so 86.47 percent is complete.
 
 **Q4.** When is Cramer's rule useless?
-*Answer:* When the determinant is zero. Dependent or contradictory equations follow; reinterpret the circuit.
+**Answer:** When the determinant is zero. Dependent or contradictory equations follow; reinterpret the circuit.
 
 **Q5.** Why check by substitution?
-*Answer:* It verifies the original equations directly, catching transcription and arithmetic slips that determinant routines hide.
+**Answer:** It verifies the original equations directly, catching transcription and arithmetic slips that determinant routines hide.
 
 ### Extended study: complex-number drills
 

@@ -248,7 +248,6 @@ If inductance varies with rotor position, `W'm = (1/2)L(θ)i²` gives `T = (1/2)
 
 ## 7.7 Deep dives
 
-### 7.7.1 Parallel magnetic paths worked
 
 **Worked Example 7.5 — flux division.**
 
@@ -266,7 +265,6 @@ If inductance varies with rotor position, `W'm = (1/2)L(θ)i²` gives `T = (1/2)
 
 **Engineering check:** Magnetic circuit laws mirror electric parallels exactly, with flux for current. ✓
 
-### 7.7.2 Loss scaling rules
 
 Eddy-current loss scales as `f² B_m² t²/ρ`, where `t` is lamination thickness.
 Doubling frequency quadruples eddy loss at fixed flux density.
@@ -275,14 +273,7 @@ That is why cores are laminated and why 400 Hz aircraft transformers are delicat
 Hysteresis loss scales roughly with frequency and `B_m^1.6` (Steinmetz form).
 Both losses heat cores even at no load. Chapter 8 OC tests measure their sum.
 
-### 7.7.3 Force between conductors (preview) `[Advanced Extension]`
-
-Parallel conductors attract or repel by `F/L = μ0 I1 I2/(2πd)` per unit length.
-Busbars during short circuits experience enormous forces.
-Support insulators and bracing are sized for that transient.
-Chapter 9 torque is the same physics wrapped around a shaft.
-
-### 7.7.4 Pioneer spotlight: Faraday
+### 7.7.1 Pioneer spotlight: Faraday
 
 Michael Faraday (1791–1867) found electromagnetic induction in 1831.
 Moving a magnet through a coil produced fleeting current.
@@ -290,7 +281,7 @@ He quantified direction (Lenz formalised the sign) and built the first generator
 Every transformer, alternator and induction motor in this book is his experiment industrialised.
 His field concept replaced action-at-a-distance wires with space-filling fields.
 
-### 7.7.5 Common errors clinic
+### 7.7.2 Common errors clinic
 
 - **Using `μr` in saturation.** Permeability collapses past the knee.
 - **Forgetting the gap.** 71 percent lesson, Section 7.3.
@@ -298,14 +289,21 @@ His field concept replaced action-at-a-distance wires with space-filling fields.
 - **Confusing `B` and `H` units.** Tesla vs A/m. Check dimensions (Chapter 0).
 - **Leakage ignored in transformers.** Real coupling `k<1` always.
 
-### 7.7.6 Concept check
 
-**Q1.** Gap reluctance formula? *Answer:* `l_gap/(μ0 A)`.
-**Q2.** Inductance proportional to N how? *Answer:* `N²`.
-**Q3.** Eddy loss frequency scaling? *Answer:* `f²`.
-**Q4.** Perfect coupling means `k` equals? *Answer:* 1.
+**Force between conductors (preview) `[Advanced Extension]` (merged).** Parallel conductors attract or repel by `F/L = μ0 I1 I2/(2πd)` per unit length. Busbars during short circuits experience enormous forces. Support insulators and bracing are sized for that transient. Chapter 9 torque is the same physics wrapped around a shaft.
 
-### Extended study: gapped-core inductance worked
+**leakage paths as parallel reluctances (merged).** Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Sections 7.2 and 7.7.10 leakage management). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
+
+**permeance viewpoint `[Advanced Extension]` (merged).** Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (`ℛ1 = 200000`, `ℛ2 = 300000 A-t/Wb`): permeances `5.0000 µWb/A-t` (1/200000 = 5.0000×10⁻⁶ Wb/A-t) and `3.3333×10⁻⁶ Wb/A-t` (1/300000) sum to `8.3333×10⁻⁶ Wb/A-t`, inverting to the 120000 A-t/Wb equivalent. Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
+
+### 7.7.3 Concept check
+
+**Q1.** Gap reluctance formula? **Answer:** `l_gap/(μ0 A)`.
+**Q2.** Inductance proportional to N how? **Answer:** `N²`.
+**Q3.** Eddy loss frequency scaling? **Answer:** `f²`.
+**Q4.** Perfect coupling means `k` equals? **Answer:** 1.
+
+### 7.7.4 gapped-core inductance worked
 
 **Worked Example 7.6 — air gap dominates.**
 
@@ -334,7 +332,7 @@ At 1 A: flux Φ = LI/N = 0.0251327/200 = 1.2566×10⁻⁴ Wb
 6. Gaps linearise cores, store energy in the gap, and tolerate DC bias.
 
 **Engineering check:** Flyback converters park their energy exactly there. ✓
-### Extended study: coupled coils in series `[Advanced Extension]`
+### 7.7.5 coupled coils in series `[Advanced Extension]`
 
 **Worked Example 7.7 — aiding and opposing.**
 
@@ -358,7 +356,6 @@ At 1 A: flux Φ = LI/N = 0.0251327/200 = 1.2566×10⁻⁴ Wb
 
 **Engineering check:** Transformers (Chapter 8) push k toward 0.98+ by lamination and winding placement. ✓
 
-### Extended study: energy in coupled coils `[Advanced Extension]`
 
 Stored energy: `W = ½L1i1² + ½L2i2² ± Mi1i2`.
 Sign follows flux aiding or opposing.
@@ -369,7 +366,6 @@ Short-circuit tests (Chapter 8) measure leakage directly.
 Open-circuit tests measure magnetising (coupled) behaviour.
 Two bench tests thus separate what one equation mixes. Elegant.
 
-### Extended study: B-H loop quantities
 
 Loop area (B vs H axes) equals hysteresis energy loss per cycle per unit volume.
 Steep initial slope means high permeability: easy magnetisation.
@@ -380,7 +376,6 @@ Ferrites trade saturation flux for high-frequency low loss.
 Material choice is loop-shape choice.
 Chapter 8 core-loss separation (hysteresis vs eddy) reads directly off such loops.
 
-### Extended study: magnetic shielding and cores
 
 High-μ enclosures shunt stray flux around sensitive circuits.
 Shielding effectiveness improves with permeability and thickness.
@@ -392,7 +387,6 @@ Each core technology answers a different line of the loss table.
 The design questions are why laminated, why gapped, why ferrite at RF.
 Answers: eddy suppression, linearity, frequency range — respectively.
 
-### Extended study: force and torque preview with numbers `[Advanced Extension]`
 
 Two parallel conductors 0.1 m apart carrying 100 A each attract with:
 `F/L = μ0·I1·I2/(2πd) = (4π×10⁻⁷ × 10⁴)/(2π × 0.1) = 0.0200 N/m`.
@@ -403,7 +397,7 @@ Chapter 9 converts it into `T = Φ·Ia` proportionality.
 Same physics, three costumes: busbar force, relay attraction, shaft torque.
 Recognising the family resemblance accelerates every machines chapter.
 
-### Extended study: saturation check worked
+### 7.7.6 saturation check worked
 
 **Worked Example 7.8 — believing B-H, not wishes.**
 
@@ -425,7 +419,7 @@ Recognising the family resemblance accelerates every machines chapter.
 
 **Engineering check:** The saturation check — compute B, compare with the material limit — belongs in every magnetic design, without exception. ✓
 
-### Extended study: three-limb and five-limb cores
+### 7.7.7 three-limb and five-limb cores
 
 Three-phase transformer flux paths close through the limbs and yokes. In a three-limb core, zero-sequence fluxes have no iron return and must cross air and tank steel, heating extraneous parts. Five-limb cores add outer return limbs so every flux finds iron.
 Shell-form and core-form constructions differ in how windings embrace iron. Core-form: windings around limbs, tank-friendly. Shell-form: iron around windings, mechanically rugged, harder to cool.
@@ -434,7 +428,7 @@ Each construction trades leakage, loss, cost and manufacturability differently.
 BEE scope: name the families, state the zero-sequence path issue in one sentence.
 Chapter 8 three-phase groups presumes this hardware sits behind the nameplate symbols.
 
-### Extended study: inductance measurement methods
+### 7.7.8 inductance measurement methods
 
 AC bridge methods measure L and its series resistance at a stated frequency. LCR meters excite the component at instrument-chosen levels; saturation state differs from power-level operation, so values transfer cautiously.
 Voltmeter-ammeter method (source, series resistor, meter pair) measures |Z| and power, separating R from X via trigonometry.
@@ -443,7 +437,6 @@ DC incremental inductance (slope of flux-linkage curve) governs transient behavi
 Always state test frequency, voltage and bias with any quoted inductance.
 Appendix B component-testing stations (L15) rehearse meter-based characterisation.
 
-### Extended study: permanent-magnet circuits
 
 Magnet MMF source behaviour differs: operating point slides along the demagnetisation curve determined by permeance coefficient (load line slope set by external circuit reluctance).
 Maximum energy product `(BH)max` grades magnet materials on datasheets. Ferrite, NdFeB and SmCo families trade strength, temperature range and cost.
@@ -452,7 +445,7 @@ Magnet temperature coefficients demand thermal checks; NdFeB weakens irreversibl
 Keeping magnets away from demagnetising ampere-turns is a design rule across machines chapters.
 BEE scope: load-line picture and (BH)max vocabulary.
 
-### Extended study: energy stored in the air gap `[Advanced Extension]`
+### 7.7.9 energy stored in the air gap `[Advanced Extension]`
 
 **Worked Example 7.10 — gap energy two ways.**
 
@@ -474,7 +467,6 @@ BEE scope: load-line picture and (BH)max vocabulary.
 
 **Engineering check:** Circuit route: `½LI² = 0.5 × 0.0251327 × 1² = 0.0126 J`. ✓ Agreement confirms the (gap-dominated) model. ✓
 
-### Extended study: leakage flux management
 
 Leakage flux links only its own winding, behaving as series inductance in transformer models (Chapter 8 short-circuit tests measure it).
 Interleaving primary and secondary windings slices leakage paths thin, raising coupling k toward unity.
@@ -483,45 +475,32 @@ Signal transformers want tight coupling; ballasts and neon supplies exploit deli
 Welding transformers design leakage as the drooping characteristic itself (Section 9.6 extended study companion idea).
 Every coupled-coil application chooses k on purpose. The coefficient stops being a measured nuisance and becomes a design variable.
 
-### Extended study: fringing and effective area `[Advanced Extension]`
 
 Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance.
-Reluctance falls slightly below the flush formula (Sections 7.2 and 7.7.18 note). For small gaps relative to pole dimensions the correction is a few percent.
+Reluctance falls slightly below the flush formula (Sections 7.2 and 7.7.10 note). For small gaps relative to pole dimensions the correction is a few percent.
 Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple formulas — finite-element analysis territory.
 BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate).
 Measurement beats modelling at wide gaps. The laboratory gap experiment exists for this reason.
 
-### Extended study: window and copper filling
 
 Core windows (the empty spaces coils occupy) limit total copper by fill factor: practical windings fill 30–50 percent of window area with conductor.
 Thicker wire needs more turns-space; many turns need finer wire. Resistance per inductance is window-fixed physics: `L/R` products follow geometry more than material choice in gap-dominated designs.
 Skin and proximity effects at frequency shrink effective conductor area (Section 10.8 extended study skin-effect family), forcing foil or litz constructions at RF.
 BEE scope: name fill factor and the L/R geometry constraint in one sentence each.
 
-### Extended study: leakage paths as parallel reluctances
-
-Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Sections 7.2 and 7.7.18 leakage management).
-Interleaving windings and tight joints raise working-path permeance share.
-Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
-
-### Extended study: permeance viewpoint `[Advanced Extension]`
-
-Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (`ℛ1 = 200000`, `ℛ2 = 300000 A-t/Wb`): permeances `5.0000 µWb/A-t` (1/200000 = 5.0000×10⁻⁶ Wb/A-t) and `3.3333×10⁻⁶ Wb/A-t` (1/300000) sum to `8.3333×10⁻⁶ Wb/A-t`, inverting to the 120000 A-t/Wb equivalent.
-Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
-
-### Extended study: saturation ceiling check
+### 7.7.10 saturation ceiling check
 
 **Worked Example 7.17 — when linear L lies.**
 
-**Problem:** Series path of Worked Example 7.6 carries Φ = 0.001 Wb. Suppose pole area `A = 5×10⁻⁴ m²` (the Worked Example 7.6 core: `N = 200` turns, 1 mm air gap). Find the flux density B and judge saturation against the knee.
+**Problem:** Series path carries Φ = 0.001 Wb. Suppose pole area `A = 5×10⁻⁴ m²`, with `N = 200` turns and a 1 mm air gap. Find the flux density B and judge saturation against the knee.
 
 **Solution:**
 
 1. `Flux density: B = Φ/A = 0.001/0.0005 = 2 T`.
 
-2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The core's linear inductance, computed explicitly as `L = N²/ℛtot = 200²/1.5915×10⁶ = 0.0251 H` (gap reluctance `ℛgap = 10⁻³/(4π×10⁻⁷ × 5×10⁻⁴) = 1.5915×10⁶ A-t/Wb`, iron path neglected as in Worked Example 7.6), overstates incremental inductance here.
+2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The core's linear inductance, computed explicitly as `L = N²/ℛtot = 200²/1.5915×10⁶ = 0.0251 H` (gap reluctance `ℛgap = 10⁻³/(4π×10⁻⁷ × 5×10⁻⁴) = 1.5915×10⁶ A-t/Wb`, iron path neglected), overstates incremental inductance here.
 
-3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Sections 7.4 and 7.7.13 saturation discipline.
+3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Sections 7.4 and 7.7.10 saturation discipline.
 
 **Engineering check:** Always close magnetic designs with the B-versus-knee comparison. Inductance formulas without it are unfinished. ✓
 
@@ -553,10 +532,10 @@ Picking whichever representation (ℛ for series, permeance for parallel) minimi
 - **P7.13** Gapped core: iron `le = 0.4 m`, `μr = 1000`; gap `lg = 0.5 mm`; `A = 4×10⁻⁴ m²`; `N = 250`. Find L. `[B]`
 
 **Section C — extension.**
-- **P7.14** For P7.4 coils in series opposition, find total inductance. `[C]`
+- **P7.14** For P7.8 coils in series opposition, find total inductance. `[C]`
 - **P7.15** An air gap carries `B = 1 T`. Find `H` in the gap and explain the design consequence. `[C]`
 - **P7.16** `M = 0.12 H`, `L1 = 0.09 H`, `L2 = 0.25 H`. Find `k`. `[C]`
-- **P7.17** The solenoid of Worked Example 7.3 carries 2 A. Find stored energy. `[C]`
+- **P7.17** A 500-turn coil on a core of reluctance 200000 A-t/Wb carries 1.5 A. Find the flux, the inductance, and the stored energy. `[C]`
 - **P7.18** Derive the series-aiding equivalent inductance `Leq = L1 + L2 + 2M` from the coupled terminal equations. `[C]`
 - **P7.19** Design: on the gapped core of the inductance problem (`ℛi + ℛg = 1790493.1098 A-t/Wb`), choose N for L = 10 mH. `[C]`
 

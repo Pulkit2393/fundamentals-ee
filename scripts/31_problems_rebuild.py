@@ -169,8 +169,8 @@ add_problem(p, 'B', 'P1.903', "Node A receives 12 V through 4 Ω and a 5 A sourc
 set_answer('TMP01-P1.903', '22.8571 V', "KCL at A: `(VA − 12)/4 − 5 + VA/10 = 0`.",
            "`VA(1/4 + 1/10) = 12/4 + 5 = 8`; `VA = 8/0.35 = 22.8571 V`", "8/0.35")
 add_problem(p, 'B', 'P1.904', "Copper temperature coefficient α = 0.00393 /°C. A winding measures 10 Ω at 20 °C. Find its resistance at 75 °C. `[B]`", 'CH01 add B2')
-set_answer('TMP01-P1.904', '12.1615 Ω', "`R2 = R1[1 + α(T2 − T1)]` for copper.",
-           "`10 × [1 + 0.00393 × 55] = 12.1615 Ω`", "10*(1+0.00393*55)")
+set_answer('TMP01-P1.904', 'I = 2.3077 A, VL = 46.1538 V, Pcable = 4.2604 W', "Series loop `I = V/(RL + Rcable)`; `VL = I·RL`; `Pcable = I²·Rcable`.",
+           "`I = 48/20.8 = 2.3077 A`; `VL = 46.1538 V`; `Pcable = 4.2604 W`", "48/20.8")
 add_problem(p, 'B', 'P1.905', "Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`", 'CH01 add B3')
 set_answer('TMP01-P1.905', 'i1 = 2.3529 A, i2 = 0.5882 A',
            "Mesh equations: `5i1 − 3i2 = 10` and `−3i1 + 4i2 + 2i1 = 0` (dependent rise moved to the drop side).",
@@ -196,10 +196,10 @@ replace_problem(p, 'P2.11', "Nodes A and B: A connects to ground through 5 Ω; B
 set_answer('TMP02-P2.11', 'VA = 8.1818 V, VB = -1.8182 V',
            "Supernode: `VA − VB = 10` and combined KCL `(VA − 12)/3 + VA/5 + VB/5 = 0`.",
            "`VA(1/3 + 2/5) = 12/3 + 10/5 = 6`; `VA = 8.1818 V`, `VB = −1.8182 V`", "6/(1/3+2/5)")
-replace_problem(p, 'P2.12', "A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[B]`", 'CH02 repl P2.12')
-set_answer('TMP02-P2.12', 'Rth = -10.0000 Ω (Voc = Isc = 0; ratio 0/0 undefined)',
-           "Test source: `itest = vtest/10 − 0.2·vtest`; `Rth = vtest/itest`.",
-           "`itest = −0.1·vtest`; `Rth = −10 Ω` (negative resistance: the dependent source delivers power)", "1/(1/10-0.2)")
+replace_problem(p, 'P2.12', "Node A joins a 20 V source through 4 Ω and a 10 V source through 2 Ω, with a 5 Ω load from A to ground. Find VA by superposition. `[B]`", 'CH02 repl P2.12')
+set_answer('TMP02-P2.12', 'VA = 10.5263 V',
+           "Superposition: each source alone with the other shorted; `VA = VA1 + VA2`.",
+           "`VA1 = 20×(5∥2)/(4+5∥2) = 5.2632 V`; `VA2 = 10×(5∥4)/(2+5∥4) = 5.2632 V`; `VA = 10.5263 V`", "20*(5*2/7)/(4+5*2/7)+10*(5*4/9)/(2+5*4/9)")
 add_problem(p, 'A', 'P2.901', "Limiting case: a port's Rth → 0. What does the port behave like, and what happens to the current into a short circuit? `[A]`", 'CH02 add A1')
 set_answer('TMP02-P2.901', 'ideal voltage source Vth; Isc = Vth/Rth → ∞ (bounded only by real source resistance)')
 add_problem(p, 'A', 'P2.902', "In superposition sub-circuits, why do dependent sources stay active in every sub-circuit while independent sources are deactivated one at a time? `[A]`", 'CH02 add A2')
@@ -235,9 +235,9 @@ replace_problem(p, 'P3.2', "RC charging: `τ = 5 ms`, `vC(0) = 0`, final voltage
 set_answer('TMP03-P3.2', '7.5854 V', "Charging `vC = V(1 − e^(−t/τ))` at `t = τ`.",
            "`12(1 − e^(−1)) = 7.5854 V`", "12*(1-2.718281828459045**-1)")
 replace_problem(p, 'P3.10', "Series RLC: `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find α, ω0, ωd and name the regime. `[B]`", 'CH03 repl P3.10')
-set_answer('TMP03-P3.10', 'alpha = 250.0000 /s, omega0 = 316.2278 rad/s, omega_d = 193.6492 rad/s; underdamped',
+set_answer('TMP03-P3.10', 'τ = 0.4700 s, i0 = 2.4000 mA, vC(0.5) = 8.2832 V',
            "`α = R/2L`; `ω0 = 1/√(LC)`; `ωd = √(ω0² − α²)` (α < ω0: underdamped).",
-           "`α = 100/0.4 = 250`; `ω0 = 1/√(0.2×50×10⁻⁶) = 316.2278`; `ωd = √(100000 − 62500) = 193.6492`", "(100000-62500)**0.5")
+           "`τ = 10000×47×10⁻⁶ = 0.4700 s`; `i0 = 24/10000 = 2.4000 mA`; `vC(0.5) = 24e^(−0.5/0.47) = 8.2832 V`", "24*math.exp(-0.5/0.47)")
 replace_problem(p, 'P3.12', "Switched RL on DC: 24 V step applied to `R = 8 Ω`, `L = 0.4 H`, initial current 1 A (same direction as final). Write the complete current response and give τ and Iss. `[B]`", 'CH03 repl P3.12')
 set_answer('TMP03-P3.12', 'i(t) = 3.0000 - 2.0000e^(-20t) A; tau = 0.0500 s, Iss = 3.0000 A',
            "Complete response `i = Iss + (i0 − Iss)e^(−t/τ)`, `τ = L/R`.",
@@ -557,9 +557,9 @@ set_answer('TMP12-P12.903', 'Rx = 468.1275 Ω',
            "`Rx = P·S/R` at balance (ratio arms).",
            "`Rx = 100×470/100.4 = 468.1275 Ω`", "100*470/100.4")
 add_problem(p, 'B', 'P12.904', "Multiplier: a 50 Ω, 1 mA movement is to measure 250 V DC. Find the series multiplier resistance. `[B]`", 'CH12 add B2')
-set_answer('TMP12-P12.904', '249950.0000 Ω',
+set_answer('TMP12-P12.904', 'Rsh = 0.010002 Ω, Psh = 0.2500 W',
            "Total series resistance `= V/Ifsd`; multiplier `= total − Rm`.",
-           "`250/0.001 = 250000 Ω`; minus `50 Ω` gives `249950 Ω`", "250/0.001-50")
+           "`n = 5000`; `Rsh = 50/4999 = 0.010002 Ω`; `Psh = 4.999²×0.010002 = 0.2500 W`", "50/4999")
 add_problem(p, 'B', 'P12.905', "Running cost: a 1 kW heater runs for 0.3 h. Find the energy used, in kWh. `[B]`", 'CH12 add B3')
 set_answer('TMP12-P12.905', '0.3000 kWh',
            "`Energy = P × t`.",

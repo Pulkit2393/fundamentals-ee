@@ -99,7 +99,7 @@ Setting `dT/ds = 0` yields the exact breakdown slip `sm = R2'/√(Rth^2 + (Xth +
 
 ### Core Derivation — induction motor torque and maximum-torque slip
 
-One rotor equation, one power step, one differentiation. Together they explain running torque, starting torque, and breakdown.
+One rotor equation, one power step, one differentiation. This is the rotor-only, lossless-stator special case (`Z1 → 0`, so `Rth = Xth = 0` and the exact Steinmetz slip `sm = R2'/√(Rth^2+(Xth+X2')^2)` collapses to `sm = R2/X2`) of the Steinmetz derivation above. Together they explain running torque, starting torque, and breakdown.
 
 1. At slip s, the rotor sees a per-phase standstill emf E2 through its own impedance `R2 + jsX2`. Rotor current per phase is therefore `I2 = s·E2/√(R2^2 + (sX2)^2)`.
 
@@ -111,7 +111,7 @@ One rotor equation, one power step, one differentiation. Together they explain r
 
 5. Substituting sm back gives `Tmax = k·E2^2/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
 
-State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest lost-mark error here.
+State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest conceptual error here.
 
 **Worked Example 10.4 — no-load and blocked-rotor parameter extraction.**
 
@@ -164,11 +164,9 @@ Classical cage-motor speed options are pole changing and voltage variation. Both
 
 ## 10.8 Deep dives
 
-### 10.8.1 Torque-slip shape (model-based) `[Advanced Extension]`
 
 For a cage rotor with resistance `R2 = 0.5 Ω` and standstill reactance `X2 = 3 Ω` (illustrative model), torque follows `T ∝ s·R2 / (R2^2 + (s·X2)^2)`. Normalising to slip 0.04: slip 0.10 gives 1.9441 times the torque. Slip 0.50 gives 1.3220 times. Slip 1.00 (standstill) gives 0.7146 times. Torque peaks between rated slip and standstill. That peak (breakdown torque) caps overload capability. Full equivalent-circuit theory belongs to machines courses. BEE takeaway: small slip changes cause large torque changes near rating. Speed is stiff.
 
-### 10.8.2 Starting methods compared
 
 | Method | Line current | Torque | Complexity |
 |---|---|---|---|
@@ -179,15 +177,11 @@ For a cage rotor with resistance `R2 = 0.5 Ω` and standstill reactance `X2 = 3 
 
 Choose by supply stiffness and load breakaway need. Fans tolerate star-delta. Loaded conveyors may not.
 
-### 10.8.3 Single-phase starting methods
-
-Split-phase uses a resistive auxiliary winding (phase lag by resistance difference). Capacitor-start uses capacitive auxiliary winding (near 90° shift, strong torque). Capacitor-run keeps capacitance in circuit for balanced running fields. Shaded-pole uses a shorted ring for tiny shaded flux lag (fans). All four manufacture rotating-field asymmetry from one supply. Appendix B L11 observes cage behaviour; starting-winding inspection is visual there.
-
-### 10.8.4 Pioneer spotlight: Dolivo-Dobrovolsky
+### 10.8.1 Pioneer spotlight: Dolivo-Dobrovolsky
 
 Mikhail Dolivo-Dobrovolsky built practical three-phase cage motors in the late 1880s. His Lauffen-to-Frankfurt transmission (1891) proved polyphase power at distance. Cage rotor simplicity descends directly from that programme. Chapter 6 waves plus Chapter 10 rotors equal modern industry.
 
-### 10.8.5 Common errors clinic
+### 10.8.2 Common errors clinic
 
 - **Slip at no load near zero makes torque vanish.** Correct physics, not a fault.
 - **Using rotor speed for gap torque division.** Torque uses synchronous speed (Section 10.3).
@@ -195,14 +189,19 @@ Mikhail Dolivo-Dobrovolsky built practical three-phase cage motors in the late 1
 - **Expecting single-phase self-start.** Neutral by design.
 - **Confusing synchronous with rotor speed in `120f/P`.** That formula gives field speed.
 
-### 10.8.6 Concept check
 
-**Q1.** Rotor frequency at s=0.04, f=50? *Answer:* 2 Hz.
-**Q2.** Breakdown torque meaning? *Answer:* Peak torque before stall-side collapse.
-**Q3.** Cage rotor external resistance possible? *Answer:* No (wound rotor only).
-**Q4.** Star start ratios? *Answer:* Current 1/3, torque 1/3 of DOL.
+**speed reading as diagnostics (merged).** Nameplate slip (Example 10.6: 4.0000 percent at full load) benchmarks field tachometer readings. Speed sag beyond nameplate under known load indicts supply voltage, overload, or rotor damage — in that diagnostic order. Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed at the motor, not the load.
 
-### 10.8.7 Slip and Rotor Frequency Worked
+**Single-phase starting methods (merged).** Split-phase uses a resistive auxiliary winding (phase lag by resistance difference). Capacitor-start uses capacitive auxiliary winding (near 90° shift, strong torque). Capacitor-run keeps capacitance in circuit for balanced running fields. Shaded-pole uses a shorted ring for tiny shaded flux lag (fans). All four manufacture rotating-field asymmetry from one supply. Appendix B L11 observes cage behaviour; starting-winding inspection is visual there.
+
+### 10.8.3 Concept check
+
+**Q1.** Rotor frequency at s=0.04, f=50? **Answer:** 2 Hz.
+**Q2.** Breakdown torque meaning? **Answer:** Peak torque before stall-side collapse.
+**Q3.** Cage rotor external resistance possible? **Answer:** No (wound rotor only).
+**Q4.** Star start ratios? **Answer:** Current 1/3, torque 1/3 of DOL.
+
+### 10.8.4 slip and rotor frequency worked
 
 **Worked Example 10.6 — from shaft speed to rotor hertz.**
 
@@ -230,7 +229,7 @@ Mikhail Dolivo-Dobrovolsky built practical three-phase cage motors in the late 1
 
 **Engineering check:** Nameplate full-load speed exists precisely so students can compute s. ✓
 
-### 10.8.8 Air-Gap Power Split
+### 10.8.5 air-gap power split
 
 **Worked Example 10.7 — where gap power goes.**
 
@@ -256,7 +255,7 @@ Torque check: T = Pg/ωs = 10000/157.0796 = 63.662 N·m
 
 **Engineering check:** Thermal overload protection watches exactly that balance. ✓
 
-### 10.8.9 Star-Delta Starting Quantified
+### 10.8.6 star-delta starting quantified
 
 **Worked Example 10.8 — starter arithmetic.**
 
@@ -280,38 +279,32 @@ Torque check: T = Pg/ωs = 10000/157.0796 = 63.662 N·m
 
 **Engineering check:** Examination expectations: state 1/3 ratios with both current and torque. ✓
 
-![Figure 10.3: Induction motor torque-speed curve with breakdown and rated region](../../06_BOOK_ASSETS/figures/fig37_induction_torque_speed.png)
-
-
-### 10.8.10 Wound-Rotor Control `[Advanced Extension]`
 
 Slip rings bring rotor resistance variation to external rheostats. Added rotor resistance: starting torque rises, speed droops more with load. Torque peak (breakdown) occurs at higher slip. Maximum torque magnitude unchanged. Efficiency falls because slip loss `s·Pg` grows. Slip-ring motors once dominated cranes and mills needing high breakaway torque. Cage motors with deep bars or double cages now cover most such duties cheaper. Cascade drives recover slip energy electrically (Kramer/Scherbius schemes). All are variations on managing the `s·Pg` heat term. That single term explains a century of motor design choices.
 
-### 10.8.11 Single-Phase Motor Selection
 
 Induction single-phase types (Section 10.8.3) differ in starting hardware, not running principle. Capacitor-start: highest starting torque per ampere; compressor duty. Split-phase: cheapest; fans, pumps with light breakaway. Capacitor-run: smooth, quiet; ceiling fans, blowers. Shaded-pole: simplest, weakest; tiny fans and toys. Repulsion-start induction-run hybrids survive in niche hoists. Universal motors (Chapter 11) win where speed control and compactness dominate. Selection table examinations expect: application → type → reason. Wrong selection symptoms: humming without start (failed capacitor), slow reverse spin (wiring).
 
-### 10.8.12 Protection and Thermal Limits
 
 Thermal overload relays emulate motor heating through bimetal strips. Phase-loss protection trips on single-phasing: remaining phases overheat fast. Undervoltage releases drop contactors on supply failure (no-volt protection). Earth-fault protection guards cable damage paths. Locked-rotor protection covers stalled shaft conditions. Motor datasheets state locked-rotor kVA per hp for starter sizing. Appendix B L11 covers nameplate reading and direction verification. Protection settings start from full-load current plus the factors tabulated there.
 
-### 10.8.13 Double-Cage and Deep-Bar Rotors
 
 Skin effect (Worked Example 10.6, Section 10.8.7) concentrates standstill rotor current at bar tops where resistance is high. High starting resistance gives high starting torque. At running slip, rotor frequency collapses to a few hertz, current distributes through the whole bar, resistance falls, efficiency rises. Deep-bar design exploits geometry alone.
 
 Double-cage design adds a deliberate high-resistance outer cage over a low-resistance inner cage, sharpening the same effect. Both give cage motors wound-rotor starting character without slip rings. Cost: slightly higher running losses and more complex castings. Power quality (lower starting current) is the usual justification. Why does rotor resistance appear high at starting? Frequency, therefore skin effect. That one sentence is the complete answer.
 
-### 10.8.14 Crawl and Cogging Awareness `[Advanced Extension]`
 
 Torque-slip curves show a saddle near one-seventh speed from seventh-harmonic fields; motors can crawl stably there under light load instead of accelerating through. Rotor/stator slot count combinations producing tooth alignment lock (cogging) refuse to start. Skewed rotor slots average cogging torques over a slot pitch and quiet the motor. Harmonic-conscious winding distribution suppresses the offending space harmonics at design time. Bench symptom: motor hums at crawl speed and never reaches rating. Cause is electromagnetic, not supply. BEE scope: name both phenomena and the skew remedy in one line each.
 
-### 10.8.15 Efficiency Mapping Awareness
 
 Induction efficiency peaks near 70–80 percent load for most frames, sagging at light load where magnetising losses dominate. Part-load operation is therefore doubly wasteful: pf falls and efficiency falls with it. Oversized motors loafing at 30 percent load draw magnetising current almost undiminished while delivering little shaft power. Correct sizing is an energy measure before it is a capital measure.
 
 Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor copper and stray losses at every load point. Drive retrofits (Section 10.8) attack the load-profile side; premium motors attack the loss side. Both appear in Indian energy-audit practice. Nameplate efficiency states full-load value at rated pf; partial-load curves live in manufacturer data. BEE scope: peak region, part-load penalties, sizing moral.
 
-### 10.8.16 Mid-Size Gap-Power Split
+![Figure 10.3: Induction motor torque-speed curve with breakdown and rated region](../../06_BOOK_ASSETS/figures/fig37_induction_torque_speed.png)
+
+
+### 10.8.7 mid-size gap-power split
 
 **Worked Example 10.9 — fifteen kilowatts across the gap.**
 
@@ -331,11 +324,10 @@ Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor coppe
 
 **Engineering check:** Slip is thus simultaneously a speed measurement, a frequency ratio (Rotor Hz) and a loss fraction. Teach all three readings as one concept. ✓
 
-### 10.8.17 Starting Current Signatures
 
 DOL inrush of 5–7× full-load current decays as speed rises and slip falls (rotor reactance collapses with frequency, Worked Example 10.6, Section 10.8.7). Star-delta caps line inrush at one-third (Example 10.8) with one-third torque. Soft starters ramp voltage: current and torque both follow voltage trajectory. VFDs start at low frequency under full flux: rated torque at near-rated current. Supply dip studies multiply starting kVA by source impedance — the utility cares about kVA, the motor about torque. Both views decide starter choice.
 
-### 10.8.18 Torque-Power Consistency Audit
+### 10.8.8 torque-power consistency audit
 
 **Worked Example 10.10 — two routes, one torque.**
 
@@ -353,11 +345,10 @@ DOL inrush of 5–7× full-load current decays as speed rises and slip falls (ro
 
 **Engineering check:** Reports presenting both routes remain correct even under rounding drift. ✓
 
-### 10.8.19 Nameplate Speed Reading
 
 Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yields rated slip instantly (Example 10.6). Locked-rotor kVA per horsepower figures on plates feed starter and dip calculations (Section 10.6). Insulation class, duty type (S1 continuous), enclosure codes complete the plate literacy set. Appendix B L11 reads plates before running machines. So should every examination candidate.
 
-### 10.8.20 Slip Ladder at Fixed Gap Power
+### 10.8.9 slip ladder at fixed gap power
 
 At fixed air-gap power the whole slip story is one proportionality: rotor copper loss `Pcu,r = s·Pg`. One worked point first, then the ladder it sits on — the per-slip drills collapse into a single comparative table because torque at fixed `Pg` does not move.
 
@@ -395,11 +386,10 @@ Thermal reading of the ladder: cage heating per unit torque rises in direct prop
 
 Duty selection therefore reads the ladder twice — once for torque capability, which is invariant, and once for heat rejection, which is not. Locked-rotor withstand times of seconds, not minutes, are this same column extrapolated to `s = 1`.
 
-### 10.8.21 Torque Ratio Audits
 
 Starting-to-rated torque ratios on datasheets answer breakaway questions before purchase. Deep-bar transient torque curves (Section 10.8 skin effect) raise starting torque without external resistance. Pull-up torque minima between standstill and breakdown can strand loads mid-acceleration; starter selection must clear the saddle (crawl region, Section 10.8). Load torque-speed curves (fan quadratic versus constant) decide acceleration adequacy against motor curves graphically. BEE scope: sketch both curves, mark intersections, state stability.
 
-### 10.8.22 Forty-Hertz Drive Point
+### 10.8.10 forty-hertz drive point
 
 **Worked Example 10.12 — V/f scaling below base.**
 
@@ -417,15 +407,9 @@ Starting-to-rated torque ratios on datasheets answer breakaway questions before 
 
 **Engineering check:** Drive parameterisation mirrors this arithmetic: base frequency, base voltage, slip compensation gain all quote these landmarks. ✓
 
-### 10.8.23 Acceleration Time Intuition `[Advanced Extension]`
 
 Run-up time follows inertia times speed change divided by average accelerating torque: `t ≈ J·Δω/Tacc`. Flywheel-heavy loads (presses, shears, crushers) stretch star-delta acceleration beyond timer settings — current-relay changeover (Section 10.8.9) protects against premature delta transfer. Locked-rotor heating during prolonged acceleration is the failure mode timers miss. BEE scope: the J·Δω/Tacc estimate with units discipline (kg·m<sup>2</sup> · rad/s / (N·m) = s).
 
-### 10.8.24 Speed Reading As Diagnostics
-
-Nameplate slip (Example 10.6: 4.0000 percent at full load) benchmarks field tachometer readings. Speed sag beyond nameplate under known load indicts supply voltage, overload, or rotor damage — in that diagnostic order. Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed at the motor, not the load.
-
-### 10.8.25 Locked-Rotor Endpoint
 
 At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety. Standstill reactance at 50 Hz rotor frequency (Worked Example 10.6, Section 10.8.7, 25× running reactance) governs starting current magnitude. Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
 
@@ -463,7 +447,7 @@ At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanis
 - **P10.18** Derive `sm = R2'/√(Rth^2 + (Xth + X2')^2)` by differentiating the Thevenin torque expression with respect to s. `[C]`
 - **P10.19** Design rotor resistance for breakdown (maximum torque) at standstill: `Rth = 0.5 Ω`, `Xth + X2' = 2.2 Ω`. Find R2'. `[C]`
 
-Answers to all problems are in Appendix C.
-
 **Reading the speed–torque curve at a glance.** Three landmarks organise every induction-motor graph: the starting point at standstill, where torque is high but current is much higher; the pull-out peak, the largest torque the machine can develop before stalling; and the shallow running region near synchronous speed, where the curve flattens and small load changes cause small speed changes. Sketching these three points first prevents most errors in load-matching questions.
 
+
+Answers to all problems are in Appendix C.

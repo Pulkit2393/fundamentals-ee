@@ -47,6 +47,7 @@ Plot `V` against `I`. Slope is resistance.
 Measure every branch current. Sum currents at each node.
 Walk each mesh with the voltmeter. Sum rises and drops.
 **Observations.** Tables: node currents in/out; loop rises vs drops — Predicted, Measured, % Error columns for each quantity.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** Residuals should be near zero (meter tolerance).
 **Precautions.** Observe meter polarity. Note any reversed-current branch explicitly.
 **Viva.** Which law follows from charge conservation? Which from energy?
@@ -59,6 +60,7 @@ Walk each mesh with the voltmeter. Sum rises and drops.
 **Procedure.** Series pair: measure total voltage and each resistor voltage.
 Parallel pair: measure total current and each branch current.
 **Observations.** Tables for both configurations — Predicted, Measured, % Error columns (loaded and unloaded divider).
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** Compare measured ratios with `R2/(R1+R2)` and inverse-current ratios.
 **Precautions.** Use the same supply current for the parallel pair total.
 **Viva.** Why does the smaller parallel resistor take more current?
@@ -97,6 +99,7 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 Compute `|Z|`, phase angle and pf (three-voltmeter check).
 Repeat with wattmeter direct power reading.
 **Observations.** Tables: `V, V_R, V_X, I` and wattmeter reading — Predicted, Measured, % Error columns.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** `pf = P/(VI)`. Compare with `R/|Z|`.
 **Precautions.** Isolated supply only. Mind capacitor stored charge.
 **Viva.** Why do element voltages sum vectorially, not arithmetically?
@@ -121,6 +124,7 @@ Plot current against frequency. Read peak (`f0`) and the half-power points (`I =
 **Procedure.** OC test at rated voltage on the LV side: record `V0, I0, P0`.
 SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`.
 **Observations.** Test tables with instrument ranges noted — Predicted, Measured, % Error columns.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** `R_c, X_m` from OC; `R_eq, X_eq` from SC; regulation and efficiency.
 **Precautions.** SC voltage is small: keep hands clear, short link rated for full current.
 **Viva.** Why test OC at rated voltage but SC at rated current?
@@ -160,7 +164,7 @@ Compare DOL and star starting currents with a clamp meter.
 **Calculations.** Slip percent. Starting current ratio star/DOL (≈1/3).
 **Precautions.** Secure coupling. Do not stall the motor for readings.
 **Viva.** Why must rotor speed stay below synchronous speed under load?
-**Variant (wound rotor).** With a slip-ring motor, add external rotor resistance in steps. Speed falls and starting torque rises at fixed load. Record speed against rotor resistance (AICTE lab: speed control using rotor resistance).
+**Variant (wound rotor).** With a slip-ring motor, add external rotor resistance in steps. Speed falls and starting torque rises at fixed load. Record speed against rotor resistance (the wound-rotor speed-control experiment).
 
 ## B.12 Experiment L12 — Energy-meter constant
 
@@ -182,6 +186,7 @@ Compare DOL and star starting currents with a clamp meter.
 (b) CE stage: set bias, measure input/output sine amplitudes.
 (c) Inverting op-amp: vary `R_f`, record gain.
 **Observations.** Waveform sketches/tables per sub-experiment — Predicted, Measured, % Error columns for each measured quantity.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** Rectifier averages vs `V_m/π`, `2V_m/π`. Gains vs formulas.
 **Precautions.** Observe diode polarity and op-amp supply rails. Limit input amplitude.
 **Viva.** Why does measured CE gain fall below `-g_m R_C` at large signals? (Clipping/saturation.)
@@ -208,6 +213,7 @@ Measure a known current/voltage with and without the extended meter in circuit.
 (c) DSO: measure peak voltage, period, frequency (`f = 1/T`).
 (d) Test unknown R (colour/resistance mode), L (inductance mode), C (capacitance mode).
 **Observations.** Tables per instrument with range and reading — Predicted, Measured, % Error columns where a reference value exists.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** Percent deviation of measured R, L, C from marked values.
 **Precautions.** Never connect ohmmeter to a live circuit. DSO earth lead to mains earth only with isolation understood.
 **Viva.** Why must resistance be measured with power off? What does DSO time/division knob set?
@@ -222,6 +228,7 @@ Wire one-way switching. Rewire for two-way control of one lamp from two points.
 Extend to three-way (staircase) control. Fit fuse/MCB per circuit; verify ratings.
 Measure earth resistance of the electrode. Test RCCB (if fitted) with test button.
 **Observations.** Wiring diagram, device ratings table, earth resistance reading.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** Load current per circuit vs protective rating. Touch-voltage estimate from measured earth resistance (Chapter 12, Worked Example 12.6 method).
 **Precautions.** Board supply isolated and fused. No live rewiring. Earth lead continuity checked before energising.
 **Viva.** Where does the fuse belong: phase or neutral? Why? What does an RCCB compare?
@@ -234,13 +241,14 @@ Measure earth resistance of the electrode. Test RCCB (if fitted) with test butto
 **Procedure.** Ratio: energise primary at reduced voltage; measure both voltages; `a = V1/V2`.
 Polarity (AC method): join one primary terminal to one secondary terminal; apply small AC; compare voltage across the joined pair sum/difference to identify dotted terminals.
 **Observations.** Tables: applied voltage, both winding voltages, joined-pair voltages.
+**Observations.** Table: `S.No | Quantity | Predicted | Measured | % Error`.
 **Calculations.** `a` from voltages. Polarity conclusion with terminal sketch.
 **Precautions.** Reduced voltage only. Treat both windings as live. Discharge after tests.
 **Viva.** Why do parallel-operation transformers need known polarity? What does the dot mean?
 
 ### Extended study: writing the laboratory report
 
-A report earns marks in fixed order: aim, apparatus, theory in two lines, circuit, procedure, observations table (raw readings, no erasures), calculations, graph, result, sources of error, precautions.
+A report is assessed in fixed order: aim, apparatus, theory in two lines, circuit, procedure, observations table (raw readings, no erasures), calculations, graph, result, sources of error, precautions.
 Results must state numbers with units.
 "Thevenin voltage measured 4.79 V against 4.80 V predicted" is a result.
 "Experiment verified" is not.
@@ -289,7 +297,7 @@ Resonance curves (L7) plot current against frequency, peak marked.
 Charge curves (L5) fit exponential shape; linearise via logarithms when required.
 Saturation curves (L15) show the knee honestly; do not force straight lines.
 Graph title states experiment identity for filing.
-Poorly labelled graphs are the commonest marks leak in laboratory examinations.
+Poorly labelled graphs are the commonest report defect in laboratory work.
 
 ### Extended study: pre-lab preparation checklist
 
@@ -326,10 +334,10 @@ Photograph settings; memory edits itself unkindly by viva time.
 
 ### Extended study: machine experiments care points
 
-L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.5).
+L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.2).
 Rotation direction is verified with a bump start before coupling loads.
 Loading steps follow starter discipline: current bounded, brush condition observed.
-Induction experiments (L11) add sequence verification before first run (Section 6.7.3): reversed rotation on coupled pumps damages seals.
+Induction experiments (L11) add sequence verification before first run (Section 6.7.1): reversed rotation on coupled pumps damages seals.
 Transformer tests (L17) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher.
 Instrument transformers in use during machine labs obey the never-open CT rule (CT secondary-readings deep dive, Section 12.7).
 Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
@@ -362,10 +370,10 @@ Every machine experiment ends with controlled shutdown: load off, field reset, s
 
 Report results as value ± uncertainty with the basis named: meter class, tolerance stack, repeat scatter.
 Example phrasing: "4.79 V ± 0.05 V (class-1 meter, 10 V range, full-scale basis)".
-Full-scale accuracy basis (Section 12.7.9 error language) converts class percent into absolute volts at the range in use, not at the reading.
+Full-scale accuracy basis (Section 12.7.4 error language) converts class percent into absolute volts at the range in use, not at the reading.
 Repeat readings scatter; their standard deviation estimates random uncertainty. Systematic terms dominate student benches usually.
 Significant figures follow from the uncertainty digit: round the value to match.
-Viva examiners probe whether stated uncertainties are decorous or decorative.
+Viva questions probe whether stated uncertainties are decorous or decorative.
 Honest uncertainty is a professional signature, not an admission of weakness.
 
 ### Extended study: repeat readings and mean
@@ -380,9 +388,9 @@ Honest uncertainty is a professional signature, not an admission of weakness.
 
 2. Scatter (range) is 0.03 V; standard deviation ≈ 0.0114 V class.
 
-3. Report: `4.794 V` with scatter noted, rounded to the uncertainty digit as `4.79 ± 0.02 V` style per Section B.2 extended study.
+3. Report: `4.794 V` with scatter noted, rounded to the uncertainty digit as `4.79 ± 0.02 V` style per Section B.17.2.
 
-4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Example 12.13: the meter itself may sit 2 percent low).
+4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Worked Example B.1 percentage-error method; Section 12.7.4 error language).
 
 5. Distinguish the two error families in every report's error section. State the distinction explicitly in every report.
 
@@ -390,15 +398,15 @@ Honest uncertainty is a professional signature, not an admission of weakness.
 
 ### Extended study: L4 predictions with Chapter 2 numbers
 
-L4 (Thevenin/Norton) bench networks mirror the Chapter 2 source-transformation worked example: predicted `Vth = 4.8000 V`, `Rth = 2.4000 Ω`, `IN = 2.0000 A` at the chosen component values, before wiring anything.
-Measured Vth within meter-class tolerance (Section 12.7.9 error language) validates both wiring and theory.
-Short-circuit current measurement substitutes a low-resistance ammeter path; burden of the meter enters Rth measurements — loading literacy again (Example B.2).
-Deviation hunts follow the checklist in Section B.2 extended study (pre-lab): continuity first, component second, theory last.
+L4 (Thevenin/Norton) bench networks mirror the Chapter 2 Norton worked example (Worked Example 2.13): predicted `Vth = 4.8000 V`, `Rth = 2.4000 Ω`, `IN = Vth/Rth = 2.0000 A` at the chosen component values, before wiring anything. Never measure `IN` with a dead short: use the L4 half-voltage method (a load equal to `Rth` pulls the terminal voltage to `Vth/2`) or the slope of the measured V–I bench line, whose intercept is `Vth` and whose slope magnitude is `Rth`.
+Measured Vth within meter-class tolerance (Section 12.7.4 error language) validates both wiring and theory.
+Any direct current measurement still carries meter burden — loading literacy again (Example B.2) — which is why the half-voltage and slope methods above are preferred over a short-circuit reading.
+Deviation hunts follow the checklist in Section B.17.4 (pre-lab): continuity first, component second, theory last.
 Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
 
 ### Extended study: L5 half-life reading
 
-With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (Example B.3 extended study method).
+With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spacing method; semilog version in Worked Example B.4).
 Students mark successive halving points (100→50→25→12.5 percent of initial) on the trace; equal spacing confirms exponential purity.
 Unequal spacing exposes amplifier slew limits or probe loading before any theory is blamed.
 Semilog straightness (Section 3.6 extended study) is the report-grade version of the same check.
@@ -423,7 +431,7 @@ Semilog straightness (Section 3.6 extended study) is the report-grade version of
 
 ### Extended study: settling-time reporting
 
-Quote settling as 5τ (99.33 percent) by default (Examples 3.9, 3.13).
+Quote settling as 5τ (99.33 percent) by default (Worked Example 3.14; Section 3.6.10).
 Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately.
 State the percentage band with every settling claim.
 Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
@@ -475,7 +483,7 @@ Viva defence rehearses from the two columns: theory predicted, bench confirmed w
 
 4. Generator frequency resolution (±1 Hz class) contributes ±2 Hz bandwidth uncertainty — under 3 percent here.
 
-5. Component tolerance shifts (Section B.5 extended study) move f1/f2 together; Q from measured Δf stays robust.
+5. Component tolerance shifts (Section B.17.6) move f1/f2 together; Q from measured Δf stays robust.
 
 **Engineering check:** Report Q by both routes (f0/Δf and ω0L/R predicted) and reconcile within uncertainty. ✓
 
@@ -497,9 +505,9 @@ Reversed-lead events (negative reading) at pf below 0.5 are predicted phenomena,
 
 2. Relative residual: `0.01/2.04 × 100 = 0.4902%`.
 
-3. Report the residual with meter class context (Section 12.7.9 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
+3. Report the residual with meter class context (Section 12.7.4 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
 
-4. Zeroing meters before the residual run removes offset contributions (Section B.2 extended study zero error).
+4. Zeroing meters before the residual run removes offset contributions (Section B.17.2 zero error).
 
 **Engineering check:** Residual trending across laboratories (same bench, same class) fingerprints instrument health. ✓
 
@@ -521,11 +529,11 @@ Component tolerances (lamp resistance varies with temperature) widen prediction 
 
 2. Bench reading: 3.98 V. Error: `(3.98 − 4)/4 × 100 = −0.50%`.
 
-3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.7.9 error language (full-scale basis)), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
+3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.7.4 error language (full-scale basis)), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
 
 4. Report format: predicted, measured, signed error, dominant contributor named. "Agrees with theory" without numbers earns nothing.
 
-**Engineering check:** Repeat with 1 percent tolerance resistors next session: error must shrink toward meter-class floor. Prediction tables (Section B.9 extended study) carry both sessions. ✓
+**Engineering check:** Repeat with 1 percent tolerance resistors next session: error must shrink toward meter-class floor. Prediction tables (Section B.17.16) carry both sessions. ✓
 
 ### Extended study: viva opening moves
 

@@ -354,41 +354,36 @@ Real boards mix both patterns. Reduce innermost groups first. Untouched branches
 
 **Engineering check:** drops sum to supply. Each parallel branch carries 2.5 A. Total 5 A ✓
 
-### 1.7.2 Energy billing arithmetic
-
-Meters count kilowatt-hours. A 2 kW heater runs 3 hours daily for 30 days. Monthly energy: `2 × 3 × 30 = 180 kWh`. At an illustrative tariff of ₹8 per unit, bill contribution is `180 × 8 = ₹1440`. Tariffs vary by state and slab. The multiplication habit does not. Always separate energy (kWh) from demand charge (kW).
-
-### 1.7.3 Aluminium heating worked
 
 An aluminium conductor measures 0.403 Ω at 20 °C (`α = 0.00403/°C`). At 120 °C (rise of 100 °C): `R2 = 0.403 × (1 + 0.00403 × 100) = 0.5654 Ω`. Resistance rose 40 percent. Joint heating spirals: hotter joints resist more, dissipate more, heat further. Copper (`α = 0.00393`) behaves similarly. Thermal margins belong in every installation design.
 
-### 1.7.4 Three power forms, one answer
-
-For `V = 48 V`, `I = 4 A`, `R = 12 Ω`: `P = VI = 192 W`. `P = I^2R = 16 × 12 = 192 W`. `P = V^2/R = 2304/12 = 192 W`. Three routes, one value. Any correct form gives the same value. Verification uses a second form.
-
-### 1.7.5 Pioneer spotlight: Georg Simon Ohm
+### 1.7.2 Pioneer spotlight: Georg Simon Ohm
 
 Georg Simon Ohm (1789–1854) published his law in 1827. Colleagues initially mocked the abstract treatment. Within decades the inverse-square style experiments became engineering bedrock. His name now units resistance worldwide. The law itself is empirical for metals at fixed temperature. Chapter 1, Section 1.2.3 showed where it bends: heating changes resistance. Respect the domain of every law in this book.
 
-### 1.7.6 Common errors clinic
+### 1.7.3 Common errors clinic
 
 - **KCL sign chaos.** Pick entering positive once; never flip mid-node.
 - **Voltage division with current source feeding.** Division formulas assume the stated topology. Re-derive when topology changes.
 - **Forgetting heating.** Resistor values drift during measurements. Record temperature or keep currents modest.
 - **Scalar KVL in AC-preview.** DC chapter only. AC loops are Chapter 4 phasor sums.
 
-### 1.7.7 Concept check
 
-**Q1.** Why do resistances add in series? *Answer:* One current, voltages add (KVL).
-**Q2.** Why do conductances add in parallel? *Answer:* One voltage, currents add (KCL).
-**Q3.** A hotter copper coil: resistance up or down? *Answer:* Up. Metals have positive temperature coefficients.
-**Q4.** Street-light energy metering unit? *Answer:* Kilowatt-hour (kWh).
+**Three power forms, one answer (merged).** For `V = 48 V`, `I = 4 A`, `R = 12 Ω`: `P = VI = 192 W`. `P = I^2R = 16 × 12 = 192 W`. `P = V^2/R = 2304/12 = 192 W`. Three routes, one value. Any correct form gives the same value. Verification uses a second form.
 
-### 1.7.8 Lived example: torch lamp circuit
+**When Ohm's law bends (merged).** Ohm's law is a material property near fixed temperature and modest fields. Filament lamps, thermistors and semiconductor junctions depart visibly. Their `v–i` curves bend. Appendix A handles junctions. Chapter 12 handles heated filaments through temperature coefficients. Linear network theorems (Chapter 2) assume straight `v–i` lines. Recognising nonlinearity before applying linearity is professional judgement. Plot first. Theorise second.
+
+### 1.7.4 Concept check
+
+**Q1.** Why do resistances add in series? **Answer:** One current, voltages add (KVL).
+**Q2.** Why do conductances add in parallel? **Answer:** One voltage, currents add (KCL).
+**Q3.** A hotter copper coil: resistance up or down? **Answer:** Up. Metals have positive temperature coefficients.
+**Q4.** Street-light energy metering unit? **Answer:** Kilowatt-hour (kWh).
+
 
 Two cells give 3 V. A torch bulb presents about 6 Ω when hot. Current is `3/6 = 0.5 A`. Power in the filament is `3 × 0.5 = 1.5 W`. Cold filament resistance is far lower, so switch-on current surges briefly. Filament lamps therefore often fail at switch-on. The same thermal logic explains fuse behaviour in Chapter 12. Qualitative physics, quantitative habit: always ask what temperature does to resistance.
 
-### 1.7.9 Ladder reduction worked
+### 1.7.5 Ladder reduction worked
 
 **Worked Example 1.13 — three-rung ladder.**
 
@@ -411,15 +406,10 @@ Two cells give 3 V. A torch bulb presents about 6 Ω when hot. Current is `3/6 =
 
 **Engineering check:** middle branch current `40/10 = 4 A`; far branch `40/20 = 2 A`; sum 6 A ✓
 
-### 1.7.10 Equipotential nodes and shorts
 
 Wires of negligible resistance join points at equal potential. Collapse each wire-connected group to one node before analysis. Chapter 1 nodal analysis already assumes this. A perfect short circuit is the limiting case: zero resistance, arbitrary current. Real shorts have wire resistance. Worked Example 1.3 quantified wire resistance. Short-circuit currents are therefore finite and calculable. Protection sizing in Chapter 12 depends on that finiteness.
 
-### 1.7.11 When Ohm's law bends
-
-Ohm's law is a material property near fixed temperature and modest fields. Filament lamps, thermistors and semiconductor junctions depart visibly. Their `v–i` curves bend. Appendix A handles junctions. Chapter 12 handles heated filaments through temperature coefficients. Linear network theorems (Chapter 2) assume straight `v–i` lines. Recognising nonlinearity before applying linearity is professional judgement. Plot first. Theorise second.
-
-### 1.7.12 Two-Loop Kirchhoff Analysis
+### 1.7.6 two-loop Kirchhoff analysis
 
 **Worked Example 1.14 — mesh currents.**
 
@@ -449,7 +439,7 @@ I2 = (6×12 + 2×24)/44 = 120/44 = 2.7273 A
 
 **Engineering check:** Chapter 2 systematises this with matrices and Cramer's rule (Chapter 0). ✓
 
-### 1.7.13 Heating Effects Quantified
+### 1.7.7 heating effects quantified
 
 Joule heating `P = I^2R` sizes every conductor in this book.
 **Worked Example 1.15 — joint heating.**
@@ -472,11 +462,11 @@ Joule heating `P = I^2R` sizes every conductor in this book.
 
 **Engineering check:** Heat first, protection second, elegance third — in that order on site. ✓
 
-### 1.7.14 Source Internal Resistance `[Advanced Extension]`
+### 1.7.8 source internal resistance `[Advanced Extension]`
 
 Real sources sag under load: `V_terminal = E - I·r`. A 12 V battery of internal resistance 0.1 Ω feeding 11.9 A shows terminal voltage `12 - 1.19 = 10.81 V`. Short-circuit current is `E/r = 120 A`, which is why terminals are fused. Maximum power transfer (Chapter 2) occurs when load equals internal resistance. Efficiency at that point is only 50 percent. Power systems therefore operate far from matched condition by design. The transformer equivalent circuit (Chapter 8) is this same source model, refined.
 
-### 1.7.15 Feeder Resistance and Voltage Drop
+### 1.7.9 feeder resistance and voltage drop
 
 **Worked Example 1.16 — a 50 m copper run.**
 
@@ -494,9 +484,9 @@ Real sources sag under load: `V_terminal = E - I·r`. A 12 V battery of internal
 
 5. Aluminium feeders appear cheaper per metre but need roughly 1.6 times the cross-section for equal resistance, and jointing demands care. Copper dominates final circuits for exactly these reasons.
 
-**Engineering check:** Section 12.7.2 computed a shorter run; this longer one shows drop, not heat, becoming the binding limit. Always check both criteria and report the governing one. ✓
+**Engineering check:** Section 12.7.1 computed a shorter run; this longer one shows drop, not heat, becoming the binding limit. Always check both criteria and report the governing one. ✓
 
-### 1.7.16 Cells, EMF and Terminal Behaviour
+### 1.7.10 cells, EMF and terminal behaviour
 
 A cell's EMF is its open-circuit voltage; its internal resistance converts part of that EMF into internal heat under load. Terminal voltage therefore sags linearly with current: `V = E − Ir`. Two measurements at different loads determine both E and r from simultaneous equations, which is the principle behind battery-condition tests. Short-circuit current `E/r` can reach hundreds of amperes even from small cells, which is why battery terminals are insulated and fused — a dropped spanner across a truck battery becomes a welding arc.
 
@@ -527,7 +517,7 @@ Series cells add EMFs and internal resistances together; parallel cells average 
 - **P1.10** A 24 V source feeds 3 Ω and 6 Ω in series; the junction between them is tapped. Find the tap voltage above the bottom rail. `[B]`
 - **P1.11** A single loop contains a 12 V source aiding, a 4 V source opposing, and 4 Ω and 6 Ω resistors in series. Find the loop current and the voltage across the 6 Ω resistor. `[B]`
 - **P1.12** Two nodes A and B: a 20 V source feeds A through 5 Ω; 10 Ω connects A to B; 5 Ω connects B to ground; a 10 V source feeds B through 10 Ω. Find VA and VB. `[B]`
-- **P1.13** Copper temperature coefficient α = 0.00393 /°C. A winding measures 10 Ω at 20 °C. Find its resistance at 75 °C. `[B]`
+- **P1.13** A 48 V DC source feeds a 20 Ω load through 0.8 Ω of cable resistance. Find the load current, the load voltage, and the power wasted in the cable. `[B]`
 - **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
 
 **Section C — extension.**

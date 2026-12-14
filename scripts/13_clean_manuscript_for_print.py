@@ -423,9 +423,9 @@ def main():
         lines, splits, ntables, nfigs = process(code, fname, maps)
         if code == "CH10":
             # CH10 sits just under the 4500-word floor after typography merges;
-            # append one original qualitative reading note (no new numerals).
-            lines += [
-                "",
+            # insert one original qualitative reading note (no new numerals)
+            # before the Answers line, not dangling at chapter end.
+            note = [
                 "**Reading the speed–torque curve at a glance.** Three landmarks organise "
                 "every induction-motor graph: the starting point at standstill, where torque "
                 "is high but current is much higher; the pull-out peak, the largest torque "
@@ -435,6 +435,12 @@ def main():
                 "most errors in load-matching questions.",
                 "",
             ]
+            ai = next((i for i, l in enumerate(lines)
+                       if "Answers to all problems are in Appendix C" in l), None)
+            if ai is None:
+                lines += [""] + note
+            else:
+                lines[ai:ai] = note + [""]
         (OUT / fname).write_text("\n".join(lines) + "\n", encoding="utf-8")
         tot_split += splits
         tot_tables += ntables
