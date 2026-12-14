@@ -304,7 +304,7 @@ W1 = 6400 − 4585.6406 = 1814.3594 W
 
 5. The ratio `tanφ = √3·(W2−W1)/(W1+W2)` recovers pf without any voltage measurement.
 
-6. Single-phase wattmeter on unbalanced loads needs the three-wattmeter method instead.
+6. On four-wire unbalanced loads (loaded neutral) three single-phase wattmeters referenced to neutral are required instead; on three-wire unbalanced loads two wattmeters still total power correctly (only the tanφ recovery presumes balance).
 
 **Engineering check:** Appendix B L9 performs this experiment with lamp loads. ✓
 
@@ -389,7 +389,7 @@ Load-flow engineers convert delta loads to star equivalents for single-phase-equ
 
 ### 6.7.16 Voltage dip on motor starting
 
-Motor starting kVA dips bus voltage by roughly starting-kVA divided by fault-kVA fraction. Weak supplies dip deeply; utilities restrict DOL starting on feeders accordingly (Section 10.8.2 quantities). Star-delta, soft starters and drives are dip-management technologies as much as motor technologies. Sensitive loads (contactors, electronics) ride through dips per immunity curves; ASD ride-through settings are commissioning data. Voltage dip studies belong to power-quality engineering built on Chapter 6 phasors.
+Motor starting kVA dips bus voltage by roughly the fraction starting-kVA/fault-kVA (`ΔV/V ≈ S_start/S_fault`). Weak supplies dip deeply; utilities restrict DOL starting on feeders accordingly (Section 10.8.2 quantities). Star-delta, soft starters and drives are dip-management technologies as much as motor technologies. Sensitive loads (contactors, electronics) ride through dips per immunity curves; ASD ride-through settings are commissioning data. Voltage dip studies belong to power-quality engineering built on Chapter 6 phasors.
 
 
 ### 6.7.17 Sequence components (Fortescue)

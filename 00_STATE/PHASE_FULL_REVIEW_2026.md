@@ -222,3 +222,27 @@ DOCX 11,705,139 B (f694893b…112), MD 557,944 B (21ed3d70…35);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (87,883 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 7 runs from zero after this commit.
+
+## Verification pass 1 attempt 7 — 14 findings, all fixed (counter still 0)
+
+Fresh rotated readers; verified centrally, fixed via
+`scripts/50_pass1_attempt7_fixes.py` (idempotent, rerun 0 edits): App.C C.1
+time-constant `T` → `τ` (two bullets, completing the book-wide τ lock);
+CH05 Ex.5.12 branch currents split (capacitor 1.5915 A, coil 1.5718 A),
+Q-overload disambiguated at §5.1/§5.3.2; CH04 §4.3 peak phasor declared
+explicitly against the RMS lock; CH12 Ex.12.24 stem gains CT 1000/5 A, 10 VA
+rating; App.B L1 micrometer + wire diameter added, L7 voltmeter placement
+corrected (across L and C individually, not the L–C pair); App.A Ex.A.16
+stiffness spread corrected to −7.8/+4.4 percent (was ±7); CH01 §1.4.1 KCL
+sign convention stated; CH06 Ex.6.8 step 6 wire-count qualified (three
+wattmeters mandatory only for four-wire loaded neutral), §6.7.16 dip fraction
+wording fixed to ΔV/V ≈ S_start/S_fault; CH02 §2.10.2 absorption reason
+corrected (VA exceeds emf, reversing branch current); CH11 §11.2.3 reactive
+control rewritten (fixed load = fixed P, δ falls as Ef rises; V-curves plot
+Ia vs If, Q not an axis), §11.3.1 "solid core laminations" self-contradiction
+fixed; CH07 §7.7.13 same-direction qualifier added to the attraction claim.
+Rebuild: 231 pp (badge unchanged), PDF 13,038,877 B (439dafa1…9e9a5),
+DOCX 11,705,518 B (66ba6547…bb42ff), MD 558,850 B (a00c3634…efb2);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(88,019 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 8 runs from zero after this commit.

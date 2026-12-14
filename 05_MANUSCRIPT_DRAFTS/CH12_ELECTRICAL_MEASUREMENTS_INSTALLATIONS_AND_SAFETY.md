@@ -529,7 +529,7 @@ BEE scope: test purpose, trend habit, life law.
 
 **Worked Example 12.24 — reading a 200:1 CT.**
 
-**Problem:** Ratio 200. Find the secondary current for a 600 A primary.
+**Problem:** CT 1000/5 A, ratio 200, burden class 10 VA (as in Worked Example 12.22). Find the secondary current for a 600 A primary and the permissible secondary loop impedance.
 
 **Solution:**
 

@@ -263,7 +263,7 @@ current favours the easy path.
 ### 1.4.1 Current law: charge cannot pile up
 
 Kirchhoff's current law (KCL) states charge conservation at a node.
-The algebraic sum of currents entering a node is zero.
+The algebraic sum of currents at a node is zero, with currents entering taken as positive and currents leaving as negative.
 Equivalently, current in equals current out.
 A node is any point where two or more elements meet; an essential node joins three or more branches and carries a KCL equation. A two-element junction (a plain series connection) is a node but needs no equation — a trivial node.
 KCL holds at every instant, even during transients.

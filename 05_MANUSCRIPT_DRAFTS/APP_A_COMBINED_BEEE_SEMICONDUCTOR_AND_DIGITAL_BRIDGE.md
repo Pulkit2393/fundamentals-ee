@@ -512,9 +512,9 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 1. Loaded loop each time: `IB = (VB,th − VBE)/(Rth + (β+1)·RE) = 1.4053/(8.2456 + (β+1)) kΩ`.
 2. β = 50: `IB = 23.7193 µA`, `IC = 1.186 mA`, `VB = 0.7 + 51×0.0237193 = 1.9097 V`. β = 100: `IB = 12.8633 µA`, `IC = 1.2863 mA`, `VB = 1.9992 V`. β = 200: `IB = 6.7159 µA`, `IC = 1.3432 mA`, `VB = 2.0499 V`.
-3. Divider standing current is 210.5 µA throughout. IC moves only ±7 percent across a 4:1 β spread while IB moves 3.5-fold — the stiff divider absorbs β variation into the base loop, which is exactly the design intent.
+3. Divider standing current is 210.5 µA throughout. IC moves only −7.8 percent to +4.4 percent across a 4:1 β spread while IB moves 3.5-fold — the stiff divider absorbs β variation into the base loop, which is exactly the design intent.
 
-**Engineering check:** β spread (50–200) moves IB 3.5-fold but IC only ±7 percent under stiff bias — that insensitivity is the design intent, now with numbers. ✓
+**Engineering check:** β spread (50–200) moves IB 3.5-fold but IC only −7.8 to +4.4 percent under stiff bias — that insensitivity is the design intent, now with numbers. ✓
 
 ### A.5.23 Amplifier input resistance `[Combined BEEE Bridge]`
 

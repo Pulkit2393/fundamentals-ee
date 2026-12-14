@@ -366,7 +366,7 @@ Rth = 7.5/4 = 1.875 Ω
 
 ### 2.10.2 Tellegen balance numerically
 
-Section 2.1 circuit power audit (values from Worked Example 2.1): 12 V source delivers `12 × 2.5714 = 30.8571 W`. Absorbed: 2 Ω resistor 13.2245 W, 4 Ω load 11.7551 W, 1 Ω resistor 0.7347 W, 6 V source absorbs 5.1429 W (its terminal voltage exceeds its emf). Total absorbed: `13.2245 + 11.7551 + 0.7347 + 5.1429 = 30.8572 W` (rounding). Generation equals absorption. Tellegen's theorem is bookkeeping with teeth. Use it to catch sign errors before they become design errors.
+Section 2.1 circuit power audit (values from Worked Example 2.1): 12 V source delivers `12 × 2.5714 = 30.8571 W`. Absorbed: 2 Ω resistor 13.2245 W, 4 Ω load 11.7551 W, 1 Ω resistor 0.7347 W, 6 V source absorbs 5.1429 W (node voltage `VA = 6.8571 V` exceeds the 6 V emf, reversing the branch current into its positive terminal). Total absorbed: `13.2245 + 11.7551 + 0.7347 + 5.1429 = 30.8572 W` (rounding). Generation equals absorption. Tellegen's theorem is bookkeeping with teeth. Use it to catch sign errors before they become design errors.
 
 ### 2.10.3 Maximum-power curve shape
 

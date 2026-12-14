@@ -25,9 +25,9 @@ Each experiment below follows one template: Aim, Apparatus, Theory link, Procedu
 ## B.1 Experiment L1 — Ohm's law and resistivity
 
 **Aim.** Verify `V = IR` for a resistor and estimate wire resistivity.
-**Apparatus.** DC supply, rheostat, resistor/unknown wire, voltmeter, ammeter (moving-coil).
+**Apparatus.** DC supply, rheostat, resistor/unknown wire, micrometer, voltmeter, ammeter (moving-coil).
 **Circuit.** Supply → rheostat → ammeter → unknown resistor R → back to supply; voltmeter directly across R only (never across the rheostat).
-**Parts (bench values).** DC supply 0–12 V; rheostat 100 Ω/2 A; unknown wire sample on a 1 m rule, nominal ≈56 Ω (measure, then compute ρ = RA/l); moving-coil meters 0–1 A / 0–5 V.
+**Parts (bench values).** DC supply 0–12 V; rheostat 100 Ω/2 A; unknown wire sample on a 1 m rule, nominal ≈56 Ω (measure diameter d with the micrometer, `A = πd^2/4`, then compute ρ = RA/l); moving-coil meters 0–1 A / 0–5 V.
 **Theory link.** Chapter 1, Sections 1.2.1 to 1.2.2.
 **Procedure.** Connect voltmeter across the resistor, ammeter in series.
 Set five supply voltages with the rheostat. Record `V` and `I` each time. Plot `V` against `I`. Slope is resistance.
@@ -125,7 +125,7 @@ Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter
 
 **Aim.** Locate resonance by current maximum and find `Q` and bandwidth.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
-**Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage) and across L–C pair for magnification readings; sweep frequency through resonance.
+**Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage), across L alone for `V_L` and across C alone for `V_C` (magnification readings); sweep frequency through resonance.
 **Parts (bench values).** Generator 0.02–20 kHz sine (20 Hz–20 kHz); R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA with drive limited to ≤2 V rms at resonance (`I = V/10 ≤ 0.2 A`); for 10 V drive use a 0–1 A meter and expect ≈63 V across the coil.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.

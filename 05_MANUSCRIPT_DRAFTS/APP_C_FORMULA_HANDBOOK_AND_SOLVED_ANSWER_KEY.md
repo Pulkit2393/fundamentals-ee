@@ -14,7 +14,7 @@ Use this appendix to check method and units, not to replace attempts.
 ### Chapter 0 — Toolkit
 - Complex: `M=√(a^2+b^2)`, `a=M cos θ`, `b=M sin θ`, `M∠θ = M(cos θ + j sin θ)`.
 - Cramer (2x2): `D=a1 b2-a2 b1`, `x=(c1 b2-c2 b1)/D`, `y=(a1 c2-a2 c1)/D`.
-- First order: `x(t)=x_final+(x0-x_final) e^(-t/T)`. Charge `q=∫ i dt`; energy `w=∫ p dt`.
+- First order: `x(t)=x_final+(x0-x_final) e^(-t/τ)`. Charge `q=∫ i dt`; energy `w=∫ p dt`.
 - Second order: `α` vs `ω0`; `ωd=√(ω0^2-α^2)` when underdamped.
 
 ### Chapter 1 — DC laws
@@ -33,7 +33,7 @@ Use this appendix to check method and units, not to replace attempts.
 
 ### Chapter 3 — Transients
 - Continuity: `v_C` and `i_L` cannot jump.
-- RC: `T=RC`. RL: `T=L/R` (R = Thevenin resistance at the element).
+- RC: `τ=RC`. RL: `τ=L/R` (R = Thevenin resistance at the element).
 - Series RLC: `α=R/(2L)`, `ω0=1/√(LC)`. Parallel RLC: `α=1/(2RC)`.
 - Critical series `R=2 √(L/C)`; parallel `R=(1/2) √(L/C)`.
 

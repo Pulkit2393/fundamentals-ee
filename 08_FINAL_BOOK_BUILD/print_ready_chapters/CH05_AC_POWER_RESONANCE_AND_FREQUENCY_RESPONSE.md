@@ -16,7 +16,7 @@ For rms phasors `V`, `I` with load angle `φ` (voltage minus current):
 
 ```
 P = V_rms I_rms cos φ        average power, watts
-Q = V_rms I_rms sin φ        reactive power, var (positive inductive)
+Q = V_rms I_rms sin φ        reactive power, var (positive inductive; not quality factor)
 S = V_rms I_rms              apparent power, VA
 pf = cos φ = P/S
 ```
@@ -127,7 +127,7 @@ At resonance `Z = R`, current is maximal and in phase with supply. Power factor 
 
 ### 5.3.2 Quality factor and bandwidth
 
-Quality factor measures selectivity:
+Quality factor `Q` (dimensionless, not reactive power) measures selectivity:
 
 ```
 Q = ω0 L / R = 1/(ω0 C R) = (1/R) √(L/C)
@@ -412,7 +412,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 1. Excited at 230 V: line current is minimal, `I = 230/394.7841 = 0.5826 A` (ideal-frequency value; at exactly 100 Hz the tank impedance is `394.784 − j62.832 Ω`, `|Z| = 399.75 Ω`, giving `0.5754 A` — Worked Example 5.9 step 4).
 
-2. The same tank at 100 V excitation circulates branch current `100/62.8319 = 1.5915 A` through coil and capacitor while drawing only `100/394.7841 = 0.2533 A` from the source.
+2. The same tank at 100 V excitation circulates capacitor-branch current `100/62.8319 = 1.5915 A` and coil-branch current `100/63.6227 = 1.5718 A` (the lossy coil impedance magnitude), while drawing only `100/394.7841 = 0.2533 A` from the source.
 
 3. Circulating-to-line ratio ≈ Q = 6.2832, the parallel dual of series voltage magnification (Section 5.3).
 

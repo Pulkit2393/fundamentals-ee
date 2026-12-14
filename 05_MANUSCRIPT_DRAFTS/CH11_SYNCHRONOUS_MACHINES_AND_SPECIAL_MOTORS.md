@@ -88,7 +88,7 @@ Reading real and imaginary parts:
 `P3φ = (3·V·Ef/Xs)·sinδ`,    `Q3φ = (3V/Xs)·(Ef·cosδ − V)`.
 
 Salient rotors (`Xd ≠ Xq`) add the reluctance term `Prel = (3V²/2)(1/Xq − 1/Xd)·sin2δ` to the power below: torque persists even at `Ef = 0`, peaking at `δ = 45°` rather than 90°. Round-rotor `Xd = Xq` kills it, recovering the formulas above.
-Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost. (2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin. (3) Reactive control: at fixed δ (fixed mechanical load), raising Ef (field current) raises Q delivered — the vertical axis of the V-curves (Figure 11.4) — while P stays put. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(Ia*) = 3 × 230 × 12` directly.
+Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost. (2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin. (3) Reactive control: at fixed mechanical load (fixed P), raising Ef (field current) reduces δ and raises Q delivered while P stays put by premise — along the V-curves (Figure 11.4), armature current first falls to the unity-pf minimum then rises leading as excitation grows. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(Ia*) = 3 × 230 × 12` directly.
 
 ### 11.2.4 Measuring Xs: open-circuit and short-circuit tests
 
@@ -100,7 +100,7 @@ Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at �
 
 A series DC motor with commutator runs on AC or DC.
 High speed and compact size suit drills, mixers and vacuum cleaners.
-Brush wear limits life. Solid core laminations keep eddy loss sane on AC.
+Brush wear limits life. Laminated cores (thin insulated sheets, not solid iron) keep eddy loss sane on AC.
 
 ### 11.3.2 Stepper motor
 

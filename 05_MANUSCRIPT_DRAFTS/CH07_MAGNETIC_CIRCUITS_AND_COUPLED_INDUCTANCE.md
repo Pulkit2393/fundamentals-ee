@@ -417,7 +417,7 @@ Answers: eddy suppression, linearity, frequency range — respectively.
 
 ### 7.7.13 Force between conductors
 
-Two parallel conductors 0.1 m apart carrying 100 A each attract with:
+Two parallel conductors 0.1 m apart carrying 100 A each in the same direction attract with:
 `F/L = μ0·I1·I2/(2πd) = (4π×10⁻⁷ × 10⁴)/(2π × 0.1) = 0.0200 N/m`.
 At short-circuit currents of 10 kA the same spacing feels 200 N/m.
 Busbar bracing is sized for that transient, not steady load.
