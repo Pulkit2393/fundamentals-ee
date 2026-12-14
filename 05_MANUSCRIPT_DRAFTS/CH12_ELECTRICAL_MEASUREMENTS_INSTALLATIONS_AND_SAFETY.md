@@ -230,7 +230,6 @@ An RCCB compares phase and neutral currents.
 Imbalance above threshold trips the circuit in milliseconds.
 It protects people where fuses cannot (small leakage currents).
 It complements, never replaces, earthing and overcurrent protection.
-Wet-body contact lowers body resistance sharply.
 Wet skin drops `Rbody` sharply, so the same fault touch voltage drives an even higher `Ibody = Vtouch/Rbody` when wet, and rapid 30 mA RCD disconnection becomes essential.
 Chapter problems quantify both cases.
 

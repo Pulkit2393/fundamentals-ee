@@ -70,7 +70,7 @@ A commutator rectifies alternating conductor emfs into DC at the brushes.
 Generated emf for a complete armature is:
 
 ```
-E_g = (P/A) × Φ × Z × N / 60
+Eg = (P/A) × Φ × Z × N / 60
 ```
 
 `P` = poles, `A` = parallel paths, `Φ` = flux per pole (Wb),
@@ -83,7 +83,7 @@ Wave winding has `A = 2`. Lap winding has `A = P`.
 
 **Solution:**
 
-1. `E_g = (4/2) × 0.02 × 500 × 1500/60 = 500 V`.
+1. `Eg = (4/2) × 0.02 × 500 × 1500/60 = 500 V`.
 
 2. Doubling speed doubles emf at fixed flux.
 
@@ -415,7 +415,7 @@ Protection is control philosophy expressed in hardware.
 
 **Worked Example 9.11 — why series speed collapses under load.**
 
-**Problem:** Unsaturated series motor. Point A: `Ia = 20 A`, flux proportional to 1 unit, `Eb = 200 V`. Find the speed ratio between the two operating points.
+**Problem:** Unsaturated series motor. Point A: `Ia = 20 A`, flux proportional to 1 unit, `Eb = 200 V`. Point B: `Ia = 40 A`, flux proportional to 2 units, `Eb = 190 V`. Find the speed ratio between the two operating points.
 
 **Solution:**
 
@@ -507,7 +507,7 @@ Mode swaps mid-question are common. Rewrite the balance with mode-appropriate si
 ## 9.8 Chapter summary
 
 - `F = Bil`, `e = Blv`, and `Fv = ei` (conversion identity).
-- Generator: `E_g = (P/A) Φ Z N/60`.
+- Generator: `Eg = (P/A) Φ Z N/60`.
 - Motor: `V = E_b + I_a R_a`, `P_m = E_b I_a = Tω`.
 - Starting needs a starter because `E_b = 0` at standstill.
 - Speed follows `N ∝ E_b/Φ`: rheostat, field, or armature-voltage control.

@@ -121,6 +121,8 @@ Capacitor current leads its voltage by a quarter cycle. Proof: `i = C dv/dt`; di
 
 2. Current: `I = 230/31.831 = 7.2257 A`, leading voltage by 90°.
 
+3. Reactive power: `Q = −230 × 7.2257 = −1661.9 var` (capacitive, inductive-positive convention).
+
 **Engineering check:** Capacitive reactive power is quoted as negative under the inductive-positive convention. ✓
 
 ## 4.5 Series AC circuits
@@ -162,6 +164,8 @@ Current magnitude is `V_rms/|Z|`. Power factor is `cos φ = R/|Z|`. Lagging when
 1. `Z = 10 + j20 = 22.3607∠63.4349° Ω`.
 
 2. Current: `I = 100/22.3607 = 4.4721 A` at angle `-63.4349°`.
+
+3. Power factor: `cosφ = 10/22.3607 = cos63.4349° = 0.4472` lagging.
 
 **Engineering check:** Inductive excess makes current lag. ✓
 

@@ -41,7 +41,7 @@ Most alternators rotate the field and keep armature stationary. DC field current
 
 ### 11.2.2 Synchronous motor essentials
 
-A synchronous motor pulls into step after starting. Torque depends on load angle between rotor and field. Overexcitation supplies lagging vars (overcompensated operation). Underexcitation absorbs lagging vars like an inductive load. V-curves plot armature current against field current at fixed load. Minimum current occurs near unity power factor. Starting needs pony motor, damper cage, or drive assistance. Hunting is small oscillation about steady load angle after disturbances. Damper windings damp hunting and help starting.
+A synchronous motor pulls into step after starting. Torque depends on load angle between rotor and field. Overexcitation supplies leading (capacitive) vars (overcompensated operation). Underexcitation absorbs lagging vars like an inductive load. V-curves plot armature current against field current at fixed load. Minimum current occurs near unity power factor. Starting needs pony motor, damper cage, or drive assistance. Hunting is small oscillation about steady load angle after disturbances. Damper windings damp hunting and help starting.
 
 **Worked Example 11.2 — shaft torque at locked speed.**
 
@@ -238,7 +238,7 @@ Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 
 
 ### 11.4.8 Load angle and power transfer `[Advanced Extension]`
 
-Power transferred across synchronous reactance (simplified): `P ∝ (V·E/Xs)·sin δ`. δ is the load angle between generated emf `Ef` and terminal voltage `V`. Generator convention (used in this chapter): `Ef` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Ef` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed.
+Power transferred across synchronous reactance (simplified): `P ∝ (V·Ef/Xs)·sin δ`. δ is the load angle between generated emf `Ef` and terminal voltage `V`. Generator convention (used in this chapter): `Ef` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Ef` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed.
 
 Always state the mode before quoting a δ sign. Maximum at δ = 90°. Stability margin shrinks beyond it. Increasing mechanical input advances δ until synchronising torque balances. Pull-out torque is the δ = 90° ceiling. Rotor swings (hunting, Section 11.4.4) are oscillations in δ. Damper windings and governors damp those swings. Infinite-bus assumptions (fixed V, f) underlie BEE-level analysis. Real grids are stiff but not infinite; stability studies refine the picture.
 
@@ -457,7 +457,7 @@ Power-system stabilisers inject damping signals into the exciter to suppress hun
 
 4. Steady margin 2× is the healthy synchronous-motor selection zone.
 
-**Engineering check:** Excitation boost raises E and therefore the whole sine curve (Example 11.9 formula) — pull-out grows with field current until saturation. ✓
+**Engineering check:** Excitation boost raises Ef and therefore the whole sine curve (Example 11.9 formula) — pull-out grows with field current until saturation. ✓
 
 
 ### 11.4.23 Black-start awareness

@@ -497,7 +497,7 @@ Real sources sag under load: `V_terminal = E - I·r`. A 12 V battery of internal
 
 5. Aluminium feeders appear cheaper per metre but need roughly 1.6 times the cross-section for equal resistance, and jointing demands care. Copper dominates final circuits for exactly these reasons.
 
-**Engineering check:** Chapter 12 wiring sizing (Section 12.4.1) computes shorter runs the same way; this longer one shows drop, not heat, becoming the binding limit. Always check both criteria and report the governing one. ✓
+**Engineering check:** Chapter 12 wiring sizing (Section 12.4.1) states the same voltage-drop limit rule; this longer run shows drop, not heat, becoming the binding limit. Always check both criteria and report the governing one. ✓
 
 ### 1.7.14 Cells, EMF and terminal behaviour
 

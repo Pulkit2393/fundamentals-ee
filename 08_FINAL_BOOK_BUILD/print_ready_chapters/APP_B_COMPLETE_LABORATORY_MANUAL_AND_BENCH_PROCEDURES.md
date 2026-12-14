@@ -46,7 +46,7 @@ Set five supply voltages with the rheostat. Record `V` and `I` each time. Plot `
 **Aim.** Verify Kirchhoff's current and voltage laws on a two-mesh board.
 **Apparatus.** Two DC supplies, resistors, two ammeters, one voltmeter.
 **Circuit.** Node A joins both supplies (via their series resistors), a load resistor to ground, and both ammeter branches; voltmeter across the load. Currents: supply branches in, load branch out.
-**Parts (bench values).** Supplies 6 V and 12 V via 10 Ω and 4.7 Ω series arms; load 22 Ω; ammeters 0–300 mA; voltmeter 0–15 V.
+**Parts (bench values).** Supplies 6 V and 12 V via 10 Ω and 4.7 Ω series arms; load 22 Ω; ammeters 0–1 A; voltmeter 0–15 V.
 **Theory link.** Chapter 1, Section 1.4; mesh method Section 1.5.
 **Procedure.** Wire the board with marked nodes and loops.
 Measure every branch current. Sum currents at each node. Walk each mesh with the voltmeter. Sum rises and drops.
@@ -73,8 +73,8 @@ Parallel pair: measure total current and each branch current.
 
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
-**Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.6 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
-**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω (2 W); decade box 0–999 Ω set to 10 Ω increments; meters 0–2 A / 0–20 V.
+**Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.4 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
+**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω (2 W); decade box with 0.1 Ω increments covering ≤1 Ω (the half-voltage point needs RL = Rth = 0.6667 Ω); ammeter 0–2 A for the slope points and a 0–10 A range for the half-voltage point (6 A); voltmeter 0–20 V.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
 Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
@@ -112,7 +112,7 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Aim.** Measure impedance and power factor of series RL and RC circuits.
 **Apparatus.** AC supply (isolated, fused), resistor, coil/capacitor, voltmeters, ammeter, wattmeter.
 **Circuit.** Isolated AC source → ammeter → series R–L (power-factor run) or R–C; voltmeters across the series pair and across the reactive element; wattmeter across the whole pair.
-**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; meters true-rms 0–1 A / 0–30 V.
+**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; variac 0–110 V on the secondary, run at ≤30 V (I = 0.2849 A, resistor dissipation 3.82 W); meters true-rms 0–1 A / 0–30 V.
 **Theory link.** Chapter 4, Sections 4.4 to 4.5.
 **Procedure.** Measure supply voltage, element voltages and current.
 Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter direct power reading.
@@ -126,7 +126,7 @@ Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter
 **Aim.** Locate resonance by current maximum and find `Q` and bandwidth.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
 **Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage) and across L–C pair for magnification readings; sweep frequency through resonance.
-**Parts (bench values).** Generator 0.2–20 kHz sine; R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA.
+**Parts (bench values).** Generator 0.02–20 kHz sine (20 Hz–20 kHz); R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
@@ -159,7 +159,7 @@ SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`
 **Aim.** Measure balanced three-phase power and power factor.
 **Apparatus.** Three-phase supply (isolated), balanced load, two wattmeters.
 **Circuit.** Three-phase supply → two wattmeters (common line to both current coils, pressure coils to the third line) → balanced resistive/inductive load. Swap one pressure-coil connection to verify sign discipline.
-**Parts (bench values).** Isolated 415 V three-phase via variac pair or transformer; lamp/resistive bank ≈1–3 kW per phase plus inductive ballast for pf ≈0.8 run; wattmeters 0–5 A/500 V.
+**Parts (bench values).** Isolated 415 V three-phase via variac pair or transformer; lamp/resistive bank ≈1–3 kW per phase plus inductive ballast for pf ≈0.8 run; wattmeters 0–20 A/500 V.
 **Theory link.** Chapter 6, Section 6.4; Chapter 12, Section 12.3.
 **Procedure.** Connect wattmeters in standard two-wattmeter arrangement.
 Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtract then.
@@ -425,19 +425,19 @@ Repeat readings scatter; their standard deviation estimates random uncertainty. 
 
 ### B.17.11 L4 Predictions with Chapter 2 Numbers
 
-L4 (Thevenin/Norton) bench networks mirror the Chapter 2 Norton worked example (Worked Example 2.13): predicted `Vth = 8.0000 V`, `Rth = 0.6667 Ω`, `IN = Vth/Rth = 12.0000 A` at the L4 bench values, before wiring anything. Never measure `IN` with a dead short: use the L4 half-voltage method (a load equal to `Rth` pulls the terminal voltage to `Vth/2`) or the slope of the measured V–I bench line, whose intercept is `Vth` and whose slope magnitude is `Rth`.
+L4 (Thevenin/Norton) bench networks mirror the Chapter 2 Norton worked example (Worked Example 2.5): predicted `Vth = 8.0000 V`, `Rth = 0.6667 Ω`, `IN = Vth/Rth = 12.0000 A` at the L4 bench values, before wiring anything. Never measure `IN` with a dead short: use the L4 half-voltage method (a load equal to `Rth` pulls the terminal voltage to `Vth/2`) or the slope of the measured V–I bench line, whose intercept is `Vth` and whose slope magnitude is `Rth`.
 
 Measured Vth within meter-class tolerance (Section 12.7.9 error language) validates both wiring and theory. Any direct current measurement still carries meter burden — loading literacy again (Example B.2) — which is why the half-voltage and slope methods above are preferred over a short-circuit reading. Deviation hunts follow the pre-lab preparation checklist: continuity first, component second, theory last. Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
 
 ### B.17.12 L5 Half-Life Reading
 
-With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spacing method; semilog version in Worked Example B.4). Students mark successive halving points (100→50→25→12.5 percent of initial) on the trace; equal spacing confirms exponential purity. Unequal spacing exposes amplifier slew limits or probe loading before any theory is blamed. Semilog straightness (Section 3.6) is the report-grade version of the same check.
+With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spacing method; semilog version in Worked Example B.4). Students mark successive halving points (100→50→25→12.5 percent of initial) on the trace; equal spacing confirms exponential purity. Unequal spacing exposes amplifier slew limits or probe loading before any theory is blamed. Semilog straightness (Section 3.6.12 discharge landmarks) is the report-grade version of the same check.
 
 ### B.17.13 Semilog Slope Reading
 
 **Worked Example B.4 — slope gives tau.**
 
-**Problem:** Discharge trace plotted as ln(v) versus t is straight with slope `−1/τ` (Section 3.6). Find τ from the semilog slope.
+**Problem:** Discharge trace plotted as ln(v) versus t is straight with slope `−1/τ` (Section 3.6.12 discharge landmarks). Find τ from the semilog slope.
 
 **Solution:**
 

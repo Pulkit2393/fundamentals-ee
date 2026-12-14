@@ -650,9 +650,9 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 - **P8.11**: Icirc = 5.0000% of rated (5.0000 A on a 100 A rating)
 1. Formula: Mismatch EMF `0.5% × 230 = 1.15 V` drives current through two `%Z` impedances in series.
 2. Substitution: `Icirc/Irated = 0.005/(2×0.05) = 5.00%`
-- **P8.12**: Rc = 1150.0000 Ω; Xm = 234.7369 Ω
+- **P8.12**: Rc = 1150.0000 Ω; Xm = 234.7428 Ω
 1. Formula: Core-loss component `Iw = I0·cosφ`; magnetising `Im = I0·sinφ`; `Rc = V/Iw`, `Xm = V/Im`.
-2. Substitution: `Iw = 0.2 A`, `Rc = 230/0.2 = 1150 Ω`; `Im = 0.9798 A`, `Xm = 230/0.9798 = 234.7369 Ω`
+2. Substitution: `Iw = 0.2 A`, `Rc = 230/0.2 = 1150 Ω`; `Im = 0.9798 A`, `Xm = 230/0.9798 = 234.7428 Ω`
 - **P8.13**: Zeq = 4.0000 Ω, Req = 3.2000 Ω, Xeq = 2.4000 Ω; %Z = 5.0000%
 1. Formula: `Zeq = Vsc/Isc`; `Req = Psc/Isc^2`; `Xeq = √(Zeq^2 − Req^2)`; `%Z = Vsc/Vrated × 100`.
 2. Substitution: `Zeq = 20/5 = 4 Ω`; `Req = 80/25 = 3.2 Ω`; `Xeq = √(16 − 10.24) = 2.4 Ω`; `%Z = 5.00%`
@@ -664,7 +664,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 2. Substitution: `ηmax = 4070.36/(4070.36 + 180) = 95.7651%`
 - **P8.16**: lagging 4.5518%; leading -0.7118%
 1. Formula: `reg ≈ %R·cosφ + %X·sinφ` (lagging, +) / `%R·cosφ − %X·sinφ` (leading)`.
-2. Substitution: lagging `2.40×0.8 + 4.3863×0.6 = 4.5518%`; leading `1.92 − 2.6318 = −0.6107%`
+2. Substitution: lagging `2.40×0.8 + 4.3863×0.6 = 4.5518%`; leading `1.92 − 2.6318 = −0.7118%`
 - **P8.17**: 652.1739 VA winding
 1. Formula: Autotransformer winding handles the fraction `(V1−V2)/V1` of throughput VA.
 2. Substitution: `5000 × 30/230 = 652.1739 VA` winding

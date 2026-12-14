@@ -115,7 +115,7 @@ As amplifier (CE configuration), small base variations modulate collector curren
 
 **Worked Example A.6 — CE voltage gain.**
 
-**Problem:** Bias current `I_C = 1 mA`. Find the transconductance gm and the voltage gain.
+**Problem:** Bias current `I_C = 1 mA`, collector resistor `R_C = 2200 Ω`. Find the transconductance gm and the voltage gain.
 
 **Solution:**
 

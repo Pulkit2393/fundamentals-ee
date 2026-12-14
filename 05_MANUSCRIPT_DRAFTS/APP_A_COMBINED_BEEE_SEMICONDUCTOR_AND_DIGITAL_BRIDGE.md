@@ -125,7 +125,7 @@ That switching view is exactly how digital inputs are driven.
 
 **Worked Example A.5 — CE voltage gain.**
 
-**Problem:** Bias current `I_C = 1 mA`. Find the transconductance gm and the voltage gain.
+**Problem:** Bias current `I_C = 1 mA`, collector resistor `R_C = 2200 Ω`. Find the transconductance gm and the voltage gain.
 
 **Solution:**
 

@@ -137,7 +137,7 @@ State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with
 
 1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. The 900 W no-load input is not all core loss: stator copper takes `3 × 6² × 0.4 = 43.2 W`, leaving `856.8 W` of core loss plus friction and windage lumped together, so the extracted `Rc = Vph²/(856.8/3) = 186.7414 Ω` is an apparent (core + rotational) resistance, declared as such. Separating the two needs the standard two-voltage no-load test (core loss ∝ V², friction roughly constant) — one test alone cannot.
 
-2. Magnetising current from the apparent `Rc`: core component `Ic = 230.9401/186.7414 = 1.2367 A`; magnetising component `Imag = √(6² − 1.2367²) = 5.8712 A`; `Xm = 230.9401/5.8712 = 39.3346 Ω` (slightly understated because friction inflates the `Ic` share — the declared approximation of step 1).
+2. Magnetising current from the apparent `Rc`: core component `Ic = 230.9401/186.7414 = 1.2367 A`; magnetising component `Imag = √(6² − 1.2367²) = 5.8712 A`; `Xm = 230.9401/5.8712 = 39.3346 Ω` (slightly overstated because friction inflates the `Ic` share, understating `Imag` — the declared approximation of step 1).
 
 3. Blocked rotor (s = 1): per-phase power `800 W` at 30 A gives `Req = 800/30² = 0.8889 Ω = R1 + R2'`, so `R2' = 0.8889 − 0.4 = 0.4889 Ω`.
 

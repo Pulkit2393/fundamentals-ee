@@ -166,7 +166,7 @@ Power circuits avoid accidental resonance at operating frequency.
 
 **Worked Example 5.4 — series resonance numbers.**
 
-**Problem:** `R = 20 Ω`, `L = 0.1 H`, `C = 10 µF`. Find ω0, f0, Q and the element voltages at resonance.
+**Problem:** `R = 20 Ω`, `L = 0.1 H`, `C = 10 µF`, driven by 10 V rms at resonance. Find ω0, f0, Q and the element voltages at resonance.
 
 **Solution:**
 
@@ -326,7 +326,7 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 
 **Worked Example 5.9 — a 100 Hz tuned branch.**
 
-**Problem:** `R = 10 Ω`, `L = 0.1 H`, `C = 25.3303 µF`. Find ω0, f0 and the branch currents at resonance.
+**Problem:** `R = 10 Ω`, `L = 0.1 H`, `C = 25.3303 µF`, driven by 10 V rms at resonance. Find ω0, f0 and the branch currents at resonance.
 
 **Solution:**
 
@@ -344,7 +344,7 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 
 7. Voltage magnification: component voltage at resonance is Q times supply voltage.
 
-8. With 10 V supply, coil and capacitor each see `62.8319 V`.
+8. With 10 V supply, branch current is `I = 10/10 = 1 A`; coil and capacitor each see `62.8319 V`.
 
 9. That magnification overheats tuning capacitors in careless designs.
 
@@ -374,7 +374,7 @@ Chapter 3 ring frequency and Chapter 5 resonance frequency are the same `ω0`. Q
 
 **Worked Example 5.11 — dynamic resistance of a practical tank.**
 
-**Problem:** A coil `L = 0.1 H` with series loss `R = 10 Ω` parallels a lossless capacitor `C = 25.3303 µF` (the Section 5.3 branch values regrouped). Resonance remains near `f0 = 100 Hz`. Find Rd, Q and the bandwidth of the tank.
+**Problem:** A coil `L = 0.1 H` with series loss `R = 10 Ω` parallels a lossless capacitor `C = 25.3303 µF` (the Worked Example 5.9 branch values regrouped). Resonance remains near `f0 = 100 Hz`. Find Rd, Q and the bandwidth of the tank.
 
 **Solution:**
 

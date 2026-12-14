@@ -71,3 +71,25 @@ CH07 Ex.7.19 mesh solution; Ex.3.21 parallel-RLC identities.
 - Deliverables: PDF 13,026,032 B (d244140d…f44f3), DOCX 11,702,469 B
   (88e3bcac…ebd6), MD 551,688 B (c0a11fa5…e49a); byte-identical build↔bundle;
   badge 231 Pages.
+
+## Verification pass 1 (fresh rotated readers) — 27 findings, all fixed
+
+Pass 1 was NOT clean (counter reset per the two-consecutive-clean rule).
+Findings verified centrally and fixed via `scripts/44_pass1_fixes.py`
+(33 edits + 2 trailing-zero display trims, idempotent): CH00 P0.19 E12→E24
+(no exact E12 pair for 2 ms); CH04 Ex.4.4/4.6 missing asked quantities added
+(Q = −1661.9 var; pf = 0.4472 lagging); CH05 Ex.5.4/5.9 drive levels stated in
+stems, branch current 1 A added, Ex.5.11 branch cite corrected; CH01 wiring
+computation claim softened to the stated rule; CH09 Ex.9.11 Point B added to
+stem, E_g→Eg unified in CH09; CH06 polar conversions corrected
+(15.786∠6.5869°, 13.0577∠−136.1021°, 9.5817∠130.8934°); CH10 Xm overstated
+(not understated); CH07 ℛ_gap/ℛ1/ℛ2 remnants unified, saturation ratio 9.4×,
+welding cite deleted; CH11 overexcited = leading vars, bare E → Ef ×2;
+CH12 duplicated wet-body sentence deleted; App.A Ex.A.5 RC stated in stem;
+App.B meter/generator/wattmeter ranges corrected to the recomputed branch
+currents (L2 0–1 A; L4 decade/ammeter for the 0.6667 Ω half-voltage point;
+L6 variac ≤30 V; L7 generator from 20 Hz; L9 wattmeters 0–20 A), L4 form cite
+→ Ex.2.2 and Norton cite → Ex.2.3, semilog cites → §3.6.12; App.C P8.12
+Xm = 234.7428 Ω and P8.16 substitution −0.7118% corrected.
+Rebuild: 231 pp, PDF 13,027,462 B (6fca50c7…c3bf9a7); gates 28/33/39/14/15/16/
+audit10 all pass (86,897 words). Pass 1 re-runs from zero after this commit.

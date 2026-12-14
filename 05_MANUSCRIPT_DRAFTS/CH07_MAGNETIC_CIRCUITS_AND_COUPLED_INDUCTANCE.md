@@ -82,7 +82,7 @@ Ampere's law `∮H·dl = Ni` (total enclosed current) applied around a closed co
 ## 7.3 The air-gap lesson
 
 Cut a 1 mm gap into the Worked Example 7.1 core. Flux must cross air.
-Gap reluctance: `R_gap = 0.001/(4π×10^-7 × 10^-3) = 795774.7155 A-t/Wb`.
+Gap reluctance: `ℛ_gap = 0.001/(4π×10^-7 × 10^-3) = 795774.7155 A-t/Wb`.
 Total reluctance: `318309.8862 + 795774.7155 = 1114084.6016 A-t/Wb`.
 New flux: `Φ = 400/1114084.6016 = 3.5908×10^-4 Wb`.
 New density: `B = 0.3590 T`.
@@ -135,7 +135,7 @@ Both loss mechanisms return in transformer efficiency.
 
 4. Operating point: `B = 1.042 T`; flux `Φ = B·A = 1.042 × 4×10⁻⁴ = 4.168×10⁻⁴ Wb (0.4168 mWb)`.
 
-**Engineering check:** Linear extrapolation would have predicted B = 1.396 T; saturation absorbs the excess mmf at 13× the incremental cost, leaving B just past the knee. ✓
+**Engineering check:** Linear extrapolation would have predicted B = 1.396 T; saturation absorbs the excess mmf at about 9.4× the incremental cost, leaving B just past the knee. ✓
 
 ## 7.5 Inductance from geometry
 
@@ -253,11 +253,11 @@ If inductance varies with rotor position, `W'm = (1/2)L(θ)i²` gives `T = (1/2)
 
 **Worked Example 7.5 — flux division.**
 
-**Problem:** mmf 200 A-t drives two parallel core paths: `R1 = 100000`, `R2 = 300000 A-t/Wb`. Find the flux in each parallel path.
+**Problem:** mmf 200 A-t drives two parallel core paths: `ℛ1 = 100000`, `ℛ2 = 300000 A-t/Wb`. Find the flux in each parallel path.
 
 **Solution:**
 
-1. Common mmf (parallel permeances): total permeance `1/R1 + 1/R2`.
+1. Common mmf (parallel permeances): total permeance `1/ℛ1 + 1/ℛ2`.
 
 2. Fluxes: `Φ1 = 200/100000 = 0.002 Wb` (2 mWb).
 
@@ -310,7 +310,7 @@ Leakage flux links only its own winding, behaving as series inductance in transf
 Interleaving primary and secondary windings slices leakage paths thin, raising coupling k toward unity.
 E-core geometry, bobbin dimensions and winding placement are leakage engineering.
 Signal transformers want tight coupling; ballasts and neon supplies exploit deliberate leakage as current limiting.
-Welding transformers design leakage as the drooping characteristic itself (Section 9.7.8 extended study companion idea).
+Welding transformers design leakage as the drooping characteristic itself.
 Every coupled-coil application chooses k on purpose. The coefficient stops being a measured nuisance and becomes a design variable.
 
 
