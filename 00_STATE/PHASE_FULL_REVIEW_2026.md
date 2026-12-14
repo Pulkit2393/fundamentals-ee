@@ -595,3 +595,28 @@ audit10 reports 88,718 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1 run 10 — 2 uncertain findings, counter remains 0 (script63)
+
+Sequential readers QA CH00-CH03, QB CH04-CH07, QC CH08-CH11, QD CH12/App.A/
+App.B/App.C. QC/QD clean; QA/QB one uncertain finding each, both verified:
+- CH03 Sec. 3.6.10: the extraction pair now matches Appendix B L5's actual
+  methods (63.2% crossing + semilog slope -1/tau = -2.1277 s^-1 on the bench
+  network; tangent-at-origin math verified but absent from Appendix B).
+- CH04 Sec. 4.8.5: "Digital meters sample and compute true RMS directly"
+  qualified — true-RMS digital meters do; average-responding digital meters
+  rectify/average/scale by 1.1107 like rectifier meters (square-wave
+  counter-example: 100 V true RMS reads 111.07 V), consistent with CH12
+  Sec. 12.7.21 and Sec. 4.8.12.
+script63 rerun made 0 further edits.
+
+Rebuilt after script63: PDF 232 pages, 13,046,442 bytes, SHA-256
+d777e796fd35f4444c7bd1da1940efa52127c4a29aa1502cc2dad30df51c75f6; DOCX
+11,707,361 bytes, SHA-256 64beca2dc651d0304fe0b7b630ebe32a4d01a086e2fabb99cda1399866e1dbff;
+MD 563,377 bytes, SHA-256 82b1985f02d03d3e912783333f950501e1059a947e64eed0adc2c3554efeb266.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,736 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

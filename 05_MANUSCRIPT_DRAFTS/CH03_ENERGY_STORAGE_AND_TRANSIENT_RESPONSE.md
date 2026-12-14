@@ -455,7 +455,7 @@ Chapter 5 resonance is this circuit driven sinusoidally at `ω0`.
 
 ### 3.6.10 Measuring transients in the laboratory
 
-Appendix B L5 charges a capacitor through a resistor and records voltage against time. Two extraction methods agree within bench error. The 63.2 percent crossing reads τ directly from the graph. The tangent-at-origin method extrapolates the initial slope to the final-value asymptote; their intersection sits at exactly t = τ. Students should compute both and report the spread as part of uncertainty.
+Appendix B L5 charges a capacitor through a resistor and records voltage against time. Two extraction methods agree within bench error. The 63.2 percent crossing reads τ directly from the graph. The semilog method plots ln(v) versus t; the straight-line slope is `−1/τ` (`−2.1277 s⁻¹` on the L5 bench network). Students should compute both and report the spread as part of uncertainty.
 Oscilloscope triggering must be stable at the step instant; otherwise successive sweeps smear the curve. Single-shot capture or a triggered sweep synchronized to the switch is mandatory for honest records.
 Probe loading matters: a ×1 probe presents roughly 1 MΩ with large capacitance that can distort fast transients. Use ×10 probes for anything quicker than milliseconds.
 Source resistance adds to the circuit R. Function generators present 50 Ω output impedance; series experiments must include it in τ calculations when R is small. Thevenin thinking (Chapter 2) applies to test equipment too.

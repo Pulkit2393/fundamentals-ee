@@ -336,7 +336,7 @@ The engineering content (120-degree windings, balanced currents) is the engineer
 
 ### 4.8.5 Average-reading instruments
 
-PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 11.07 percent high. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
+PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 11.07 percent high. True-RMS digital meters sample and compute true RMS directly; average-responding digital meters rectify, average and scale by 1.1107 like rectifier meters, and read distorted waves wrongly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
 
 
 
