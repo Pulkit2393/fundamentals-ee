@@ -467,7 +467,7 @@ Load factor (average ÷ maximum demand) grades schedule flatness. High load fact
 Power-factor clauses (Section 4.8.13; Chapter 5) penalise lagging var carriage.
 Time-of-day tariffs shift discretionary load off peaks via price signals.
 Smart meters record interval data enabling all four mechanisms simultaneously.
-BEE scope: definitions and the kWh/kVA separation drill of Example 12.12.
+BEE scope: definitions and the kWh/kW separation drill of Example 12.12.
 Industrial energy audits begin from billing analysis before touching hardware.
 
 ### 12.7.15 Voltmeter multiplier worked

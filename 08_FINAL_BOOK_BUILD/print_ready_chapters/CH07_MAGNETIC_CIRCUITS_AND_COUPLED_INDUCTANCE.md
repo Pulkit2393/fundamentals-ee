@@ -117,7 +117,7 @@ L = N² μ A / l
 
 **Worked Example 7.4 — solenoid inductance and stored energy.**
 
-**Problem:** Coil: `N = 500`, `l = 0.25 m`, `A = 2.0×10^-3 m^2`, `μr = 800`. Find the inductance of the coil.
+**Problem:** Coil: `N = 500`, `l = 0.25 m`, `A = 2.0×10^-3 m^2`, `μr = 800`. Find the inductance of the coil and the stored energy at `i = 1.5 A` and `i = 2 A`.
 
 **Solution:**
 

@@ -201,3 +201,24 @@ DOCX 11,705,020 B (20ab745d…ec9), MD 557,763 B (3d4e71f8…e7b);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (87,836 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 6 runs from zero after this commit.
+
+## Verification pass 1 attempt 6 — 7 findings, all fixed (counter still 0)
+
+Fresh rotated readers; verified centrally, fixed via
+`scripts/49_pass1_attempt6_fixes.py` (idempotent, rerun 0 edits): App.B L9
+wattmeter connections corrected (current coils in R and B lines, pressure
+coils referenced to common Y — matching §6.4); CH02 Ex.2.18 stem gains the
+12 V source polarity/arm, §2.2.1 family Voc/Isc wording unified to the
+`Isc ≠ 0` condition at all four sites; CH07 Ex.7.3 stem gains the 1.5 A/2 A
+currents behind the titled stored-energy results (settling the attempt-5
+hypothetical reading by stating them in the stem); CH10 §10.8.17 diagnostics
+pointer corrected to §10.8.5 (which precedes, not follows); CH11 Ex.11.9
+step 8 saliency claim corrected (90° ceiling survives resistance/saturation
+only; saliency shifts pull-out below 90° toward 45°, per §11.2.3); CH12
+§12.7.14 drill wording kWh/kVA → kWh/kW (what Example 12.12 drills); App.A
+§A.5.6 "rounding" → "ratings".
+Rebuild: 231 pp (badge unchanged), PDF 13,037,341 B (c8fc8c18…54),
+DOCX 11,705,139 B (f694893b…112), MD 557,944 B (21ed3d70…35);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(87,883 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 7 runs from zero after this commit.

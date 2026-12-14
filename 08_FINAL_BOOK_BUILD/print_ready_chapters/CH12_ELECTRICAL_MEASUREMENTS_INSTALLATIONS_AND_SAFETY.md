@@ -404,7 +404,7 @@ Residual-current devices are test-button checked on schedule, not assumed. Incid
 
 ### 12.7.14 Tariffs and load factor
 
-Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any settlement window. Two consumers with identical kWh pay differently when one's peak is spiky. Load factor (average ÷ maximum demand) grades schedule flatness. High load factor amortises infrastructure best. Power-factor clauses (Section 4.8.13; Chapter 5) penalise lagging var carriage. Time-of-day tariffs shift discretionary load off peaks via price signals. Smart meters record interval data enabling all four mechanisms simultaneously. BEE scope: definitions and the kWh/kVA separation drill of Example 12.10. Industrial energy audits begin from billing analysis before touching hardware.
+Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any settlement window. Two consumers with identical kWh pay differently when one's peak is spiky. Load factor (average ÷ maximum demand) grades schedule flatness. High load factor amortises infrastructure best. Power-factor clauses (Section 4.8.13; Chapter 5) penalise lagging var carriage. Time-of-day tariffs shift discretionary load off peaks via price signals. Smart meters record interval data enabling all four mechanisms simultaneously. BEE scope: definitions and the kWh/kW separation drill of Example 12.10. Industrial energy audits begin from billing analysis before touching hardware.
 
 ### 12.7.15 Voltmeter multiplier worked
 

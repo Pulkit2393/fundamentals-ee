@@ -145,7 +145,7 @@ SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`
 
 **Aim.** Measure balanced three-phase power and power factor.
 **Apparatus.** Three-phase supply (isolated), balanced load, two wattmeters.
-**Circuit.** Three-phase supply → two wattmeters (common line to both current coils, pressure coils to the third line) → balanced resistive/inductive load. Swap one pressure-coil connection to verify sign discipline.
+**Circuit.** Three-phase supply → two wattmeters (current coils in the R and B lines respectively, both pressure coils referenced to the common Y line) → balanced resistive/inductive load. Swap one pressure-coil connection to verify sign discipline.
 **Parts (bench values).** Isolated 415 V three-phase via variac pair or transformer; lamp/resistive bank ≈1–3 kW per phase plus inductive ballast for pf ≈0.8 run; wattmeters 0–20 A/500 V.
 **Theory link.** Chapter 6, Section 6.4; Chapter 12, Section 12.3.
 **Procedure.** Connect wattmeters in standard two-wattmeter arrangement.

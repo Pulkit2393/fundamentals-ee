@@ -369,7 +369,7 @@ Mismatched voltage causes circulating reactive surges. Wrong sequence parallels 
 
 7. Mechanical input surplus advances δ; synchronising torque (the sine slope) restores balance. Hunting (Section 11.4.4) is oscillation about whatever δ equilibrium the load demands.
 
-8. Resistance, saliency (two-reactance model) and saturation refine the skeleton in machines courses. The sine shape and its 90° ceiling survive every refinement.
+8. Resistance and saturation refine the skeleton in machines courses, and the sine shape with its 90° ceiling survives those refinements. Saliency (two-reactance model) is different: the reluctance term shifts the pull-out peak below 90°, toward 45° as it grows (Section 11.2.3).
 
 **Engineering check:** P at a given δ and the pull-out value are two substitutions of the sine law. ✓
 

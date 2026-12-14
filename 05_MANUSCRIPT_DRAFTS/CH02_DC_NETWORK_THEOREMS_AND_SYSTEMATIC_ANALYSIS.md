@@ -101,7 +101,7 @@ Nodal analysis writes one KCL equation per node. Stacked, they form a linear sys
 
 **Worked Example 2.18 — supermesh analysis.**
 
-**Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
+**Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source in its left arm, positive terminal at the top (a rise for clockwise mesh-1 travel), and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
 
 **Solution:**
 
@@ -129,7 +129,7 @@ one voltage source Vth in series with one resistance Rth
 `Vth` is the open-circuit voltage at the terminals.
 `Rth` is the resistance seen from the terminals with independent sources dead.
 Dependent sources stay alive when `Rth` is measured.
-Here `I_sc` is the short-circuit current at the terminals. The general method is the external test source: deactivate the independent sources, leave any dependent sources active, apply a test voltage `vtest` at the terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The ratio `Rth = V_oc/I_sc` works only while independent sources remain active in the circuit.
+Here `I_sc` is the short-circuit current at the terminals. The general method is the external test source: deactivate the independent sources, leave any dependent sources active, apply a test voltage `vtest` at the terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The ratio `Rth = V_oc/I_sc` works only when `Isc ≠ 0`.
 
 **Structural proof (Thevenin, by superposition and a test source).** Apply superposition at the port. (a) With the port open and the internal independent sources active, the terminal voltage is `V = Voc`. (b) Deactivate every independent source (voltage sources shorted, current sources opened) and draw an external test current `itest` out of the positive terminal: dependent sources stay active. By the passive sign convention, current leaving the positive terminal means the entering current is `−itest`, so the port voltage is `V = −Rth·itest`, where `Rth` is whatever resistance the deactivated interior presents — the external test-source method of Section 2.2.2. (c) Superpose (a) and (b): with the sources live and a load drawing current `I` from the port, `V = Voc − Rth·I`. That affine law is therefore derived, not assumed: `Vth = Voc` and `Rth` from step (b) reproduce every terminal pair the interior can produce, which is exactly the claim of Thevenin's theorem. Norton's form is the same line read as `I = Isc − V/Rth` with `Isc = Voc/Rth`. Substitution (Section 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
@@ -137,7 +137,7 @@ Here `I_sc` is the short-circuit current at the terminals. The general method is
 
 Step one: remove the load branch.
 Step two: find open-circuit voltage by nodal or mesh analysis.
-Step three: find `Rth` by deactivation, or by the external test-source method (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when dependent sources block deactivation. (`V_oc/I_sc` works only while independent sources remain active.)
+Step three: find `Rth` by deactivation, or by the external test-source method (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when dependent sources block deactivation. (`V_oc/I_sc` works only when `Isc ≠ 0`.)
 Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
 
 **Worked Example 2.2 — Thevenin equivalent of the Section 2.1 circuit.**
@@ -443,7 +443,7 @@ The rules have needed no correction since.
 
 - **Deactivating dependent sources.** They stay. Always.
 - **Superposing power.** Currents and voltages superpose; squares do not.
-- **Thevenin resistance by deactivation with dependent sources.** Use the external test source (`Rth = vtest/itest`); `V_oc/I_sc` works only while independent sources remain active.
+- **Thevenin resistance by deactivation with dependent sources.** Use the external test source (`Rth = vtest/itest`); `V_oc/I_sc` works only when `Isc ≠ 0`.
 - **Maximum power everywhere.** Power systems optimise efficiency and regulation instead.
 - **Delta-star on unbalanced groups with ÷3.** Balanced shortcut only. Unbalanced needs full formulas.
 
@@ -537,7 +537,7 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - Thevenin: `Vth` open-circuit volts in series with `Rth`. Norton: `IN = Vth/Rth` in parallel.
 - Source transformation swaps series-voltage and parallel-current forms freely.
 - Maximum power: `RL = Rth`, `P_max = Vth²/(4Rth)`, efficiency only 50 percent.
-- Dependent sources stay alive in every theorem. Use the external test source (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when deactivation fails; `Rth = V_oc/I_sc` works only while independent sources remain active.
+- Dependent sources stay alive in every theorem. Use the external test source (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when deactivation fails; `Rth = V_oc/I_sc` works only when `Isc ≠ 0`.
 - Balanced delta to star divides by 3. Star to delta multiplies by 3.
 
 ## 2.12 Problems

@@ -236,7 +236,7 @@ Every op-amp example output must fit inside rails minus headroom (typically 1–
 
 ### A.5.6 Transistor ratings landscape
 
-Collector stands off supply plus inductive kick transients; VCEO/VCE rounding in datasheets bounds safe operation. Base-emitter junctions tolerate only volts; reverse protection diodes guard careless drive circuits. Thermal resistance (junction-to-case-to-ambient chain) converts dissipation into temperature rise exactly like Chapter 1 conduction arithmetic. Safe-operating-area curves bound simultaneous voltage-current excursions, especially in linear service. Bridge scope: vocabulary and the thermal-chain analogy.
+Collector stands off supply plus inductive kick transients; VCEO/VCE ratings in datasheets bound safe operation. Base-emitter junctions tolerate only volts; reverse protection diodes guard careless drive circuits. Thermal resistance (junction-to-case-to-ambient chain) converts dissipation into temperature rise exactly like Chapter 1 conduction arithmetic. Safe-operating-area curves bound simultaneous voltage-current excursions, especially in linear service. Bridge scope: vocabulary and the thermal-chain analogy.
 
 
 ### A.5.7 Comparator versus amplifier
