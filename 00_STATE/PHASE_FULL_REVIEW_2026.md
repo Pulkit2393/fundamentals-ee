@@ -1,0 +1,73 @@
+# Full Line-by-Line Review — 2026-12-14
+
+Complete review of all 16 manuscript files: four parallel readers read every
+file to EOF (CH00–CH03, CH04–CH07, CH08–CH11, CH12+Appendices), recomputing
+worked examples and problem stems against Appendix C; central sweeps for
+garbled text, notation collisions, duplicate sentences, and false precision;
+PDF text-layer scan of all pages. ~85 findings reported; every one verified
+centrally (grep/heading check/SymPy) before fixing. Fixes applied via
+`scripts/43_full_review_fixes.py` (94 edits, strictly idempotent).
+
+## Confirmed error classes fixed
+
+- **Physics/arithmetic:** CH02 efficiency direction (large loads); CH04
+  square-wave meter reads 11.07% high (was "10.7 low"); CH06 floating-neutral
+  intermediates (13.4167 − j3.3198); CH06 branch-voltage √3 factor wording;
+  CH11 torque-margin range and I²R heating (+23%); CH12 touch voltage rises
+  with RE; App.C P8.16 leading regulation −0.7118% (was −0.6107), P8.18
+  φ* = 61.3144° (was 61.3265°); CH00 e-folding sign e^(−t/T); CH00 "seven
+  signatures" count; CH01 Ex.1.11 stem now states the 100 V supply;
+  App.B L4 predictions corrected to the L4 bench values (Vth 8.0 V,
+  Rth 0.6667 Ω, IN 12.0 A) with the correct Norton example cite.
+- **Convention self-contradictions (v3 leftovers):** CH00 Ex.0.9 now uses the
+  locked RMS phasor 35.3553∠−60° end-to-end; CH06 Ex.6.15 duplicated audit
+  sentence replaced with a distinct check; CH09 §9.2.2 field line Eg (was Ef);
+  CH11 Ex.11.9 E → Ef; CH07 reluctance symbols unified on ℛ/℘ (was R_m/P_m
+  in fence, one step, summary).
+- **Wrong-topic/nonexistent cross-references (13):** CH02 test-source cite →
+  §2.2.2; CH04 per-frequency → §5.5.1; CH05 detuning → §5.6.14, reactances →
+  §4.8.10; CH06 starting dip → §10.8.2; CH07 leakage → §7.7.6, fringing →
+  §7.7.19, welding → §9.7.8; CH09 compounding → §9.7.8; CH10 locked-rotor →
+  §10.8.12; CH12 deflection → §12.1.1, fault-loop ref → Ex.12.6; App.A supply
+  cite → App.B L13; App.C prediction pointer. Dangling figure refs deleted
+  (Fig. 5.4, Fig. 6.2 ×2, Fig. 12.2 — no such figures exist).
+- **Duplicate draft worked-example labels (corrupted print ref mapping):**
+  second occurrences relabelled uniquely in CH02 (2.9→2.20), CH04 (4.4→4.20,
+  4.5→4.21, 4.7→4.22, 4.8→4.23, stray 3.20→4.19), CH06 (6.17→6.18),
+  CH08 (8.21→8.22), CH12 (12.5→12.28), App.A (A.6→A.24); CH00 gap filled
+  (0.19→0.18). Post-fix inventory: zero duplicate labels in all 16 files.
+  (Out-of-order unique labels deliberately retained: print renumbers by file
+  order and the index maps by count — verified by gates C7b/RC2h.)
+- **Duplicated content:** CH05 §5.6.10 second paragraph merged; CH10 §10.8.17
+  ladder sentences deduplicated; App.A §A.5.8 drift sentence deduplicated;
+  App.B duplicated generic Observations lines merged in 8 labs (L2/L3/L6/L8/
+  L13/L15/L16/L17); App.B invented B.17.x section cites replaced with the real
+  extended-study/example pointers (incl. the B.17.15 bench-set note from the
+  cleanup pass, now citing Worked Example B.5); App.B L8 OC-test side corrected
+  (HV open, LV energised, HV barricaded); B.18 "twenty questions" → ten.
+- **CH09 garbles:** Fleming attribution removed (rules stated in §9.1 itself);
+  "synchronous-consistent speed" → Eb·Ia/ω; flux-control shunt-only claim
+  corrected (series diverter/tap windings); Ex.9.14 "shaft torque" →
+  "developed torque"; brush-drop double-count removed; DC "s extremes" →
+  ω = 0 / Eb ≈ V extremes. CH01 deferred topicals corrected (Faraday Ch.7–8,
+  Fleming Ch.9; filament pointer → §1.2.3); CH03 source-free case count and
+  CH12 damping cite corrected; CH02 Maxwell/Hay Ch.12 cite and P2.20 tag fixed;
+  CH08 Dyn assignment corrected; App.A invented −15 V clipping case replaced
+  with the real PA.7 −12.0 V case; App.C checklist garble repaired.
+
+## Cleared on recomputation (suspected, verified correct, unchanged)
+
+All P0–P7 problem stems vs App.C (readers recomputed independently);
+CH06 P6.14 46∠−60°; CH07 P7.19 reluctance sum; CH04 Ex.4.18 power balance;
+CH07 Ex.7.19 mesh solution; Ex.3.21 parallel-RLC identities.
+
+## Verification
+
+- Gates: 28 lint 0 broken; 33 rigor 33 PASS; 39 RC ALL PASS; 14/15/16 ALL
+  CHECKS PASS; audit10 0/0 (86,783 words); script43 idempotent (rerun 0).
+- PDF text-layer scan (231 pp): no garbled/TODO pages; all fixed strings
+  present; proof p.12 (Ex.0.9) visually inspected.
+- DOCX via LibreOffice headless (233 pp render): fixed strings present.
+- Deliverables: PDF 13,026,032 B (d244140d…f44f3), DOCX 11,702,469 B
+  (88e3bcac…ebd6), MD 551,688 B (c0a11fa5…e49a); byte-identical build↔bundle;
+  badge 231 Pages.

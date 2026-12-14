@@ -393,7 +393,7 @@ Step four: branch currents follow from Ohm's law on each branch.
 
 ## 1.6 Magnetic vocabulary, deferred to Chapter 7
 
-Magnetomotive force, flux, reluctance, permeability, leakage, fringing, Faraday's law and Fleming's rules are developed completely in Chapter 7, once the circuit laws of this chapter are secure. Only one bridge sentence is needed here: a coil carrying current `i` links flux to current through inductance, defined and used in Chapter 3 for energy storage and in Chapter 7 for magnetic circuits.
+Magnetomotive force, flux, reluctance, permeability, leakage, fringing and Faraday's law are developed in Chapters 7–8; Fleming's rules are stated in Chapter 9, once the circuit laws of this chapter are secure. Only one bridge sentence is needed here: a coil carrying current `i` links flux to current through inductance, defined and used in Chapter 3 for energy storage and in Chapter 7 for magnetic circuits.
 
 ## 1.7 Deep dives
 
@@ -405,7 +405,7 @@ Untouched branches keep their values.
 
 **Worked Example 1.11 — mixed reduction.**
 
-**Problem:** A 10 Ω resistor feeds a parallel pair of 20 Ω resistors. Find the total resistance, the supply current and the voltage across the parallel pair.
+**Problem:** A 10 Ω resistor on a 100 V supply feeds a parallel pair of 20 Ω resistors. Find the total resistance, the supply current and the voltage across the parallel pair.
 
 **Solution:**
 
@@ -448,7 +448,7 @@ Respect the domain of every law in this book.
 
 ### 1.7.5 When Ohm's law bends
 
-Ohm's law is a material property near fixed temperature and modest fields. Filament lamps, thermistors and semiconductor junctions depart visibly. Their `v–i` curves bend. Appendix A handles junctions. Chapter 12 handles heated filaments through temperature coefficients. Linear network theorems (Chapter 2) assume straight `v–i` lines. Recognising nonlinearity before applying linearity is professional judgement. Plot first. Theorise second.
+Ohm's law is a material property near fixed temperature and modest fields. Filament lamps, thermistors and semiconductor junctions depart visibly. Their `v–i` curves bend. Appendix A handles junctions. Section 1.2.3 handles heated conductors through temperature coefficients. Linear network theorems (Chapter 2) assume straight `v–i` lines. Recognising nonlinearity before applying linearity is professional judgement. Plot first. Theorise second.
 
 
 

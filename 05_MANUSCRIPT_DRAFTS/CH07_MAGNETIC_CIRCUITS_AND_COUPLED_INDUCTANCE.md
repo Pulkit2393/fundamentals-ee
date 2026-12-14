@@ -48,9 +48,9 @@ That contrast explains gap dominance in Section 7.3.
 For a uniform path of length `l` and area `A`:
 
 ```
-R_m = l/(μ A)
-F = Φ R_m
-permeance P_m = 1/R_m
+ℛ = l/(μ A)
+F = Φ ℛ
+permeance ℘ = 1/ℛ
 ```
 
 Series paths add reluctances.
@@ -69,7 +69,7 @@ Chapter 8 transformers minimise leakage by coupling windings on one core.
 
 1. `F = 400 A-t`.
 
-2. `R_m = 0.4/(4π×10^-7 × 1000 × 10^-3) = 318309.8862 A-t/Wb`.
+2. `ℛ = 0.4/(4π×10^-7 × 1000 × 10^-3) = 318309.8862 A-t/Wb`.
 
 3. `Without a gap, Φ = 400/318309.8862 = 1.2566×10^-3 Wb`.
 
@@ -140,7 +140,7 @@ Both loss mechanisms return in transformer efficiency.
 ## 7.5 Inductance from geometry
 
 Flux linkage of an `N`-turn coil is `λ = NΦ`.
-Inductance is linkage per ampere: `L = λ/i = N²/R_m`.
+Inductance is linkage per ampere: `L = λ/i = N²/ℛ`.
 Substituting reluctance gives the design formula:
 
 ```
@@ -304,13 +304,13 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (
 
 ### 7.7.6 Leakage paths as parallel reluctances
 
-Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Sections 7.2 and 7.7.20 leakage management). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
+Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Sections 7.2 and 7.7.6 leakage management). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
 
 Leakage flux links only its own winding, behaving as series inductance in transformer models (Chapter 8 short-circuit tests measure it).
 Interleaving primary and secondary windings slices leakage paths thin, raising coupling k toward unity.
 E-core geometry, bobbin dimensions and winding placement are leakage engineering.
 Signal transformers want tight coupling; ballasts and neon supplies exploit deliberate leakage as current limiting.
-Welding transformers design leakage as the drooping characteristic itself (Section 9.6 extended study companion idea).
+Welding transformers design leakage as the drooping characteristic itself (Section 9.7.8 extended study companion idea).
 Every coupled-coil application chooses k on purpose. The coefficient stops being a measured nuisance and becomes a design variable.
 
 
@@ -502,7 +502,7 @@ BEE scope: load-line picture and (BH)max vocabulary.
 ### 7.7.19 Gap fringing
 
 Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance.
-Reluctance falls slightly below the flush formula (Sections 7.2 and 7.7.20 note). For small gaps relative to pole dimensions the correction is a few percent.
+Reluctance falls slightly below the flush formula (Sections 7.2 and 7.7.19 note). For small gaps relative to pole dimensions the correction is a few percent.
 Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple formulas — finite-element analysis territory.
 BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate).
 Measurement beats modelling at wide gaps — which is why gap dominance is confirmed against measured magnetising current (Chapter 8 open-circuit test) rather than trusted from geometry alone.
@@ -527,7 +527,7 @@ Measurement beats modelling at wide gaps — which is why gap dominance is confi
 
 ## 7.8 Chapter summary
 
-- `F = Ni`, `Φ = F/R_m`, `R_m = l/(μA)`, `B = Φ/A`, `H = Ni/l`, `B = μH`.
+- `F = Ni`, `Φ = F/ℛ`, `ℛ = l/(μA)`, `B = Φ/A`, `H = Ni/l`, `B = μH`.
 - A small air gap dominates reluctance: gap share exceeded 71 percent in Example 7.2.
 - `L = N²μA/l`. Stored energy `(1/2)Li²`.
 - `M = k√(L1L2)`. Aiding `L1+L2+2M`; opposing `L1+L2-2M`.

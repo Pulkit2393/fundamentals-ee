@@ -85,7 +85,7 @@ Household supply is quoted as an rms value. For a sine wave, rms value means pea
 
 Every physical quantity has dimensions. Length is `L`, time is `T`, and current is `I` in dimension notation. Voltage has dimensions of energy divided by charge. Energy is power times time. Charge is current times time. So voltage dimensions reduce to power divided by current.
 
-With mass `M`, length `L`, time `T` and current `I` as the fundamentals, the five working signatures are: energy `[M L^2 T^-2]`; charge `[I T]`; voltage `V` = energy/charge = `[M L^2 T^-3 I^-1]`; resistance `Ω` = V/I = `[M L^2 T^-3 I^-2]`; power `W` = energy/time = `[M L^2 T^-3]`; inductance `H` (from `v = L di/dt`) = `[M L^2 T^-2 I^-2]`; capacitance `F` = charge/voltage = `[M^-1 L^-2 T^4 I^2]`. Every formula in this book can be audited against these signatures.
+With mass `M`, length `L`, time `T` and current `I` as the fundamentals, the seven working signatures are: energy `[M L^2 T^-2]`; charge `[I T]`; voltage `V` = energy/charge = `[M L^2 T^-3 I^-1]`; resistance `Ω` = V/I = `[M L^2 T^-3 I^-2]`; power `W` = energy/time = `[M L^2 T^-3]`; inductance `H` (from `v = L di/dt`) = `[M L^2 T^-2 I^-2]`; capacitance `F` = charge/voltage = `[M^-1 L^-2 T^4 I^2]`. Every formula in this book can be audited against these signatures.
 
 A correct equation has identical dimensions on both sides. This gives a powerful checking habit. After deriving any formula, compare the dimensions of both sides. If they differ, the formula is wrong. No calculation can rescue a dimensionally wrong formula.
 
@@ -248,9 +248,9 @@ Worked conversion: `v(t) = 50 sin(ωt + 30°)` equals `50 cos(ωt − 60°)` (si
 
 2. Cosine form: `v(t) = 50 cos(ωt - 60°)`.
 
-3. Cosine-reference phasor: `50∠-60°`.
+3. Cosine-reference RMS phasor (locked convention): `(50/√2)∠-60° = 35.3553∠-60°`.
 
-4. The 50 is a peak amplitude, not an rms value: the rms value of this wave is `50/√2 = 35.36 V`. Phasors in this example carry peak amplitudes; Chapter 4 fixes one convention for power work.
+4. The 50 is a peak amplitude; the locked RMS phasor divides by √2 (Section 0.4.1), giving the rms value `50/√2 = 35.3553 V` used in step 3.
 
 5. Instantaneous value at `t = 0`: the cosine form gives `50 cos(−60°) = 25 V`.
 
@@ -492,7 +492,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 
 ### 0.10.1 The e-folding idea
 
-Raising `e` to a power `t/T` shrinks by the factor `e` whenever `t` grows by `T`. That shrinking step is called one time constant. After five time constants the remainder is below one percent. Engineers therefore say a transient is "over" after about `5T`. Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
+Raising `e` to a power `−t/T` shrinks by the factor `e` whenever `t` grows by `T`. That shrinking step is called one time constant. After five time constants the remainder is below one percent. Engineers therefore say a transient is "over" after about `5T`. Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
 
 ```
 ratio in decibels = 20 log10 (amplitude ratio)

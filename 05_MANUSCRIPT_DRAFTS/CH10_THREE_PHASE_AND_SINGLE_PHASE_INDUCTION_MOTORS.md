@@ -270,7 +270,7 @@ Chapter 6 waves plus Chapter 10 rotors equal modern industry.
 Nameplate slip (Example 10.2: 4.0000 percent at full load) benchmarks field tachometer readings. Speed sag beyond nameplate under known load indicts supply voltage, overload, or rotor damage — in that diagnostic order. Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed at the motor, not the load.
 
 Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yields rated slip instantly (Example 10.2).
-Locked-rotor kVA per horsepower figures on plates feed starter and dip calculations (Section 10.6 extended study).
+Locked-rotor kVA per horsepower figures on plates feed starter and dip calculations (Section 10.8.12).
 Insulation class, duty type (S1 continuous), enclosure codes complete the plate literacy set.
 Appendix B L11 reads plates before running machines. So should every practitioner.
 
@@ -497,9 +497,9 @@ Slip measurement by speed reading doubles as a loading gauge in experienced hand
 
 Thermal reading of the ladder: cage heating per unit torque rises in direct proportion to slip, so two motors delivering the same gap power at different slips are different thermal machines. The low-slip row sheds its `240 W` of rotor heat at 1470 rpm, where the shaft fan is strongest; the heavy-slip row sheds three times the heat at 1410 rpm, where fan delivery has already fallen with speed. Duty selection therefore reads the ladder twice — once for torque capability, which is invariant, and once for heat rejection, which is not. Locked-rotor withstand times of seconds, not minutes, are this same column extrapolated to `s = 1`.
 
-At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety.
+Locked-rotor tests measure starting quantities at the locked-rotor endpoint under reduced voltage for safety.
 Standstill reactance at 50 Hz rotor frequency (Worked Example 10.2, 25× running reactance) governs starting current magnitude.
-Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
+
 
 
 

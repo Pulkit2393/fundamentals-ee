@@ -231,7 +231,7 @@ Two-input differential stage outputs proportional to `V+ − V−` with common-m
 
 ### A.5.5 Rail headroom bookkeeping
 
-Every op-amp example output must fit inside rails minus headroom (typically 1–2 V for non-rail-to-rail devices). Summer Example A.19: −2.0000 V output on ±12 V rails leaves 10 V headroom — comfortable. The inverting-amplifier clipping cases (Section A.3) demanding −15.0000 V violate headroom on both polarities' peaks. Rail-to-rail output stages shrink headroom to millivolts at doubled cost class. Datasheet literacy decides.
+Every op-amp example output must fit inside rails minus headroom (typically 1–2 V for non-rail-to-rail devices). Summer Example A.19: −2.0000 V output on ±12 V rails leaves 10 V headroom — comfortable. The PA.7 case demanding −12.0 V violates headroom on ±12 V rails. Rail-to-rail output stages shrink headroom to millivolts at doubled cost class. Datasheet literacy decides.
 
 
 ### A.5.6 Transistor ratings landscape
@@ -248,7 +248,7 @@ Open-loop op-amp saturates rail-to-rail by input sign: a comparator, not an ampl
 
 Diode and BJT voltages drift with temperature. Silicon pn forward voltage falls roughly 2 mV per °C rise. Leakage current doubles roughly every 10 °C. Compensation diodes and emitter degeneration fight that drift. Bridge scope flags the effect; device courses quantify it.
 
-Forward voltage falls about 2 mV/°C. A 25°C rise shifts a silicon diode drop by roughly −50 mV. Bias networks with emitter degeneration absorb analogous BJT VBE drift by holding IE steadier than VBE. Diode-connected transistor temperature sensors exploit the drift law deliberately (PTAT cores in IC sensors). Bridge scope: sign, magnitude order, one compensation idea.
+A 25°C rise shifts a silicon diode drop by roughly −50 mV. Bias networks with emitter degeneration absorb analogous BJT VBE drift by holding IE steadier than VBE. Diode-connected transistor temperature sensors exploit the drift law deliberately (PTAT cores in IC sensors). Bridge scope: sign, magnitude order, one compensation idea.
 
 
 
@@ -383,7 +383,7 @@ Enumerate all input combinations row by row. AND: output 1 only when all inputs 
 
 5. Bridge scope: the sizing division and its two consequences.
 
-**Engineering check:** Chapter 12 power supplies inherit this arithmetic at every bench. ✓
+**Engineering check:** Appendix B L13 bench supplies inherit this arithmetic at every bench. ✓
 
 
 ### A.5.18 Transistor as a switch

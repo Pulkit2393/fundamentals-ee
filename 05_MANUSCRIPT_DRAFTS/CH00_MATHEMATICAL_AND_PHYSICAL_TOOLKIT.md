@@ -108,7 +108,7 @@ Voltage has dimensions of energy divided by charge.
 Energy is power times time.
 Charge is current times time.
 So voltage dimensions reduce to power divided by current.
-With mass `M`, length `L`, time `T` and current `I` as the fundamentals, the five working signatures are: energy `[M L² T⁻²]`; charge `[I T]`; voltage `V` = energy/charge = `[M L² T⁻³ I⁻¹]`; resistance `Ω` = V/I = `[M L² T⁻³ I⁻²]`; power `W` = energy/time = `[M L² T⁻³]`; inductance `H` (from `v = L di/dt`) = `[M L² T⁻² I⁻²]`; capacitance `F` = charge/voltage = `[M⁻¹ L⁻² T⁴ I²]`. Every formula in this book can be audited against these signatures.
+With mass `M`, length `L`, time `T` and current `I` as the fundamentals, the seven working signatures are: energy `[M L² T⁻²]`; charge `[I T]`; voltage `V` = energy/charge = `[M L² T⁻³ I⁻¹]`; resistance `Ω` = V/I = `[M L² T⁻³ I⁻²]`; power `W` = energy/time = `[M L² T⁻³]`; inductance `H` (from `v = L di/dt`) = `[M L² T⁻² I⁻²]`; capacitance `F` = charge/voltage = `[M⁻¹ L⁻² T⁴ I²]`. Every formula in this book can be audited against these signatures.
 
 A correct equation has identical dimensions on both sides.
 This gives a powerful checking habit.
@@ -300,9 +300,9 @@ Worked conversion: `v(t) = 50 sin(ωt + 30°)` equals `50 cos(ωt − 60°)` (si
 
 2. Cosine form: `v(t) = 50 cos(ωt - 60°)`.
 
-3. Cosine-reference phasor: `50∠-60°`.
+3. Cosine-reference RMS phasor (locked convention): `(50/√2)∠-60° = 35.3553∠-60°`.
 
-4. The 50 is a peak amplitude, not an rms value: the rms value of this wave is `50/√2 = 35.36 V`. Phasors in this example carry peak amplitudes; Chapter 4 fixes one convention for power work.
+4. The 50 is a peak amplitude; the locked RMS phasor divides by √2 (Section 0.4.1), giving the rms value `50/√2 = 35.3553 V` used in step 3.
 
 5. Instantaneous value at `t = 0`: the cosine form gives `50 cos(−60°) = 25 V`.
 
@@ -599,7 +599,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 
 ### 0.10.1 The e-folding idea
 
-Raising `e` to a power `t/T` shrinks by the factor `e` whenever `t` grows by `T`.
+Raising `e` to a power `−t/T` shrinks by the factor `e` whenever `t` grows by `T`.
 That shrinking step is called one time constant.
 After five time constants the remainder is below one percent.
 Engineers therefore say a transient is "over" after about `5T`.
@@ -670,7 +670,7 @@ Chapter 5 bandwidth readings use exactly these benchmarks.
 
 ### 0.11.4 Source-free RL decay worked
 
-**Worked Example 0.19 — inductor current decay.**
+**Worked Example 0.18 — inductor current decay.**
 
 **Problem:** `L = 0.2 H`, `R = 10 Ω`, initial current 2 A, source removed. Find the time constant and the current decay `i(t)`.
 

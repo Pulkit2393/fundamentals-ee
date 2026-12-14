@@ -186,7 +186,7 @@ Review the matching clinic before re-attempting failed problems. Clinics exist b
 
 - Can I state every symbol with units before computing? (Chapter 0)
 - Did I choose series (impedance) or parallel (admittance) language deliberately? (Chapter 4)
-- Do generated equal absorbed power in my solution? (Chapter 2)
+- Does generated power equal absorbed power in my solution? (Chapter 2)
 - Did I check saturation, stability margin, or thermal limit where relevant? (Chapters 7–10)
 - Are answers in watts, vars and VA kept distinct? (Chapters 5, 8)
 Tick each line against the matching chapter clinic. Prepared candidates rehearse the checklist, not just the formulae.
@@ -214,7 +214,7 @@ Constants carried to four decimals cost nothing and prevent rounding cascades in
 - Chapter 0 toolkit before Chapter 1 (no assumed prerequisites).
 - Every chapter problems attempted against the C.2 answer key before reading solutions logic.
 - Clinics reviewed after each problem set (error-pattern index).
-- Appendix B experiments predicted before wiring (B.1).
+- Appendix B experiments predicted before wiring (Appendix B bench-predictions and report-prediction-columns extended studies).
 - Portal sims and quizzes used per chapter QR panels.
 The book is engineered so that this checklist, followed honestly, substitutes for external coaching material.
 
@@ -662,16 +662,16 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 - **P8.15**: 95.7651%
 1. Formula: At the optimum x from P8.14, output `= x·4500 W`; losses `= 90 + x^2·110 = 180 W` (equal at the optimum).
 2. Substitution: `ηmax = 4070.36/(4070.36 + 180) = 95.7651%`
-- **P8.16**: lagging 4.5518%; leading -0.6107%
+- **P8.16**: lagging 4.5518%; leading -0.7118%
 1. Formula: `reg ≈ %R·cosφ + %X·sinφ` (lagging, +) / `%R·cosφ − %X·sinφ` (leading)`.
 2. Substitution: lagging `2.40×0.8 + 4.3863×0.6 = 4.5518%`; leading `1.92 − 2.6318 = −0.6107%`
 - **P8.17**: 652.1739 VA winding
 1. Formula: Autotransformer winding handles the fraction `(V1−V2)/V1` of throughput VA.
 2. Substitution: `5000 × 30/230 = 652.1739 VA` winding
 
-- **P8.18**: maximum regulation (largest drop) at lagging pf with `tanφ = %X/%R = 1.8276` (%R = 2.40, %X = 4.3863, φ = 61.3265°). At leading pf the `%X·sinφ` term subtracts instead of adding, so a low-%R unit rises in voltage (negative regulation) on leading loads.
+- **P8.18**: maximum regulation (largest drop) at lagging pf with `tanφ = %X/%R = 1.8276` (%R = 2.40, %X = 4.3863, φ = 61.3144°). At leading pf the `%X·sinφ` term subtracts instead of adding, so a low-%R unit rises in voltage (negative regulation) on leading loads.
 1. Formula: Differentiate `%R·cosφ + %X·sinφ` with respect to φ: derivative zero at `tanφ = %X/%R`.
-2. Substitution: `tanφ* = 4.3863/2.40 = 1.8276`; `φ* = 61.3265°`
+2. Substitution: `tanφ* = 4.3863/2.40 = 1.8276`; `φ* = 61.3144°`
 - **P8.19**: N1 = 2590.0900 turns (use 2590); N2 = 259.0090 turns (use 259)
 1. Formula: `E = 4.44·f·Φm·N` per winding at rated rms voltage.
 2. Substitution: `N1 = 2300/(4.44×50×0.004) = 2590.09`; `N2 = 259.01`

@@ -106,7 +106,7 @@ The three `2ωt` terms are phasors 120° apart and cancel identically, for any l
 
 ## 6.4 The two-wattmeter method
 
-Two wattmeters measure three-phase power with any load connection. Each wattmeter sees one line voltage and one line current. With the standard connections of Figure 6.2 (W1: current coil in the R line, pressure coil across R–Y; W2: current coil in the B line, pressure coil across B–Y; Y is the common potential node):
+Two wattmeters measure three-phase power with any load connection. Each wattmeter sees one line voltage and one line current. With the standard connections (W1: current coil in the R line, pressure coil across R–Y; W2: current coil in the B line, pressure coil across B–Y; Y is the common potential node):
 
 ```
 W1 = V_L I_L cos(30° + φ)
@@ -143,7 +143,7 @@ Difference check: √3 × (W2 − W1)/(W1 + W2) = √3 × (7942.5626 − 3142.56
 
 ### Core Derivation — two-wattmeter proof for a balanced load
 
-Two wattmeters measure three-phase power with no neutral wire. Figure 6.2 shows the connections used here: W1 has its current coil in the R line and its pressure coil across R–Y; W2 has its current coil in the B line and its pressure coil across B–Y. Phase Y is the common potential node for both pressure coils. A wattmeter reads the real part of its pressure-coil voltage phasor times the conjugate of its current-coil current phasor.
+Two wattmeters measure three-phase power with no neutral wire. The connections used here are: W1 has its current coil in the R line and its pressure coil across R–Y; W2 has its current coil in the B line and its pressure coil across B–Y. Phase Y is the common potential node for both pressure coils. A wattmeter reads the real part of its pressure-coil voltage phasor times the conjugate of its current-coil current phasor.
 
 1. Take positive (R–Y–B) sequence with phase voltages `V_R = Vph∠0°`, `V_Y = Vph∠−120°`, `V_B = Vph∠+120°`, where `Vph = VL/√3`. Subtracting phasors: `V_RY = V_R − V_Y = √3·Vph∠30°` (30° ahead of `V_R`), and `V_BY = V_B − V_Y = √3·Vph∠90°` (30° behind `V_B`).
 
@@ -174,9 +174,9 @@ Real feeders are never perfectly balanced. Neutral current then flows in four-wi
 
 1. Admittances: `1/10 = 0.1`, `1/20 = 0.05`, `1/30 = 0.0333 S`; sum `0.1833 S`.
 
-2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9618) + (−3.8333 + j6.639) = 13.4167 − j3.3228`.
+2. Weighted sum: `230/10 + 230∠−120°/20 + 230∠120°/30 = 23 + (−5.75 − j9.9593) + (−3.8333 + j6.6395) = 13.4167 − j3.3198`.
 
-3. `VNn = (13.4167 − j3.3228)/0.1833 = 73.1818 − j18.1078 = 75.3888∠−13.8979° V`.
+3. `VNn = (13.4167 − j3.3198)/0.1833 = 73.1818 − j18.1078 = 75.3888∠−13.8979° V`.
 
 4. Load currents (phase voltage minus VNn, over each impedance): `IA = (230 − 73.1818 + j18.1078)/10 = 15.6818 + j1.8108 = 15.786∠6.5817° A`; `IB = (230∠−120° − VNn)/20 = (−115 − j199.1859 − 73.1818 + j18.1078)/20 = −9.4091 − j9.0539 = 13.0537∠−136.0851° A`; `IC = (230∠120° − VNn)/30 = (−115 + j199.1859 − 73.1818 + j18.1078)/30 = −6.2727 + j7.2431 = 9.5758∠130.8793° A`.
 
@@ -267,7 +267,7 @@ Total power: P = 3 × Iph² × R = 3 × 133.3333 × 16 = 6400 W
 
 4. Power: `3 × 20^2 × 16 = 19200 W` — triple the star value at identical impedance.
 
-5. Voltage applied per branch tripled in power terms (voltage doubled-ish, current likewise).
+5. Voltage applied per branch rises by √3 and branch current likewise, so power triples (`400/230.9401 = √3`).
 
 6. Motors start star, run delta precisely to exploit that 3:1 step (Chapter 10).
 
@@ -389,7 +389,7 @@ Load-flow engineers convert delta loads to star equivalents for single-phase-equ
 
 ### 6.7.16 Voltage dip on motor starting
 
-Motor starting kVA dips bus voltage by roughly starting-kVA divided by fault-kVA fraction. Weak supplies dip deeply; utilities restrict DOL starting on feeders accordingly (Section 10.7 quantities). Star-delta, soft starters and drives are dip-management technologies as much as motor technologies. Sensitive loads (contactors, electronics) ride through dips per immunity curves; ASD ride-through settings are commissioning data. Voltage dip studies belong to power-quality engineering built on Chapter 6 phasors.
+Motor starting kVA dips bus voltage by roughly starting-kVA divided by fault-kVA fraction. Weak supplies dip deeply; utilities restrict DOL starting on feeders accordingly (Section 10.8.2 quantities). Star-delta, soft starters and drives are dip-management technologies as much as motor technologies. Sensitive loads (contactors, electronics) ride through dips per immunity curves; ASD ride-through settings are commissioning data. Voltage dip studies belong to power-quality engineering built on Chapter 6 phasors.
 
 
 ### 6.7.17 Sequence components (Fortescue)
@@ -423,7 +423,7 @@ W1 = 17107.5 − 11614.4 = 5493.1 W
 
 6. Audit: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2/17107.5 = 0.6197 = tanφ` — the √3 belongs in the difference, and omitting it is the classic arithmetic trap in this calculation.
 
-**Engineering check:** Audit by ratio: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2 / 17107.5 = 0.6197 = tanφ`. ✓
+**Engineering check:** Both readings positive (pf above 0.5, lagging) and the step-6 ratio audit recovers `tanφ = 0.6197`. ✓
 
 
 Two-wattmeter sums total power correctly on any three-wire load, balanced or not. The tanφ recovery, however, presumes balance. Unbalanced three-wire loads need per-phase products or a three-phase analyser. Four-wire loads add neutral-current products: three wattmeters (one per phase to neutral) are mandatory. Modern analysers sample all channels simultaneously and compute per-phase and total quantities — the algebraic traps of this section become firmware, but connection discipline (CT polarity, neutral reference) remains human responsibility.

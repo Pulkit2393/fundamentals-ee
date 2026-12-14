@@ -231,7 +231,7 @@ Total current is the phasor sum of branch currents. Magnitudes alone never add u
 
 ## 4.7 Phasor-domain systematic analysis `[Advanced Extension]`
 
-Mesh equations (Chapter 1) keep their shape with `Z` in place of `R` and phasors in place of DC values. Nodal equations keep their shape with `Y` in place of `G`. Thevenin equivalents carry over with complex `Z_th`. Superposition still needs independent sources alone, one frequency at a time. Warning: phasors of different frequencies never combine directly. Solve each frequency separately, then add time-domain results (Chapter 5, Section 5.6).
+Mesh equations (Chapter 1) keep their shape with `Z` in place of `R` and phasors in place of DC values. Nodal equations keep their shape with `Y` in place of `G`. Thevenin equivalents carry over with complex `Z_th`. Superposition still needs independent sources alone, one frequency at a time. Warning: phasors of different frequencies never combine directly. Solve each frequency separately, then add time-domain results (Chapter 5, Section 5.5.1).
 
 ## 4.8 Deep dives
 
@@ -281,7 +281,7 @@ Nikola Tesla's 1888 polyphase patents turned rotating fields into industry. Ferr
 
 ### 4.8.5 Average-reading instruments
 
-PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 10.7 percent low. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
+PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 11.07 percent high. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
 
 
 
@@ -442,7 +442,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 4. The 90° lead is the reference direction against which inductive lag is measured in every phasor diagram.
 
-**Engineering check:** Put 100 Ω in series with this capacitor: `Z = 100 − j318.3099 Ω` leads current by `atan(318.3099/100) = 72.5594°` instead of the pure 90° — resistance rotates the lead back by exactly the drop the capacitor's own angle loses. ✓
+**Engineering check:** Put 100 Ω in series with this capacitor: `Z = 100 − j318.3099 Ω`, so current leads voltage by `atan(318.3099/100) = 72.5594°` instead of the pure 90° — resistance rotates the lead back by exactly the drop the capacitor's own angle loses. ✓
 
 
 ### 4.8.16 Reactive power circulation

@@ -14,7 +14,7 @@ A perfect voltmeter would draw zero current.
 Real instruments approximate those ideals by design.
 This chapter explains the two classic mechanisms, range extension,
 power and energy metering, then domestic installation practice.
-Bench procedures live in Appendix B. Nothing here is repeated there.
+Bench procedures are staged in Appendix B (L12, L14–L16).
 
 ## 12.1 Moving-coil and moving-iron instruments
 
@@ -148,7 +148,7 @@ R1/R2 = R3/Rx
 so Rx = R2·R3/R1
 ```
 
-At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector (Figure 12.2).
+At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector.
 
 **Worked Example 12.5 — bridge balance.**
 
@@ -181,7 +181,7 @@ Rating must exceed normal load current.
 Rating must stay below conductor damage current.
 That two-sided rule sizes every protective device.
 
-**Worked Example 12.5 — fuse choice.**
+**Worked Example 12.28 — fuse choice.**
 
 **Problem:** A 2000 W heater on 230 V. Find the running current drawn.
 
@@ -291,7 +291,7 @@ Dispatch priority, grid codes and market design belong to power-system courses.
 William Thomson, Lord Kelvin, built cable signalling and precision galvanometers.
 Compass and mirror galvanometer sensitivity underpinned telegraphy worldwide.
 Modern digital meters are his measurement philosophy miniaturised.
-Section 12.2 deflection principles descend from his instruments.
+Section 12.1.1 deflection principles descend from his instruments.
 
 ### 12.7.3 Common errors clinic
 
@@ -504,7 +504,7 @@ R(50 V) = (50/0.0005) − 100 = 99900 Ω
 Megohmmeters test insulation resistance at elevated voltage (500 V class instruments), reading leakage through creepage and bulk paths.
 Insulation resistance falls with humidity, contamination and ageing; trending matters more than single readings.
 Cables under thermal ageing halve life per 8–10°C (Section 8.8.12 law, same chemistry).
-Earth-fault loops (Worked Example 12.7) fail safely only while insulation coordination holds.
+Earth-fault loops (Worked Example 12.6) fail safely only while insulation coordination holds.
 BEE scope: test purpose, trend habit, life law.
 
 
@@ -512,7 +512,7 @@ BEE scope: test purpose, trend habit, life law.
 
 **Worked Example 12.22 — burden budget.**
 
-**Problem:** CT of Example 12.16: secondary rated 5 A, burden class 10 VA. Find the permissible secondary loop impedance.
+**Problem:** CT: secondary rated 5 A, burden class 10 VA. Find the permissible secondary loop impedance.
 
 **Solution:**
 
@@ -589,7 +589,7 @@ Analog movements (Section 12.1) survive in laboratories, but measurement practic
 - Shunt: `R_sh = I_m R_m/(I - I_m)`. Multiplier: `R_mult = V/I_m - R_m`.
 - Wattmeter reads `VI cos φ`. Energy meter: `kWh = revolutions/K`.
 - Protection rating sits between load current and conductor damage current.
-- Touch voltage falls with earth resistance. Maintain earthing; add RCCB protection.
+- Touch voltage rises with earth resistance. Maintain earthing; add RCCB protection.
 
 ## 12.9 Problems
 

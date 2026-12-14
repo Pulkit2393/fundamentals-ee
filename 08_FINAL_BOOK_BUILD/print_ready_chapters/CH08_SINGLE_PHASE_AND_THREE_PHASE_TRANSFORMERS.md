@@ -430,7 +430,7 @@ Nameplate kVA assumes declared ambient and cooling class. Cyclic overloads withi
 
 3. Voltage ratio (line): `11000/400 = 27.50`.
 
-4. If HV is star and LV is delta (Dyn), phase currents split differently on each side while line currents obey the formulas above. That distinction is exact and worth stating.
+4. If HV is delta and LV is star (Dyn), phase currents split differently on each side while line currents obey the formulas above. That distinction is exact and worth stating.
 
 5. Cable and busbar sizing start from line currents; winding heating follows phase currents.
 

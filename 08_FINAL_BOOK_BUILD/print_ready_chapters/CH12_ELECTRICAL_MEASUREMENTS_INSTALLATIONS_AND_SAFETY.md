@@ -8,7 +8,7 @@ A meter is never a silent observer: connected carelessly it loads the circuit, d
 
 ## 12.0 Measuring without disturbing
 
-Every measurement instrument interacts with its circuit. A perfect ammeter would have zero resistance. A perfect voltmeter would draw zero current. Real instruments approximate those ideals by design. This chapter explains the two classic mechanisms, range extension, power and energy metering, then domestic installation practice. Bench procedures live in Appendix B. Nothing here is repeated there.
+Every measurement instrument interacts with its circuit. A perfect ammeter would have zero resistance. A perfect voltmeter would draw zero current. Real instruments approximate those ideals by design. This chapter explains the two classic mechanisms, range extension, power and energy metering, then domestic installation practice. Bench procedures are staged in Appendix B (L12, L14–L16).
 
 ## 12.1 Moving-coil and moving-iron instruments
 
@@ -124,7 +124,7 @@ R1/R2 = R3/Rx
 so Rx = R2·R3/R1
 ```
 
-At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector (Figure 12.2).
+At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector.
 
 **Worked Example 12.5 — bridge balance.**
 
@@ -241,7 +241,7 @@ BEE scope needs recognition of each source, its prime mover, and its variability
 
 ### 12.7.2 Pioneer spotlight: Kelvin
 
-William Thomson, Lord Kelvin, built cable signalling and precision galvanometers. Compass and mirror galvanometer sensitivity underpinned telegraphy worldwide. Modern digital meters are his measurement philosophy miniaturised. Section 12.2 deflection principles descend from his instruments.
+William Thomson, Lord Kelvin, built cable signalling and precision galvanometers. Compass and mirror galvanometer sensitivity underpinned telegraphy worldwide. Modern digital meters are his measurement philosophy miniaturised. Section 12.1.1 deflection principles descend from his instruments.
 
 ### 12.7.3 Common errors clinic
 
@@ -443,7 +443,7 @@ Megohmmeters test insulation resistance at elevated voltage (500 V class instrum
 
 **Worked Example 12.15 — burden budget.**
 
-**Problem:** CT of Example 12.16: secondary rated 5 A, burden class 10 VA. Find the permissible secondary loop impedance.
+**Problem:** CT: secondary rated 5 A, burden class 10 VA. Find the permissible secondary loop impedance.
 
 **Solution:**
 
@@ -522,7 +522,7 @@ Bench true-RMS digital multimeters compute RMS from samples, so crest factor (Ch
 - Shunt: `R_sh = I_m R_m/(I - I_m)`. Multiplier: `R_mult = V/I_m - R_m`.
 - Wattmeter reads `VI cos φ`. Energy meter: `kWh = revolutions/K`.
 - Protection rating sits between load current and conductor damage current.
-- Touch voltage falls with earth resistance. Maintain earthing; add RCCB protection.
+- Touch voltage rises with earth resistance. Maintain earthing; add RCCB protection.
 
 ## 12.9 Problems
 

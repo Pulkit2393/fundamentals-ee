@@ -276,7 +276,7 @@ Nodal equations keep their shape with `Y` in place of `G`.
 Thevenin equivalents carry over with complex `Z_th`.
 Superposition still needs independent sources alone, one frequency at a time.
 Warning: phasors of different frequencies never combine directly.
-Solve each frequency separately, then add time-domain results (Chapter 5, Section 5.6).
+Solve each frequency separately, then add time-domain results (Chapter 5, Section 5.5.1).
 
 ## 4.8 Deep dives
 
@@ -332,7 +332,7 @@ The engineering content (120-degree windings, balanced currents) is the engineer
 
 ### 4.8.5 Average-reading instruments
 
-PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 10.7 percent low. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
+PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 11.07 percent high. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
 
 
 
@@ -347,7 +347,7 @@ PMMC deflection follows average current. On AC it reads zero. Moving-iron deflec
 ### 4.8.7 Waveform statistics
 
 RMS value depends on waveform shape, not just peak.
-**Worked Example 4.4 — three shapes, one peak each.**
+**Worked Example 4.20 — three shapes, one peak each.**
 
 **Problem:** Sine, square, and triangular waves all peak at 311 V. Find the RMS value of each. (For the 325 V peak of Worked Example 0.2, use 229.81 V.)
 
@@ -368,7 +368,7 @@ RMS value depends on waveform shape, not just peak.
 **Engineering check:** Chapter 4 phasor methods assume sinusoids at one frequency; distorted waveforms decompose into harmonics (Fourier), each phasor-solvable. ✓
 ### 4.8.8 Series RL phasor worked
 
-**Worked Example 4.5 — coil-resistor branch.**
+**Worked Example 4.21 — coil-resistor branch.**
 
 **Problem:** `R = 20 Ω`, `XL = 45 Ω` across 230 V (rms), 50 Hz. Find the impedance and the complex power drawn from the supply.
 
@@ -444,7 +444,7 @@ Tariff arithmetic mirrors the same logic: compute current before and after corre
 
 ### 4.8.14 Parallel branches phasor sum
 
-**Worked Example 4.7 — RL branch paralleled with a capacitor (fresh numbers).**
+**Worked Example 4.22 — RL branch paralleled with a capacitor (fresh numbers).**
 
 **Problem:** Branch 1: `25 + j60 Ω` (a fresh branch, not Example 4.5's) across 230 V, paralleled with a pure capacitor `XC = 120 Ω`. Find the total line current and the improved power factor.
 
@@ -481,7 +481,7 @@ Graphical locus reading prevents algebraic slips: if the computed angle sign con
 Locus sketching is rarely required, but the picture disciplines every phasor answer.
 
 
-**Worked Example 4.8 — add two phasors honestly.**
+**Worked Example 4.23 — add two phasors honestly.**
 
 **Problem:** Add `10∠30°` and `5∠−60°` (amplitudes, degrees).
 
@@ -520,7 +520,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 4. The 90° lead is the reference direction against which inductive lag is measured in every phasor diagram.
 
-**Engineering check:** Put 100 Ω in series with this capacitor: `Z = 100 − j318.3099 Ω` leads current by `atan(318.3099/100) = 72.5594°` instead of the pure 90° — resistance rotates the lead back by exactly the drop the capacitor's own angle loses. ✓
+**Engineering check:** Put 100 Ω in series with this capacitor: `Z = 100 − j318.3099 Ω`, so current leads voltage by `atan(318.3099/100) = 72.5594°` instead of the pure 90° — resistance rotates the lead back by exactly the drop the capacitor's own angle loses. ✓
 
 
 ### 4.8.16 Reactive power circulation
@@ -552,7 +552,7 @@ Sketch-first discipline closes this chapter's method: draw the phasor diagram wi
 
 An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: switching at the voltage peak starts the steady-state current near its own peak in opposition, minimising the transient; switching at voltage zero maximises it.
 
-**Worked Example 3.20 — switched-AC RL transient.**
+**Worked Example 4.19 — switched-AC RL transient.**
 
 **Problem:** Series RL: `R = 10 Ω`, `L = 0.1 H`, switched onto `230 V rms, 50 Hz` at the voltage zero crossing, with zero initial current. Find the current expression and the transient magnitude.
 

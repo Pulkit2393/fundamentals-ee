@@ -32,7 +32,7 @@ e = B l v        volts
 
 Fleming's left-hand rule gives force direction for motors.
 Fleming's right-hand rule gives induced emf direction for generators.
-Chapter 1 introduced both rules as memory hooks.
+Both rules are worth memorising before the quantitative laws.
 Here they attach to quantitative laws.
 
 **Worked Example 9.1 — force.**
@@ -115,7 +115,7 @@ Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P
 
 ### 9.2.2 Self-excitation and critical field resistance
 
-A shunt generator needs no external exciter: residual flux in the poles generates a small emf `E0` at speed, that emf drives current through the parallel field winding, the current strengthens the flux, and the strengthened flux generates more emf — voltage bootstraps itself upward along the open-circuit characteristic (OCC) until the field-resistance line `Ef = If·Rf` meets the saturation curve. Two conditions govern whether buildup happens at all. Polarity must aid the residual flux (reverse the field connections or prime the field briefly if it does not). And `Rf` must lie below the critical resistance `Rcrit`, the slope of the tangent to the OCC at the origin: above `Rcrit` the resistance line never catches the curve and voltage stalls near `E0`; below it, buildup proceeds to the intersection point, where saturation caps further rise. Higher speed raises the critical resistance in proportion: the OCC stretches vertically with speed at fixed field current, so its initial slope `dE/dIf` steepens and `Rcrit` (that slope) grows with speed — buildup gets easier, not harder, as speed rises, which is why a machine that fails to build up when cranked slowly succeeds at rated speed. Compounding and separate excitation (Section 9.2.1) are arrangements for controlling exactly this equilibrium.
+A shunt generator needs no external exciter: residual flux in the poles generates a small emf `E0` at speed, that emf drives current through the parallel field winding, the current strengthens the flux, and the strengthened flux generates more emf — voltage bootstraps itself upward along the open-circuit characteristic (OCC) until the field-resistance line `Eg = If·Rf` meets the saturation curve. Two conditions govern whether buildup happens at all. Polarity must aid the residual flux (reverse the field connections or prime the field briefly if it does not). And `Rf` must lie below the critical resistance `Rcrit`, the slope of the tangent to the OCC at the origin: above `Rcrit` the resistance line never catches the curve and voltage stalls near `E0`; below it, buildup proceeds to the intersection point, where saturation caps further rise. Higher speed raises the critical resistance in proportion: the OCC stretches vertically with speed at fixed field current, so its initial slope `dE/dIf` steepens and `Rcrit` (that slope) grows with speed — buildup gets easier, not harder, as speed rises, which is why a machine that fails to build up when cranked slowly succeeds at rated speed. Compounding and separate excitation (Section 9.2.1) are arrangements for controlling exactly this equilibrium.
 
 ## 9.3 DC motor
 
@@ -290,7 +290,7 @@ Chapter 9 equations are their machines, algebraised.
 
 - **Starterless switching.** Standstill current is ruinous (Example 9.5).
 - **Confusing `E_b` sign.** Back EMF opposes supply in motoring.
-- **Torque from shaft speed with electrical power.** Use developed power/synchronous-consistent speed pairs carefully.
+- **Torque from shaft speed with electrical power.** Use developed power `Eb·Ia` divided by the actual angular speed `ω`.
 - **Field open-circuit on running shunt motor.** Overspeed danger. Appendix B warns again.
 - **Efficiency stage mixing.** Separate copper, iron, mechanical losses.
 
@@ -394,7 +394,7 @@ Large-machine acceptance testing still debates these classical methods in standa
 
 Three handles exist: armature voltage, field flux, armature resistance.
 Voltage control: smooth, efficient, needs a variable source (Ward-Leonard historically, electronic drives today).
-Flux control: weakening raises speed above rated; strengthening is thermally limited. Shunt machines only (series flux follows current automatically).
+Flux control: weakening raises speed above rated. Shunt machines use a field rheostat; series machines use diverter or tapped field windings (strengthening is thermally limited in both).
 Resistance control: simple, wasteful, drooping. Legacy crane duty.
 Modern practice pairs voltage control (below base speed, constant torque) with flux weakening (above base speed, constant power). The torque-speed envelope becomes rectangular: full torque to base, full power beyond.
 AC drives (Chapters 10-11) replicate the envelope with frequency and voltage scaling.
@@ -439,7 +439,7 @@ Protection is control philosophy expressed in hardware.
 Load current mmf distorts the main flux pole-to-pole (cross-magnetising) and weakens it net at heavy load (demagnetising component in saturated designs).
 Consequences stack: flux distortion shifts the neutral axis (brush shift historically compensated), sparking worsens at the commutator (Section 9.7.4), generated EMF falls slightly beyond resistance droop.
 Interpoles restore local commutating flux in larger machines. Compensating windings cancel armature mmf outright in premium designs.
-Generator terminal droop (Section 9.7.1) deepens under reaction; compounding (Section 9.6 extended study) compensates.
+Generator terminal droop (Section 9.7.1) deepens under reaction; compounding (Section 9.7.8) compensates.
 A complete answer lists four items: distortion, weakening, sparking, remedies.
 
 ### 9.7.15 Shunt torque-speed ladder unified
@@ -448,7 +448,7 @@ The droop method of Worked Example 9.17 and the torque identity `T = Eb·Ia/ω` 
 
 **Worked Example 9.14 — forty-five amperes, droop and torque together.**
 
-**Problem:** Shunt motor of Worked Example 9.17 (230 V, Ra = 0.2 Ω, flux constant) at `Ia = 45 A`, 1500 rpm class (`ω = 157.0796 rad/s`). Find Eb, the speed ratio and the shaft torque at 45 A.
+**Problem:** Shunt motor of Worked Example 9.17 (230 V, Ra = 0.2 Ω, flux constant) at `Ia = 45 A`, 1500 rpm class (`ω = 157.0796 rad/s`). Find Eb, the speed ratio and the developed torque at 45 A.
 
 **Solution:**
 
@@ -494,9 +494,9 @@ Method summary for ladder questions: first declare the flux assumption (constant
 
 ### 9.7.17 Armature circuit voltage balance
 
-Every operating point obeys `V = Eb + IaRa + brush drops`. Example chain at 45 A: `230 = 221 + 9 + brush allowance` (brush drop folded into the Eb definition here; Example 9.8 generator accounting showed it explicitly on the generation side).
+Every operating point obeys `V = Eb + IaRa + brush drops`. Example chain at 45 A: `230 = 221 + 9` (brush drop folded into the Eb definition here; Example 9.8 generator accounting showed it explicitly on the generation side).
 Measuring Eb directly is impossible on a running machine; back-calculation from V, Ia, Ra and brush data is the working method.
-Locked-rotor and running points are the same equation at s extremes (motor family Chapter 10 shares the structure).
+Locked-rotor (ω = 0, Eb = 0) and running (Eb ≈ V) points are the same equation at its two extremes (the motor family of Chapter 10 shares the structure).
 Voltage-balance questions collapse to one-line substitutions; the trap is the Eb sign convention between motor and generator.
 
 

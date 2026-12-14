@@ -232,7 +232,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Engineering check:** Energy sloshes between `L` and `C` while `R` removes it. ✓
 
-**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0² = 1/(LC)` gives the standard form `s² + 2αs + ω0² = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α² − ω0²)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.9 component set `L = 0.1 H`, `C = 100 µF`.
+**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0² = 1/(LC)` gives the standard form `s² + 2αs + ω0² = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α² − ω0²)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Two worked source-free cases and one forced case follow with the Section 3.6.9 component set `L = 0.1 H`, `C = 100 µF`.
 
 **Worked Example 3.17 — overdamped ring-down worked.**
 
@@ -301,7 +301,7 @@ Parallel resistance damps by draining the node.
 Series critical resistance: `R_crit = 2√(L/C)`.
 Parallel critical resistance: `R_crit = (1/2)√(L/C)`.
 These set the boundary between ringing and creeping.
-Measurement instruments are designed near critical damping (Chapter 12).
+Measurement instruments are designed near critical damping.
 Surge suppressors exploit the overdamped side.
 
 ### 3.4.4 State-space form

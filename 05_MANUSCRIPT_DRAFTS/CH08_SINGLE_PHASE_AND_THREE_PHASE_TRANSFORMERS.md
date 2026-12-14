@@ -501,7 +501,7 @@ BEE scope: nameplate literacy plus the life-temperature law.
 
 3. Voltage ratio (line): `11000/400 = 27.50`.
 
-4. If HV is star and LV is delta (Dyn), phase currents split differently on each side while line currents obey the formulas above. That distinction is exact and worth stating.
+4. If HV is delta and LV is star (Dyn), phase currents split differently on each side while line currents obey the formulas above. That distinction is exact and worth stating.
 
 5. Cable and busbar sizing start from line currents; winding heating follows phase currents.
 
@@ -583,7 +583,7 @@ Smart regulators increasingly automate OLTC under SCADA supervision.
 **Engineering check:** Protection pickup settings coordinate between load current (144.3376 A class) and fault floor (1804.22 A class): a wide, forgiving window — the practical gift of percent impedance. ✓
 
 
-**Worked Example 8.21 — standing loss percentage.**
+**Worked Example 8.22 — standing loss percentage.**
 
 **Problem:** Unit of Worked Examples 8.20–8.8: core loss 120 W on a 4000 VA rating. Find the standing core loss as a percentage of rated VA.
 

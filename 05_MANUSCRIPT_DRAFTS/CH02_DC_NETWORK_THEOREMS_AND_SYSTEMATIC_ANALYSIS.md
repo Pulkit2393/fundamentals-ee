@@ -131,7 +131,7 @@ one voltage source Vth in series with one resistance Rth
 Dependent sources stay alive when `Rth` is measured.
 Here `I_sc` is the short-circuit current at the terminals. The general method is the external test source: deactivate the independent sources, leave any dependent sources active, apply a test voltage `vtest` at the terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The ratio `Rth = V_oc/I_sc` works only while independent sources remain active in the circuit.
 
-**Structural proof (Thevenin, by superposition and a test source).** Apply superposition at the port. (a) With the port open and the internal independent sources active, the terminal voltage is `V = Voc`. (b) Deactivate every independent source (voltage sources shorted, current sources opened) and draw an external test current `itest` out of the positive terminal: dependent sources stay active. By the passive sign convention, current leaving the positive terminal means the entering current is `−itest`, so the port voltage is `V = −Rth·itest`, where `Rth` is whatever resistance the deactivated interior presents — the external test-source method of Section 2.1.1. (c) Superpose (a) and (b): with the sources live and a load drawing current `I` from the port, `V = Voc − Rth·I`. That affine law is therefore derived, not assumed: `Vth = Voc` and `Rth` from step (b) reproduce every terminal pair the interior can produce, which is exactly the claim of Thevenin's theorem. Norton's form is the same line read as `I = Isc − V/Rth` with `Isc = Voc/Rth`. Substitution (Section 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
+**Structural proof (Thevenin, by superposition and a test source).** Apply superposition at the port. (a) With the port open and the internal independent sources active, the terminal voltage is `V = Voc`. (b) Deactivate every independent source (voltage sources shorted, current sources opened) and draw an external test current `itest` out of the positive terminal: dependent sources stay active. By the passive sign convention, current leaving the positive terminal means the entering current is `−itest`, so the port voltage is `V = −Rth·itest`, where `Rth` is whatever resistance the deactivated interior presents — the external test-source method of Section 2.2.2. (c) Superpose (a) and (b): with the sources live and a load drawing current `I` from the port, `V = Voc − Rth·I`. That affine law is therefore derived, not assumed: `Vth = Voc` and `Rth` from step (b) reproduce every terminal pair the interior can produce, which is exactly the claim of Thevenin's theorem. Norton's form is the same line read as `I = Isc − V/Rth` with `Isc = Voc/Rth`. Substitution (Section 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
 ### 2.2.2 Recipe
 
@@ -428,7 +428,7 @@ For `Vth = 20 V`, `Rth = 8 Ω`:
 `RL = 16 Ω` gives `11.1111 W`.
 The curve is symmetric on a log-resistance axis.
 Half-maximum loads sit well away from match.
-Efficiency at match is 50 percent. Away from match, efficiency rises toward 100 percent for small loads while delivered power falls.
+Efficiency at match is 50 percent. Away from match, efficiency rises toward 100 percent for large loads while delivered power falls.
 Choose operating points by purpose: signal matching or power efficiency.
 
 ### 2.10.4 Pioneer spotlight: Kirchhoff
@@ -467,7 +467,7 @@ If it does not, an arithmetic slip exists. Find it before moving on.
 
 ### 2.10.8 Norton equivalent worked
 
-**Worked Example 2.9 — current-source form.**
+**Worked Example 2.20 — current-source form.**
 
 **Problem:** 12 V source behind 6 Ω, terminal pair across a 4 Ω resistor to ground. Thevenin values are `Vth = 4.80 V`, `Rth = 2.40 Ω`. Find the Norton equivalent at the terminals.
 
@@ -497,11 +497,11 @@ If it does not, an arithmetic slip exists. Find it before moving on.
 
 2. At balance the detector branch carries no current, so neither its resistance nor the supply voltage enters the result. That independence is why null methods anchor precision measurement: the galvanometer only needs sensitivity, not calibration.
 
-3. Unbalance a single arm by 1 percent and deflection reappears proportionally near balance, giving the bridge its measuring sensitivity. AC bridges extend the idea with reactances and phase balance conditions in impedance bridges such as Maxwell and Hay bridges (Chapter 12 references).
+3. Unbalance a single arm by 1 percent and deflection reappears proportionally near balance, giving the bridge its measuring sensitivity. AC bridges extend the idea with reactances and phase balance conditions in impedance bridges such as Maxwell and Hay bridges.
 
 4. Wheatstone bridges with strain gauges (Appendix A sensors) convert micro-resistance changes into measurable unbalance voltages.
 
-5. Star-delta conversion (Section 2.7 extended study) reduces bridge networks with no null arm into solvable ladders.
+5. Star-delta conversion (Section 2.7) reduces bridge networks with no null arm into solvable ladders.
 
 6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Confusing the two is the standard error here.
 
@@ -566,6 +566,6 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[C]`
 - **P2.18** Derive the maximum-power condition RL = Rth for a DC Thevenin source by differentiating `PL = Vth²·RL/(Rth + RL)²` with respect to RL. `[C]`
 - **P2.19** Design: a source has Vth = 20 V, Rth = 2 Ω. Choose RL for at least 90% delivery efficiency; find RL and the delivered power at that choice. `[C]`
-- **P2.20** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` opposing clockwise mesh-2 travel, clockwise i2. Find i1 and i2. `[B]`
+- **P2.20** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` opposing clockwise mesh-2 travel, clockwise i2. Find i1 and i2. `[C]`
 
 Answers to all problems are in Appendix C.

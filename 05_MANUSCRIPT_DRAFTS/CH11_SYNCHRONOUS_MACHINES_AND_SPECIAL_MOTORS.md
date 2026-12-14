@@ -442,11 +442,11 @@ Appendix B does not parallel alternators; the theory questions stand alone.
 
 **Worked Example 11.9 — the sine law in watts.**
 
-**Problem:** Single-phase equivalent of Example 11.4: terminal `V = 230 V`, generated emf `E = 263.0589 V`, synchronous reactance `Xs = 5 Ω` (resistance neglected for the power-angle skeleton). Find the power at the given load angle and the pull-out power.
+**Problem:** Single-phase equivalent of Example 11.4: terminal `V = 230 V`, generated emf `Ef = 263.0589 V`, synchronous reactance `Xs = 5 Ω` (resistance neglected for the power-angle skeleton). Find the power at the given load angle and the pull-out power.
 
 **Solution:**
 
-1. `Power transferred: P = (V·E/Xs)·sinδ = (230 × 263.0589/5)·sinδ = 12100.7094·sinδ W`.
+1. `Power transferred: P = (V·Ef/Xs)·sinδ = (230 × 263.0589/5)·sinδ = 12100.7094·sinδ W`.
 
 2. δ = 20°: `P = 4138.6864 W`.
 
@@ -456,7 +456,7 @@ Appendix B does not parallel alternators; the theory questions stand alone.
 
 5. δ = 90°: `P = 12100.7094 W` (pull-out ceiling).
 
-6. Normal machines operate at modest δ (20–40°) leaving 2–3× torque margin to pull-out.
+6. Normal machines operate at modest δ (20–30°) leaving 2–3× torque margin to pull-out (1.6–2.9× over the wider 20–40° band).
 
 7. Mechanical input surplus advances δ; synchronising torque (the sine slope) restores balance. Hunting (Section 11.4.4) is oscillation about whatever δ equilibrium the load demands.
 
@@ -601,7 +601,7 @@ Magnitude: |Ef| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345�
 
 2. Reactive power delivered: `Q = P·tan(acos 0.9) = 9200 × 0.4843 = 4455.7634 var` capacitive.
 
-3. Compare unity pf (Example 11.8): 13.2791 A. var support costs +1.4754 A of line current (~11 percent more heating at same watts).
+3. Compare unity pf (Example 11.8): 13.2791 A. var support costs +1.4754 A of line current (~11 percent more current, ~23 percent more I²R heating at same watts).
 
 4. Plant compensation economics: synchronous motors at part load often run overexcited as rotating compensators, trading copper heat for avoided capacitor-bank cost.
 

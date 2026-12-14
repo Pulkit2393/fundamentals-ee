@@ -291,7 +291,7 @@ Maximum average power from a reactive source needs complex conjugate load: `Z_L 
 ### 5.6.3 Reading Bode magnitudes `[Advanced Extension]`
 
 The impedance values of Worked Example 5.6 convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points.
-Transfer-function view: with `H(jω) = Vout/Vin`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic. For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners.
+Transfer-function view: with `H(jω) = Vout/Vin`, magnitude and phase versus log frequency replace point-by-point phasor arithmetic. For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners.
  In `s`-language the same curves are pole diagrams: the series RLC band-pass `H(s) = s(R/L)/(s² + (R/L)s + 1/(LC))` (which evaluates to `1` at resonance `s = jω0`) carries poles at `s = −α ± √(α² − ω0²)` (Section 3.4.4's characteristic roots), and `α` sets both the bandwidth (Section 5.3.2) and the corner rounding seen here. Negative feedback and filter synthesis later in a controls course are pole placement by other names.
  Slope reasoning comes first; points second.
 
@@ -362,11 +362,7 @@ Radio tuners are variable-capacitor resonance circuits. Turn the knob; capacitan
 
 Two coils sharing flux exchange energy at resonance frequencies that split apart. Reflected impedance appears in the primary: `Z_reflected = (ωM)²/Z_secondary`. Tuned transformers in radio exploited that reflection for selectivity. Power transformers (Chapter 8) operate far from tuning: flat response is the goal. Mutual inductance `M = k√(L1L2)` (Chapter 7) quantifies coupling tightness. Loose coupling (k small) suits signal transfer. Tight coupling (k → 1) suits power. Resonant wireless power transfer revives these equations in modern products. BEE scope stops at recognising reflected reactance/resistance signs.
 
-Two tuned circuits coupled at coefficient k split into two resonance peaks when coupling is tight. Critical coupling occurs near the point where the response just flattens to a single maximum. Over-coupling double-peaks; under-coupling single-peaks below maximum transfer.
-Radio IF transformers exploited controlled double-tuning for bandwidth shaping.
-Wireless power pads tune both sides to one frequency and accept the split-mode design space.
-Reflected impedance is the analysis tool: the secondary presents resistance and reactance to the primary at each frequency.
-BEE scope is recognition of the phenomena and the reflection formula.
+Critical coupling occurs near the point where the response just flattens to a single maximum: over-coupling double-peaks, under-coupling single-peaks below maximum transfer. Radio IF transformers exploited controlled double-tuning for bandwidth shaping.
 
 
 
@@ -519,7 +515,7 @@ Always ask where `ω0` falls in any LC installation before energising. Five seco
 
 3. Filter datasheets quote fractional bandwidth when centre frequencies vary across a product family; Q then reads off directly.
 
-4. Narrowband RF channels live below 1 percent fractional bandwidth (crystal territory). Audio tone controls live at tens of percent. Power-frequency correction banks avoid the resonance band altogether by detuning (Sections 5.6, 5.8 extended studies).
+4. Narrowband RF channels live below 1 percent fractional bandwidth (crystal territory). Audio tone controls live at tens of percent. Power-frequency correction banks avoid the resonance band altogether by detuning (Section 5.6.14).
 
 **Engineering check:** At `R = 19.2542 Ω`: `|Z(130)| = √(19.2542² + 33.3492²) = 38.5084 Ω = 2R` ✓ — current exactly halved against resonance, as specified.
 
@@ -541,7 +537,7 @@ Three bench routes: bandwidth ratio `Q = f0/Δf` (Worked Example 5.9); voltage m
 Each reveals different instrument demands: frequency sweep, voltmeter ranges, impedance bridge.
 Lossy coils in iron-core inductors lower Q through hysteresis and eddy terms (Section 7.7.2 scalings) — frequency-dependent Q follows.
 Air-core RF coils reach Q in the hundreds; power-frequency iron chokes sit far lower.
-State measurement frequency with every quoted Q, as Section 4.6 extended study demands for reactances.
+State measurement frequency with every quoted Q, as Section 4.8.10 demands for reactances.
 
 
 ## 5.7 Chapter summary
