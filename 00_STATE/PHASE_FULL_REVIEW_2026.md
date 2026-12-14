@@ -641,3 +641,6 @@ Rebuilt: 232 pp (unchanged); PDF 13049113 B SHA-256 66c50eb2...; DOCX 11707622 B
 - QC (CH08, Sec. 8.4): cantilever parenthetical now names the neglected drop correctly — across the primary series arm `R1 + jωLl1` that the move bypasses, not across the shunt branch.
 - QC (CH08, Sec. 8.7): "one three-phase core with three limb pairs" corrected to three wound limbs, one HV/LV winding pair per limb.
 Rebuilt: 232 pp (unchanged); PDF 13050218 B SHA-256 7a90d738...; DOCX 11707932 B; MD 564594 B; byte-identical build/bundle/downloads; LibreOffice DOCX conversion OK; gates 28/33/39/14/15/16 exit 0; audit10 88934 words 0/0. Two-consecutive-clean counter: 0 of 2.
+
+## Pass 1, run 13 — CLEAN (all four readers ZERO ERRORS, all 16 files read to EOF, no gaps)
+Partitions: QA CH04/CH08/CH12/App.B; QB CH01/CH05/CH09/App.C; QC CH02/CH06/CH10/App.A; QD CH00/CH03/CH07/CH11. Readers recomputed the worked-example numbers in their partitions and verified every cross-reference target; no arithmetic, unit, sign, convention, duplication, or reference errors found. No content change; book identical to the script65 build (232 pp, PDF SHA-256 7a90d738...). Two-consecutive-clean counter: 1 of 2. Pass 2 follows immediately; "done" only if pass 2 is also clean.
