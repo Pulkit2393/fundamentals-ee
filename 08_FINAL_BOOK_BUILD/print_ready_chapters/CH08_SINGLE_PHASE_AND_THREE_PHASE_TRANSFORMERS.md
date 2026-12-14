@@ -4,7 +4,7 @@ Principle, EMF equation, OC/SC tests, equivalent circuit, regulation, efficiency
 
 ### Why This Matters
 
-The transformer settled the AC-versus-DC grid debate with physics: alternating current can be stepped up for efficient transmission, then stepped back down for safe use, while direct current cannot change voltage at all. That one stationary, brushless device made today's grid topology possible. Two bench tests, open-circuit and short-circuit, characterise any unit completely enough to predict voltage regulation, efficiency at any load, and prospective fault current. This chapter derives the equivalent circuit from those tests, then applies it to regulation, efficiency curves, parallel operation, and autotransformer savings.
+The transformer settled the AC-versus-DC grid debate with physics: alternating current can be stepped up for efficient transmission, then stepped back down for safe use, while direct current cannot be transformed at all. That one stationary, brushless device made today's grid topology possible. Two bench tests, open-circuit and short-circuit, characterise any unit completely enough to predict voltage regulation, efficiency at any load, and prospective fault current. This chapter derives the equivalent circuit from those tests, then applies it to regulation, efficiency curves, parallel operation, and autotransformer savings.
 
 ## 8.0 A stationary AC voltage changer
 
@@ -102,7 +102,7 @@ R_eq (winding resistance, series)         X_eq (leakage reactance, series)
 **Derivation (coupled coils to T-equivalent).** Refer the secondary to the primary (`a = N1/N2`, `L2' = a^2L2`, `I2' = I2/a` flowing out of the positive secondary terminal, primed voltage `V2' = a·V2`). Chapter 7's coupled-coil equations become `V1 = R1I1 + jωL1I1 − jω(aM)I2'` and `V2' = jω(aM)I1 − jωL2'I2' − R2'I2'`. Name the magnetising inductance `Lm = aM` and the leakages `Ll1 = L1 − aM`, `Ll2' = L2' − aM`. With magnetising current `Im = I1 − I2'` the equations regroup exactly:
 `V1 = (R1 + jωLl1)I1 + jωLm(I1 − I2')` `V2' = jωLm(I1 − I2') − (R2' + jωLl2')I2'` Read as a circuit: series arms `R1 + jωLl1` and `R2' + jωLl2'` with shunt branch `jωLm` between them carrying `Im` — the T-equivalent, derived rather than narrated.
 
-(Moving the shunt branch to the primary terminals, neglecting the small drop across it, gives the cantilever approximate circuit of most hand calculations.) Refer all values to one side by `a^2` scaling. Series elements `R_eq, X_eq` cause regulation and copper loss. Shunt elements `R_c, X_m` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
+(Moving the shunt branch to the primary terminals, neglecting the small drop across the primary series arm `R1 + jωLl1` that the move bypasses, gives the cantilever approximate circuit of most hand calculations.) Refer all values to one side by `a^2` scaling. Series elements `R_eq, X_eq` cause regulation and copper loss. Shunt elements `R_c, X_m` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
 
 **Worked Example 8.3 — open-circuit test (LV side).**
 
@@ -247,7 +247,7 @@ An autotransformer shares one winding between input and output. Only the differi
 
 **Engineering check:** Same throughput, far less winding copper. ✓
 
-Three single-phase units, or one three-phase core with three limb pairs, form three-phase transformers.
+Three single-phase units, or one three-phase core with three wound limbs (one HV/LV winding pair per limb), form three-phase transformers.
 *star-star, star-delta, delta-delta* choice sets phase shift and neutral access.
 Chapter 6 relations apply per phase. Rating is `√3 V_L I_L` exactly as for loads.
 

@@ -4,7 +4,9 @@ Mmf, reluctance, leakage/fringing, core losses, series magnetic circuits. — B-
 
 ### Why This Matters
 
-Maxwell's equations inside a transformer core are three-dimensional and nonlinear, yet engineers design machines every day with a one-dimensional cartoon: flux follows magnetomotive force through reluctances, exactly like current through resistances. The cartoon works because high-permeability laminated steel confines flux to predictable paths, until an air gap, which dominates the MMF however small, or the knee of the B-H curve, where permeability collapses and inductance stops being a constant. This chapter builds the reluctance model, then marks its breaking points precisely: gaps, saturation, and hysteresis loss.
+Maxwell's equations inside a transformer core are three-dimensional and nonlinear, yet engineers design machines every day with a one-dimensional cartoon: flux follows magnetomotive force through reluctances, exactly like current through resistances.
+
+The cartoon works because high-permeability laminated steel confines flux to predictable paths, until an air gap, which takes over most of the MMF once its length passes roughly `le/μr` (and is nearly negligible below that), or the knee of the B-H curve, where permeability collapses and inductance stops being a constant. This chapter builds the reluctance model, then marks its breaking points precisely: gaps, saturation, and hysteresis loss.
 
 ## 7.0 The magnetic circuit analogy
 

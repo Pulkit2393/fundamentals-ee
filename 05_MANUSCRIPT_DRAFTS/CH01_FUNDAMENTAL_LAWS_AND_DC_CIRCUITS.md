@@ -589,7 +589,7 @@ The transformer equivalent circuit (Chapter 8) is this same source model, refine
 
 A cell's EMF is its open-circuit voltage; its internal resistance converts part of that EMF into internal heat under load. Terminal voltage therefore sags linearly with current: `V = E − Ir`. Two measurements at different loads determine both E and r from simultaneous equations, which is the principle behind battery-condition tests.
 Short-circuit current `E/r` can reach hundreds of amperes even from small cells, which is why battery terminals are insulated and fused — a dropped spanner across a truck battery becomes a welding arc.
-Series cells add EMFs and internal resistances together; parallel cells average EMF but divide internal resistance. Mixed groups trade voltage against capacity and current capability.
+Series cells add EMFs and internal resistances together; parallel identical cells keep the EMF and divide the internal resistance by the number of cells. Unequal cells in parallel settle at the conductance-weighted mean EMF, `Eeq = (E1/r1 + E2/r2)/(1/r1 + 1/r2)` with `req = r1∥r2`, and circulate current between themselves even unloaded. Mixed groups trade voltage against capacity and current capability.
 State of charge moves both E and r, so a single-load test can mislead. Professional battery testers apply a standardised load near half the rated cranking amps and read voltage under that known stress.
 Chapter 9 generators obey the same terminal equation with armature resistance in the r role. The source model learned here returns throughout the book wearing different component costumes.
 

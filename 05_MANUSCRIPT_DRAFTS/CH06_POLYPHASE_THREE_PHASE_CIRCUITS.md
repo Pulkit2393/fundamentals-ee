@@ -401,7 +401,7 @@ Protective relays assume sequence may change after maintenance. So must engineer
 
 1. Capacity factor: `1/√3 = 0.5774`. Available output falls to `57.735 kVA`.
 
-2. Each closed-delta unit is rated 100/3 = 33.3333 kVA. In open-delta service each surviving unit delivers `57.735/2 = 28.8675 kVA`, i.e. 86.60 percent of its own rating. The bank therefore strands 13.4 percent of each transformer's capacity while losing 42.3 percent of bank output — the geometric price of the missing limb.
+2. Each closed-delta unit is rated 100/3 = 33.3333 kVA. In open-delta service each surviving winding still carries the full line voltage times the full line current — its whole 33.3333 kVA rating — but the two units' complex powers stand ±30° about the bank phasor, so each unit's real delivery is `33.3333 × cos30° = 28.8675 kW` (per-unit pf 0.866) while the pair vector-sum to the 57.735 kVA of step 1. No unit is stranded under-loaded; the bank nonetheless loses 42.3 percent of closed-delta output — the geometric price of the missing limb.
 
 3. Voltage regulation worsens and load-angle sensitivity grows, since the missing limb removes a stiffness path.
 
