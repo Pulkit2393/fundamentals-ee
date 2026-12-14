@@ -103,7 +103,7 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Aim.** Measure impedance and power factor of series RL and RC circuits.
 **Apparatus.** AC supply (isolated, fused), resistor, coil/capacitor, voltmeters, ammeter, wattmeter.
 **Circuit.** Isolated AC source → ammeter → series R–L (power-factor run) or R–C; voltmeters across the series pair and across the reactive element; wattmeter across the whole pair.
-**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; variac 0–110 V on the secondary, run at ≤30 V (I = 0.2849 A, resistor dissipation 3.81 W); meters true-rms 0–1 A / 0–30 V.
+**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; variac 0–110 V on the secondary, run at ≤30 V (RL run: I = 0.2849 A, resistor dissipation 3.81 W; RC run: I = 0.0932 A, resistor dissipation 0.409 W); meters true-rms 0–1 A / 0–30 V.
 **Theory link.** Chapter 4, Sections 4.4 to 4.5.
 **Procedure.** Measure supply voltage, element voltages and current.
 Compute `|Z|`, phase angle and pf (three-voltmeter check).
@@ -158,9 +158,9 @@ Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtra
 ## B.10 Experiment L10 — DC shunt motor characteristics
 
 **Aim.** Record speed and torque behaviour of a DC shunt motor.
-**Apparatus.** DC motor coupled to prony-brake/generator load, supplies, tachometer, spring balance.
-**Circuit.** DC supply → starter rheostat → armature (field directly across supply for shunt connection); prony brake on shaft with spring balance read at each load step; record V, Ia, N and brake force.
-**Parts (bench values).** Shunt motor 220 V, ≈0.5–1 kW, 1500 rpm class, Ra ≈ 2 Ω; starter rheostat 100 Ω; prony brake drum radius 0.15 m with spring balance 0–50 N; tachometer 0–3000 rpm. Torque is measured, not inferred: brake torque `T = (W1 − W2)·r` with `W1, W2` the spring-balance readings in newtons at brake radius `r` in metres (if the balance reads kilograms, `T = (m1 − m2)·g·r`). Weigh both hangings with the brake unloaded and loaded.
+**Apparatus.** DC motor coupled to prony-brake/generator load, supplies, tachometer, two spring balances (one per brake end).
+**Circuit.** DC supply → starter rheostat → armature (field directly across supply for shunt connection); prony brake on shaft with spring balances read at each load step; record V, Ia, N and brake force.
+**Parts (bench values).** Shunt motor 220 V, ≈0.5–1 kW, 1500 rpm class, Ra ≈ 2 Ω; starter rheostat 100 Ω; prony brake drum radius 0.15 m with two spring balances 0–50 N, one per end; tachometer 0–3000 rpm. Torque is measured, not inferred: brake torque `T = (W1 − W2)·r` with `W1, W2` the spring-balance readings in newtons at brake radius `r` in metres (if the balance reads kilograms, `T = (m1 − m2)·g·r`). Weigh both hangings with the brake unloaded and loaded.
 **Theory link.** Chapter 9, Sections 9.3 to 9.5.
 **Procedure.** Start through starter steps. Load in steps.
 Record `V, I_a, N` at each load. Note field rheostat effect on speed.

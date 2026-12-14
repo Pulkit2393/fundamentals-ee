@@ -353,7 +353,7 @@ Torque check: T = Pg/ωs = 7500/104.7198 = 71.6197 N·m
 
 4. Weak rural feeders demand star-delta for this reason alone.
 
-5. Changeover at about 70 percent speed; open transition brief torque interruption accepted.
+5. Changeover at about 70 percent speed (a current relay sensing the falling starting current makes the transfer, protecting against premature delta transfer on flywheel-heavy loads); open transition brief torque interruption accepted.
 
 6. Modern closed-transition starters overlap windings during changeover.
 

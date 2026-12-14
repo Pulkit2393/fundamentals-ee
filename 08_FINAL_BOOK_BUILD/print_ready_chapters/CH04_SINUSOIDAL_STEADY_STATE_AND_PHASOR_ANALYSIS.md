@@ -463,9 +463,9 @@ Voltage regulation couples to var flows because reactance drops dominate network
 
 ### 4.8.17 Admittance arithmetic drill
 
-Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`. Branch 2 admittance: `Y2 = 1/(−j40) = +j0.0250 S`. Total: `Y = 0.0120 + j0.0090 S`, magnitude `0.0150 S`, angle `36.8699°`. Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`. ✓ Direct impedance-parallel arithmetic gives the same 3.4500 A.
+230 V rms across the paralleled branches. Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`. Branch 2 admittance: `Y2 = 1/(−j40) = +j0.0250 S`. Total: `Y = 0.0120 + j0.0090 S`, magnitude `0.0150 S`, angle `36.8699°`. Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`.
 
-Conductance 0.0120 S carries all the wattage: `P = V^2G = 52900 × 0.0120 = 634.8000 W`. ✓ Susceptance net +0.0090 S (capacitive) sets the leading angle. Two independent routes converging is the verification habit of this book. Parallels belong to admittance; series belong to impedance; mixed networks convert once at the boundary.
+✓ Direct impedance-parallel arithmetic gives the same 3.4500 A. Conductance 0.0120 S carries all the wattage: `P = V^2G = 52900 × 0.0120 = 634.8000 W`. ✓ Susceptance net +0.0090 S (capacitive) sets the leading angle. Two independent routes converging is the verification habit of this book. Parallels belong to admittance; series belong to impedance; mixed networks convert once at the boundary.
 
 ### 4.8.18 Sketch-first discipline
 

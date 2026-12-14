@@ -246,3 +246,25 @@ DOCX 11,705,518 B (66ba6547…bb42ff), MD 558,850 B (a00c3634…efb2);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (88,019 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 8 runs from zero after this commit.
+
+## Verification pass 1 attempt 8 — 10 findings, 9 fixed (counter still 0)
+
+Fresh rotated readers (QA reported NO ERRORS FOUND for CH03/CH06/CH08/App.A);
+verified centrally, fixed via `scripts/51_pass1_attempt8_fixes.py`
+(idempotent, rerun 0 edits): CH07 Ex.7.19 i2 angle corrected to 134.1872°
+(exact solve) and audit terms to 20.3344 ± j4.2131; CH12 §12.4.1 attribution
+scoped to the 5 percent power-circuit limit Example 1.18 uses, §12.4.3 TT
+narrative corrected (quoted 19.3/2.48 A already include RB inside the 2.0 Ω
+lump of Worked Example 12.6 — no further lowering); CH04 §4.8.17 stem gains
+230 V rms; App.B L6 parenthetical scoped per run (RC: 0.0932 A, 0.409 W at
+30 V), L10 two spring balances (one per brake end) throughout; CH09 §9.3
+`P_in` scoped to the armature circuit (shunt overall adds `V·I_f`); CH05
+§5.6.3 lead phrase corrected to current decibels; CH10 Ex.10.7 gains the
+current-relay changeover sentence behind §10.8.2's pointer. Overturned:
+App.C C.1 pointer to Worked Example 2.7 is correct in draft numbering (its
+step 5 holds the corner-product formulas; the reader used print numbering).
+Rebuild: 231 pp (badge unchanged), PDF 13,039,670 B (d7571ea2…aa8f7),
+DOCX 11,705,716 B (bcc0a0bb…4f9ea), MD 559,367 B (6ccd2d93…a889);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(88,103 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 9 runs from zero after this commit.

@@ -142,7 +142,7 @@ At balance the supply voltage and detector resistance drop out of the result, wh
 
 ### 12.4.1 Wiring anatomy
 
-A domestic supply brings phase and neutral to a distribution board. A main switch, energy meter, RCCB and branch MCBs/fuses follow. Ring or radial circuits feed socket outlets and lighting points. Conductor colours identify phase, neutral and earth. Circuit sizing follows load current with safety margin. Voltage drop limits conductor length for a given size. A commonly applied design limit is 5 percent of nominal voltage for power circuits (3 percent for lighting), as used in Worked Example 1.16.
+A domestic supply brings phase and neutral to a distribution board. A main switch, energy meter, RCCB and branch MCBs/fuses follow. Ring or radial circuits feed socket outlets and lighting points. Conductor colours identify phase, neutral and earth. Circuit sizing follows load current with safety margin. Voltage drop limits conductor length for a given size. A commonly applied design limit is 5 percent of nominal voltage for power circuits, as used in Worked Example 1.16 (3 percent for lighting circuits).
 
 ### 12.4.2 Fuses and MCBs
 
@@ -173,7 +173,7 @@ Ibody = Vtouch / Rbody
 
 Here `Rn` is the TN-S protective-earth return resistance and `RB` the source transformer's earth resistance in the TT loop (the TT fault returns through earth, electrode to electrode, never through a neutral conductor). Low `RE` protects twice: it raises fault current so the breaker or RCD trips fast, and it keeps the touch voltage down to the `Ifault × RE` share. A high-resistance earth is doubly dangerous — touch voltage stays high while fault current may stay too small to trip an overcurrent device — which is why residual-current devices (Section 12.4.4) accompany earthing. **TN-S versus TT.** In a TN-S system the fault returns through a low-impedance protective-earth conductor (`RE = 0.5 Ω` with external loop resistance `Rext = 2.0 Ω`): `Ifault = 230/(2.0 + 0.5) = 92 A`, which trips a 16 A Type-B MCB magnetically in under 0.1 s, and the touch voltage stays near `92 × 0.5 = 46 V`.
 
-In a TT earth-electrode system (`RE = 10 Ω` or `100 Ω`) the return path is the electrode itself: `Ifault` falls to `19.3 A` or `2.48 A` — neither trips a 32 A MCB — while `Vtouch` remains `191 V` to `225 V`, lethal and persistent. That contrast is why a TT electrode must be paired with a 30 mA RCD, which senses the imbalance directly and clears the fault in milliseconds. The TT loop also carries the source transformer's earth resistance `RB` in series with `RE`, lowering fault current still further and throwing more of the 230 V drop outside the protected installation — one more reason the RCD, not the MCB, carries TT protection duty.
+In a TT earth-electrode system (`RE = 10 Ω` or `100 Ω`) the return path is the electrode itself: `Ifault` falls to `19.3 A` or `2.48 A` — neither trips a 32 A MCB — while `Vtouch` remains `191 V` to `225 V`, lethal and persistent. That contrast is why a TT electrode must be paired with a 30 mA RCD, which senses the imbalance directly and clears the fault in milliseconds. The quoted TT currents already include the source transformer's earth resistance `RB` inside the 2.0 Ω external-loop lump of Worked Example 12.7 (source + line + `RB`), so no further lowering applies beyond them; a larger `RB` would throw more of the 230 V drop outside the protected installation — one more reason the RCD, not the MCB, carries TT protection duty.
 
 **Worked Example 12.7 — touch voltage versus earth resistance.**
 

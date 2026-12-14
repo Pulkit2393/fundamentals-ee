@@ -540,7 +540,7 @@ Compute all three quantities distinctly. Conflating VA with W is the classic err
 
 ### 4.8.17 Admittance arithmetic drill
 
-Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`.
+230 V rms across the paralleled branches. Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`.
 Branch 2 admittance: `Y2 = 1/(−j40) = +j0.0250 S`.
 Total: `Y = 0.0120 + j0.0090 S`, magnitude `0.0150 S`, angle `36.8699°`.
 Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`. ✓ Direct impedance-parallel arithmetic gives the same 3.4500 A.

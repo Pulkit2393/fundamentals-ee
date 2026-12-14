@@ -222,11 +222,11 @@ plus signs when both currents enter dotted terminals (aiding), minus when one en
 
 2. Mesh equations (self + mutual terms, dots aiding): `(5 + j31.4159)·i1 + j6.2832·i2 = 100`; `j6.2832·i1 + (10 + j15.7079)·i2 = 0`.
 
-3. Solving the pair: `i1 = 0.6705 − j3.2363 = 3.3051∠−78.29° A`; `i2 = −0.7773 + j0.7997 = 1.1152∠134.1907° A` (secondary mesh direction; delivered load current magnitude 1.1152 A).
+3. Solving the pair: `i1 = 0.6705 − j3.2363 = 3.3051∠−78.29° A`; `i2 = −0.7773 + j0.7997 = 1.1152∠134.1872° A` (secondary mesh direction; delivered load current magnitude 1.1152 A).
 
 4. Load voltage magnitude: `|Vout| = 1.1152 × 10 = 11.1521 V`. Primary current lags the supply by 78.29° — most of the 3.3051 A is magnetising current through L1, not load current.
 
-**Engineering check:** Secondary KVL audit: `j6.2832×i1 + (10 + j15.7079)×i2 = (20.336 + j4.213) + (−20.335 − j4.211) ≈ 0`. ✓
+**Engineering check:** Secondary KVL audit: `j6.2832×i1 + (10 + j15.7079)×i2 = (20.3344 + j4.2131) + (−20.3344 − j4.2131) = 0`. ✓
 
 ### 7.6.2 Magnetic co-energy, force and torque
 

@@ -108,7 +108,7 @@ V = E_b + I_a R_a
 I_a = (V - E_b)/R_a
 ```
 
-Power flow has three stages. Electrical input: `P_in = V I_a`. Armature copper loss: `P_cu = I_a^2 R_a`. Electromechanical power: `P_m = E_b I_a`. Shaft power subtracts iron, friction and windage losses. Torque follows from `P_m = T ω`.
+Power flow has three stages. Electrical input (armature circuit): `P_in = V I_a` (for a shunt motor the overall supply input adds the field power `V·I_f`). Armature copper loss: `P_cu = I_a^2 R_a`. Electromechanical power: `P_m = E_b I_a`. Shaft power subtracts iron, friction and windage losses. Torque follows from `P_m = T ω`.
 
 **Worked Example 9.4 — torque from back-emf power.**
 
