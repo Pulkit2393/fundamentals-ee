@@ -757,7 +757,7 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 2. Substitution: `sm = 0.5/√(0.09 + 4.9997) = 0.5/2.2561 = 0.2216`
 - **P10.13**: T = 51.9157 N·m
 1. Formula: `T = 3·I2'^2(R2'/s)/ωs` with `I2' = Vth/|Zth + Z2'/s|`.
-2. Substitution: `I2' = 200/√((0.5 + 13.3333)^2 + 2.2^2) = 14.2778 A`; `T = 51.9157 N·m`
+2. Substitution: `I2' = 200/√((0.5 + 13.3333)^2 + 2.2^2) = 14.2784 A`; `T = 51.9157 N·m`
 - **P10.14**: Zbr = 2.5000∠+32.0000° Ω (Req = 2.1201 Ω, Xeq = 1.3248 Ω)
 1. Formula: `Zbr = V/I` magnitude and angle; components from cos/sin of 32°.
 2. Substitution: `|Zbr| = 100/40 = 2.5 Ω` at `+32°` (inductive: current lags voltage); `Req = 2.5cos32° = 2.1201 Ω`, `Xeq = 2.5sin32° = 1.3248 Ω`

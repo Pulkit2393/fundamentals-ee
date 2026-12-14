@@ -4,7 +4,7 @@ DC machine as generator and motor, EMF/torque relations, back EMF, starter need.
 
 ### Why This Matters
 
-One equation pair runs both directions of electromechanical conversion: force on a conductor, F = Bil, and motional emf, e = Blv. Feed current in and the machine motors; turn the shaft and it generates, the same copper, iron, and flux doing the converse job. DC machines built industry on that reversibility and on speed control no other early machine matched, paying for it with a mechanical commutator and brushes that wear, spark, and demand maintenance. This chapter derives torque and generated emf from the two laws, then confronts commutation honestly.
+One equation pair runs both directions of electromechanical conversion: force on a mutually perpendicular conductor, F = Bil, and motional emf, e = Blv. Feed current in and the machine motors; turn the shaft and it generates, the same copper, iron, and flux doing the converse job. DC machines built industry on that reversibility and on speed control no other early machine matched, paying for it with a mechanical commutator and brushes that wear, spark, and demand maintenance. This chapter derives torque and generated emf from the two laws, then confronts commutation honestly.
 
 ## 9.0 One machine, two directions
 
@@ -18,13 +18,13 @@ Machine equations and efficiencies follow.
 
 ## 9.1 Force on a conductor and motional emf
 
-A straight conductor carrying current `i`, length `l`, in field `B` experiences force:
+A straight conductor carrying current `i`, length `l`, in field `B`, mutually perpendicular, experiences force (in general `F = B·i·l·sinθ`, θ the angle between `i` and `B`):
 
 ```
 F = B i l        newtons, perpendicular to both B and i
 ```
 
-A conductor moving at velocity `v` across the field develops motional emf:
+A conductor moving at velocity `v` across the field, motion perpendicular to `B`, develops motional emf (in general `e = B·l·v·sinθ`, θ the angle between `v` and `B`):
 
 ```
 e = B l v        volts

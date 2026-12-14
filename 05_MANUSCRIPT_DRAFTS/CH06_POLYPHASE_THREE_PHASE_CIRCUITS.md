@@ -19,7 +19,7 @@ Unbalanced systems are flagged where they change practice.
 
 Phase sequence names the order in which phases peak.
 The standard sequence is R-Y-B (or A-B-C).
-Reversing any two leads reverses motor rotation (Chapter 10).
+Reversing any two leads reverses motor rotation (Section 6.7.11; Chapter 10, Section 10.1).
 Sequence is therefore a wiring fact, not a detail.
 
 ## 6.1 Star connection
@@ -131,7 +131,7 @@ tan φ = √3 (W2 - W1) / (W1 + W2)
 
 W1 (the R-line meter) reverses (reads negative) when `φ > 60°` lagging, i.e. pf below 0.5 lagging.
 Reverse its connections to read magnitude, then subtract it from W2 — or equivalently keep the signed (negative) W1 in the sum and difference formulas above.
-Chapter 12 turns this theory into bench procedure.
+Appendix B L9 turns this theory into bench procedure.
 
 **Worked Example 6.5 — wattmeter pair.**
 

@@ -93,7 +93,7 @@ A stepper moves one precise angle per pulse. Variable-reluctance (VR) steppers e
 VR: step angle = 360° / (m × Nr)
 ```
 
-Hybrid steppers (unipolar or bipolar drive) energise each phase in both polarities in turn, doubling the steps per electrical cycle:
+Hybrid steppers (unipolar or bipolar drive) double the steps per electrical cycle — bipolar drive by energising each phase in both polarities in turn, unipolar drive by sequencing centre-tapped half-windings:
 
 ```
 Hybrid (unipolar or bipolar): step angle = 360° / (2 × m × Nr)

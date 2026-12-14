@@ -10,7 +10,7 @@ The world's grids settled on three phases displaced by 120° for one decisive re
 
 A three-phase alternator carries three windings displaced by 120 electrical degrees. Each winding induces a sinusoid of equal magnitude. The three waves are offset by one third of a cycle. Together they deliver smoother power than any single phase. Instantaneous three-phase power of a balanced load is constant in time. That constancy is why heavy industry motors are three-phase. This chapter analyses balanced systems completely. Unbalanced systems are flagged where they change practice.
 
-Phase sequence names the order in which phases peak. The standard sequence is R-Y-B (or A-B-C). Reversing any two leads reverses motor rotation (Chapter 10). Sequence is therefore a wiring fact, not a detail.
+Phase sequence names the order in which phases peak. The standard sequence is R-Y-B (or A-B-C). Reversing any two leads reverses motor rotation (Section 6.7.11; Chapter 10, Section 10.1). Sequence is therefore a wiring fact, not a detail.
 
 ## 6.1 Star connection
 
@@ -115,7 +115,7 @@ W1 + W2 = P_total
 tan φ = √3 (W2 - W1) / (W1 + W2)
 ```
 
-W1 (the R-line meter) reverses (reads negative) when `φ > 60°` lagging, i.e. pf below 0.5 lagging. Reverse its connections to read magnitude, then subtract it from W2 — or equivalently keep the signed (negative) W1 in the sum and difference formulas above. Chapter 12 turns this theory into bench procedure.
+W1 (the R-line meter) reverses (reads negative) when `φ > 60°` lagging, i.e. pf below 0.5 lagging. Reverse its connections to read magnitude, then subtract it from W2 — or equivalently keep the signed (negative) W1 in the sum and difference formulas above. Appendix B L9 turns this theory into bench procedure.
 
 **Worked Example 6.5 — wattmeter pair.**
 

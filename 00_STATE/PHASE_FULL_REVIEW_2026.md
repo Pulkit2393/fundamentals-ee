@@ -620,3 +620,14 @@ audit10 reports 88,736 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1, run 11 (post-compaction) — 9 findings (QA 2 uncertain, QB 1 uncertain, QC 1 confirmed + 1 uncertain, QD 2 confirmed + 2 uncertain), all verified by central recomputation and fixed via scripts/64_pass1_run11_fixes.py (idempotent)
+- QA (CH04, Sec. 4.3): citation "average power needs the conjugate product `S = V·I*`" contradicted the peak-phasor derivation on the same page (Re{V e^{jωt}} gives S = (1/2)V·I*) — the sentence now distinguishes the RMS lock form from the peak-derivation form.
+- QA (CH04, Sec. 4.6 drill): signed susceptances (−0.0160 S inductive branch, +0.0250 S capacitive branch) vs positive magnitudes B_C/B_L — the drill line now states B_C, B_L are positive magnitudes with signed branch susceptances +jB_C / −jB_L.
+- QB (CH09, Sec. 9.1 + front matter): F = Bil and e = Blv stated without the perpendicular precondition — both now carry "mutually perpendicular" plus the general sinθ forms.
+- QC (CH06, Sec. 6.3 closing): bench procedure attributed to Chapter 12 — pointer now Appendix B L9; lead-swap rotation pointer now Section 6.7.11 / Chapter 10 Section 10.1.
+- QD (CH07): Φ = 3.5908×10^−4 Wb typo → 3.5904×10^−4 Wb (recomputed 400/1114084.6016 = 3.5903916e−4).
+- QD (App. C, P10.13): I2′ = 14.2778 A → 14.2784 A (recomputed: 200/sqrt(13.8333² + 2.2²) = 14.278424 A); torque 51.9157 N·m unchanged (exact I2′ gives it).
+- QD (CH03, Sec. 3.7.2): semilog slope −1/τ stated for both charge and discharge — now qualified to the discharge fall, with ln(Vs − v) named for the charging rise.
+- QD (CH11, Sec. 11.3.2): "energise each phase in both polarities" was said of unipolar hybrid too — clause now restricted to bipolar drive; unipolar named as centre-tapped half-winding sequencing; the 360°/(2·m·Nr) count itself unchanged.
+Rebuilt: 232 pp (unchanged); PDF 13049113 B SHA-256 66c50eb2...; DOCX 11707622 B; MD 563976 B; byte-identical build/bundle/downloads; LibreOffice DOCX conversion OK; gates 28/33/39/14/15/16 exit 0; audit10 88828 words 0/0. Two-consecutive-clean counter: 0 of 2.

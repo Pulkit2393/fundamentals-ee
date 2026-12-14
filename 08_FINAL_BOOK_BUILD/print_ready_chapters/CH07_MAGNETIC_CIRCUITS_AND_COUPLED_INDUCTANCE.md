@@ -70,7 +70,7 @@ With `B = μH` uniform over cross-section `A`, total flux `Φ = B·A = μ·A·Ni
 
 ## 7.3 The air-gap lesson
 
-Cut a 1 mm gap into the Worked Example 7.1 core. Flux must cross air. Gap reluctance: `ℛ_gap = 0.001/(4π×10^-7 × 10^-3) = 795774.7155 A-t/Wb`. Total reluctance: `318309.8862 + 795774.7155 = 1114084.6016 A-t/Wb`. New flux: `Φ = 400/1114084.6016 = 3.5908×10^-4 Wb`. New density: `B = 0.3590 T`. Gap share of reluctance: `795774.7155/1114084.6016 = 71.4286%`. One millimetre of air outweighs 400 mm of iron. Field intensity in the gap: `B/μ0 = 285714.2857 A/m`. In the iron: `B/(μ0 μr) = 285.7143 A/m`. Same `B`, thousandfold different `H`. Design moral: whoever controls the gap controls the flux.
+Cut a 1 mm gap into the Worked Example 7.1 core. Flux must cross air. Gap reluctance: `ℛ_gap = 0.001/(4π×10^-7 × 10^-3) = 795774.7155 A-t/Wb`. Total reluctance: `318309.8862 + 795774.7155 = 1114084.6016 A-t/Wb`. New flux: `Φ = 400/1114084.6016 = 3.5904×10^-4 Wb`. New density: `B = 0.3590 T`. Gap share of reluctance: `795774.7155/1114084.6016 = 71.4286%`. One millimetre of air outweighs 400 mm of iron. Field intensity in the gap: `B/μ0 = 285714.2857 A/m`. In the iron: `B/(μ0 μr) = 285.7143 A/m`. Same `B`, thousandfold different `H`. Design moral: whoever controls the gap controls the flux.
 
 **Worked Example 7.2 — gap mmf share.**
 

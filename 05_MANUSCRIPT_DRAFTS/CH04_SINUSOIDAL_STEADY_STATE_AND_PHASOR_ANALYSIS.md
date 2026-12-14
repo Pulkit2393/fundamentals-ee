@@ -89,7 +89,7 @@ Susceptance is measured in siemens.
 Lagging current means inductive load.
 Leading current means capacitive load.
 
-**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{V·e^(jωt)}` with constant complex amplitude **V** (a peak-amplitude phasor in this derivation; the locked RMS phasor is V/√2). Differentiation acts on the exponential alone: `dv/dt = Re{jω·V·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Only linear operations map this way: sums and derivatives at one frequency are safe, but products are not — `Re{V·e^(jωt)}·Re{I·e^(jωt)}` is not `Re{V·I·e^(j2ωt)}`, because a product of sinusoids creates DC and `2ω` terms. That failure is exactly why average power needs the conjugate product `S = V·I*` (Chapter 5) and why instantaneous power pulsates at twice the frequency. Convention lock for this book: phasors in Chapter 4 onward are RMS phasors unless peak Vm is explicitly declared, following the passive sign convention (current entering the positive terminal of a passive load).
+**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{V·e^(jωt)}` with constant complex amplitude **V** (a peak-amplitude phasor in this derivation; the locked RMS phasor is V/√2). Differentiation acts on the exponential alone: `dv/dt = Re{jω·V·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Only linear operations map this way: sums and derivatives at one frequency are safe, but products are not — `Re{V·e^(jωt)}·Re{I·e^(jωt)}` is not `Re{V·I·e^(j2ωt)}`, because a product of sinusoids creates DC and `2ω` terms. That failure is exactly why average power needs the conjugate product — with the RMS phasors of this book's lock, `S = V·I*` (Chapter 5); with the peak phasors of this derivation, `S = (1/2)V·I*` — and why instantaneous power pulsates at twice the frequency. Convention lock for this book: phasors in Chapter 4 onward are RMS phasors unless peak Vm is explicitly declared, following the passive sign convention (current entering the positive terminal of a passive load).
 
 ## 4.4 Each element alone
 
@@ -212,7 +212,7 @@ Unity when reactances cancel (Chapter 5 resonance).
 Parallel admittances add:
 
 ```
-Y = G + j(B_C - B_L)        branch currents add as phasors
+Y = G + j(B_C - B_L)        branch currents add as phasors  (B_C, B_L positive magnitudes; signed branch susceptances are +jB_C and −jB_L)
 ```
 
 Total current is the phasor sum of branch currents.

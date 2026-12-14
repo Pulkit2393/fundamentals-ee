@@ -111,7 +111,7 @@ Variable-reluctance (VR) steppers energise one phase polarity sequence at a time
 VR: step angle = 360° / (m × Nr)
 ```
 
-Hybrid steppers (unipolar or bipolar drive) energise each phase in both polarities in turn, doubling the steps per electrical cycle:
+Hybrid steppers (unipolar or bipolar drive) double the steps per electrical cycle — bipolar drive by energising each phase in both polarities in turn, unipolar drive by sequencing centre-tapped half-windings:
 
 ```
 Hybrid (unipolar or bipolar): step angle = 360° / (2 × m × Nr)
