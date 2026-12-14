@@ -212,7 +212,7 @@ Mikhail Dolivo-Dobrovolsky built practical three-phase cage motors in the late 1
 
 Nameplate slip (Example 10.2: 4.0000 percent at full load) benchmarks field tachometer readings. Speed sag beyond nameplate under known load indicts supply voltage, overload, or rotor damage — in that diagnostic order. Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed at the motor, not the load.
 
-Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yields rated slip instantly (Example 10.2). Locked-rotor kVA per horsepower figures on plates feed starter and dip calculations (Section 10.8.12). Insulation class, duty type (S1 continuous), enclosure codes complete the plate literacy set. Appendix B L11 measures slip and starting currents, and its care points verify rotation sequence before first run. So should every practitioner.
+Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yields rated slip instantly (Example 10.2). Locked-rotor kVA per horsepower figures on plates feed starter calculations (Section 10.8.12) and supply-dip calculations (Section 10.8.9). Insulation class, duty type (S1 continuous), enclosure codes complete the plate literacy set. Appendix B L11 measures slip and starting currents, and its care points verify rotation sequence before first run. So should every practitioner.
 
 
 

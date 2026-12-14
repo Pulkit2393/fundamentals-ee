@@ -651,7 +651,7 @@ Energy halves faster than voltage falls.
 
 1. Initial energy: `(1/2)(100×10^-6)(50²) = 0.125 J`.
 
-2. After one time constant, voltage is `50 e^-1 = 18.3939 V`.
+2. After one time constant, voltage is `50 e^-1 = 18.394 V`.
 
 3. Energy then is `0.125 × e^-2 = 0.0169 J`.
 

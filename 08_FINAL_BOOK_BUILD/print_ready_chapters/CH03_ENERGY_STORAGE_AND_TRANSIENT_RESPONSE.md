@@ -259,7 +259,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 4. `vC(t) = 10 − e^(−100t)·(10·cos(300t) + 3.3333·sin(300t)) V`.
 
-5. At t = 5 ms: `e^(−0.5) = 0.6065`; bracket `10·cos(1.5) + 3.3333·sin(1.5) = 0.7074 + 3.3251 = 4.0325`; `vC = 10 − 0.6065 × 4.0325 = 7.5543 V`.
+5. At t = 5 ms: `e^(−0.5) = 0.6065`; bracket (exact C2 = 10/3) `10·cos(1.5) + 3.3333·sin(1.5) = 0.7074 + 3.325 = 4.0324`; `vC = 10 − 0.60653 × 4.03236 = 7.5543 V`.
 
 **Engineering check:** The capacitor voltage overshoots 10 V later in the cycle (underdamped step response), then settles — the sine coefficient C2 is what lets `vC` start flat, as zero initial current requires. ✓
 

@@ -264,7 +264,7 @@ Measure earth resistance of the electrode. Test RCCB (if fitted) with test butto
 **Apparatus.** Single-phase transformer, variac (isolated), voltmeters, DC battery with centre-zero galvanometer or AC polarity kit.
 **Circuit.** Ratio: variac raises primary to a measured voltage, secondary open-circuit volts recorded. Polarity: battery pulse (or AC kick) on primary, centre-zero galvanometer on secondary — kick direction gives dot correspondence.
 **Parts (bench values).** Transformer 1 kVA 230/110 V class; variac isolated; DC supply 6 V pulse with push-switch; centre-zero galvanometer 0–50 µA class or LED polarity kit.
-**Theory link.** Chapter 8, Sections 8.1 to 8.2.
+**Theory link.** Chapter 8, Sections 8.1 to 8.2 and Section 8.8.5 (polarity marks).
 **Procedure.** Ratio: energise primary at reduced voltage; measure both voltages; `a = V1/V2`.
 Polarity (AC method): join one primary terminal to one secondary terminal; apply small AC; compare voltage across the unjoined pair sum/difference to identify dotted terminals.
 **Observations.** Tables: applied voltage, both winding voltages, joined-pair voltages.

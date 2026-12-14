@@ -484,3 +484,35 @@ audit10 reports 88,643 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1 run 6 — 6 findings, counter remains 0 (script59)
+
+Sequential readers QA CH00-CH03, QB CH04-CH07, QC CH08-CH11, QD CH12/App.A/
+App.B/App.C. QA 2 rounding findings, QB 1 uncertain, QC 1 uncertain, QD 2.
+All verified centrally:
+- CH00 Ex. 0.17: 50/e = 18.3940 -> printed as 18.394 V (gate-16 form: no
+  trailing-zero decimals inside worked blocks). CH03 Ex. 3.19 bracket:
+  components 0.7074 + 3.325 = 4.0324 (exact C2 = 10/3; was 3.3251/4.0325);
+  step 5 chains unrounded values 0.60653 x 4.03236 to the unchanged 7.5543 V.
+- CH07 Sec. 7.6.1 now declares dotted-positive voltage references and gives
+  the one-reversed-current pair (v1 = L1di1 - Mdi2, v2 = Mdi1 - L2di2;
+  numeric check M-L2 = -0.25 with the Sec. 7.7 values).
+- CH10 Sec. 10.8.5 citation split: starter -> Sec. 10.8.12, dip -> Sec. 10.8.9.
+- CH12 Sec. 12.4.3 TN-S rewritten to the parallel PE-return form:
+  Ifault (TN-S) = Vph/[Rsource+Rline+(Rn // (RB+(RE//Rbody)))];
+  Vtouch split by system; lumped metallic loop gives Ifault approx
+  230/2.0 = 115 A (was series 92 A / 46 V) in both Sec. 12.4.3 and Ex. 12.6
+  step 4. TT numbers unchanged and recomputed (19.3261 A / 191.3478 V;
+  2.4755 A / 225.0489 V). App.B L17 theory link now adds CH08 Sec. 8.8.5.
+script59 rerun made 0 further edits (gate-16 trailing-zero forms included).
+
+Rebuilt after script59: PDF 232 pages, 13,045,789 bytes, SHA-256
+28cb975e3b35e7d1be25dd9b1d8c46a9d5111f4d2aaf78fbc146fe25bcc49528; DOCX
+11,707,231 bytes, SHA-256 2ddeb32a3ca81cdff341e5f620133785491518b8f02c61329d1e4cdf519c616f;
+MD 563,024 bytes, SHA-256 44f37c0b88bcd681b0f02535c9a4fd0c099b2e028a5b43856340433d17335547.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,674 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

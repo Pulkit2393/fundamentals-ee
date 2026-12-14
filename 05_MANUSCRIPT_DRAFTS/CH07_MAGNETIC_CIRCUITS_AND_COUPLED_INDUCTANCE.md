@@ -208,11 +208,11 @@ Series-opposing inductance: `L1 + L2 - 2M`.
 
 ### 7.6.1 Coupled-inductor terminal equations
 
-For two coils sharing flux, terminal voltages carry self and mutual terms (dots mark terminals where currents enter producing aiding flux):
+For two coils sharing flux, state the references first: each `vi` is positive at the dotted terminal of coil i. With both currents entering dotted terminals (aiding), the terminal voltages are
 
-`v1 = L1·di1/dt ± M·di2/dt`,   `v2 = ±M·di1/dt + L2·di2/dt`
+`v1 = L1·di1/dt + M·di2/dt`,   `v2 = M·di1/dt + L2·di2/dt`
 
-plus signs when both currents enter dotted terminals (aiding), minus when one enters undotted. In sinusoidal steady state `d/dt → jω`, giving the mesh-ready impedance form used by every transformer model in Chapter 8.
+Reversing one current reference (voltage reference unchanged) flips the mutual term in the other coil's equation and the self term in its own: with `i2` entering the undotted terminal, `v1 = L1·di1/dt − M·di2/dt` and `v2 = M·di1/dt − L2·di2/dt`. In sinusoidal steady state `d/dt → jω`, giving the mesh-ready impedance form used by every transformer model in Chapter 8.
 
 **Worked Example 7.19 — two-mesh AC coupled coils.**
 
