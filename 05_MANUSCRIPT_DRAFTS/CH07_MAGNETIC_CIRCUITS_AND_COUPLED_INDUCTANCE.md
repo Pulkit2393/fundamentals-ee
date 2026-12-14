@@ -385,7 +385,7 @@ Mu-metal shields (μr ≈ 10⁵) protect magnetometers and audio stages.
 Laminated cores interrupt eddy paths (Section 7.7.2 scaling).
 Powder cores distribute microscopic gaps: stable inductance, soft saturation.
 Each core technology answers a different line of the loss table.
-Examinations ask: why laminated, why gapped, why ferrite at RF?
+The design questions are why laminated, why gapped, why ferrite at RF.
 Answers: eddy suppression, linearity, frequency range — respectively.
 
 ### Extended study: force and torque preview with numbers `[Advanced Extension]`
@@ -439,28 +439,6 @@ DC incremental inductance (slope of flux-linkage curve) governs transient behavi
 Always state test frequency, voltage and bias with any quoted inductance.
 Appendix B component-testing stations (L15) rehearse meter-based characterisation.
 
-### Extended study: reluctance network drill
-
-**Worked Example 7.9 — series drops share the mmf.**
-
-**Problem:** Two core sections in series on one flux path: `ℛ1 = 200000`, `ℛ2 = 300000 A-t/Wb`. Total mmf 500 A-t. Find the total reluctance, the flux and the mmf drop across each section.
-
-**Solution:**
-
-1. Total reluctance: `500000 A-t/Wb`. Flux: `Φ = 500/500000 = 0.001 Wb` (1 mWb).
-
-2. The larger reluctance consumes the larger drop at common flux — the exact dual of series resistors sharing voltage at common current.
-
-3. Parallel sections (Section 7.7.1) share mmf and divide flux, dual to parallel resistors.
-
-4. Leaky paths break the clean analogy: flux that jumps through air evades the intended route, modelled as a third parallel reluctance.
-
-5. Fringing at gaps enlarges effective gap area slightly, lowering gap reluctance below the flush formula — a second-order correction BEE work notes but rarely computes.
-
-6. Verify magnetic solutions by returning mmf drops to the source total, exactly as KVL audits electric circuits.
-
-**Engineering check:** mmf drops: section 1 takes `Φ·ℛ1 = 200 A-t`, section 2 takes 300 A-t; sum is 500. ✓
-
 ### Extended study: permanent-magnet circuits
 
 Magnet MMF source behaviour differs: operating point slides along the demagnetisation curve determined by permeance coefficient (load line slope set by external circuit reluctance).
@@ -492,28 +470,6 @@ BEE scope: load-line picture and (BH)max vocabulary.
 
 **Engineering check:** Circuit route: `½LI² = 0.5 × 0.0251327 × 1² = 0.0126 J`. ✓ Agreement confirms the (gap-dominated) model. ✓
 
-### Extended study: mmf to make one tesla in a gap
-
-**Worked Example 7.11 — gap mmf price.**
-
-**Problem:** Target gap flux density B = 1 T across a 1 mm air gap (iron drop neglected). Find the gap field intensity and the mmf the gap demands.
-
-**Solution:**
-
-1. Gap field intensity: `Hgap = B/μ0 = 1/(4π×10⁻⁷) = 795774.7155 A/m`.
-
-```
-MMF across the gap: NI = Hgap × g = 795774.7155 × 0.001 = 795.7747 A-t
-```
-
-2. That is the magnetising price of one tesla in one millimetre of air — air is magnetically expensive.
-
-3. Iron at μr = 1000 would price the same B over a 0.4 m path at `NI = (B/(μ0μr)) × 0.4 = 318.3099 A-t` for comparison (`1/(4π×10⁻⁷×1000) = 795.7747 A/m`, times 0.4 m).
-
-4. Real cores split the bill by reluctance shares (Example 7.9).
-
-**Engineering check:** Gap-dominated design buys linearity (Section 7.8 extended study saturation) with ampere-turns. Flyback magnetics pay this price deliberately every cycle. ✓
-
 ### Extended study: leakage flux management
 
 Leakage flux links only its own winding, behaving as series inductance in transformer models (Chapter 8 short-circuit tests measure it).
@@ -523,50 +479,6 @@ Signal transformers want tight coupling; ballasts and neon supplies exploit deli
 Welding transformers design leakage as the drooping characteristic itself (Section 9.6 extended study companion idea).
 Every coupled-coil application chooses k on purpose. The coefficient stops being a measured nuisance and becomes a design variable.
 
-### Extended study: half-tesla gap pricing
-
-**Worked Example 7.12 — linear mmf scaling in the gap.**
-
-**Problem:** Gap of Example 7.11 (1 mm air) at `B = 0.5 T`. Find the required ampere-turns.
-
-**Solution:**
-
-1. Gap ampere-turns: `NI = 0.5 × 10⁻³/(4π×10⁻⁷) = 397.8874 A-t`.
-
-2. Halving B halves gap mmf exactly — air refuses saturation, so its reluctance is perfectly linear.
-
-3. Iron sections, by contrast, may saturate and claim a growing mmf share as B rises (Example 7.8).
-
-4. Design rule: put unavoidable linearity requirements in the gap; put flux economy in the iron.
-
-**Engineering check:** Energy check: gap energy density at 0.5 T is one quarter of the 1 T density (B² law, Example 7.10 scaled). ✓
-### Extended study: core form factors
-
-EI laminations stamp into interleaved stacks for small transformers and chokes. Toroids wind strip cores for low leakage. Cut C-cores assemble around wound coils for power units.
-Each form factor trades winding access, leakage, acoustic noise and tooling cost.
-BEE scope: recognise photographs and name the construction families in Section 7.8 extended study.
-Form factor also decides where gaps can be ground or shimmed — the Section 7.6 inductance lever.
-
-### Extended study: doubling the gap
-
-**Worked Example 7.13 — two millimetres of air.**
-
-**Problem:** Gap widened to `g = 2 mm` on the Example 7.6 core (`A = 5×10⁻⁴ m²`). Find the new gap reluctance and the new inductance.
-
-**Solution:**
-
-1. Gap reluctance: `ℛgap = g/(μ0A) = 0.002/(4π×10⁻⁷ × 5×10⁻⁴) = 3183098.8618 A-t/Wb` (3.1831×10⁶). Exactly double the 1 mm value (1.5915×10⁶).
-
-2. Inductance with N = 200: `L = N²/ℛ = 40000/3183098.8618 = 0.0126 H` (0.0125664 H) — exactly half the 1 mm inductance (0.0251327 H).
-
-3. Energy at fixed current halves; energy at fixed flux density (B fixed by core) doubles with gap volume (Example 7.10 density law).
-
-4. Flyback designers widen gaps to store more energy per cycle at the same peak B, accepting lower L and higher ripple current.
-
-5. Saturation current rises in proportion: the gap buys headroom in amperes as well as joules.
-
-**Engineering check:** Shimming a gap in the laboratory (Appendix B) demonstrates the inverse-square turns law collapsing under reluctance addition — measure L at two gap settings and verify the ratio. ✓
-
 ### Extended study: fringing and effective area `[Advanced Extension]`
 
 Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance.
@@ -575,26 +487,6 @@ Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple for
 BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate).
 Measurement beats modelling at wide gaps. The laboratory gap experiment exists for this reason.
 
-### Extended study: turns scaling on the gapped core
-
-**Worked Example 7.14 — three hundred turns.**
-
-**Problem:** Core of Examples 7.6/7.13: `A = 5×10⁻⁴ m²`, gap 1 mm (ℛgap = 1.5915×10⁶ A-t/Wb). Rewind with `N = 300` turns. Find the inductance with N = 300 turns.
-
-**Solution:**
-
-1. Inductance: `L = N²/ℛ = 90000/1591549.431 = 0.0565 H` (0.056549 H).
-
-2. Energy at I = 2 A: `E = ½LI² = 0.5 × 0.056549 × 4 = 0.1131 J`.
-
-3. Flux at 2 A: `Φ = LI/N = 0.056549 × 2/300 = 3.7699×10⁻⁴ Wb`; `B = Φ/A = 0.754 T` — still below saturation knee, linear model valid.
-
-4. MMF check: `NI = 600 A-t`; gap share at B = 0.754 T: `Hgap × g = (0.754/μ0) × 0.001 = 600 A-t` (iron share neglected in this gap-dominated estimate). ✓
-
-5. Turns buy inductance quadratically but mmf linearly: saturation current falls as 1/N. Designers trade turns against wire gauge and window area.
-
-**Engineering check:** Against N = 200 (0.0251327 H): ratio `(300/200)² = 2.25`; check `0.0251327 × 2.25 = 0.0565486 H`. ✓ The N² law (Section 7.2) survives the gap because reluctance is gap-fixed. ✓
-
 ### Extended study: window and copper filling
 
 Core windows (the empty spaces coils occupy) limit total copper by fill factor: practical windings fill 30–50 percent of window area with conductor.
@@ -602,47 +494,11 @@ Thicker wire needs more turns-space; many turns need finer wire. Resistance per 
 Skin and proximity effects at frequency shrink effective conductor area (Section 10.8 extended study skin-effect family), forcing foil or litz constructions at RF.
 BEE scope: name fill factor and the L/R geometry constraint in one sentence each.
 
-### Extended study: parallel reluctance equivalent
-
-**Worked Example 7.15 — two paths in parallel.**
-
-**Problem:** Reluctances `ℛ1 = 200000` and `ℛ2 = 300000 A-t/Wb` in parallel (Example 7.9 sections regrouped). Find the equivalent reluctance and the flux in each path.
-
-**Solution:**
-
-1. `Equivalent: ℛeq = 1/(1/ℛ1 + 1/ℛ2) = 1/(5×10⁻⁶ + 3.3333×10⁻⁶) = 120000 A-t/Wb`.
-
-2. At common mmf 240 A-t: total flux `Φ = 240/120000 = 0.002 Wb`.
-
-3. This is Section 7.7.1 (200 A-t drive) scaled — same permeance addition, new drive level.
-
-4. Magnetic-circuit examinations set series and parallel forms in one question. Write the dual electric analogue beside each step to catch numerator errors.
-
-**Engineering check:** Division: `Φ1 = 240/200000 = 0.0012 Wb`; `Φ2 = 240/300000 = 0.0008 Wb`. Sum 0.002 ✓. Ratio 3:2 inverse to reluctances. ✓
-
 ### Extended study: leakage paths as parallel reluctances
 
 Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Section 7.9 extended study leakage management).
 Interleaving windings and tight joints raise working-path permeance share.
 Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
-
-### Extended study: inductance from series reluctance
-
-**Worked Example 7.16 — two sections, one coil.**
-
-**Problem:** Series path of Example 7.9: `ℛ1 = 200000`, `ℛ2 = 300000 A-t/Wb`; total `ℛ = 500000 A-t/Wb`. Find the inductance and the stored energy at 2 A.
-
-**Solution:**
-
-1. Coil `N = 250` turns on this path: `L = N²/ℛ = 62500/500000 = 0.125 H`.
-
-2. Flux check at NI = 500 A-t (Example 7.9 drive): `Φ = 500/500000 = 0.001 Wb`; current `I = 500/250 = 2 A`.
-
-3. Series reluctances add before entering the N² law — order of operations examiners probe.
-
-4. Gap-dominated variant (Example 7.13) is the same computation with one dominant term.
-
-**Engineering check:** Energy two ways: `½LI² = 0.5 × 0.125 × 4 = 0.25 J`; mmf-flux product half: `½·(NI)·Φ = 0.5 × 500 × 0.001 = 0.25 J`. ✓
 
 ### Extended study: permeance viewpoint `[Advanced Extension]`
 

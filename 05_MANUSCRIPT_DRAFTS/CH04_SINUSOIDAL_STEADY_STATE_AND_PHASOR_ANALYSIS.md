@@ -309,21 +309,13 @@ Voltage across `Z1`: `I1·Z1 = 57.1429∠0.0000° V`.
 *Check:* `Z1` drop is in phase with source here, a coincidence of chosen numbers.
 Method matters more than the coincidence: mesh rules from DC carry over verbatim with `**Z**`.
 
-### 4.8.3 Waveform values beyond sine
-
-Square wave (±V_m): rms equals `V_m`, half-cycle average equals `V_m`, form factor 1.0000.
-Triangular wave: rms is `V_m/√3 = 0.5774 V_m`.
-Meters calibrated for sine rms misread non-sine waves unless true-rms.
-Chapter 12 instruments return to this trap.
-Always ask: rms of what shape?
-
 ### 4.8.4 Pioneer spotlight: rotating fields
 
 Nikola Tesla's 1888 polyphase patents turned rotating fields into industry.
 Ferraris independently described the rotating field in Europe the same era.
 Chapter 6 waves and Chapter 10 motors are their joint legacy.
 Write history humbly: simultaneous invention is normal when components ripen together.
-The engineering content (120-degree windings, balanced currents) is what examinations test.
+The engineering content (120-degree windings, balanced currents) is the engineering content that matters.
 
 ### 4.8.5 Common errors clinic
 
@@ -431,43 +423,6 @@ Railway 25 Hz and historic 16⅔ Hz tracts yield bulkier apparatus.
 Every reactance quoted without frequency is meaningless.
 State the frequency with every impedance in examinations.
 Chapter 5 builds resonance on exactly this scaling.
-
-### Extended study: series RC phasor worked
-
-**Worked Example 4.6 — capacitor-resistor branch.**
-
-**Problem:** `R = 100 Ω`, `C = 10 µF` at 50 Hz across 230 V. Find the capacitive reactance, the impedance and the current.
-
-**Solution:**
-
-1. Capacitive reactance: `XC = 1/(2πfC) = 1/(314.1593 × 10×10⁻⁶) = 318.3099 Ω`.
-
-2. Impedance: `Z = 100 − j318.3099 Ω`.
-
-```
-Magnitude: |Z| = √(100² + 318.3099²) = 333.6483 Ω
-```
-
-```
-Angle: atan(−318.3099/100) = −72.5594°
-```
-
-3. Current: `I = 230/333.6483 = 0.6893 A`, leading voltage by 72.5594°.
-
-4. Power factor: `cos(72.5594°) = 0.2997` leading. Active power: `I²R = 0.6893² × 100 = 47.5202 W`.
-
-5. Reactive power magnitude: `I²XC = 151.28 var` capacitive.
-
-6. Component voltages: across R, 68.93 V in phase with current; across C, 219.43 V lagging current by 90°. Their quadrature sum returns 230 V.
-
-**Engineering check:** Note how a modest capacitor dominates this branch impedance at 50 Hz. Microfarads at mains frequency are serious reactive elements, which is why motor capacitors and correction banks live in the tens-to-hundreds of microfarads (Example 5.6). ✓
-
-### Extended study: parallel branches and admittance
-
-Parallel analysis inverts each branch impedance into admittance `Y = 1/Z`, then adds admittances directly because all branches share the same voltage. Resistance contributes conductance G; reactance contributes susceptance B. The total current phasor is `I = V·(G + jB_total)` with sign discipline for inductive versus capacitive susceptance.
-**Method drill.** Branch 1: 30 Ω resistor. Branch 2: pure inductor `j40 Ω`. Branch 3: pure capacitor `−j60 Ω`, all across a common voltage. Conductance `G = 1/30 = 0.0333 S`. Susceptances: inductor `−1/40 = −0.0250 S` (inductive, negative in load convention), capacitor `+1/60 = 0.0167 S`. Net susceptance: `−0.0083 S` (still net inductive). Total current magnitude and angle follow from `|Y| = √(0.0333² + 0.0083²) = 0.0343 S`.
-Parallel resonance (Chapter 5) is the special case where net susceptance cancels to zero. Series resonance is its dual. Admittance language is the natural home of parallel work, exactly as impedance language owns series work.
-Choosing the right reciprocal representation halves algebraic labour in most examination networks. Impedance adds in series; admittance adds in parallel. Memorise that sentence.
 
 ### Extended study: RMS phasors versus amplitude phasors `[Advanced Extension]`
 
@@ -585,58 +540,12 @@ Voltage regulation couples to var flows because reactance drops dominate network
 Amps are the currency; watts are the goods; vars are the transport cost.
 Examinations compute all three quantities distinctly. Conflating VA with W is the classic zero-mark error (Section 8.8.5 clinic echoes it).
 
-### Extended study: series RC component voltages
-
-**Worked Example 4.10 — quadrature voltage audit.**
-
-**Problem:** Branch of Example 4.6: `R = 100 Ω`, `C = 10 µF` (XC = 318.3099 Ω) at 230 V, current `I = 0.6893 A` (0.68939 A unrounded). Find the resistor and capacitor voltages and verify KVL.
-
-**Solution:**
-
-1. Resistor voltage: `VR = I·R = 68.9349 V` (in phase with current).
-
-2. Capacitor voltage: `VC = I·XC = 219.4265 V` (lagging current by 90°).
-
-3. Note VC approaches supply voltage while VR stays modest: the capacitor, not the resistor, sustains most of the branch voltage at this frequency.
-
-4. Raise frequency and XC falls: VC share shrinks, VR share grows. Chapter 5 sweep curves are this voltage-divider ratio sliding.
-
-5. Oscilloscope probes across each element display the 90° relationships directly (Appendix B L6 works at bench voltages with the same ratios).
-
-6. Measuring VR with a true-RMS meter and computing I = VR/R is a standard indirect current measurement — loading caveats from Example B.2 apply.
-
-**Engineering check:** Quadrature sum: `√(68.9349² + 219.4265²) = 230 V`. ✓ Kirchhoff survives — components add phasorially, never arithmetically. ✓
-
 ### Extended study: frequency as a design dial
 
 Reactance tables at multiple frequencies belong in every design notebook. An inductor chosen at 50 Hz behaves entirely differently at drive frequencies to 400 Hz (Section 4.6 extended study), pulling resonance points with it.
 Filter corners, motor slip frequencies (Chapter 10: 2 Hz rotor), and harmonic orders all live on this dial.
 Rule of thumb anchors: at 50 Hz, 1 mH ≈ j0.3142 Ω; 1 µF ≈ −j3183.1 Ω. Scale linearly or inversely from there.
 Examinations state frequency in every stem; answers omitting it are incomplete by definition.
-
-### Extended study: over-compensated parallel load
-
-**Worked Example 4.11 — when the capacitor wins.**
-
-**Problem:** Branch 1 of Example 4.5 (`30 + j40 Ω` at 230 V) draws `I1 = 2.76 − j3.68 A`. Find the capacitor-branch current and the total supply current.
-
-**Solution:**
-
-1. Branch 2 is a pure capacitor of `XC = 40 Ω`: `I2 = 230/40 ∠90° = j5.75 A`.
-
-```
-Total current: I = 2.76 + j2.07 A = 3.45∠36.8699° A
-```
-
-2. The sign flipped: total current now LEADS voltage by 36.8699°, power factor 0.80 leading.
-
-3. Active power is unchanged at 634.80 W (capacitor consumes none); the installation now exports vars instead of importing them.
-
-4. Over-correction is therefore a measurable, sign-flipping condition — not a free improvement. Utilities penalise leading pf in many tariffs precisely because exported vars raise bus voltage at light load.
-
-5. Correction procedure: add capacitance in steps, watch the wattmeter-plus-ammeter combination, stop just lagging of unity. Chapter 5 sizes the step analytically.
-
-**Engineering check:** Phasor discipline note: branch currents add; branch voltages were never summed here because parallels share one voltage. ✓
 
 ### Extended study: admittance arithmetic drill
 

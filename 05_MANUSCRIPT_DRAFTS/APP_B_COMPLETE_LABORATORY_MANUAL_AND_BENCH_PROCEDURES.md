@@ -312,7 +312,7 @@ Answer with a number whenever one exists.
 Connect each experiment backward: L4 uses Chapter 2; L7 uses Chapter 5; L11 uses Chapter 10.
 Section B.18 rapid bank drills the recurring twenty questions.
 Admit uncertainty precisely ("unmeasured; would use...") rather than bluffing.
-Examiners reward method narration: how you would measure an unknown quantity.
+Method narration — how you would measure an unknown quantity — is part of the report.
 Keep the report open; referencing your own table is professional, not weak.
 
 ### Extended study: bench predictions for L5 and L6
@@ -384,7 +384,7 @@ Honest uncertainty is a professional signature, not an admission of weakness.
 
 4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Example 12.13: the meter itself may sit 2 percent low).
 
-5. Distinguish the two error families in every report's error section. Examiners reward the distinction explicitly.
+5. Distinguish the two error families in every report's error section. State the distinction explicitly in every report.
 
 **Engineering check:** Outliers beyond three scatter-widths invite remeasurement, not silent deletion. ✓
 

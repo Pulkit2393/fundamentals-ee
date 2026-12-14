@@ -440,7 +440,7 @@ Thermal margins belong in every installation design.
 For `V = 48 V`, `I = 4 A`, `R = 12 Ω`:
 `P = VI = 192 W`. `P = I²R = 16 × 12 = 192 W`. `P = V²/R = 2304/12 = 192 W`.
 Three routes, one value.
-Examiners accept any form. Verification uses a second form.
+Any correct form gives the same value. Verification uses a second form.
 
 ### 1.8.5 Pioneer spotlight: Georg Simon Ohm
 
@@ -518,54 +518,6 @@ Linear network theorems (Chapter 2) assume straight `v–i` lines.
 Recognising nonlinearity before applying linearity is professional judgement.
 Plot first. Theorise second.
 
-### Extended study: temperature changes resistance
-
-**Worked Example 1.12 — hot copper.**
-
-**Problem:** Copper winding measures 10 ohm at 20°C. Temperature coefficient `α = 0.00393 /°C`. Find its resistance at 75 °C.
-
-**Solution:**
-
-1. At 75°C operating temperature:
-
-```
-R = 10 × [1 + 0.00393 × (75 - 20)] = 10 × 1.21615 = 12.1615 Ω
-```
-
-2. Resistance rose 21.6 percent.
-
-3. Motor windings therefore draw less current hot than cold at fixed voltage.
-
-4. Cold-start inrush partly reflects low winding resistance.
-
-5. Insulation class limits that operating temperature rise.
-
-6. Measure winding resistance cold, correct hot, and compare with nameplate data.
-
-**Engineering check:** Hospitals of machine maintenance run on exactly this arithmetic. ✓
-
-### Extended study: parallel combinations and current division
-
-**Worked Example 1.13 — three-way parallel.**
-
-**Problem:** Resistors 6 Ω, 10 Ω and 15 Ω in parallel. Find the equivalent resistance of the three parallel resistors.
-
-**Solution:**
-
-1. `Conductance: 1/6 + 1/10 + 1/15 = 0.1667 + 0.10 + 0.0667 = 0.3333 S`.
-
-2. Equivalent resistance: `1/0.3333 = 3 Ω`.
-
-3. Note the equivalent is below the smallest branch (6 Ω). Parallels always pull below the minimum.
-
-4. At 30 V across the combination: branch currents are 5 A, 3 A and 2 A.
-
-5. Total: 10 A. Check: `30/3 = 10 A`. Agreement confirms the arithmetic.
-
-6. Current divides inversely with resistance. The 6 Ω branch takes the largest share.
-
-**Engineering check:** Designers exploit that inverse law in current-divider networks and meter shunts (Chapter 12). ✓
-
 ### Extended study: two-loop Kirchhoff analysis
 
 **Worked Example 1.14 — mesh currents.**
@@ -595,32 +547,6 @@ I2 = (6×12 + 2×24)/44 = 120/44 = 2.7273 A
 6. Nothing is wrong. Report magnitudes with true directions.
 
 **Engineering check:** Chapter 2 systematises this with matrices and Cramer's rule (Chapter 0). ✓
-
-### Extended study: energy billing arithmetic
-
-**Worked Example 1.15 — household energy charge.**
-
-**Problem:** Loads average 750 W over an evening of 5 hours, daily for 30 days. Find the total energy consumed in 30 days, in kWh.
-
-**Solution:**
-
-1. Daily energy: `0.75 × 5 = 3.75 kWh`.
-
-```
-Monthly: 3.75 × 30 = 112.5 kWh
-```
-
-2. Add daytime loads totalling 37.5 kWh monthly: total 150 kWh.
-
-3. At an energy charge of Rs. 6 per kWh: `150 × 6 = Rs. 900`.
-
-4. Fixed charges, duties and taxes sit on top in real bills.
-
-5. The calculation chain is power (kW) × time (h) = energy (kWh), always.
-
-6. Confusing kW with kWh is the classic billing error.
-
-**Engineering check:** Sanity anchor: 1 kWh runs a 100 W bulb for 10 hours. ✓
 
 ### Extended study: heating effects quantified
 
@@ -654,28 +580,6 @@ Maximum power transfer (Chapter 2) occurs when load equals internal resistance.
 Efficiency at that point is only 50 percent.
 Power systems therefore operate far from matched condition by design.
 The transformer equivalent circuit (Chapter 8) is this same source model, refined.
-
-### Extended study: designing a heater element
-
-**Worked Example 1.17 — resistance from power.**
-
-**Problem:** A 1000 W immersion heater operates at 230 V. Find the required hot resistance of the element.
-
-**Solution:**
-
-1. Required hot resistance: `R = V²/P = 230²/1000 = 52.90 Ω`.
-
-2. Running current: `I = P/V = 1000/230 = 4.3478 A`.
-
-3. Nichrome wire is chosen because its resistivity is high (about 70 times copper) and it resists oxidation at red heat. A designer picks wire gauge and length to land near 52.9 Ω hot, remembering that nichrome resistance changes little with temperature — precisely why it, and not copper, forms heating elements.
-
-4. Cold resistance is marginally lower, so switch-on current barely exceeds running current. Contrast copper windings, whose cold resistance invites surge (Section 1.2.3).
-
-5. Heater ratings therefore tolerate wide voltage variation gracefully: at 200 V the same element gives `(200²)/52.9 = 756.14 W`.
-
-6. Power marketed on a plate is always at rated voltage. Examiners test that sentence relentlessly.
-
-**Engineering check:** Element life falls sharply when surface loading (W/mm²) is excessive, because local hot spots oxidise the wire. Good design spreads length generously. The laboratory observes element colour as a rough temperature indicator: dull red is normal service; bright yellow signals impending failure. ✓
 
 ### Extended study: feeder resistance and voltage drop
 

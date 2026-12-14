@@ -346,27 +346,6 @@ Familiarity, not mastery, is the bridge promise.
 Pure-BEE examiners will not set appendix material unless their syllabus tags it.
 Combined-course students carry both halves into second year.
 
-### Extended study: zener regulation idea `[Combined BEEE Bridge]`
-
-Zener diodes operate deliberately in reverse breakdown.
-Breakdown voltage stays nearly constant across a current range.
-Shunt regulator: series resistor drops excess; zener holds rail voltage.
-**Worked Example A.9 (method).**
-
-**Problem:** 12 V source, zener 5.1 V, load draws 20 mA. Find the series (dropper) resistor value.
-
-**Solution:**
-
-1. Series resistor must drop `12 − 5.1 = 6.9 V` at total current (load + zener minimum ≈ 5 mA): 25 mA.
-
-2. `R = 6.9/0.025 = 276 Ω`. Power rating: `6.9 × 0.025 = 0.1725 W` → choose 0.5 W.
-
-3. Line regulation, load regulation and ripple rejection follow from the divider formed.
-
-4. Modern three-terminal regulators outperform discrete zeners but obey the same limits.
-
-**Engineering check:** Bridge scope: purpose and resistor sizing logic. ✓
-
 ### Extended study: LED and photodiode behaviour `[Combined BEEE Bridge]`
 
 LED forward voltage depends on semiconductor bandgap (colour).
@@ -455,28 +434,6 @@ Schmitt triggers add hysteresis thresholds immune to slow noisy edges.
 Counters chain flip-flops into dividers and timers.
 Bridge scope: vocabulary plus universality proof sketch by example (NOT from NAND: tie inputs; AND = NAND+NOT).
 
-### Extended study: RC op-amp filters `[Combined BEEE Bridge]`
-
-**Worked Example A.11 — integrator corner frequency.**
-
-**Problem:** Integrator built from `R = 10 kΩ`, `C = 0.1 µF` around an op-amp (Appendix A topology). Find the integrator corner frequency.
-
-**Solution:**
-
-1. `Corner frequency: fc = 1/(2πRC) = 1/(2π × 10000 × 0.1×10⁻⁶) = 159.1549 Hz`.
-
-2. The ideal integrator `H(jω) = −1/(jωRC)` integrates at every frequency: its magnitude falls at −20 dB/decade everywhere, crossing unity gain at fc. With a bleed resistor `Rf` across C (step 3) the practical circuit behaves oppositely at low frequency: below the pole `fp = 1/(2πRfC)` it is a flat inverting amplifier of gain `−Rf/R`, and it integrates only above fp.
-
-3. Practical integrators add a bleed resistor across C to bound DC gain, preventing saturation from input offsets.
-
-4. Differentiator mirrors it with R and C swapped; noise sensitivity limits its hobbyist reputation.
-
-5. Active low-pass/high-pass filter design (Sallen–Key families) belongs to electronics courses.
-
-6. Bridge scope: corner arithmetic plus the bleed-resistor awareness.
-
-**Engineering check:** Chapter 5 passive resonance and this active corner are cousins: both are ω0 placements. ✓
-
 ### Extended study: sensor conditioning chain recap `[Combined BEEE Bridge]`
 
 Resistive sensor → divider (Example A.5 arithmetic) → buffer (gain +1 follower) → scaling amplifier (Example A.8 gains) → ADC or meter.
@@ -530,28 +487,6 @@ Base-emitter junctions tolerate only volts; reverse protection diodes guard care
 Thermal resistance (junction-to-case-to-ambient chain) converts dissipation into temperature rise exactly like Chapter 1 conduction arithmetic.
 Safe-operating-area curves bound simultaneous voltage-current excursions, especially in linear service.
 Bridge scope: vocabulary and the thermal-chain analogy.
-
-### Extended study: unbypassed emitter gain `[Combined BEEE Bridge]`
-
-**Worked Example A.14 — degeneration tames gain.**
-
-**Problem:** CE stage of Example A.7: `RC = 2.2 kΩ`, `re' = 25 Ω`, gain −88 with emitter fully bypassed. Find the voltage gain with RE left unbypassed.
-
-**Solution:**
-
-1. Now leave `RE = 470 Ω` unbypassed in the AC path.
-
-```
-Gain becomes: Av = −RC/(re' + RE) = −2200/(25 + 470) = −2200/495 = −4.4444
-```
-
-2. Gain collapsed twenty-fold — predictably, and with far better stability against β and temperature spread.
-
-3. Split-emitter design (part bypassed) trades between the two operating points deliberately.
-
-4. Feedback viewpoint: emitter degeneration is local series feedback, the same philosophy as op-amp negative feedback (Section A.3).
-
-**Engineering check:** Bridge scope: the two gain formulas and the stability trade sentence. ✓
 
 ### Extended study: diode temperature drift quantified `[Combined BEEE Bridge]`
 
@@ -666,48 +601,6 @@ Instrumentation amplifiers chain three op-amps for high input impedance plus sin
 Sensor bridges (Section A.5.5 extended study chains) terminate here: microvolt differentials become volt-level logic-ready signals.
 Common-mode rejection ratio (CMRR) grades interference immunity in decibels on datasheets.
 Bridge scope: configuration recognition and the subtraction formula.
-
-### Extended study: rescaled inverting amplifier `[Combined BEEE Bridge]`
-
-**Worked Example A.20 — same gain, smaller resistors.**
-
-**Problem:** Inverting stage rebuilt with `Rin = 2.2 kΩ`, `RF = 22 kΩ` (Example A.8 ratios ×0.469 scaled values). Find the gain and compare it with Example A.8.
-
-**Solution:**
-
-1. Gain: `Av = −22000/2200 = −10`. Identical to Example A.8 (−47 kΩ/4.7 kΩ).
-
-2. Input resistance: `Rin = 2.20 kΩ` at the virtual earth — source loading rises as resistors shrink.
-
-3. Input current at Vin = 1 V: `I = 1/2200 = 0.4545 mA` versus 0.2128 mA in Example A.8 values.
-
-4. Output swing audit: Vin peak 1.50 V demands −15 V output — beyond ±12 V class rails; the stage clips at the rail (see the clipping-awareness extended study in the deep dives).
-
-**Engineering check:** Resistor scaling trades source loading against noise and bias-current offsets. Ratios set gain; absolute values set loading. Examinations test both sentences separately. ✓
-
-### Extended study: follower as buffer `[Combined BEEE Bridge]`
-
-Voltage follower (gain +1.0000, RF = 0) presents output impedance near zero for downstream loading.
-Sensor chains (Section A.5.5 extended study) place followers between high-resistance sensors and lossy loads — divider stiffness preserved by buffering.
-Buffer input resistance reaches op-amp input class (megohms), ending the loading conversation of Example A.17 at the system level.
-
-### Extended study: follower transfer drill `[Combined BEEE Bridge]`
-
-**Worked Example A.21 — unity gain, decisively.**
-
-**Problem:** Voltage follower (extended-study buffer below): input `Vin = 3.30 V` DC. Find the output voltage.
-
-**Solution:**
-
-1. `Output: Vout = (+1) × 3.30 = 3.30 V`.
-
-2. Input current: op-amp input class (picoampere-to-nanoampere leakage on FET-input devices) — effectively zero for divider stiffness purposes (Example A.17 loading ladder terminated).
-
-3. Output impedance: near-zero class; a 1 kΩ load draws 3.3 mA from the op-amp output stage, not from the sensor.
-
-4. Buffer placement rule: follower directly after high-resistance sources (Example A.5 dividers, sensor bridges), before any long cable run.
-
-**Engineering check:** Gain-of-one stages still slew-limit and rail-clip like every op-amp configuration: ±12 V class rails bound the Example A.19/A.20 swings alike. ✓
 
 ### Extended study: comparator versus amplifier `[Combined BEEE Bridge]`
 

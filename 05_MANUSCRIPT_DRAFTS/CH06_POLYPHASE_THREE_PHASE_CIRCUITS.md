@@ -415,28 +415,6 @@ BEE scope: recognise pu statements and convert single values.
 Conversion rule: `pu_new = pu_old × (base_old/base_new)` for the same physical quantity, with VA and voltage bases changing together across transformers.
 Three-phase per-unit uses line quantities consistently; the √3 factors cancel by construction.
 
-### Extended study: unbalanced neutral current with fresh numbers `[Advanced Extension]`
-
-**Worked Example 6.10 — four-wire star, unequal phases.**
-
-**Problem:** Phase currents (rms phasors): `IR = 14∠0° A`, `IY = 6∠−120° A`, `IB = 8∠120° A`. Find the neutral current magnitude.
-
-**Solution:**
-
-1. Rectangular forms: `IR = 14`, `IY = −3 − j5.1962`, `IB = −4 + j6.9282`.
-
-2. Neutral current is the phasor sum: `IN = 14 − 3 − 4 + j(−5.1962 + 6.9282) = 7 + j1.7321 A`.
-
-```
-Magnitude: |IN| = √(49 + 3) = 7.2111 A
-```
-
-3. Compare with the Section 6.7.2 trio (12, 8, 10 A giving 3.4641 A): heavier R-phase loading here drives neutral current above 7 A even though no phase exceeds 14 A. Neutral loading is therefore not bounded by intuitive "difference" guesses; only the phasor sum is honest.
-
-4. Balanced allocation of single-phase loads across R, Y, B is a daily distribution-engineering task precisely because of this sum. Load surveys measure phase currents and rebalance periodically as estates grow.
-
-**Engineering check:** Harmonics (Section 4.4 extended study) add triplen neutral components arithmetically rather than phasor-cancelling, worsening the same conductor. Oversized neutrals in office feeders descend from this paragraph plus that one. ✓
-
 ### Extended study: two-wattmeter pitfalls
 
 The two-wattmeter method assumes a three-wire system. On four-wire systems with loaded neutral, three wattmeters (or per-phase products) are required; two-wattmeter sums then mislead by the neutral-current voltage product term.
@@ -445,14 +423,6 @@ At pf below 0.5, one meter reads negative. Reversing its connections is standard
 Instrument transformers multiply readings by their ratios; forgetting CT/VT factors is the largest magnification error in switchboard metering.
 Modern power analysers compute P, Q, pf and harmonics simultaneously from sampled waveforms, retiring manual wattmeter gymnastics in new labs. The two-wattmeter algebra remains examination core because it teaches phasor power geometry.
 
-### Extended study: star-delta transformation in three-phase practice
-
-Chapter 2 conversions reappear as load-connection analysis. A delta load measured branch-wise converts to an equivalent star for line-current calculations, saving square-root phasor subtractions. Conversely, star measurements convert to delta for branch heating assessments.
-Motor connections exploit the same algebra: star starting divides per-phase voltage by √3, hence current and torque by three (Section 10.7 extended study). The √3 is geometry, not empiricism.
-Transformer winding connections (Chapter 8) choose star on high-voltage sides to insulate phases at phase voltage and delta on low-voltage sides to trap triplens and provide a circulating path.
-Every "why star here, delta there" examination answer reduces to insulation cost, harmonic paths and neutral availability. Name two of the three reasons and the physics follows.
-Phase displacement between star and delta line voltages (30° class effects) further governs paralleling choices in Chapter 8 groups.
-
 ### Extended study: hexagonal symmetry viewpoint `[Advanced Extension]`
 
 Three-phase phasors form a symmetric hexagon on the phasor diagram. Rotating-frame thinking (next courses) rides one phasor and freezes the hexagon. Space-vector methods in drive control are this picture algebraised.
@@ -460,53 +430,6 @@ Sequence components decompose unbalanced systems into positive, negative and zer
 Zero-sequence currents need a neutral path; their absence or presence diagnoses earthing arrangements.
 BEE scope stops at naming the three sequence sets and their rotation directions.
 Recognising decomposition as "balanced systems, solved separately, then added" connects Chapter 2 superposition to Chapter 6 practice in one line.
-
-### Extended study: 415 V system arithmetic
-
-Indian low-voltage three-phase distribution standardises on 415 V line-to-line (400 V nominal class).
-**Worked Example 6.11 — phase voltage and branch current.**
-
-**Problem:** Star load on a 415 V line. Find the phase voltage and the branch current.
-
-**Solution:**
-
-1. Star phase voltage: `Vph = 415/√3 = 239.6004 V` — the familiar "230 V class" per phase.
-
-2. Delta motor drawing line current 30 A: branch (phase) current `= 30/√3 = 17.3205 A`.
-
-3. Winding heating follows branch current; cable heating follows line current. Both checks are mandatory because they differ by √3.
-
-4. Starter sizing (Section 10.7 extended study) works from line currents; motor thermal protection from phase-equivalent values the relay reconstructs.
-
-5. Single-phase loads tapped line-to-neutral see 239.6 V class, never 415 V — a wiring-error hazard the examination clinic (Section 6.7.5) flags.
-
-**Engineering check:** Voltage tolerances (±6 percent class bands) move all these figures proportionally; design at nominal, verify at extremes. ✓
-
-### Extended study: 415 V star load worked
-
-**Worked Example 6.12 — full three-phase chain.**
-
-**Problem:** Star load on 415 V lines, per-phase `Z = 16 + j12 Ω` (|Z| = 20 Ω, pf 0.8). Find the phase voltage, the line current and the total power.
-
-**Solution:**
-
-1. Phase voltage: `239.6004 V` (Example 6.11).
-
-2. Phase (= line) current: `Iph = 239.6004/20 = 11.98 A`.
-
-```
-Total active power: P = 3 × Iph² × 16 = 3 × 143.5204 × 16 = 6889 W
-```
-
-3. Apparent power: `√3 × 415 × 11.98 = 8611.25 VA`.
-
-4. Reactive power: `6889 × 0.75 = 5166.75 var`.
-
-5. This is the Example 6.6 computation at the standard Indian voltage — same method, current class values.
-
-6. Cable sizing uses 11.98 A line current; winding/element heating uses the same here (star), unlike delta (Example 6.7).
-
-**Engineering check:** Line-formula check: `√3 × 415 × 11.98 × 0.8 = 6889.0 W`. ✓
 
 ### Extended study: delta-star equivalence audit `[Advanced Extension]`
 
@@ -540,28 +463,6 @@ Motor starting kVA dips bus voltage by roughly starting-kVA divided by fault-kVA
 Star-delta, soft starters and drives are dip-management technologies as much as motor technologies.
 Sensitive loads (contactors, electronics) ride through dips per immunity curves; ASD ride-through settings are commissioning data.
 Voltage dip studies belong to power-quality engineering built on Chapter 6 phasors.
-
-### Extended study: delta motor at 415 V
-
-**Worked Example 6.14 — branch current and absorbed power.**
-
-**Problem:** Delta-connected motor on 415 V lines draws line current 28 A at pf 0.85. Find the branch current and the total absorbed power.
-
-**Solution:**
-
-1. Branch (phase) current: `Iph = 28/√3 = 16.1658 A`.
-
-```
-Absorbed power: P = √3 × VL × IL × cosφ = 1.7321 × 415 × 28 × 0.85 = 17107.4658 W
-```
-
-2. Per-branch power: `17107.4658/3 = 5702.4886 W` (sanity: `Vbranch²·cosφ/|Z|` forms agree when |Z| is back-solved).
-
-3. Star reconnection at the same line current class would halve branch stress lines — never confuse the two ratings on dual-connection plates (Section 6.13 extended study).
-
-4. Cable ampacity follows 28 A line current with installation derating; overload relay setting follows motor plate full-load current in the running connection.
-
-**Engineering check:** Phase-loss sensitivity: loss of one line raises remaining branch currents sharply — protection watches line currents for exactly this (Section 10.6 extended study). ✓
 
 ### Extended study: sequence components in one page `[Advanced Extension]`
 
@@ -628,42 +529,6 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 Converting delta measurements to star equivalents preserves line quantities only (Section 6.8 extended study). Branch currents after conversion are fictitious equivalents, never winding currents.
 Nameplate dual ratings (Section 6.13 extended study) exist because both connections are real operating modes with different branch stresses.
 Examiners penalise branch-current answers drawn from converted equivalents. Label equivalents as equivalents.
-
-### Extended study: open-delta unit loading audit
-
-**Worked Example 6.17 — utilisation of survivors.**
-
-**Problem:** Closed-delta bank 100 kVA. Find the rating of each unit.
-
-**Solution:**
-
-1. Closed-delta bank 100 kVA: each unit rated `100/3 = 33.3333 kVA`.
-
-2. Open-delta service (Example 6.9): bank delivers 57.735 kVA; each surviving unit carries `57.735/2 = 28.8675 kVA`.
-
-3. Unit utilisation: `28.8675/33.3333 × 100 = 86.6026%`.
-
-4. Each transformer therefore runs at 86.6 percent of its own nameplate while the bank delivers only 57.7 percent of closed-delta capacity (factor `1/√3 = 0.5774` from Example 6.9).
-
-5. Thermal loading follows unit kVA (86.6 percent — comfortable); system capacity follows bank geometry (57.7 percent — constrained). Both statements are simultaneously true; examinations test the distinction.
-
-6. Voltage regulation under open delta degrades asymmetrically per phase. Motor derating follows available bank kVA stiffness (Section 6.9 extended study).
-
-**Engineering check:** Restoration practice accepts the penalty because partial supply beats outage. ✓
-
-### Extended study: neutral conductor heating
-
-**Worked Example 6.18 — neutral loss.**
-
-**Problem:** Neutral current of Example 6.10: `|IN| = 7.2111 A`. Neutral conductor resistance (illustrative run): 0.10 Ω. Find the neutral heating loss.
-
-**Solution:**
-
-1. Neutral heating: `P = IN²·R = 7.2111² × 0.10 = 5.20 W` dissipated along the neutral run.
-
-2. Small here, but neutral currents in harmonic-rich office feeders reach phase-current magnitudes (Section 6.10 extended study triplen note), multiplying this loss by the square.
-
-**Engineering check:** Neutral sizing therefore follows measured neutral current, never an assumed fraction of phase current. ✓
 
 ## 6.8 Chapter summary
 

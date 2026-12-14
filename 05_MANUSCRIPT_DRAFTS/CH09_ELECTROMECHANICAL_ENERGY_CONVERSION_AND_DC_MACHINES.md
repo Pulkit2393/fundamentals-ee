@@ -99,7 +99,7 @@ Compound: field combines shunt and series turns (cumulative or differential).
 Self-excited machines need residual magnetism to build up voltage.
 Cumulative compounding flattens the external characteristic for constant-voltage duty.
 
-### Exam Derivation — DC generator EMF Eg = (ΦZN/60)·(P/A)
+### Core Derivation — DC generator EMF Eg = (ΦZN/60)·(P/A)
 
 The generated EMF is one conductor's average emf multiplied by the conductors in series per parallel path. Build it in that order.
 
@@ -111,7 +111,7 @@ The generated EMF is one conductor's average emf multiplied by the conductors in
 
 4. Series emfs add: `Eg = (Z/A)·(P·Φ·N/60) = (Φ·Z·N/60)·(P/A)`.
 
-Exam tip: wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P) suits low-voltage high-current machines — one sentence naming the application earns the application mark.
+Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P) suits low-voltage high-current machines — naming the application completes the application mark.
 
 ## 9.3 DC motor
 
@@ -171,7 +171,7 @@ The physics does not change.
 
 **Engineering check:** Armature copper loss running: `5² × 12 = 300 W`. ✓
 
-### Exam Derivation — DC motor electromagnetic torque T = (1/2π)·Φ·Z·Ia·(P/A)
+### Core Derivation — DC motor electromagnetic torque T = (1/2π)·Φ·Z·Ia·(P/A)
 
 Torque is generated power divided by angular speed. Substituting the EMF from Section 9.2 makes the speed cancel — that cancellation is the point of the derivation.
 
@@ -185,7 +185,7 @@ Torque is generated power divided by angular speed. Substituting the EMF from Se
 
 5. At fixed flux (separately excited or shunt machine below saturation), torque is directly proportional to armature current — the linear control law behind every DC drive.
 
-Exam tip: show the cancellation explicitly. Candidates who substitute numbers first lose the method marks this derivation exists to award.
+Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 structure that proves the law.
 
 **Worked Example 9.17 — coupled electromechanical dynamic model.**
 
@@ -342,19 +342,6 @@ Torque: T = Pm/ω = 11000/157.0796 = 70.0282 N·m
 
 **Engineering check:** Appendix B L6 efficiency runs follow this exact chain. ✓
 
-### Extended study: shunt speed droop quantified
-
-Shunt motor: supply 230 V, armature resistance 0.2 Ω, flux constant.
-At `Ia = 20 A`: `Eb = 230 − 4 = 226 V`. Speed proportional to Eb (flux fixed): take 1500 rpm.
-At `Ia = 60 A`: `Eb = 230 − 12 = 218 V`.
-Speed ratio: `218/226 = 0.9646`.
-New speed: `1500 × 0.9646 = 1446.9 rpm`.
-Droop is under 3.6 percent from quarter to three-quarter load. "Constant speed" earned.
-Series motors droop far more (flux collapses with current).
-Field weakening raises speed inversely with flux: half flux, roughly double speed, until commutation and centrifugal limits intervene.
-Armature voltage control (modern drives) varies speed smoothly without strength loss.
-Classic Ward-Leonard sets did the same with a motor-generator pair.
-
 ### Extended study: series motor character
 
 Unsaturated series motor: `Φ ∝ Ia`, so `T ∝ Ia²`.
@@ -399,26 +386,6 @@ Retardation test separates friction/windage from iron loss.
 Each method trades accuracy against energy cost.
 Appendix B uses direct methods at bench scale.
 Large-machine acceptance testing still debates these classical methods in standards committees.
-
-### Extended study: efficiency chain worked
-
-**Worked Example 9.10 — staged losses.**
-
-**Problem:** DC generator test: mechanical input (prime mover shaft) 12 kW; electrical output 10.8 kW. Find the overall efficiency of the generator test.
-
-**Solution:**
-
-1. Overall efficiency: `η = 10.8/12 × 100 = 90%`.
-
-2. Loss budget assignment (illustrative split): copper losses respond to current (measure via resistance and currents), iron losses persist at no load (measure by retardation or no-load run), friction/windage follow speed.
-
-3. Swinburne extrapolation (Section 9.6 extended study) separates constant (iron + mechanical) from load-varying (copper) terms using the no-load point alone. Its constants are exactly the Chapter 3-style steady values.
-
-4. Efficiency peaks where variable losses equal constant losses — the same condition as transformer maximum efficiency (Chapter 8). One theorem, two machine families.
-
-5. Loading beyond the peak wastes input as heat at increasing marginal cost.
-
-**Engineering check:** Appendix B L6 efficiency runs impose load-bank losses safely at bench scale. ✓
 
 ### Extended study: speed control methods recap
 
@@ -468,57 +435,7 @@ Load current mmf distorts the main flux pole-to-pole (cross-magnetising) and wea
 Consequences stack: flux distortion shifts the neutral axis (brush shift historically compensated), sparking worsens at the commutator (Section 9.7.3), generated EMF falls slightly beyond resistance droop.
 Interpoles restore local commutating flux in larger machines. Compensating windings cancel armature mmf outright in premium designs.
 Generator terminal droop (Section 9.7.1) deepens under reaction; compounding (Section 9.6 extended study) compensates.
-Well-designed BEE answers list: distortion, weakening, sparking, remedies. Four nouns, full marks.
-
-### Extended study: field weakening speed boost
-
-**Worked Example 9.12 — flux lever arithmetic.**
-
-**Problem:** Shunt motor running at 1500 rpm with Eb essentially fixed by supply minus small drops. Find the new speed and the torque available at the same current.
-
-**Solution:**
-
-1. Weaken field so flux falls to 0.8 of rated (diverter or reduced field current).
-
-2. Speed inversely tracks flux: `N2 = 1500/0.8 = 1875 rpm`.
-
-3. Torque capability at fixed armature current falls proportionally with flux: constant-power region (Section 9.6 extended study speed-control recap).
-
-4. Commutation worsens as weakening deepens; brush zone and reaction effects (Section 9.7.3) bound practical weakening to roughly 2:1 speed range in classic machines.
-
-5. Overspeed mechanical limits (centrifugal stresses on armature banding) impose the absolute ceiling.
-
-6. Modern drives implement the same lever electronically in DC and AC machines alike.
-
-**Engineering check:** Examiners pair the speed ratio with the torque penalty in one answer. State both. ✓
-
-### Extended study: speed ratio under load
-
-**Worked Example 9.13 — shunt droop ratio.**
-
-**Problem:** Shunt motor, 230 V, armature resistance 0.2 Ω, flux constant. Find Eb at 30 A and the speed ratio to ideal no-load.
-
-**Solution:**
-
-1. No-load (idealised Eb = 230 V reference). At `Ia = 30 A`: `Eb = 230 − 30×0.2 = 224 V`.
-
-2. Speed ratio (flux fixed): `224/230 = 0.9739`.
-
-3. From ideal no-load to a working load costs under 3 percent speed — "constant speed" quantified.
-
-4. At Ia = 60 A (Example 9.6 extended study conditions): ratio `218/226` between loadings, same method.
-
-5. Armature reaction trims flux slightly at heavy load, clawing back a little speed (demagnetising component) — second-order here.
-
-**Engineering check:** Examiners accept the Eb-ratio method with flux constancy stated. ✓
-
-### Extended study: torque-constant viewpoint `[Advanced Extension]`
-
-Machine constant ties Eb = kΦω and T = kΦIa with the SAME k in consistent units — energy conservation in algebraic disguise.
-Developed power `Eb·Ia = T·ω` is therefore identity, not coincidence (Example 9.9 route).
-kΦ is the torque constant (N·m/A) and back-EMF constant (V·s/rad) simultaneously. Servo datasheets quote one number serving both.
-Unit conversions between rpm-based and rad/s-based constants generate more errors than physics does. Convert once, declare units.
-Permanent-magnet machines fix Φ, making k a machine constant outright (Chapter 11 PMSM).
+A complete answer lists four items: distortion, weakening, sparking, remedies.
 
 ### Extended study: shunt torque-speed ladder unified
 
@@ -588,27 +505,7 @@ Commutator condition (Section 9.7 extended study maintenance signals) moves this
 Every operating point obeys `V = Eb + IaRa + brush drops`. Example chain at 45 A: `230 = 221 + 9 + brush allowance` (brush drop folded into the Eb definition here; Example 9.8 generator accounting showed it explicitly on the generation side).
 Measuring Eb directly is impossible on a running machine; back-calculation from V, Ia, Ra and brush data is the working method.
 Locked-rotor and running points are the same equation at s extremes (motor family Chapter 10 shares the structure).
-Examiners set voltage-balance questions as one-line substitutions with the trap being Eb sign convention between motor and generator.
-
-### Extended study: generator terminal voltage drill
-
-**Worked Example 9.18 — droop at eighty amperes.**
-
-**Problem:** Shunt generator: generated emf 250 V (flux/speed fixed), Ra = 0.1 Ω, brush drop 2 V (Example 9.8 family). Find the terminal voltage at 80 A load.
-
-**Solution:**
-
-1. At `Ia = 80 A`: armature drop `= 80 × 0.1 = 8 V`.
-
-2. Terminal voltage: `V = 250 − 8 − 2 = 240 V`.
-
-3. Droop from no-load: `(250 − 240)/250 × 100 = 4%`.
-
-4. At 40 A: `V = 250 − 4 − 2 = 244 V` (2.40% droop) — linear with current in this resistance-only model.
-
-5. Armature reaction (Section 9.8 extended study) deepens real droop beyond resistance arithmetic at heavy load; compounding compensates (Example 9.8 curve design).
-
-**Engineering check:** External characteristic plotting (V versus Ia) is this drill graphed: straight line slope −Ra in the simple model. ✓
+Voltage-balance questions collapse to one-line substitutions; the trap is the Eb sign convention between motor and generator.
 
 ### Extended study: motor-generator symmetry
 

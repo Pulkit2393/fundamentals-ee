@@ -109,7 +109,7 @@ That division is exact and worth memorising.
 
 Setting `dT/ds = 0` yields the exact breakdown slip `sm = R2'/√(Rth² + (Xth + X2')²)`. Letting stator impedance vanish (`Rth, Xth → 0`, the rotor-only textbook limit) collapses this to `sm = R2'/X2'` — a limit, not the general result. Figure 10.3 plots T(s) with starting torque (s = 1), breakdown (s = sm), the rated running region, and synchronous speed (s = 0, T = 0).
 
-### Exam Derivation — induction motor torque and maximum-torque slip
+### Core Derivation — induction motor torque and maximum-torque slip
 
 One rotor equation, one power step, one differentiation. Together they explain running torque, starting torque, and breakdown.
 
@@ -123,7 +123,7 @@ One rotor equation, one power step, one differentiation. Together they explain r
 
 5. Substituting sm back gives `Tmax = k·E2²/(2·X2)`, independent of R2 — rotor resistance moves the slip at which the peak occurs, never its height. That independence is why deep-bar and wound-rotor starting (high apparent R2 at standstill) raises starting torque without changing breakdown torque.
 
-Exam tip: state that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest lost-mark error here.
+State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with standstill E2 is the commonest lost-mark error here.
 
 **Worked Example 10.15 — no-load and blocked-rotor parameter extraction.**
 
@@ -371,35 +371,13 @@ Motor datasheets state locked-rotor kVA per hp for starter sizing.
 Appendix B L11 covers nameplate reading and direction verification.
 Protection settings start from full-load current plus the factors tabulated there.
 
-### Extended study: variable-frequency operation
-
-**Worked Example 10.8 — half-frequency running.**
-
-**Problem:** Four-pole motor fed at 30 Hz instead of 50 Hz (V/f kept constant by the drive). Find the synchronous speed at 30 Hz and state the torque capability.
-
-**Solution:**
-
-1. Synchronous speed: `Ns = 120 × 30/4 = 900 rpm`.
-
-2. At slip 0.03 the rotor frequency is `0.03 × 30 = 0.90 Hz`, and shaft speed sits at `900 × 0.97 = 873 rpm`.
-
-3. Fan and pump loads follow affinity laws: torque demand scales with speed squared, power with speed cubed. Running at 0.6× speed therefore needs roughly 0.216× power — the celebrated energy-saving region of drive retrofits.
-
-4. Below about 15 Hz, shaft-mounted fans undercool the motor; forced ventilation or derating applies.
-
-5. Flux remains near rated under constant V/f, preserving torque capability until voltage ceilings bite at base frequency.
-
-6. Above base frequency, voltage cannot rise proportionally; flux weakens and torque falls as 1/f. That is the constant-power region, mirroring DC flux weakening (Chapter 9).
-
-**Engineering check:** Drives implement the whole envelope in firmware. The physics is this chapter plus Chapter 4 reactances at variable frequency. ✓
-
 ### Extended study: double-cage and deep-bar rotors
 
 Skin effect (Section 10.5 extended study) concentrates standstill rotor current at bar tops where resistance is high. High starting resistance gives high starting torque. At running slip, rotor frequency collapses to a few hertz, current distributes through the whole bar, resistance falls, efficiency rises.
 Deep-bar design exploits geometry alone. Double-cage design adds a deliberate high-resistance outer cage over a low-resistance inner cage, sharpening the same effect.
 Both give cage motors wound-rotor starting character without slip rings.
 Cost: slightly higher running losses and more complex castings. Power quality (lower starting current) is the usual justification.
-Examinations ask: why does rotor resistance appear high at starting? Answer: frequency, therefore skin effect. One sentence carries full marks.
+Why does rotor resistance appear high at starting? Frequency, therefore skin effect. That one sentence is the complete answer.
 
 ### Extended study: crawl and cogging awareness `[Advanced Extension]`
 
@@ -409,28 +387,6 @@ Harmonic-conscious winding distribution suppresses the offending space harmonics
 Bench symptom: motor hums at crawl speed and never reaches rating. Cause is electromagnetic, not supply.
 BEE scope: name both phenomena and the skew remedy in one line each.
 
-### Extended study: power-split drill at heavier load
-
-**Worked Example 10.9 — twenty kilowatts across the gap.**
-
-**Problem:** Air-gap power `Pg = 20 kW` at slip `s = 0.05`. Find the rotor copper loss, the shaft speed and the shaft power.
-
-**Solution:**
-
-1. Rotor copper loss: `s·Pg = 1000 W`.
-
-2. Mechanical developed power: `(1 − s)·Pg = 19000 W`.
-
-3. Synchronous angular speed (4-pole, 50 Hz): `ωs = 157.0796 rad/s`.
-
-4. Electromagnetic torque: `T = Pg/ωs = 20000/157.0796 = 127.324 N·m`.
-
-5. That cancellation is the most-checked algebra in this chapter. Examiners award the method mark for either route, provided Pg (not stator input) divides by ωs.
-
-6. Rotor heating at this slip is 5 percent of gap power — the thermal signature protection relays watch (Section 10.8 extended study).
-
-**Engineering check:** Shaft speed: `1500 × 0.95 = 1425 rpm`; shaft angular speed `149.2257 rad/s`; developed-power torque rechecked as `19000/149.2257 = 127.324 N·m`. ✓ Two routes agree because `Pm = (1−s)Pg` and `ωr = (1−s)ωs` cancel identically. ✓
-
 ### Extended study: efficiency mapping awareness
 
 Induction efficiency peaks near 70–80 percent load for most frames, sagging at light load where magnetising losses dominate. Part-load operation is therefore doubly wasteful: pf falls and efficiency falls with it.
@@ -439,28 +395,6 @@ Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor coppe
 Drive retrofits (Section 10.8 extended study) attack the load-profile side; premium motors attack the loss side. Both appear in Indian energy-audit practice.
 Nameplate efficiency states full-load value at rated pf; partial-load curves live in manufacturer data.
 BEE scope: peak region, part-load penalties, sizing moral.
-
-### Extended study: star-delta changeover point
-
-**Worked Example 10.10 — when to switch.**
-
-**Problem:** Four-pole motor, synchronous speed 1500 rpm. Star-delta starters conventionally change over near 70 percent of synchronous speed. Find the conventional star-delta changeover speed.
-
-**Solution:**
-
-1. Changeover speed: `0.70 × 1500 = 1050 rpm`.
-
-2. Below changeover the motor accelerates on one-third torque; the load must break away and accelerate within that budget or the motor stalls in star.
-
-3. Fans and centrifugal pumps suit star starting because their torque demand grows with speed squared — light at low speed where star torque is weak.
-
-4. Constant-torque loads (conveyors, positive-displacement pumps) may need DOL, autotransformer or drive starting instead (table in Section 10.8.2).
-
-5. Open-transition changeover inserts a brief torque gap; closed-transition starters overlap windings to erase it.
-
-6. Timer-based changeover assumes run-up completes predictably; current-based relays adapt to actual load.
-
-**Engineering check:** State the 70 percent convention with its load-type condition. Unconditional star-delta recommendations lose marks. ✓
 
 ### Extended study: mid-size gap-power split
 
@@ -506,7 +440,7 @@ Supply dip studies multiply starting kVA by source impedance — the utility car
 
 4. Audit habit: compute torque once from Pg/ωs and once from Pm/ωr (Example 10.9 pattern) whenever data allows.
 
-**Engineering check:** Reports presenting both routes earn method marks even under rounding drift. ✓
+**Engineering check:** Reports presenting both routes remain correct even under rounding drift. ✓
 
 ### Extended study: nameplate speed reading
 
@@ -582,14 +516,6 @@ Run-up time follows inertia times speed change divided by average accelerating t
 Flywheel-heavy loads (presses, shears, crushers) stretch star-delta acceleration beyond timer settings — current-relay changeover (Section 10.9 extended study) protects against premature delta transfer.
 Locked-rotor heating during prolonged acceleration is the failure mode timers miss.
 BEE scope: the J·Δω/Tacc estimate with units discipline (kg·m² · rad/s / (N·m) = s).
-
-### Extended study: slip-pooling intuition `[Advanced Extension]`
-
-At fixed torque, slip tracks rotor resistance (wound-rotor rheostat practice). At fixed Pg, slip tracks the loss share directly (the slip-ladder table above).
-Confusing the held quantity is the standard slip-question trap. State "at constant Pg" or "at constant torque" before computing.
-Cage motors fix resistance by construction; only load moves their slip. Wound rotors move resistance deliberately (Section 10.8 extended study wound-rotor control).
-
-Held-quantity discipline restated with the ladder in view: at constant torque, added rotor resistance (wound-rotor rheostat practice) raises slip proportionally and the operating point slides down the speed axis at unchanged torque; at constant gap power, slip and rotor copper loss move together as the table shows, torque untouched. Examination traps swap the held quantity mid-sentence, so the first line of any slip answer should name what is held — gap power, torque, or load curve. Cage motors fix rotor resistance by construction and only load moves their slip; wound rotors move resistance deliberately, turning the ladder from a diagnostic into a control lever. Nameplate slip comparisons across rival motors remain the fastest field check of which lever a given frame was built around.
 
 ### Extended study: speed reading as diagnostics
 

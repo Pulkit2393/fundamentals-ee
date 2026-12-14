@@ -670,24 +670,6 @@ Energy halves faster than voltage falls.
 
 **Engineering check:** That squared relationship returns in Chapter 3 discharge problems. ✓
 
-### 0.11.3 Estimation: wire resistance and drop
-
-**Worked Example 0.18 — household wire drop estimate.**
-
-**Problem:** A 20 m run (go and return = 40 m) of 1.5 mm² copper feeds a load. Find the voltage drop in the run.
-
-**Solution:**
-
-1. `Resistance: R = (1.72×10^-8 × 40)/(1.5×10^-6) = 0.4587 Ω`.
-
-2. At 10 A, drop along the run is `4.5867 V`.
-
-3. On a 230 V supply that is about 2 percent.
-
-4. Wiring rules limit such drops for lighting quality.
-
-**Engineering check:** Estimation like this belongs in every design conversation. ✓
-
 ### 0.11.4 Decibels without tears
 
 Amplitude ratios use `20 log10`.
@@ -722,28 +704,6 @@ Then multiplication by `jω` replaces differentiation.
 Generators, motors and transmission lines all became phasor diagrams.
 Modern simulation software still solves his equations, only faster.
 Every phasor diagram in Chapters 4 to 6 is his legacy.
-
-### 0.11.7 Estimation: numbers before precision
-
-Engineers estimate before they calculate precisely.
-An estimate catches decimal-point disasters.
-Example: household wiring drop was estimated in Worked Example 0.18.
-The exact value was 4.5867 V on a 230 V supply, about 2 percent.
-A student who first guesses "a few volts" will spot a 458 V answer instantly as nonsense.
-Build the habit: predict magnitude and sign before algebra.
-Then compute.
-Then compare prediction with answer.
-Disagreement means review, not acceptance.
-Estimation also chooses instrument ranges.
-A millivolt signal needs millivolt ranges.
-A kilovolt bus needs kilovolt insulation.
-Order-of-magnitude thinking is a safety skill, not a shortcut.
-
-Dimensional estimation works too.
-Energy in a charged capacitor must be volts squared times farads.
-Volts squared times farads has units of joules.
-Any formula missing the square is dimensionally impossible.
-Section 0.2 gave the check. Practice it until it is automatic.
 
 ### 0.11.8 Common errors clinic
 
@@ -818,52 +778,6 @@ Angle: atan(1/7) = 8.1301°
 4. `(8∠120°)/(4∠30°) = 2∠90° = 2j`. Division subtracts angles.
 Rule: add and subtract in rectangular. Multiply and divide in polar.
 Convert only at the boundary. Fewer conversions mean fewer errors.
-
-### Extended study: first-order equation drill
-
-**Worked Drill 0.2 — solve `dy/dt + 2y = 4`, `y(0) = 0`.**
-
-**Problem:** Solve `dy/dt + 2y = 4` with `y(0) = 0`. Find `y(t)` and the steady-state value.
-
-**Solution:**
-
-1. Steady state: set `dy/dt = 0`, giving `y_ss = 4/2 = 2`.
-
-2. Time constant: `1/2 = 0.5 s` (coefficient of y inverted).
-
-3. Transient: `A·e^(-2t)`. Initial condition: `y(0) = 2 + A = 0`, so `A = -2`.
-
-4. Complete solution: `y(t) = 2 - 2e^(-2t)`.
-
-```
-At t = 0.5 s: y = 2 - 2e^-1 = 1.2642
-```
-
-5. At `t = 2.5 s` (five time constants): `y = 2 - 2e^-5 = 1.9865`.
-
-6. Chapter 3 RL and RC transients are this exact drill with current or voltage in place of y.
-
-**Engineering check:** Second-order equations (Drill pattern in Section 0.9) govern RLC ringing and machine swings alike. ✓
-
-### Extended study: reading graphs like an engineer
-
-Axes first, curve second, numbers third.
-State what the horizontal axis physically represents before interpreting slope.
-Slope of charge versus time is current. Slope of flux linkage versus time is voltage.
-Area under a power curve is energy. Area under a B-H loop is loss per cycle.
-Every graph in later chapters rewards that order of operations.
-Sketch axes with units on every rough calculation in examinations.
-Markers reward labelled axes; untrained readers misread unlabelled curves.
-
-### Extended study: estimation before precision
-
-Order-of-magnitude checks catch keystroke errors.
-A 230 V, 1 kW heater draws about 4.3 A, never 430 A.
-A 10 ohm resistor at 10 V dissipates 10 W, not 1000 W.
-Mains frequency is 50 Hz everywhere in India, so a millisecond is 1/20 cycle.
-If a calculated angle exceeds 180° for a passive load, suspect a sign error.
-Estimate first, compute second, sanity-check third.
-That habit survives long after examinations end.
 
 ## 0.12 Chapter summary
 

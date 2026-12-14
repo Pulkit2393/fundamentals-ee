@@ -443,32 +443,6 @@ Response: i(t) = 10(1 - e^(-20t)) A
 
 **Engineering check:** Slope matches L·di/dt = v at t = 0+. ✓
 
-### Extended study: RC discharge energy
-
-**Worked Example 3.8 — where stored energy goes.**
-
-**Problem:** Capacitor 1000 µF charged to 100 V, discharged through a resistor. Find the stored energy and the heat dissipated on discharge.
-
-**Solution:**
-
-1. `Stored energy: ½CV² = 0.5 × 0.001 × 10000 = 5 J`.
-
-2. All 5 J ends as resistor heat, whatever the resistance value.
-
-3. Resistance only sets the timescale: `τ = RC`.
-
-4. With R = 1 kΩ: `τ = 1000 × 0.001 = 1 s`.
-
-5. Voltage after 1 s: `100·e^-1 = 36.7879 V`.
-
-6. Energy remaining: `½C × 36.7879² = 0.6767 J` (13.53 percent).
-
-7. Energy decays twice as fast as voltage (the square law).
-
-8. Capacitor discharge through short circuits is violent precisely because τ collapses.
-
-**Engineering check:** Bleeder resistors in power supplies exist to drain this energy safely. ✓
-
 ### Extended study: second-order damping cases `[Advanced Extension]`
 
 Series RLC: undamped natural frequency `ω0 = 1/√(LC)`.
@@ -494,17 +468,6 @@ When measured waveforms ring beyond prediction, suspect stray inductance or capa
 Parasitic ringing at switch nodes is a layout problem before it is a theory problem.
 Snubber networks (resistor-capacitor across switches) absorb that energy deliberately.
 
-### Extended study: continuity rules formalised
-
-Inductor current: continuous unless infinite voltage is applied.
-Capacitor voltage: continuous unless infinite current is applied.
-Finite sources, finite resistors: continuity always holds in this book's circuits.
-Use the rule to write initial conditions without solving anything.
-`i_L(0+) = i_L(0−)` and `v_C(0+) = v_C(0−)` are the two sentences to memorise.
-Impulse sources (mathematical idealisations) break continuity deliberately.
-Ordinary switches never apply infinite voltage or current in the ideal model.
-Examiners test continuity relentlessly. It is the cheapest marks in the chapter.
-
 ### Extended study: Laplace viewpoint (awareness) `[Advanced Extension]`
 
 The Laplace transform turns differential equations into algebra.
@@ -516,66 +479,6 @@ Stability is pole location: left half-plane means decay.
 Full Laplace machinery belongs to later courses.
 BEE scope: recognise `s`-domain language when it appears in advanced references.
 
-### Extended study: RC charging on the bench scale
-
-**Worked Example 3.9 — the laboratory time constant.**
-
-**Problem:** Bench network: `R = 10 kΩ`, `C = 47 µF`, step source 100 V (scaled exercise; the laboratory uses smaller, safe voltages with identical ratios). Find the time constant and the voltage at one time constant.
-
-**Solution:**
-
-1. Time constant: `τ = RC = 10000 × 47×10⁻⁶ = 0.47 s`.
-
-2. Capacitor voltage: `v(t) = 100(1 − e^(−t/0.47)) V`.
-
-3. At one time constant (0.47 s): `v = 63.2121 V`.
-
-4. At five time constants (2.35 s): `v = 99.3262 V`, conventionally complete.
-
-5. At t = 1 s exactly: `v = 100(1 − e^(−2.1277)) = 88.0884 V`.
-
-6. Initial charging current: `I0 = V/R = 100/10000 = 10 mA`, decaying with the same τ.
-
-7. Charge delivered eventually: `Q = CV = 47×10⁻⁶ × 100 = 4.70 mC`.
-
-8. Half the source energy is lost in the resistor during ideal charging, whatever R is chosen; R sets only the pace. That elegant independence surprises students and rewards derivation.
-
-**Engineering check:** Appendix B L5 measures τ by the 63.2 percent crossing. Choose R and C so τ sits near 0.5 s: fast enough to observe, slow enough to record. Tau engineering is an experimental-design skill. ✓
-
-### Extended study: RL freewheel decay
-
-**Worked Example 3.10 — current after source removal.**
-
-**Problem:** Inductor `L = 0.2 H` carrying 10 A, disconnected from its source and left across `R = 5 Ω` (freewheel path). Find the time constant and the freewheel current decay i(t).
-
-**Solution:**
-
-1. Time constant: `τ = L/R = 0.2/5 = 0.04 s`.
-
-2. Current decays as `i(t) = 10·e^(−t/0.04) A`.
-
-```
-Half-life: τ·ln 2 = 0.04 × 0.6931 = 0.0277 s
-```
-
-3. This decay is precisely the back-EMF hazard of Section 3.5 quantified: interrupt the path instead of providing it, and the same energy seeks an arc across the opening contact.
-
-4. Flyback diodes across relay coils give this current a permanent safe home. Snubbers serve the same master in power electronics.
-
-5. Stored energy `½LI0² = 10 J` ends entirely as resistor heat; the decay shape only schedules its delivery.
-
-6. Motor armature slowing (Chapter 9 dynamic braking) is this circuit with mechanical storage added.
-
-**Engineering check:** Whenever a schematic shows a coil switched by a transistor, look for the freewheel element. Its absence is a defect, not a simplification. ✓
-
-### Extended study: energy bookkeeping in transients `[Advanced Extension]`
-
-Conservation audits transients as strictly as steady states. Initial stored energy plus source energy delivered during the transient equals final stored energy plus heat dissipated.
-Charging a capacitor through a resistor from an ideal voltage source delivers `CV²` from the source: half stored (`½CV²`), half heated, for any R. Charging through an inductor overshoots symmetrically; the ringing of Section 3.8 extended study is the overshoot made visible.
-Series RLC energy shuttles between electric (`½Cv²`) and magnetic (`½Li²`) forms each quarter cycle, leaking through R continuously. The envelope decay rate α (Section 3.8) is the leak rate.
-Practical consequence: snubber resistors and discharge bleeder resistors are sized for energy per operation times operations per second, i.e. average watts. Pulse ratings and continuous ratings answer different questions.
-Superconducting magnets store megajoules in `½LI²`; quench protection dumps that energy into deliberate resistive paths. The Chapter 3 equations scale unchanged across fifteen orders of magnitude, which is why examiners set them at both scales.
-
 ### Extended study: measuring transients in the laboratory
 
 Appendix B L5 charges a capacitor through a resistor and records voltage against time. Two extraction methods agree within bench error. The 63.2 percent crossing reads τ directly from the graph. The tangent-at-origin method extrapolates the initial slope to the final-value asymptote; their intersection sits at exactly t = τ. Students should compute both and report the spread as part of uncertainty.
@@ -584,15 +487,6 @@ Probe loading matters: a ×1 probe presents roughly 1 MΩ with large capacitance
 Source resistance adds to the circuit R. Function generators present 50 Ω output impedance; series experiments must include it in τ calculations when R is small. Thevenin thinking (Chapter 2) applies to test equipment too.
 Switch bounce re-triggers charging steps on mechanical switches. Electronic stepping (function generator square wave) avoids the artefact entirely and is the professional choice.
 Record switch model and probe setting in the report. Reproducibility demands it.
-
-### Extended study: dualities worth memorising `[Advanced Extension]`
-
-Inductor current mirrors capacitor voltage. Inductor voltage mirrors capacitor current. Series RL charging mirrors parallel RC charging. Source-free RL decay mirrors source-free RC decay with τ formulas exchanged.
-Memorised duality pairs halve the formulae load: learn one side, derive the other by swapping quantities.
-Resistance ↔ conductance, voltage ↔ current, series ↔ parallel, loop ↔ node. The Laplace impedance `sL` mirrors the capacitive admittance `sC`.
-Examiners exploit duality by asking the mirror question. Candidates who recognise the mirror answer instantly.
-Graph duality appears too: charge curves and flux-linkage curves share shapes.
-Draw one transient sketch carefully; every other transient in the family is that sketch relabelled.
 
 ### Extended study: capacitor charge sharing `[Advanced Extension]`
 
@@ -610,19 +504,11 @@ Draw one transient sketch carefully; every other transient in the family is that
 
 4. Fully half the initial energy vanished — radiated or heated in the connecting resistance during the brief transient, however small that resistance is.
 
-5. This is the two-capacitor paradox, resolved by admitting the impulse current and its losses. Ideal zero-resistance connection is the singular limit examiners love.
+5. This is the two-capacitor paradox, resolved by admitting the impulse current and its losses. Ideal zero-resistance connection is the singular limit of the model.
 
 6. Battery charging parallels the lesson: direct capacitor charging wastes half the source energy in the limit. Inductive (resonant) charging recovers it, which modern switched-mode chargers exploit.
 
 **Engineering check:** Always audit charge and energy separately. Charge conserves; energy audits reveal hidden losses. ✓
-
-### Extended study: source-free responses unified
-
-Every source-free first-order circuit decays as `e^(−t/τ)` toward zero. RC discharge: τ = RC. RL decay: τ = L/R. The initial value is set by continuity (Section 3.6 extended study); the shape is universal.
-Generalisations: multiple storage elements give sums of exponentials (one per element in uncoupled cases, coupled modes in RLC). Chapter 3 second-order theory is exactly the two-element coupled case.
-Time-constant extraction from measured curves (Appendix B) works identically for both families: 63.2 percent crossing or log-slope.
-Semilog plots straighten exponentials: `ln(v) = ln(v0) − t/τ`. Slope gives −1/τ directly. Bench curve-fitting by eye becomes straightedge work.
-Decay language ("half-life", "settling time 5τ") transfers across electrical, thermal and mechanical first-order systems throughout engineering.
 
 ### Extended study: discharge landmarks unified
 
@@ -650,46 +536,6 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 Energy landmarks halve twice as fast (square law): a capacitor storing `5 J` falls to `5·e^-2 = 0.6767 J` (13.53 percent) after one τ, because energy squares the voltage ratio (36.79 percent squared). The inductor row tells the same story in amperes, starting from the 10 A steady current under 100 V of Example 3.7: at one τ the freewheel current is `3.6788 A`, at two τ `1.3534 A`, at three τ `0.4979 A`.
 Radioactive decay, capacitor discharge and drug clearance share this landmark vocabulary because the mathematics is identical; examiners probe exactly the voltage-versus-energy half-life distinction (factor two) that the table makes unavoidable.
 Pulsed-power engineers budget shot energy at these landmarks: a discharge bank delivers most of its joules inside the first time constant whatever the resistor — resistance chooses when, not how much. Thermal fusing integrates `I²R` likewise: energy-based trip curves are this chapter's integrals wearing protection costumes.
-
-### Extended study: inductor energy delivery
-
-**Worked Example 3.14 — sixteen joules looking for a path.**
-
-**Problem:** Inductor `L = 0.5 H` carrying 8 A. Find the stored energy.
-
-**Solution:**
-
-1. Inductor `L = 0.5 H` carrying 8 A stores `E = ½LI² = 0.5 × 0.5 × 64 = 16 J`.
-
-2. Freewheel decay across R: all 16 J becomes resistor heat with τ = L/R scheduling.
-
-3. Interrupt the path instead and those 16 J seek an arc at the opening gap — the Section 3.5 hazard at industrial scale.
-
-4. Relay coils store millijoules; motor field windings store kilojoules. The protection philosophy scales, the equation does not change.
-
-5. Magnet quench systems (superconducting coils) dump megajoules into external resistors designed for both joules and discharge voltage.
-
-**Engineering check:** Specify freewheel paths by energy and voltage, not by habit. ✓
-
-### Extended study: piecewise switching sequences `[Advanced Extension]`
-
-Multi-step circuits change topology at switch instants. Solve each interval with its own τ and initial conditions inherited by continuity (Section 3.6 extended study) from the previous interval's end values.
-Example pattern: charge RC for 5τ (steady), discharge through a second resistor for 3τ, recharge through a third. Each segment is a first-order exponential patched at the joints.
-State-space continuity at joints is the whole method: capacitor voltages and inductor currents carry over; everything else resets.
-Cash register of segment initial values prevents the classic error of restarting from the source value at every joint.
-Digital simulators patch identically at internally detected events. The mathematics predates the software by a century.
-Examination questions with two switches are this patching discipline under time pressure.
-
-### Extended study: state-space formulation `[Advanced Extension]`
-
-The two continuity rules of this chapter are already a state model. Take the state vector `x = [vC, iL]<sup>T</sup>` — exactly the two quantities that cannot jump. For the series RLC loop driven by `vs`:
-
-`dvC/dt = iL/C`
-`diL/dt = (−vC − R·iL + vs)/L`
-
-In matrix form `ẋ = A·x + B·u` with input `u = vs`, the coefficient matrix `A` carries `0` and `1/C` on its first row and `−1/L`, `−R/L` on its second; the input vector `B` is `[0, 1/L]<sup>T</sup>`. Read physically: capacitor voltage integrates its current, inductor current integrates its net voltage — state continuity is just those two integrators refusing to jump.
-
-This is also how simulators solve the same circuit. SPICE-class solvers internally form first-order state equations of exactly this shape for every dynamic element, discretise them at each time step (companion models), and adapt the step where states move fastest. Nothing in the software invents new physics: the patching discipline of the piecewise-switching subsection above is the solver's event handling, and the eigenvalues of `A` are the damping rates of the second-order section wearing matrix dress. Examiners at analytical-extension level ask for `A` and `B` of a stated circuit; the recipe is always one row per storage element, each row from its own constitutive law.
 
 ## 3.7 Chapter summary
 

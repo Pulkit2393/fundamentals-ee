@@ -450,52 +450,6 @@ The rules have needed no correction since.
 **Q3.** Reciprocity requires which elements? *Answer:* Linear bilateral elements (R, L, C); dependent sources break it.
 **Q4.** Fastest method for repeated load trials? *Answer:* Thevenin equivalent.
 
-### 2.10.7 Stepwise simplification worked
-
-**Worked Example 2.10 — transform and reduce.**
-
-**Problem:** A 20 V source feeds 5 Ω in series with a parallel pair: 10 Ω alone, and 5 Ω + 5 Ω in series. Find the supply current.
-
-**Solution:**
-
-1. Inner series: `5 + 5 = 10 Ω`.
-
-2. Parallel: `10 ∥ 10 = 5 Ω`.
-
-3. Total circuit resistance: `5 + 5 = 10 Ω`.
-
-4. Supply current: `20/10 = 2 A`.
-
-5. Voltage across the parallel pair: `2 × 5 = 10 V`.
-
-6. Branch currents: `10/10 = 1 A` each.
-
-7. Transform the 20 V + 5 Ω source to Norton form (4 A ∥ 5 Ω) if the pair becomes a current-fed problem.
-
-8. Terminal behaviour is unchanged. Only the drawing moves.
-
-9. Stepwise reduction plus transformation dismantles most examination networks.
-
-**Engineering check:** 1 + 1 = 2 A ✓. Drops: `2×5 + 10 = 20 V` ✓
-
-### 2.10.8 Choosing methods under time pressure `[Advanced Extension]`
-
-Examination strategy follows structure, not habit.
-
-| Circuit shape | First choice | Why |
-|---|---|---|
-| One node, many branches | Nodal | One equation dominates |
-| Planar, two-three windows | Mesh | Loop equations stay small |
-| One load, varied trials | Thevenin | Two numbers replace re-solves |
-| Many independent sources | Superposition | Each part is simpler |
-| Dependent sources | Nodal/mesh + Voc/Isc | Deactivation blocked |
-| Balanced bridge (no current) | Symmetry/delta-star | Symmetry kills a branch |
-
-Bridge recognition deserves emphasis.
-A balanced Wheatstone bridge carries zero galvanometer current.
-Spotting balance deletes a branch before any equation.
-Laboratory Appendix B Experiment L4 uses the same instinct.
-
 ### 2.10.9 Lived example: car battery cranking
 
 A car battery is a Thevenin source: about 12 V behind milliohms.
@@ -506,101 +460,6 @@ Jump-starting parallels a second Thevenin source.
 Internal resistance, not open-circuit voltage, decides cranking strength.
 Battery testers load the battery precisely to measure `Rth`.
 Chapter theorems earn their keep outside examinations.
-
-### Extended study: Thevenin worked end-to-end
-
-**Worked Example 2.5 — reduce, then load.**
-
-**Problem:** Network: 12 V source behind 6 Ω feeding a 4 Ω resistor to ground. Find the Thevenin equivalent at the 4 Ω terminals and the maximum power the load can receive.
-
-**Solution:**
-
-1. Terminal pair sits across the 4 Ω resistor.
-
-2. Open-circuit (Thevenin) voltage: the 4 Ω sees divider share `12 × 4/(6+4) = 4.80 V`.
-
-```
-So Vth = 4.80 V
-```
-
-3. Thevenin resistance: short the 12 V source; 6 Ω and 4 Ω stand in parallel: `24/10 = 2.40 Ω`.
-
-4. Load check: with RL = 2.4 Ω the current is `4.8/4.8 = 1 A`.
-
-5. Maximum power to load: `Vth²/(4Rth) = 23.04/9.6 = 2.40 W`.
-
-6. Half the source effort heats the network at match. Efficient systems avoid match.
-
-7. Thevenin's gift is reuse: one equivalent serves every load value instantly.
-
-**Engineering check:** Always remove the load before computing Vth and Rth. Reattach afterwards. ✓
-
-### Extended study: maximum power transfer derived
-
-Load power: `P = Vth²·RL/(Rth + RL)²`.
-Differentiate with respect to RL and set the derivative to zero.
-The algebra (Chapter 0 calculus) collapses to `RL = Rth`.
-At match: `Pmax = Vth²/(4Rth)`.
-**Worked Example 2.6.**
-
-**Problem:** `Vth = 20 V`, `Rth = 8 Ω`. Find the maximum power delivered and the load voltage at match.
-
-**Solution:**
-
-1. Maximum power: `Pmax = Vth²/(4 Rth) = 400/32 = 12.50 W`.
-
-2. Terminal voltage at match is exactly `Vth/2 = 10 V`.
-
-3. Efficiency of power delivery is 50 percent at match.
-
-4. Signal circuits want maximum power. Power grids want maximum efficiency.
-
-**Engineering check:** Same theorem, opposite operating choices — examinations love that contrast. Norton form obeys the mirror rule: load equals Norton resistance. ✓
-### Extended study: star-delta conversion both ways
-
-**Worked Example 2.7 — Y to delta.**
-
-**Problem:** Star arms 10 Ω each. Find the equivalent delta branches.
-
-**Solution:**
-
-1. Star arms 10 Ω each convert to delta branches of `3 × 10 = 30 Ω` each.
-
-2. Equal-arm shortcut: multiply by three.
-
-3. Reverse: delta branches of 30 Ω convert to star arms of `30/3 = 10 Ω`.
-
-4. General formulas: each delta branch sums the two adjacent star arms plus their product over the third.
-
-5. Use conversions when two meshes share three nodes without a common junction.
-
-6. Bridge networks (Section 2.6) yield only after such a conversion.
-
-7. After conversion, recheck terminal resistance before continuing; most errors die there.
-
-**Engineering check:** Three-phase loads (Chapter 6) are star-delta conversions at industrial scale. ✓
-
-### Extended study: superposition discipline
-
-Switch off voltage sources to short circuits; switch off current sources to open circuits.
-Solve each single-source circuit completely, then add branch values algebraically.
-**Worked Example 2.8 (method).**
-
-**Problem:** A 12 V source drives a divider in one sub-circuit. Find each source's contribution to the divider voltage.
-
-**Solution:**
-
-1. A 6 V source, shorting the first, drives the same resistors in the second.
-
-2. Branch current is the algebraic sum of the two partial currents.
-
-3. Signs matter: opposing contributions subtract.
-
-4. Power never superposes. Compute total current first, then square it.
-
-5. Dependent sources cannot be switched off; they ride along in every sub-circuit.
-
-**Engineering check:** Superposition shines when sources differ in frequency (Chapter 4), where phasor addition per frequency keeps responses separate. ✓
 
 ### Extended study: reciprocity and substitution checks `[Advanced Extension]`
 
@@ -661,67 +520,9 @@ If it does not, an arithmetic slip exists. Find it before moving on.
 
 5. Star-delta conversion (Section 2.7 extended study) reduces bridge networks with no null arm into solvable ladders.
 
-6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Examiners exploit confusion between them.
+6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Confusing the two is the standard error here.
 
 **Engineering check:** Power balance verification (Section 2.6 extended study) closes every network solution: generated equals absorbed, to rounding. ✓
-### Extended study: ladder networks and repeated reduction `[Advanced Extension]`
-
-Series-shunt ladders fold from the far end inward. Start at the termination, combine the last series and shunt elements, then step toward the source. Each fold consumes one rung and produces one equivalent element. The procedure is mechanical and therefore reliable under examination pressure.
-Filter networks (Chapter 5) are ladders with reactances. Transmission-line models are ladders with infinitesimal rungs. The same folding algorithm serves both.
-When a rung contains an independent source, folding pauses: superpose or convert sources at that rung first. Dependent sources forbid the pause entirely; mesh analysis takes over.
-Exhaustive reduction fails gracefully: if arms refuse to fold, a delta or bridge topology hides inside. Convert it, fold onward.
-Document each fold on the rough page with an arrow. Graders follow arrows; untraceable algebra earns suspicion.
-Final verification battery: KCL at the input node, KVL around one loop, power balance overall. Three checks, ninety seconds, most errors caught.
-
-### Extended study: unequal star-delta conversion
-
-**Worked Example 2.11 — general arms.**
-
-**Problem:** Star arms: `Ra = 5 Ω`, `Rb = 10 Ω`, `Rc = 15 Ω` meeting at the star point. Find the three delta branch resistances Rab, Rbc and Rca.
-
-**Solution:**
-
-1. Delta branches (each sums the two adjacent arms plus their product over the third):
-
-```
-Rab = Ra + Rb + Ra·Rb/Rc = 5 + 10 + 50/15 = 18.3333 Ω
-```
-
-```
-Rbc = Rb + Rc + Rb·Rc/Ra = 10 + 15 + 150/5 = 55 Ω
-```
-
-```
-Rca = Rc + Ra + Rc·Ra/Rb = 15 + 5 + 75/10 = 27.50 Ω
-```
-
-2. Equal-arm shortcut (×3) fails here; the general product rule is mandatory. The smallest delta branch (18.3333 Ω) sits opposite the largest star arm (15 Ω). Check mapping carefully in examinations: branch Rab connects nodes A–B and uses the product term Ra·Rb/Rc.
-
-3. Always verify one arm on the reverse trip. Conversion errors otherwise propagate silently into every following mesh equation.
-
-4. Three-phase loads (Chapter 6) apply identical algebra at system scale.
-
-**Engineering check:** Reverse conversion check: from these delta values the star arms recover as `Ra = Rab·Rca/(Rab+Rbc+Rca) = 18.3333 × 27.5/100.8333 = 5 Ω`. ✓ (Denominator 18.3333+55+27.5 = 100.8333.). ✓
-
-### Extended study: nodal analysis systematised `[Advanced Extension]`
-
-KCL at every non-reference node yields one equation per node. Conductances diagonal-dominate the matrix whenever the network is passive resistive, guaranteeing clean Gaussian elimination.
-Supernodes form around voltage sources connected between two non-reference nodes: one combined KCL equation replaces both node equations, with the voltage constraint appended.
-Dependent sources enter the conductance matrix as extra terms; sign discipline decides everything (Chapter 0 determinants).
-Mesh analysis mirrors nodal with KVL around loops. Choose the smaller count: fewer nodes → nodal; fewer meshes → mesh.
-Source-free nodes connected only by resistors contribute elimination shortcuts (series-parallel pre-reduction).
-Examination strategy: write equations symbolically with the matrix layout visible, substitute numbers last. Partial credit follows visible method even when arithmetic slips.
-Cramer's rule (Chapter 0) suits 2×2 and 3×3 systems; larger systems want systematic elimination, which later courses formalise as matrices.
-
-### Extended study: dependent sources revisited
-
-Dependent sources are controlled by circuit quantities elsewhere: a current source of value `2·Vx`, a voltage source `3·Ix`. They model amplifier output stages, machine back-EMF behaviour and feedback paths.
-Superposition still applies to independent sources only; dependents persist in every sub-circuit with their controlling quantities recomputed per sub-circuit.
-Thevenin equivalents can go negative-resistance with dependents present. That is physically meaningful (active networks deliver gain), not an error.
-Short-circuit currents can exceed open-circuit voltage divided by naive resistance sums; trust the simultaneous equations over intuition.
-Measurement chapter instruments embody dependents: op-amp outputs (Appendix A) are controlled sources par excellence.
-Always name the controlling variable explicitly in the circuit diagram before writing equations.
-
 ### Extended study: two-port networks `[Advanced Extension]`
 
 A two-port (quadripole) describes any network by its port voltages and currents without opening the box: `V1, I1` at the input pair, `V2, I2` at the output pair. Four parameter sets characterise it, chosen by which variables are independent.

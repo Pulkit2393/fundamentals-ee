@@ -441,8 +441,23 @@ Humming induction single-phase (failed capacitor), sparking universal (worn brus
 
 8. Resistance, saliency (two-reactance model) and saturation refine the skeleton in machines courses. The sine shape and its 90° ceiling survive every refinement.
 
-**Engineering check:** Examiners ask for P at a δ and the pull-out value. Two substitutions; method marks secured. ✓
+**Engineering check:** P at a given δ and the pull-out value are two substitutions of the sine law. ✓
 
+
+### Extended study: power-angle ladder consolidated `[Advanced Extension]`
+
+One table replaces the former ladder drills. With `Pmax = 12100.7094 W` (Worked Example 11.9 single-phase skeleton):
+
+| δ | sinδ = P/Pmax | P (W) | dP/dδ = Pmax·cosδ (W/rad) |
+|---|---|---|---|
+| 20° | 0.3420 | 4138.7 | 11368.9 |
+| 30° | 0.5000 | 6050.4 | 10478.9 |
+| 45° | 0.7071 | 8556.5 | 8556.5 |
+| 60° | 0.8660 | 10478.9 | 6050.4 |
+| 75° | 0.9659 | 11687.7 | 3131.9 |
+| 90° | 1.0000 | 12100.7 | 0 |
+
+Stiffness `dP/dδ` falls to zero at pull-out: the machine is stiffest near δ = 0 and marginal near 90°, which is why operating points sit at modest δ with the margin factor of Worked Example 11.12.
 ### Extended study: excitation systems survey
 
 Static exciters rectify AC auxiliary power into field DC with fast thyristor control. Brushless exciters mount the rectifier on the shaft, eliminating slip rings at the cost of rotating electronics.
@@ -472,7 +487,7 @@ Exciter response speed is why synchronous condensers react faster than switched 
 
 6. Printer and CNC specifications quote microstep settings as smoothness features, not accuracy guarantees.
 
-**Engineering check:** Examinations test the division `360/(steps × microsteps)`. One line, then the caveat sentence. ✓
+**Engineering check:** The division `360/(steps × microsteps)` is one line; the caveat sentence follows it. ✓
 
 ### Extended study: synchronous reactance drop
 
@@ -497,9 +512,9 @@ Exciter response speed is why synchronous condensers react faster than switched 
 
 Synchronous steady state admits zero slip by definition; transient hunting (Section 11.4.2) oscillates δ around equilibrium, averaging zero.
 Any "slip" quoted for a synchronous machine signals either starting/asynchronous running on damper windings or an error.
-Induction counterparts slip continuously (Chapter 10). The contrast is a favourite viva trap.
+Induction counterparts slip continuously (Chapter 10). The contrast is worth stating explicitly.
 Pull-out margins (Example 11.9 sine ceiling) replace slip as the stability language here.
-Examiners reward candidates who name the correct stability variable for the machine family.
+Naming the correct stability variable for the machine family is the point.
 
 ### Extended study: pull-out margin factor `[Advanced Extension]`
 
@@ -585,117 +600,6 @@ Pull-in to synchronism after damper-cage run-up requires load angle capture with
 Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios).
 VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.5 extended study BLDC contrast for PM machines; synchronous drives follow analogous ramps).
 Nameplate pull-in torque figures guard application selection for compressor duties.
-
-### Extended study: load angle for a target power `[Advanced Extension]`
-
-**Worked Example 11.15 — inverting the sine law.**
-
-**Problem:** Machine of Example 11.9: `P = 12100.7094·sinδ W`. Find the load angle δ for P = 8000 W.
-
-**Solution:**
-
-1. Target P = 8000 W: `sinδ = 8000/12100.7094 = 0.6612`.
-
-2. Load angle: `δ = asin(0.6612) = 41.3852°`.
-
-3. Stable root chosen below 90° (Example 11.9 operating zone); the supplementary 138.6148° root is the unstable equilibrium examiners expect candidates to reject explicitly.
-
-4. Margin check: pull-out ratio `12100.7094/8000 = 1.5126` remaining.
-
-**Engineering check:** Excitation raise (E up) steepens the sine amplitude (Section 11.9 extended study), pulling δ back for the same watts — the AVR's operating mechanism in one substitution. ✓
-
-### Extended study: synchronising power coefficient `[Advanced Extension]`
-
-Near an operating point, synchronising stiffness `dP/dδ = Pmax·cosδ` (from the sine law derivative, Chapter 0 calculus).
-At δ = 41.3852°: `dP/dδ = 12100.7094 × cos(41.3852°) = 12100.7094 × 0.7502 = 9077.3 W/rad`.
-Stiffness falls as δ → 90° (cos → 0): hunting oscillations slow and deepen near pull-out — physics behind margin discipline.
-Heavy excitation (high Pmax) stiffens the lock. Damper windings dissipate the resulting oscillation energy (Section 11.4.2).
-
-### Extended study: light-load load angle `[Advanced Extension]`
-
-**Worked Example 11.16 — four kilowatts on the sine curve.**
-
-**Problem:** Machine of Example 11.9: `P = 12100.7094·sinδ W`. Find the load angle δ for P = 4000 W.
-
-**Solution:**
-
-1. `Target P = 4000 W: sinδ = 4000/12100.7094 = 0.3306`.
-
-2. Load angle: `δ = asin(0.3306) = 19.3027°`.
-
-3. Synchronising stiffness here: `dP/dδ = Pmax·cosδ = 12100.7094 × cos(19.3027°) = 12100.7094 × 0.9438 = 11420.6 W/rad`.
-
-4. At δ = 30° (Example 11.10 extended study): stiffness `12100.7094 × cos30° = 10479.5217 W/rad`.
-
-5. Stiffness declines monotonically toward pull-out (δ = 90°, stiffness → 0). Light-load operation is therefore the stiffest, best-damped regime.
-
-**Engineering check:** Hunting frequency scales with √stiffness/inertia in later courses; the trend already visible here is the BEE payload. ✓
-
-### Extended study: excitation and stiffness
-
-Raising field current raises E, hence Pmax, hence stiffness at every δ (Section 11.15 extended study).
-Overexcited synchronous condensers (Section 11.14 extended study leading duty) present stiff voltage support by the same mechanism.
-Underexcitation softens the lock and invites pull-out — AVR ceiling settings guard this boundary.
-
-### Extended study: load-angle ladder `[Advanced Extension]`
-
-**Worked Example 11.17 — three rungs on the sine curve.**
-
-**Problem:** Machine of Examples 11.9/11.15/11.16: `P = 12100.7094·sinδ W`. Find the load angle and synchronising stiffness at each rung of the ladder.
-
-**Solution:**
-
-1. P = 4000 W: δ = 19.3027° (Example 11.16).
-
-```
-- P = 6000 W: sinδ = 6000/12100.7094 = 0.4958; δ = asin(0.4958) = 29.7251°
-```
-
-2. P = 8000 W: δ = 41.3852° (Example 11.15). Pull-out at 90°.
-
-3. Stiffness ladder (`Pmax·cosδ`): δ = 19.3027° → ≈11420.6 W/rad (Example 11.16); δ = 29.7251° → `12100.7094 × cos(29.7251°) = 12100.7094 × 0.8685 = 10509 W/rad`; δ = 41.3852° → ≈9077.3 W/rad (Example 11.10 extended study).
-
-**Engineering check:** Operating points climb the sine while stiffness drains away. Margin discipline (Section 11.12 extended study factor 2 at δ = 30°) keeps machines on the stiff, safe rungs. ✓
-
-### Extended study: sixty-degree power point `[Advanced Extension]`
-
-**Worked Example 11.18 — deep on the sine curve.**
-
-**Problem:** Machine of Examples 11.9–11.17: `P = 12100.7094·sinδ W`. Find the power at δ = 60° and the margin factor there.
-
-**Solution:**
-
-1. `At δ = 60°: P = 12100.7094 × sin60° = 12100.7094 × 0.866 = 10479.5217 W`.
-
-2. Ladder so far: 4000 W at 19.3027°, 6000 W at 29.7251°, 8000 W at 41.3852°, 10479.5217 W at 60°, pull-out 12100.7094 W at 90°.
-
-3. Increments shrink per degree as the sine flattens — equal power steps demand growing angle steps beyond 45°.
-
-4. Synchronising stiffness at 60°: `Pmax·cos60° = 12100.7094 × 0.50 = 6050.3547 W/rad` — half the δ = 0 value.
-
-**Engineering check:** Operating this deep leaves margin factor `12100.7094/10479.5217 = 1.1547`. Protection and AVR forcing guard such territory in practice; BEE scope is reading the ladder. ✓
-
-### Extended study: seventy-five-degree rung `[Advanced Extension]`
-
-**Worked Example 11.19 — near the ceiling.**
-
-**Problem:** Ladder of Example 11.18 extended to δ = 75°. Find the power at δ = 75° and the remaining margin.
-
-**Solution:**
-
-1. Ladder of Example 11.18 extended to δ = 75°: `P = 12100.7094 × sin75° = 11688.3877 W`.
-
-2. Margin factor: `12100.7094/11688.3877 = 1.0353` — barely 3.5 percent of power headroom remains.
-
-3. Synchronising stiffness: `Pmax·cos75° = 3131.8941 W/rad`, a quarter of the δ = 0 value.
-
-4. Hunting at this depth is slow, wide and poorly damped: the practical prohibition zone long before true pull-out at 90°.
-
-5. Grid codes and AVR forcing ceilings exist to keep operating angles in the stiff zone (δ ≲ 40–50° class duties).
-
-**Engineering check:** The ladder's lesson compresses to one sentence: power proximity to pull-out is measured by angle, not watts. ✓
-
-Reading operating points off the V-curves deserves the same discipline: fix the mechanical load, then move along excitation and watch armature current pass through its minimum at unity power factor. Over-excitation beyond that minimum buys leading reactive current the installation may not want; under-excitation invites lagging current and a shrinking stability margin together. The load-angle ladder therefore reads in two directions at once — rising load swings the rotor back and consumes synchronising margin, while falling excitation flattens the power-angle peak exactly when the swing needs it most. Examiners reward answers that state both effects in one breath: angle for the mechanical balance, excitation for the reactive balance, and the curve family that couples them.
 
 ## 11.5 Chapter summary
 

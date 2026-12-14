@@ -396,7 +396,7 @@ Energy: 120/1200 = 0.10 kWh
 
 7. Appendix B reports combine these into uncertainty statements.
 
-**Engineering check:** Examiners reward signed errors with units. Unsigned magnitudes lose the lesson. ✓
+**Engineering check:** Signed errors with units carry the lesson; unsigned magnitudes lose it. ✓
 
 ### Extended study: fuse selection worked
 
@@ -422,19 +422,6 @@ Energy: 120/1200 = 0.10 kWh
 
 **Engineering check:** Chapter 12.5 protection coordination is these comparisons, tabulated. ✓
 
-### Extended study: wiring systems survey
-
-Cleat wiring: porcelain cleats, VIR cables — heritage installs.
-Wood casing (legacy): concealed in grooved timber — fire-caution heritage.
-PVC conduit (surface or concealed): the modern default for buildings.
-Steel conduit: mechanical protection for industrial runs.
-Armoured cables: direct burial and harsh environments.
-Trunking and cable trays organise dense industrial routing.
-Underground cable systems dominate distribution feeders in cities.
-Each system trades cost, protection, maintainability and fire behaviour.
-BEE scope: recognition and rule awareness, not installation design.
-Earthing continuity through conduit systems needs bonding joints verified.
-
 ### Extended study: illumination design essentials
 
 Utilisation factor: fraction of lamp lumens reaching the working plane.
@@ -458,52 +445,6 @@ Number of lamps: `N = (E × A)/(Φ_lamp × UF × MF)`.
 
 **Engineering check:** Lighting design is photometry plus ergonomics, not bulb shopping. ✓
 
-### Extended study: current transformers worked
-
-**Worked Example 12.16 — ratio and burden.**
-
-**Problem:** CT rated 1000/5 A. Find the CT ratio and the secondary burden limit.
-
-**Solution:**
-
-1. Ratio: `1000/5 = 200`.
-
-2. Primary current 1000 A produces secondary 5 A into the meter and lead burden.
-
-3. Burden rating (VA) bounds total secondary loop impedance: at 5 A, a 10 VA burden allows `Z = 10/25 = 0.40 Ω` of loop (meter plus leads).
-
-4. Exceeding burden saturates the CT core and distorts ratio, worst during faults.
-
-5. Secondaries are earthed at one point to define potentials and clear insulation stress.
-
-6. Opening a live CT secondary removes the opposing ampere-turns; core flux surges and terminal voltage can reach lethal kilovolts. Shorting links before disconnecting instruments is mandatory procedure, repeated in Section 12.7.5 clinic.
-
-7. Protection CTs specify accuracy limits under fault multiples (5P10 class style); metering CTs specify ratio accuracy at load currents.
-
-**Engineering check:** BEE scope: ratio arithmetic, burden concept, never-open rule. Saturation curves belong to protection courses. ✓
-
-### Extended study: earthing arithmetic
-
-**Worked Example 12.17 — fault current magnitude.**
-
-**Problem:** Fault loop: 230 V source, total earth-path resistance 5 Ω (electrode plus soil return). Find the fault current magnitude.
-
-**Solution:**
-
-1. Fault current: `I = 230/5 = 46 A`.
-
-2. A 32 A protective device sees 46 A — enough for magnetic trip if curve-selected, or thermal trip in seconds. Body-contact safety during those seconds depends on equipotential bonding and RCD augmentation.
-
-3. Halve electrode resistance to 2.5 Ω and fault current doubles to 92 A, clearing faster. Electrode maintenance is therefore protection maintenance.
-
-4. Touch voltage during the fault is the electrode-potential rise; stepping gradients near electrodes govern site safety rules.
-
-5. Fall-of-potential testing measures electrode resistance seasonally; soil drying raises it.
-
-6. TN, TT and IT earthing systems (named in Section 12.5) each define where this resistance sits in the fault loop.
-
-**Engineering check:** BEE scope: Ohm-law magnitude work plus system naming. Detailed electrode design is civil-electrical practice. ✓
-
 ### Extended study: illumination quantities recap
 
 Luminous flux (lumens) measures total light output. Luminous intensity (candela) measures flux per steradian in a direction. Illuminance (lux) measures flux landing per square metre.
@@ -523,30 +464,6 @@ Incident investigations repeatedly find skipped proving steps, not exotic physic
 Appendix B B.0 safety rules are this audit culture at bench scale.
 Carry the habit: every energisation in this book was preceded by a verification sentence. Imitate it professionally.
 
-### Extended study: lighting count drill
-
-**Worked Example 12.18 — luminaire numbers from the lumen method.**
-
-**Problem:** Target average illuminance 300 lux over a 30 m² work area (classroom/office class task). Find the lumens at the working plane and the installed lumens.
-
-**Solution:**
-
-1. Lumens required at the working plane: `300 × 30 = 9000 lm`.
-
-2. Utilisation factor UF = 0.5; maintenance factor MF = 0.8 (product 0.4).
-
-3. Installed lumens required: `9000/0.4 = 22500 lm`.
-
-4. Lamp choice 2000 lm each: `N = 22500/2000 = 11.25` → install 12 lamps.
-
-5. Installed flux becomes 24000 lm; achieved average ≈ `24000 × 0.4/30 = 320 lux` — modest headroom for ageing.
-
-6. Layout then matters as much as count: spacing-to-height ratios near 1.0–1.5 keep uniformity acceptable (Section 12.15 extended study method).
-
-7. Glare, colour quality and emergency lighting overlay the arithmetic in real design.
-
-**Engineering check:** Examiners set UF/MF counting questions with exactly this chain. Show each substitution; rounding direction (always up) earns the final mark. ✓
-
 ### Extended study: tariff and demand literacy
 
 Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any settlement window. Two consumers with identical kWh pay differently when one's peak is spiky.
@@ -556,28 +473,6 @@ Time-of-day tariffs shift discretionary load off peaks via price signals.
 Smart meters record interval data enabling all four mechanisms simultaneously.
 BEE scope: definitions and the kWh/kVA separation drill of Example 12.12.
 Industrial energy audits begin from billing analysis before touching hardware.
-
-### Extended study: point-source illuminance drill
-
-**Worked Example 12.19 — two metres from an 800 cd source.**
-
-**Problem:** Normal incidence on a surface 2 m from an 800 cd source. Find the illuminance.
-
-**Solution:**
-
-1. Normal incidence: `E = I/d² = 800/2² = 200 lux`.
-
-2. At 4 m the same source gives `800/16 = 50 lux` (quarter, inverse-square).
-
-3. At 45° incidence from 2 m: `E = (I/d²)·cos45° = 200 × 0.7071 = 141.42 lux`.
-
-4. Cosine correction punishes oblique placement; luminaire distribution curves (photometric data) encode directionality in real design.
-
-5. Office-class tasks want a few hundred lux (Example 12.18); a bare 800 cd source forces uncomfortably close mounting for such levels.
-
-6. Workplace lighting therefore prefers distributed luminaires over heroic single sources.
-
-**Engineering check:** Glare limits cap source intensity in view regardless of illuminance arithmetic. ✓
 
 ### Extended study: voltmeter multiplier worked
 
@@ -638,24 +533,6 @@ A 1000 Ω/V meter on 10 V range presents 10 kΩ — the Example B.2 loading trap
 Digital meters present fixed 10 MΩ class inputs regardless of range.
 Catalogue literacy prevents bench surprises: read sensitivity before connecting.
 Appendix B L14 stages the comparison physically.
-
-### Extended study: energy cost drills
-
-**Worked Example 12.23 — evening load cost.**
-
-**Problem:** 2 kW average load sustained for 6 hours. Find the energy.
-
-**Solution:**
-
-1. 2 kW average load sustained for 6 hours: energy `= 2 × 6 = 12 kWh`.
-
-2. At Rs. 7.50 per kWh energy charge: `12 × 7.50 = Rs. 90`.
-
-3. Demand and fixed charges sit above this energy-only figure in real tariffs (Section 12.7 extended study tariff literacy).
-
-4. Scaling drill: the same load around the clock for 30 days draws `2 × 24 × 30 = 1440 kWh` — two orders above the evening figure. Time multiplication dominates billing surprises.
-
-**Engineering check:** Load-factor improvement (flattening the same energy over more hours) cuts demand charges without cutting energy — Section 12.20 extended study estimating theme continued into operations. ✓
 
 ### Extended study: CT secondary readings
 
@@ -733,7 +610,7 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plus 10 percent contingency: Rs. 9900).
 Sanction levels split estimates by value; measurement books record executed quantities for billing.
 Running-cost estimates (Example 12.23 energy drills) complete the life-cycle picture.
-Examiners reward the three-line format: quantity build-up, rate application, contingency statement.
+The three-line format (quantity build-up, rate application, contingency statement) keeps the estimate auditable.
 
 ## 12.8 Chapter summary
 

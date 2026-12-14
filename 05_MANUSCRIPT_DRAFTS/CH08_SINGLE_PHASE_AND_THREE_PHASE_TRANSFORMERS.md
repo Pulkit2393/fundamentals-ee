@@ -56,9 +56,9 @@ Both serve the same magnetic circuit.
 
 **Engineering check:** Ratio `a = 5`. Step-down by five, frequency unchanged. ✓
 
-### Exam Derivation — transformer EMF equation
+### Core Derivation — transformer EMF equation
 
-One line of Faraday's law plus one RMS conversion. Examiners award method marks for each named step, so label them.
+One line of Faraday's law plus one RMS conversion. Label each named step; the derivation is short enough to show every move.
 
 1. The core flux is sinusoidal: `Φ(t) = Φm·sin(ωt)`, with Φm the peak flux in webers and `ω = 2πf`.
 
@@ -70,7 +70,7 @@ One line of Faraday's law plus one RMS conversion. Examiners award method marks 
 
 5. Hence `E = 4.44·f·Φm·N` volts, with f in hertz, Φm in webers and N the turn count of the winding concerned. The secondary obeys the same equation with its own N2, which is why `E1/E2 = N1/N2`.
 
-Exam tip: generate the 4.44 from 2π/√2 in the answer; never quote it as a memorised constant.
+Derive the 4.44 from 2π/√2 in the answer; never quote it as a memorised constant.
 
 ## 8.2 Ideal transformer behaviour
 
@@ -209,7 +209,7 @@ Regulation is the no-load-to-full-load voltage rise. The approximate formula dro
 
 4. Divide by the rated secondary voltage and multiply by 100, defining `R% = I_rated·R2/V_rated × 100` and `X% = I_rated·X2/V_rated × 100`: `%R ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. Rated secondary voltage equals the no-load voltage at rated primary voltage, so the rating base and the no-load base coincide; Section 8.5 defines percent regulation on the full-load voltage, and that basis is used consistently here and in Worked Examples 8.4–8.5.
 
-Exam tip: the ± is the mark-bearing detail. State that the approximation neglects the quadrature drop's second-order effect on magnitude, exact by phasor geometry when needed.
+The ± sign carries the physics. State that the approximation neglects the quadrature drop's second-order effect on magnitude, exact by phasor geometry when needed.
 
 ## 8.6 Efficiency and maximum efficiency
 
@@ -477,7 +477,7 @@ BEE awareness suffices: cooling codes, life-temperature law, protection names.
 
 3. Voltage ratio (line): `11000/400 = 27.50`.
 
-4. If HV is star and LV is delta (Dyn), phase currents split differently on each side while line currents obey the formulas above. Examiners test exactly that distinction.
+4. If HV is star and LV is delta (Dyn), phase currents split differently on each side while line currents obey the formulas above. That distinction is exact and worth stating.
 
 5. Cable and busbar sizing start from line currents; winding heating follows phase currents.
 
@@ -534,46 +534,6 @@ Impedance is therefore an economic safety valve printed on the nameplate.
 Inrush (Section 8.8.3) and through-fault mechanical forces (Section 7.7.3) complete the short-circuit story.
 BEE examinations pair regulation and fault division in single questions. Answer both from %Z without re-deriving.
 
-### Extended study: open-circuit test power factor
-
-**Worked Example 8.12 — why the wattmeter reads small.**
-
-**Problem:** Open-circuit test of Example 8.7: `V0 = 400 V`, `I0 = 1.50 A`, wattmeter `P0 = 120 W`. Find the no-load power factor and the loss and magnetising components of I0.
-
-**Solution:**
-
-1. No-load power factor: `cosφ0 = P0/(V0·I0) = 120/600 = 0.20`.
-
-2. The magnetising branch is strongly inductive; most of I0 is reactive magnetising current, only the in-phase component feeds core loss.
-
-3. Decomposition: loss component `I0·cosφ0 = 0.30 A`; magnetising component `I0·sinφ0 = 1.47 A` (sinφ0 = 0.9799).
-
-4. Hence `Xm ≈ 400/1.47 = 272.1088 Ω`, refining the Section 8.7 approximation (266.6667 Ω).
-
-5. Rc remains `V0²/P0 = 1333.3333 Ω` exactly.
-
-6. Precision in OC reduction matters at the percent level for regulation work.
-
-**Engineering check:** Short-circuit test pf is conversely high (resistance-dominated drop), which is why its wattmeter reads meaningfully. ✓
-
-### Extended study: unity-pf efficiency point
-
-**Worked Example 8.13 — full load at pf 1.0.**
-
-**Problem:** Unit of Examples 8.7–8.11: 4000 VA; core loss 120 W; full-load copper loss 200 W (current-dependent only). Find the full-load efficiency at unity pf.
-
-**Solution:**
-
-1. At unity pf full load: output `= 4000 W`; η = `4000/(4000 + 120 + 200) = 92.5926%`.
-
-2. Compare pf 0.8 full load: output 3200 W, η = 90.9091% (Example 8.11 curve).
-
-3. Same currents, same copper loss — pf changes only the useful watts extracted per ampere.
-
-4. Losses follow current; revenue follows watts. pf correction (Chapter 5) raises the second without touching the first's source.
-
-**Engineering check:** Maximum-efficiency load fraction `xmax = 0.7746` is pf-independent (losses only); the η value at xmax shifts with pf. ✓
-
 ### Extended study: nameplate ratings briefing
 
 Nameplate kVA assumes declared ambient and cooling class (Section 8.8 extended study). Cyclic overloads within thermal time constants are permissible where standards allow; sustained overload spends insulation life by the halving law (8–10°C per halving).
@@ -581,26 +541,6 @@ Emergency ratings exist for restoration duty with defined life expenditure.
 Transformers loafing below rating age gracefully. Cool is kind to insulation.
 Monitoring (winding temperature indicators, dissolved gas) converts ratings from paper to supervised practice.
 BEE scope: nameplate literacy plus the life-temperature law.
-
-### Extended study: no-load current as a rating
-
-**Worked Example 8.14 — magnetising current percentage.**
-
-**Problem:** Unit of Examples 8.7–8.13: 4000 VA at 400 V. Find the rated primary current and the magnetising current percentage.
-
-**Solution:**
-
-1. Rated primary current: `4000/400 = 10 A`.
-
-2. No-load current from OC test: `I0 = 1.50 A` → `1.5/10 × 100 = 15%` of rated current.
-
-3. Distribution units run I0 in the low single-digit percent; this illustrative unit draws more magnetising current than most, which makes the percentages easy to see.
-
-4. High I0 % signals generous core (low reluctance demand) or test-voltage overexcitation. Either way, fuse and cable checks on the primary must include magnetising inrush headroom (Section 8.8.3).
-
-5. No-load pf 0.20 (Example 8.12) splits I0 into loss and magnetising components: 0.30 A versus 1.47 A.
-
-**Engineering check:** Reporting I0 as percent of rated is nameplate literacy examiners test directly. ✓
 
 ### Extended study: impedance voltage language
 
@@ -629,46 +569,6 @@ BEE scope: fluent conversion between the three statements (ohms, volts at test, 
 
 **Engineering check:** Ratio check: `217.3913/125 = 1.7391 = 400/230`. ✓ Currents invert the voltage ratio exactly (ideal machine). ✓
 
-### Extended study: efficiency at sixty percent load
-
-**Worked Example 8.16 — a mid-curve point.**
-
-**Problem:** Unit of Examples 8.7–8.14: core 120 W, full-load copper 200 W, full-load output 3200 W at pf 0.8. Find the efficiency at x = 0.60 load, pf 0.8.
-
-**Solution:**
-
-1. At x = 0.60: output `= 1920 W`; copper loss `= 200 × 0.36 = 72 W`.
-
-```
-Efficiency: η = 1920/(1920 + 120 + 72) = 1920/2112 = 90.9091%
-```
-
-2. Curve context: x = 0.25 → 85.7909%, x = 0.60 → 90.9091%, xmax = 0.7746 → ≈91.17%, x = 1.0 → 90.9091% (Example 8.11).
-
-3. Interesting coincidence: x = 0.60 and x = 1.00 share the same efficiency here because copper growth balances output growth around the peak.
-
-**Engineering check:** Examiners award the loss-separation method; the coincidence is a free confidence check, not a law. ✓
-
-### Extended study: efficiency at unity pf, part load
-
-**Worked Example 8.17 — sixty percent at pf 1.0.**
-
-**Problem:** Unit losses (Section 8.16 extended study): core 120 W, full-load copper 200 W. Rating 4000 VA. Find the efficiency at x = 0.60 load, pf 1.0.
-
-**Solution:**
-
-1. At x = 0.60, pf 1.0: output `= 0.60 × 4000 = 2400 W`; copper `= 200 × 0.36 = 72 W`.
-
-```
-Efficiency: η = 2400/(2400 + 120 + 72) = 2400/2592 = 92.5926%
-```
-
-2. Same load point at pf 0.8 (Example 8.16): 90.9091%. Pf improvement alone gained 1.68 points with identical currents and losses.
-
-3. Maximum-efficiency fraction `xmax = 0.7746` depends only on the loss split (Section 8.13 extended study), so the peak load point is pf-invariant; peak η value is not.
-
-**Engineering check:** Tariff connection: pf correction (Chapter 5) buys efficiency at the meter as well as at the busbar. ✓
-
 ### Extended study: prospective fault current drills
 
 **Worked Example 8.18 — eight percent impedance unit.**
@@ -682,58 +582,6 @@ Efficiency: η = 2400/(2400 + 120 + 72) = 2400/2592 = 92.5926%
 2. Busbar bracing forces scale with current squared (Section 7.7.3 force law): a 10 percent current excess adds 21 percent force. Margins are squared quantities.
 
 **Engineering check:** Protection pickup settings coordinate between load current (144.3376 A class) and fault floor (1804.22 A class): a wide, forgiving window — the practical gift of percent impedance. ✓
-
-### Extended study: core loss versus voltage
-
-**Worked Example 8.19 — ten percent undervoltage.**
-
-**Problem:** Illustrative split of the 120 W core loss: hysteresis 70 W, eddy 50 W (split stated; scaling laws from Section 7.7.2). Find the total core loss at 0.90 of rated voltage.
-
-**Solution:**
-
-1. At 0.90 of rated voltage (flux ∝ V): hysteresis scales `0.9¹·⁶ = 0.8449` → `70 × 0.8449 = 59.1458 W`.
-
-```
-Eddy scales 0.9² = 0.81 → 50 × 0.81 = 40.50 W
-```
-
-2. Total core loss: `59.1458 + 40.50 = 99.6406 W`.
-
-3. Overvoltage punishes asymmetrically: at 1.10 V, factors become 1.1652 and 1.21 — losses rise ~18 percent for 10 percent voltage excess, before saturation steepens magnetising current.
-
-4. Tap changers (Section 8.8 extended study) exist partly to keep flux (hence loss and noise) at design point.
-
-**Engineering check:** Examinations state the split or give one loss component. Never scale total core loss by a single exponent without the split. ✓
-
-### Extended study: test-voltage discipline
-
-Open-circuit tests run at rated voltage on the test winding only (Section 8.9 extended study). Applying rated HV test levels to LV windings by mistake is a classic laboratory accident class.
-Variac ramp-up with current watch: magnetising current announces saturation approach before damage.
-Appendix B L17 procedure encodes this discipline stepwise.
-
-### Extended study: peak efficiency value
-
-**Worked Example 8.20 — the crest of the curve.**
-
-**Problem:** Unit losses (Section 8.16 extended study): core 120 W, full-load copper 200 W, full-load output 3200 W at pf 0.8. Find the maximum-efficiency load fraction xmax and the peak efficiency.
-
-**Solution:**
-
-1. Maximum-efficiency load: `xmax = √(120/200) = 0.7746`.
-
-2. Output at xmax: `0.7746 × 3200 = 2478.72 W`.
-
-3. Losses at xmax: core 120 W; copper `200 × 0.7746² = 120 W` (equal by construction).
-
-```
-Peak efficiency: ηmax = 2478.72/(2478.72 + 240) = 91.1723%
-```
-
-4. Curve context (Example 8.11): 85.7909% at x = 0.25, 90.9091% at x = 0.60 and x = 1.00, crest 91.1723% at x = 0.7746.
-
-5. The crest is flat: operating anywhere in 0.6–1.0 load costs under 0.27 efficiency points. Flatness, not the crest value, is the design comfort.
-
-**Engineering check:** All-day weighting (Section 8.8.1) shifts the economic optimum toward the duty histogram's centre of mass. ✓
 
 ### Extended study: core loss as rating share
 

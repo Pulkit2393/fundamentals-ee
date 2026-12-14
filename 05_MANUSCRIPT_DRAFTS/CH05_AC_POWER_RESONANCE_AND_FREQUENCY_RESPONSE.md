@@ -287,7 +287,7 @@ Maximum average power from a reactive source needs complex conjugate load: `Z_L 
 
 Worked Example 5.8 impedance values convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points.
 Transfer-function view: with `H(jω) = **V**out/**V**in`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic. For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners.
- Examiners reward slope reasoning.
+ Slope reasoning comes first; points second.
 
 ### 5.6.4 Pioneer spotlight: Steinmetz system
 
@@ -340,39 +340,9 @@ Chapter 0 credited Steinmetz with phasors. His 1890s papers made AC design calcu
 
 Radio tuners are variable-capacitor resonance circuits. Turn the knob; capacitance changes; `f0` tracks the desired station. Q sets station separation ability. Bandwidth sets audio fidelity trade-off. Too-high Q slices sidebands and distorts speech. Too-low Q admits neighbouring stations as interference. Filter designers balance Q against loss from the start. Crystal filters push Q into the thousands for channel selection. BEE scope: compute f0, Q and bandwidth, and interpret the response curve. Appendix B L8 measures the half-power points on a bench network.
 
-### 5.6.9 Power-Factor Correction Sized
-
-**Worked Example 5.10 — capacitor for 0.8 to 0.95.**
-
-**Problem:** Load: 5 kW at 230 V, 50 Hz, pf 0.8 lagging. Find the capacitor reactive power and capacitance to raise the pf to 0.95.
-
-**Solution:**
-
-1. Initial reactive power: `Q1 = P·tan(acos 0.8) = 5000 × 0.75 = 3750 var`.
-
-```
-Target pf 0.95: Q2 = 5000 × tan(acos 0.95) = 5000 × 0.3287 = 1643.4205 var
-```
-
-2. Capacitor must supply: `Qc = Q1 - Q2 = 2106.5795 var`.
-
-```
-Capacitance: C = Qc/(ωV²) = 2106.58/(314.159 × 52900) = 126.7571 µF
-```
-
-3. Standard size: 125 µF (nearest commercial value), giving pf ≈ 0.949.
-
-4. Line current falls from `27.1739 A` to `22.9106 A`.
-
-5. Feeder losses fall with current squared: saving ≈ 29 percent of feeder loss.
-
-6. Correction never targets unity exactly; leading vars at light load cause voltage rise.
-
-**Engineering check:** Detuned capacitor banks avoid harmonic resonance with supply inductance. ✓
-
 ### 5.6.10 Parallel Resonance Contrast
 
-Parallel RLC at resonance: impedance peaks (pure resistance `R` in the parallel-R form). Supply current minimises. Branch currents circulate at Q times line current. Tank circuits in oscillators exploit that circulating current. Duality with series resonance is exact: swap current and voltage roles. Anti-resonance is the older name for the parallel case. Coil resistance in practical inductors shifts and lowers the peak slightly. BEE examinations test both forms; write the dual explicitly to avoid mix-ups. Supplier current minimum is the parallel signature. Current maximum is series.
+Parallel RLC at resonance: impedance peaks (pure resistance `R` in the parallel-R form). Supply current minimises. Branch currents circulate at Q times line current. Tank circuits in oscillators exploit that circulating current. Duality with series resonance is exact: swap current and voltage roles. Anti-resonance is the older name for the parallel case. Coil resistance in practical inductors shifts and lowers the peak slightly. BEE scope includes both forms; write the dual explicitly to avoid mix-ups. Supplier current minimum is the parallel signature. Current maximum is series.
 
 ### 5.6.11 Coupled Circuits Preview `[Advanced Extension]`
 
@@ -513,66 +483,12 @@ Lossy coils in iron-core inductors lower Q through hysteresis and eddy terms (Se
 Air-core RF coils reach Q in the hundreds; power-frequency iron chokes sit far lower.
 State measurement frequency with every quoted Q, as Section 4.6 extended study demands for reactances.
 
-### Extended study: off-resonance behaviour at twice f0
-
-**Worked Example 5.11 — the skirt in numbers.**
-
-**Problem:** Series branch of Example 5.5 (`R = 10 Ω`, L = 0.1 H, C = 25.3303 µF, f0 = 100 Hz) driven at 200 Hz (2f0) with 10 V. Find the reactances, impedance and current at twice the resonant frequency.
-
-**Solution:**
-
-1. `Reactances: XL = 2ω0L = 125.6637 Ω; XC = 1/(2ω0C) = 31.416 Ω`.
-
-2. Net reactance: `X = 125.6637 − 31.416 = 94.2478 Ω` inductive.
-
-3. Impedance: `|Z| = √(10² + 94.2478²) = 94.7769 Ω`... precisely `√(100 + 8882.6) = 94.7769 Ω` (94.2478² = 8882.64).
-
-```
-Angle: atan(94.2478/10) = 83.9434°
-```
-
-4. Current: `I = 10/94.7769 = 0.1055 A` — barely a tenth of the 1 A resonant current.
-
-5. Selectivity made quantitative: one octave away, the tank rejects 89 percent of its resonant current.
-
-6. Half-power edges (Example 5.8) sit much closer (±8 Hz); the skirt beyond them falls smoothly.
-
-7. Log-frequency response plots (decades) display this symmetry-professionally; linear plots compress the action near f0.
-
-**Engineering check:** Appendix B L7 sweeps across these landmarks deliberately. ✓
-
 ### Extended study: coupling in filters `[Advanced Extension]`
 
 Cascaded tuned sections interact through loading unless buffered. Chebyshev filter theory staggers section resonances to shape flat passbands with steep skirts, trading ripple for selectivity.
 Insertion-loss design couples source and load resistances into the ladder from the start — the Chapter 2 loading lesson at system scale.
 BEE scope is recognition: coupled resonators, staggered tuning vocabulary, buffer necessity.
 Power-supply LC filters cascade sections for conducted-emission compliance (Section 5.5 extended study filter survey).
-
-### Extended study: below-resonance skirt
-
-**Worked Example 5.12 — half the resonant frequency.**
-
-**Problem:** Series branch of Example 5.5 (`R = 10 Ω`, L = 0.1 H, C = 25.3303 µF, f0 = 100 Hz) driven at 50 Hz (f0/2) with 10 V. Find the reactances, impedance and current at half the resonant frequency.
-
-**Solution:**
-
-1. `Reactances: XL = ω0L/2 = 31.416 Ω; XC = 2/(ω0C) = 125.6637 Ω`.
-
-2. Net reactance: `X = 31.416 − 125.6637 = −94.2478 Ω` (capacitive).
-
-```
-Impedance: |Z| = √(10² + 94.2478²) = 94.7768 Ω, angle −83.9434°
-```
-
-```
-Current: I = 10/94.7768 = 0.1055 A
-```
-
-3. Compare Example 5.11 at 2f0: X = +94.2478 Ω, |Z| = 94.7769 Ω, I = 0.1055 A. The magnitudes match mirror-symmetrically while signs oppose — the classic series-resonance symmetry about f0 on a logarithmic frequency axis.
-
-4. Component voltages remain lopsided: VC dominates below resonance, VL above it. Capacitor stress peaks on the low side in this topology.
-
-**Engineering check:** Examiners pair the two skirt points in single questions. Compute X at each side; R never changes. ✓
 
 ### Extended study: magnification at higher drive
 
@@ -624,24 +540,6 @@ Current: I = 10/94.7768 = 0.1055 A
 3. Capacitor var ratings, coil heating ratings and busbar ampacity all follow the 841.938 var circulation, not the line quantities.
 
 **Engineering check:** Design reviews that size tank components from line current fail thermally. Circulation-first sizing is the professional rule repeated from Example 5.10 with energy units attached. ✓
-
-### Extended study: half-power current landmark
-
-**Worked Example 5.16 — current at the band edges.**
-
-**Problem:** Series branch of Example 5.5 driven at resonance by 10 V. Find the peak current.
-
-**Solution:**
-
-1. Series branch of Example 5.5 driven at resonance by 10 V: peak current `I0 = 10/10 = 1 A`.
-
-2. At half-power frequencies f1/f2 (Example 5.8: 92.0423 Hz and 107.9577 Hz), current falls to `I0/√2 = 0.7071 A` and resistive power halves.
-
-3. Bench procedure (Appendix B L7): peak-hunt first, then walk frequency until the ammeter reads 0.7071 of peak on each side. Bandwidth is the distance between those two crossings — no formula needed at the bench, every formula behind it.
-
-4. Parallel-tank dual: line current at anti-resonance with 100 V excitation is `100/394.7841 = 0.2533 A` (Example 5.7 tank), rising √2-fold at its own half-power edges.
-
-**Engineering check:** Examiners define bandwidth by these crossings. State the 0.7071 factor explicitly; it is the definition, not a detail. ✓
 
 ## 5.7 Chapter summary
 
