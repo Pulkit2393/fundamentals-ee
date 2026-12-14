@@ -567,3 +567,31 @@ audit10 reports 88,702 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1 run 9 — 4 uncertain findings, counter remains 0 (script62)
+
+Rotated readers QA CH00/CH05/CH10/App.B, QB CH01/CH06/CH11/App.C,
+QC CH02/CH07/CH12/App.A, QD CH03/CH04/CH08/CH09. QB clean; QA 2, QC 1 and
+QD 1 uncertain findings, all recomputed centrally:
+- CH05 Ex. 5.14: Q = 62.8319/19.2542 = 3.26328282 -> 3.2633 (was 3.2632);
+  1/Q = 30.6% unchanged.
+- App.B WE B.6: exact roots f1 = 281.0323 Hz, f2 = 355.8351 Hz (were
+  281.0322 / 355.8352); bandwidth 74.803 Hz unchanged.
+- CH04 Ex. 4.20: 311/sqrt(2) = 219.9102 -> 219.91 V (was 219.90 V).
+- CH12 TN-S lump definition aligned with the parallel-return formula:
+  Rext = 2.0 ohm is now explicitly the already-combined loop equivalent
+  Rsource+Rline+(Rn // (RB+(RE//Rbody))) in Sec. 12.4.3, the Ex. 12.6 stem
+  and Ex. 12.6 step 4, so Ifault = 230/2.0 = 115 A exactly under that
+  definition. TT numbers unchanged.
+script62 rerun made 0 further edits.
+
+Rebuilt after script62: PDF 232 pages, 13,046,220 bytes, SHA-256
+d7a80ce63c13da187a9991647692ea341a49375419731caa0b2cf18f8b0c74cb; DOCX
+11,707,312 bytes, SHA-256 45901be4537357e40035d00420b1c1a87e446a3c709174f04e886b62584efb54;
+MD 563,251 bytes, SHA-256 18ac6aaa78e114b86fbc4c4ad29d82a4b71c828c2b967c376b0e198549345b7f.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,718 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

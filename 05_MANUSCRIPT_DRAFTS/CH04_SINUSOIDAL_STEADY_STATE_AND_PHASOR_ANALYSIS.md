@@ -357,7 +357,7 @@ RMS value depends on waveform shape, not just peak.
 
 **Solution:**
 
-1. Sine: RMS `= 311/√2 = 219.90 V`.
+1. Sine: RMS `= 311/√2 = 219.91 V`.
 
 2. Square wave ±311 V: RMS equals peak, `311 V`.
 

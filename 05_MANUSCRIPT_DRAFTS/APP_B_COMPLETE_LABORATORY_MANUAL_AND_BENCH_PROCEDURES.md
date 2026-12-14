@@ -503,7 +503,7 @@ Viva defence rehearses from the two columns: theory predicted, bench confirmed w
 
 1. `Bandwidth: Δf = f0/Q = 316.2296/4.2275 = 74.803 Hz`.
 
-2. Half-power frequencies (exact roots, Chapter 5 Section 5.3.2 — geometric, not arithmetic, symmetry): `f1 = 281.0322 Hz`; `f2 = 355.8352 Hz` (product `= 316.2296²` ✓; the arithmetic shortcut would misplace `f1` by 2.2 Hz at this Q).
+2. Half-power frequencies (exact roots, Chapter 5 Section 5.3.2 — geometric, not arithmetic, symmetry): `f1 = 281.0323 Hz`; `f2 = 355.8351 Hz` (product `= 316.2296²` ✓; the arithmetic shortcut would misplace `f1` by 2.2 Hz at this Q).
 
 3. Procedure: peak current first (resonance), then sweep to 0.7071×peak on each side.
 

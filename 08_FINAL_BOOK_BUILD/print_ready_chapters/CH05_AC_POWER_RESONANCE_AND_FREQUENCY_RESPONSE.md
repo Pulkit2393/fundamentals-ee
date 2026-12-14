@@ -471,7 +471,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 1. Halved current means `|Z(130 Hz)| = 2R` (resonant current is `V/R`). At 130 Hz: `XL = 81.6814 Ω`, `XC = 48.3322 Ω`, net `X = 33.3492 Ω`. The condition `R^2 + X^2 = (2R)^2` gives `X^2 = 3R^2`, so `Rmax = X/√3 = 19.2542 Ω`.
 
-2. Resulting `Q = ω0L/R = 62.8319/19.2542 = 3.2632`, fractional bandwidth `1/Q = 30.6%`. Any R above 19.2542 Ω fails the 130 Hz rejection; below it, selectivity improves at the price of increased component voltage stress (Worked Example 5.13's numbers).
+2. Resulting `Q = ω0L/R = 62.8319/19.2542 = 3.2633`, fractional bandwidth `1/Q = 30.6%`. Any R above 19.2542 Ω fails the 130 Hz rejection; below it, selectivity improves at the price of increased component voltage stress (Worked Example 5.13's numbers).
 
 3. Filter datasheets quote fractional bandwidth when centre frequencies vary across a product family; Q then reads off directly.
 
