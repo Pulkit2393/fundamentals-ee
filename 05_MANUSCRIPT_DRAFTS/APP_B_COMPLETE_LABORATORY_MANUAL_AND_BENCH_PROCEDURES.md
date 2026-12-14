@@ -441,7 +441,7 @@ Semilog straightness (Section 3.6.12 discharge landmarks) is the report-grade ve
 
 **Worked Example B.4 — slope gives tau.**
 
-**Problem:** Discharge trace plotted as ln(v) versus t is straight with slope `−1/τ` (Section 3.6.12 discharge landmarks). Find τ from the semilog slope.
+**Problem:** Discharge trace plotted as ln(v) versus t is straight with measured slope `−2.1277 s⁻¹` (Section 3.6.12 discharge landmarks; bench network R = 10 kΩ, C = 47 µF). Find τ from the semilog slope.
 
 **Solution:**
 

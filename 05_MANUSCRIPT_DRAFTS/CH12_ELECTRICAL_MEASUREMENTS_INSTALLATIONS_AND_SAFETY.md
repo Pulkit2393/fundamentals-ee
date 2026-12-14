@@ -245,8 +245,7 @@ BEE scope needs units, the inverse-square idea and efficacy awareness.
 ## 12.6 Electrical power sources survey
 
 The sources-of-power survey covers primary-energy sources.
-Every source ends at the same place: a turbine or engine turning an alternator (Chapter 11).
-Only the prime mover and fuel differ.
+Most sources end at the same place: a turbine or engine turning an alternator (Chapter 11), with only the prime mover and fuel differing. Solar photovoltaic and fuel cells are the exceptions: they generate DC directly, with power electronics interfacing them to AC grids.
 
 - **Hydroelectric:** falling water spins turbines. Civil structure dominates cost. Output follows reservoir and river flow.
 - **Thermal-steam:** coal, gas or oil raises steam for a turbine. Fuel handling and emissions dominate design.

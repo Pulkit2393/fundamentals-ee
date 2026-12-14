@@ -268,3 +268,21 @@ DOCX 11,705,716 B (bcc0a0bb…4f9ea), MD 559,367 B (6ccd2d93…a889);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (88,103 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 9 runs from zero after this commit.
+
+## Verification pass 1 attempt 9 — 8 findings, all fixed (counter still 0)
+
+Fresh rotated readers (QD reported NO ERRORS FOUND for CH00/CH06/CH09/App.C);
+verified centrally, fixed via `scripts/52_pass1_attempt9_fixes.py`
+(idempotent, rerun 0 edits): CH12 §12.6 universal alternator claim corrected
+(solar/fuel cells generate DC directly — the section's own bullets); App.B
+Ex.B.4 stem gains the measured slope −2.1277 s⁻¹; CH08 Ex.8.4 stem gains the
+5 kVA, 2300/230 V unit citation from Worked Example 8.3; CH10 Ex.10.2 stem
+gains 50 Hz (4-pole) (Ex.10.11 inherits through its citation), §10.2 speed
+claim scoped to motoring, §10.4 stator-side sentence rewritten, §10.6
+double-revolving branches halved to the standard `jXm/2` ∥ `R2'/(2s) + jX2'/2`
+form; CH02 P2.20 stem gains the aiding-polarity statement matching the key.
+Rebuild: 231 pp (badge unchanged), PDF 13,040,535 B (6ce09816…4703b),
+DOCX 11,705,903 B (7dc71984…30a00), MD 559,890 B (84ad7cbc…e1a);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(88,186 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 10 runs from zero after this commit.

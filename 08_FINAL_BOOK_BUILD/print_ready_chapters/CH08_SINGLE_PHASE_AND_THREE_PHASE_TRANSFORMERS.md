@@ -126,7 +126,7 @@ X_m (LV) = 230/0.9376 = 245.3179 Ω; referred HV: 24531.7876 Ω
 
 **Worked Example 8.4 — short-circuit test (HV side).**
 
-**Problem:** Short the LV side. Raise HV voltage until rated HV current flows. Readings at rated current: `V_sc = 115 V`, `P_sc = 120 W`. Find the equivalent resistance and reactance from the short-circuit test, and the full-load copper loss.
+**Problem:** 5 kVA, 2300/230 V unit of Worked Example 8.3. Short the LV side. Raise HV voltage until rated HV current flows. Readings at rated current: `V_sc = 115 V`, `P_sc = 120 W`. Find the equivalent resistance and reactance from the short-circuit test, and the full-load copper loss.
 
 **Solution:**
 

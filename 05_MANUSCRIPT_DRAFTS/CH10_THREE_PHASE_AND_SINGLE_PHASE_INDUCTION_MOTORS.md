@@ -57,14 +57,14 @@ s = (n_s - n_r)/n_s
 f_r = s × f
 ```
 
-Rotor speed `n_r` is always below `n_s` under load.
+Rotor speed `n_r` is below `n_s` in motoring operation under load (a prime-moved induction generator runs above `n_s`, with negative slip).
 At `n_r = n_s`, relative motion vanishes.
 Induction vanishes. Torque vanishes.
 A loaded induction motor must slip to work.
 
 **Worked Example 10.2 — slip and rotor frequency.**
 
-**Problem:** `n_s = 1500 rpm`, `n_r = 1440 rpm`. Find the slip and the rotor frequency.
+**Problem:** 50 Hz supply (4-pole): `n_s = 1500 rpm`, `n_r = 1440 rpm`. Find the slip and the rotor frequency.
 
 **Solution:**
 
@@ -150,7 +150,7 @@ State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with
 A squirrel-cage rotor carries shorted bars in slots.
 End rings connect the bars at both ends.
 The cage is rugged, cheap and nearly maintenance-free.
-It cannot be started differently from the stator side.
+Starting can be varied only from the stator side; no external rotor resistance is possible.
 A wound rotor brings three slip rings to the terminals.
 External resistance can then improve starting torque.
 Cage motors dominate general industry.
@@ -194,7 +194,7 @@ A centrifugal switch removes the starting winding near full speed.
 Shaded-pole motors accept weak starting for tiny loads.
 Fans, pumps and refrigerators rely on these machines daily.
 Once rotating, the dominant forward field sustains operation.
-Quantitatively this is the double-revolving-field decomposition: a pulsating MMF of amplitude `F` equals two rotating MMFs of amplitude `F/2` travelling in opposite directions (Section 10.1). The rotor therefore sees slip `s` against the forward field and slip `2−s` against the backward field, and the single-phase equivalent circuit is the series sum of the two directional rotor branches (`Z = Zf + Zb`, each a magnetising branch in parallel with its slip-scaled rotor branch — `R2'/s` forward, `R2'/(2−s)` backward). At standstill `s = 2−s = 1`: the torques cancel exactly and net starting torque is zero, as stated above. Running near `s ≈ 0`, the backward branch sits near blocked-rotor impedance and contributes loss without useful torque — the intrinsic efficiency penalty of single-phase operation, removed only by the auxiliary-winding tricks named above.
+Quantitatively this is the double-revolving-field decomposition: a pulsating MMF of amplitude `F` equals two rotating MMFs of amplitude `F/2` travelling in opposite directions (Section 10.1). The rotor therefore sees slip `s` against the forward field and slip `2−s` against the backward field, and the single-phase equivalent circuit is the series sum of the two directional rotor branches (`Z = Zf + Zb`, each directional branch a halved magnetising reactance `jXm/2` in parallel with its halved slip-scaled rotor branch — `R2'/(2s) + jX2'/2` forward, `R2'/(2(2−s)) + jX2'/2` backward, the halves matching the F/2 split). At standstill `s = 2−s = 1`: the torques cancel exactly and net starting torque is zero, as stated above. Running near `s ≈ 0`, the backward branch sits near blocked-rotor impedance and contributes loss without useful torque — the intrinsic efficiency penalty of single-phase operation, removed only by the auxiliary-winding tricks named above.
 
 ## 10.7 Speed control awareness `[Advanced Extension]`
 
