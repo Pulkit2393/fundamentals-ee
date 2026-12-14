@@ -452,14 +452,14 @@ The rules have needed no correction since.
 **Q3.** Reciprocity requires which elements? **Answer:** Linear bilateral elements (R, L, C); dependent sources break it.
 **Q4.** Fastest method for repeated load trials? **Answer:** Thevenin equivalent.
 
-### 2.10.7 solving strategy for examinations
+### 2.10.7 Problem-solving strategy
 
 1. Count nodes and meshes before calculating anything.
 2. Choose the theorem the question wording hints at.
 3. Simplify series-parallel parts first; they shrink every later step.
 4. Keep fractions symbolic until the final substitution.
 5. Verify with KCL at one node and power balance at the end.
-Power balance is the examiner's favourite trap and the student's best audit.
+Power balance is the classic trap and the student's best audit.
 Total generated power must equal total absorbed power, to rounding.
 If it does not, an arithmetic slip exists. Find it before moving on.
 
@@ -483,7 +483,7 @@ If it does not, an arithmetic slip exists. Find it before moving on.
 
 **Engineering check:** Either equivalent is acceptable provided terminal behaviour matches. State which form you present and keep its resistance attached. ✓
 
-### 2.10.9 the balanced bridge
+### 2.10.9 The balanced bridge
 
 **Worked Example 2.10 — null detection.**
 
@@ -504,7 +504,7 @@ If it does not, an arithmetic slip exists. Find it before moving on.
 6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Confusing the two is the standard error here.
 
 **Engineering check:** Power balance verification (Section 2.8; Section 2.10.2) closes every network solution: generated equals absorbed, to rounding. ✓
-### 2.10.10 two-port networks `[Advanced Extension]`
+### 2.10.10 Two-port networks `[Advanced Extension]`
 
 A two-port (quadripole) describes any network by its port voltages and currents without opening the box: `V1, I1` at the input pair, `V2, I2` at the output pair. Four parameter sets characterise it, chosen by which variables are independent.
 

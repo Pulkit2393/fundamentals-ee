@@ -18,8 +18,8 @@ Use this appendix to check method and units, not to replace attempts.
 - Second order: `α` vs `ω0`; `ωd=√(ω0^2-α^2)` when underdamped.
 
 ### Chapter 1 — DC laws
-- `v=iR`, `G=1/R`, `R=rho l/A`, `R2=R1[1+α(T2-T1)]`.
-- Series `R_eq=sum R`. Parallel `G_eq=sum G`, two-branch `R1 R2/(R1+R2)`.
+- `v=iR`, `G=1/R`, `R=ρl/A`, `R2=R1[1+α(T2-T1)]`.
+- Series `R_eq=ΣR`. Parallel `G_eq=ΣG`, two-branch `R1 R2/(R1+R2)`.
 - Voltage division `V2=V R2/(R1+R2)`. Current division `I1=I R2/(R1+R2)`.
 - Power forms `P=VI=I^2 R=V^2/R`. Energy `w=Pt` (steady DC).
 
@@ -55,15 +55,15 @@ Use this appendix to check method and units, not to replace attempts.
 - Two wattmeters: `W1+W2=P`, `tan(φ)=√(3)(W2-W1)/(W1+W2)`.
 
 ### Chapter 7 — Magnetics
-- `B=μ H`, `μ=μ0 mu_r`, `μ0=4π×10⁻⁷`.
+- `B=μ H`, `μ=μ0μr`, `μ0=4π×10⁻⁷`.
 - `L=N^2 μ A/l`. Stored energy `(1/2) L i^2`.
 - Coupling `M=k √(L1 L2)`. Aiding `L1+L2+2M`; opposing `L1+L2-2M`.
 
 ### Chapter 8 — Transformers
 - EMF `E=4.44 f Φ_m N`. Ratio `E1/E2=N1/N2=a`.
 - OC test: `R_c=V^2/Pc`. SC test: `R_eq=Psc/Isc^2`, `Zeq=Vsc/Isc`.
-- Regulation approx `R% cos(φ) +/- X% sin(φ)`.
-- Efficiency `eta=Pout/(Pout+Pcore+x^2 Pcu_FL)`. Max at `x^2 Pcu_FL=Pcore`.
+- Regulation approx `R% cos(φ) ± X% sin(φ)`.
+- Efficiency `η=Pout/(Pout+Pcore+x^2 Pcu_FL)`. Max at `x^2 Pcu_FL=Pcore`.
 
 ### Chapter 9 — DC machines
 - Force `F=Bil`. Motional emf `e=Blv`. Identity `Fv=ei`.
@@ -86,10 +86,13 @@ Use this appendix to check method and units, not to replace attempts.
 - Wattmeter `P=VI cos(φ)`. Energy `kWh=rev/K`.
 - Protection rating: above load current, below conductor damage current.
 
+- Wheatstone bridge: balance `R1/R2 = R3/Rx`, so `Rx = R2·R3/R1`.
+- Touch voltage (body in parallel with earth): `Vtouch = Ifault × (RE ∥ Rbody)`, `Ibody = Vtouch/Rbody`.
+
 ### Appendix A — Bridge constants
 - Diode Si drop approx 0.7 V; LED approx 2 V.
 - Rectifier averages: half-wave `Vm/π`, full-wave `2Vm/π`.
-- BJT `IC=beta IB`; CE gain approx `-gm RC`, `gm=IC/VT`, `VT approx 25 mV`.
+- BJT `IC=βIB`; CE gain approx `-gm RC`, `gm=IC/VT`, `VT approx 25 mV`.
 - Op-amp inverting gain `-Rf/Rin`.
 
 ### Quick-check worked examples (formula handbook companions)
@@ -155,7 +158,7 @@ Copper, 10 Ω at 20°C, α = 0.00393/°C, at 75°C:
 - "Torque at speed" → developed power divided by ω (Chapters 9-10).
 - "Exact speed regardless of load" → synchronous relations (Chapter 11).
 - "Meter range extension" → shunt/multiplier factors (Chapter 12).
-Heuristic first, formula second, substitution third. That order prevents most examination losses.
+Heuristic first, formula second, substitution third. That order prevents most avoidable errors.
 
 ### Quick-check conversions (second set)
 
@@ -167,24 +170,24 @@ Heuristic first, formula second, substitution third. That order prevents most ex
 3. Solve one quick-check (QC) with the book closed.
 4. Attempt the chapter problems; check against the answer key (C.2).
 5. For numerical chapters, verify power balance or its analogue before moving on.
-This loop converts reading time into examination readiness efficiently.
+This loop converts reading time into assessment readiness efficiently.
 Formula memorisation without the QC drill decays within days; drilled routes persist.
 
 ### Independent cross-check habit
 
-Every QC value above was computed twice by independent routes inside its chapter (density vs circuit energy, Vth vs short-circuit current, two torque divisions). Adopt the habit: any examination answer computed by a second route in the margin is nearly error-proof. Time spent checking one line beats re-deriving five.
+Every QC value above was computed twice by independent routes inside its chapter (density vs circuit energy, Vth vs short-circuit current, two torque divisions). Adopt the habit: any answer computed by a second route in the margin is nearly error-proof. Time spent checking one line beats re-deriving five.
 
 ### Error-pattern index
 
-- Line/phase confusion → Chapter 6 clinic (Section 6.7.2).
-- Continuity violations at t = 0+ → Chapter 3 (Section 3.6 extended study).
+- Line/phase confusion → Chapter 6 clinic (Section 6.7.4).
+- Continuity violations at t = 0+ → Chapter 3 clinic (Section 3.6.5).
 - VA for W substitution → Chapters 4–5, 8 clinic.
-- OC/SC test swap → Chapter 8 clinic (Section 8.8.2).
-- Slip language on synchronous machines → Chapter 11 clinic (Section 11.4.2).
-- CT secondary open-circuit → Chapter 12 clinic (Section 12.7.2).
+- OC/SC test swap → Chapter 8 clinic (Section 8.8.3).
+- Slip language on synchronous machines → Chapter 11 clinic (Section 11.4.3).
+- CT secondary open-circuit → Chapter 12 clinic (Section 12.7.3).
 Review the matching clinic before re-attempting failed problems. Clinics exist because errors repeat predictably.
 
-### Pre-examination checklist
+### Pre-assessment checklist
 
 - Can I state every symbol with units before computing? (Chapter 0)
 - Did I choose series (impedance) or parallel (admittance) language deliberately? (Chapter 4)
@@ -225,8 +228,6 @@ The book is engineered so that this checklist, followed honestly, substitutes fo
 CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1–1.16 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.16 (16). CH04: Worked Examples 4.1–4.15 (15). CH05: Worked Examples 5.1–5.15 (15). CH06: Worked Examples 6.1–6.13 (13). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1–10.12 (12). CH11: Worked Examples 11.1–11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13).
 Numbering is continuous within each file; use find-on-page in the PDF for any value.
 
-- Wheatstone bridge: balance `R1/R2 = R3/Rx`, so `Rx = R2·R3/R1`.
-- Touch voltage (body in parallel with earth): `Vtouch = Ifault × (RE ∥ Rbody)`, `Ibody = Vtouch/Rbody`.
 
 ## C.2 Answer key (all values computed in Python before writing)
 
@@ -236,12 +237,12 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 
 ### Chapter 0 problems
 
-- **P0.1** 13.6808 - j37.5877
+- **P0.1**: 13.6808 - j37.5877
 - **P0.2**: 1 + j0
 - **P0.3**: 60 degrees
 - **P0.4**: (a) 35.36 V rms (b) 325.3 V peak
-- **P0.5** XL → ∞, XC → 0; series RC tends to pure R
-- **P0.6** undefined (0∠θ is the zero phasor at every θ)
+- **P0.5**: XL → ∞, XC → 0; series RC tends to pure R
+- **P0.6**: undefined (0∠θ is the zero phasor at every θ)
 - **P0.7**: 7.3324 + j3.6608 = 8.1955 angle 26.5313 deg
 1. Formula: Add rectangular components, then convert: magnitude and angle from the sums.
 2. Substitution: `6∠-40° = 4.60 - j3.86`; `8∠70° = 2.74 + j7.52`; sum `7.3324 + j3.6608 = 8.1955∠26.5313°`
@@ -287,8 +288,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P1.1**: I = 4.0 A, P = 192.0 W
 - **P1.2**: 1.72 ohm
 - **P1.3**: 6.2 ohm
-- **P1.4** supply current → 12.0000 A; load voltage → 0
-- **P1.5** positive (absorbed): p = +VI by the passive convention
+- **P1.4**: supply current → 12.0000 A; load voltage → 0
+- **P1.5**: positive (absorbed): p = +VI by the passive convention
 - **P1.6**: 3.5714 V
 1. Formula: Loaded divider: the lower arm is the track section in parallel with the load.
 2. Substitution: `Rlow = 2000∥10000 = 1666.6700 Ω`; `V = 10×1666.6700/(3000 + 1666.6700) = 3.5714 V`
@@ -313,8 +314,6 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P1.13**: I = 2.3077 A, VL = 46.1538 V, Pcable = 4.2604 W
 1. Formula: Series loop `I = V/(RL + Rcable)`; `VL = I·RL`; `Pcable = I²·Rcable`.
 2. Substitution: `I = 48/20.8 = 2.3077 A`; `VL = 2.3077×20 = 46.1538 V`; `Pcable = 2.3077²×0.8 = 4.2604 W`
-1. Formula: `R2 = R1[1 + α(T2 − T1)]` for copper.
-2. Substitution: `10 × [1 + 0.00393 × 55] = 12.1615 Ω`
 - **P1.14**: i1 = 2.3529 A, i2 = 0.5882 A
 1. Formula: Mesh equations: `5i1 − 3i2 = 10` and `−3i1 + 4i2 + 2i1 = 0` (dependent rise moved to the drop side).
 2. Substitution: `−i1 + 4i2 = 0` gives `i1 = 4i2`; `20i2 − 3i2 = 10` gives `i2 = 0.5882 A`, `i1 = 2.3529 A`
@@ -339,8 +338,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P2.1**: I = 1.3333 A, V_load = 13.3333 V
 - **P2.2**: 1.0 A
 - **P2.3**: I_N = 6.0 A in parallel with 3 ohm
-- **P2.4** ideal voltage source Vth; Isc = Vth/Rth → ∞ (bounded only by real source resistance)
-- **P2.5** dependent sources are part of the network (linearity is preserved only with them present in each sub-problem)
+- **P2.4**: ideal voltage source Vth; Isc = Vth/Rth → ∞ (bounded only by real source resistance)
+- **P2.5**: dependent sources are part of the network (linearity is preserved only with them present in each sub-problem)
 - **P2.6**: Vth = 8.0 V, Rth = 2.0 ohm
 1. Formula: Open-circuit (load removed): `Vth = 24 × 3/(6+3)`; Rth = parallel: `6‖3`.
 2. Substitution: `Vth = 8.0 V`, `Rth = 18/9 = 2.0 Ω`
@@ -362,8 +361,6 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P2.12**: VA = 10.5263 V
 1. Formula: Superposition — each source alone with the other shorted; `VA = VA1 + VA2`.
 2. Substitution: `VA1 = 20×(5∥2)/(4+5∥2) = 5.2632 V`; `VA2 = 10×(5∥4)/(2+5∥4) = 5.2632 V`; `VA = 10.5263 V`
-1. Formula: Short A to ground: branch currents `12/2 + 6/1` sum into the short; Rth by deactivation: `2∥1∥4`.
-2. Substitution: `Isc = 6 + 6 = 12 A`; `Rth = 1/(1/2 + 1 + 1/4) = 0.5714 Ω`
 - **P2.13**: forward V2 = 6.4000 V; reverse V1 = 2.4615 V; Zt = 4.0000 Ω both ways
 1. Formula: Forward: input `8/(1+4) = 1.6 A`, output `1.6×4 = 6.4 V`. Reverse: input `8/(9+4)` A, output `8×4/13 = 2.4615 V`. Transfer impedance (shared arm) is 4 Ω both ways.
 2. Substitution: forward `Zt = 6.4/1.6 = 4 Ω`; reverse `Vout = 8×4/13 = 2.4615 V`, `Zt = 2.4615/(8/13) = 4 Ω`
@@ -388,11 +385,11 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 2. Substitution: `PL = 400×18/20² = 18.0 W`
 ### Chapter 3 problems
 
-- **P3.1** 0.5413 A
-- **P3.2** 7.5854 V
+- **P3.1**: 0.5413 A
+- **P3.2**: 7.5854 V
 - **P3.3**: 0.8647 (86.47%)
-- **P3.4** vC(0+) = vC(0-); vC(∞) = 0 (source-free discharge)
-- **P3.5** 9.0000 J (all dissipated in R)
+- **P3.4**: vC(0+) = vC(0-); vC(∞) = 0 (source-free discharge)
+- **P3.5**: 9.0000 J (all dissipated in R)
 - **P3.6**: 4.3233 V
 1. Formula: Charging from zero: `vC(t) = Vs(1 − e^(−t/RC))`, `τ = RC`.
 2. Substitution: `τ = 1000 × 10^-5 = 10 ms`; `vC(20 ms) = 5(1 − e^-2) = 4.3233 V`
@@ -423,10 +420,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P3.15**: τ = 0.4700 s, i0 = 2.4000 mA, vC(0.5) = 8.2832 V
 1. Formula: `τ = RC`; `i0 = V0/R`; `vC(t) = V0·e^(−t/τ)`.
 2. Substitution: `τ = 10000×47×10⁻⁶ = 0.4700 s`; `i0 = 24/10000 = 2.4000 mA`; `vC(0.5) = 24e^(−0.5/0.47) = 8.2832 V`
-1. Formula: `α = R/2L`; `ω0 = 1/√(LC)`; `ωd = √(ω0² − α²)` (α < ω0: underdamped).
-2. Substitution: `α = 100/0.4 = 250`; `ω0 = 1/√(0.2×50×10⁻⁶) = 316.2278`; `ωd = √(100000 − 62500) = 193.6492`
 - **P3.16**: A = -0.5 A
-1. Formula: Underdamped current `i = e^(−αt)(A·cos ωdt + B·sin ωdt)`. With `i(0) = 0` the cosine coefficient is zero; the answer `A = −0.5 A` here is the sine coefficient, fixed by the slope condition `di/dt(0+) = −vC(0)/L = −150 A/s` divided by `ωd = 300 rad/s`.
+1. Formula: Underdamped current `i(t) = e^(−αt)(C1·cos ωdt + A·sin ωdt)`. With `i(0) = 0` the cosine coefficient vanishes (`C1 = 0`); `A = −0.5 A` is the sine coefficient, fixed by the slope condition `di/dt(0+) = −vC(0)/L = −150 A/s` divided by `ωd = 300 rad/s`.
 2. Substitution: With vC0 = 15 V in the Example 3.6 circuit, `A = -0.5 A`
 - **P3.17**: i(t) = 3.0000 - 2.0000e^(-20t) A; tau = 0.0500 s, Iss = 3.0000 A
 1. Formula: Complete response `i = Iss + (i0 − Iss)e^(−t/τ)`, `τ = L/R`.
@@ -444,8 +439,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P4.2**: 15.708 ohm
 - **P4.3**: 159.1549 ohm
 - **P4.4**: I = 6.0 A, in phase (0 deg)
-- **P4.5** series RL → R (pure resistance); series RC → ∞ (capacitor opens)
-- **P4.6** leads by 90°; Q absorbed is negative (delivers vars)
+- **P4.5**: series RL → R (pure resistance); series RC → ∞ (capacitor opens)
+- **P4.6**: leads by 90°; Q absorbed is negative (delivers vars)
 - **P4.7**: |Z| = 40.0 ohm, I = 2.5 A, pf = 0.6 lagging
 1. Formula: `Z = R + jXL`; `|Z| = √(R²+XL²)`; `I = V/|Z|`; `pf = R/|Z|` (lagging).
 2. Substitution: `|Z| = √(24²+32²) = 40.0 Ω`; `I = 2.5 A`; `pf = 0.6 lagging`
@@ -491,8 +486,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P5.1**: 977.5 W
 - **P5.2**: 36.8699 degrees
 - **P5.3**: 159.1549 Hz
-- **P5.4** 0 W for both (reactive only)
-- **P5.5** energy oscillates between L and C; the source supplies only the loss component through Rd
+- **P5.4**: 0 W for both (reactive only)
+- **P5.5**: energy oscillates between L and C; the source supplies only the loss component through Rd
 - **P5.6**: S = 5000.0 VA, pf = 0.6 lagging
 1. Formula: `S = √(P²+Q²)`; `pf = P/S`, lagging for inductive Q.
 2. Substitution: `S = √(3000²+4000²) = 5000 VA`; `pf = 0.6 lagging`
@@ -542,8 +537,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P6.2**: I_ph = 10.0 A
 - **P6.3**: 3983.7169 W
 - **P6.4**: 53.1301 degrees
-- **P6.5** W1 (R-line): cos(30° + 60°) = cos90° = 0
-- **P6.6** 0 A (three equal phasors 120° apart sum to zero)
+- **P6.5**: W1 (R-line): cos(30° + 60°) = cos90° = 0
+- **P6.6**: 0 A (three equal phasors 120° apart sum to zero)
 - **P6.7**: 18.3294 kW
 1. Formula: Balanced three-phase power: `P = √3·VL·IL·cosφ`.
 2. Substitution: `P = 1.732 × 415 × 30 × 0.85 = 18.3294 kW`
@@ -588,9 +583,9 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 
 - **P7.1**: H = 2000 A/m, B = 3.0159 T (linear model; real core saturates well below this)
 - **P7.2**: 198943.6789 A-t/Wb
-- **P7.3** Req = 120000.0000 A-t/Wb; Phi = 5.0000 mWb
-- **P7.4** aiding 0.1900 H; opposing 0.1100 H
-- **P7.5** 636.6198 A-t
+- **P7.3**: Req = 120000.0000 A-t/Wb; Phi = 5.0000 mWb
+- **P7.4**: aiding 0.1900 H; opposing 0.1100 H
+- **P7.5**: 636.6198 A-t
 - **P7.6**: Phi = 3.0159 × 10⁻³ Wb (3.0159 mWb), B = 0.7540 T
 1. Formula: Reluctance of P7.2 core `ℛ = l/(μ0·μr·A)`; flux `Φ = F/ℛ`; `B = Φ/A`.
 2. Substitution: `ℛ` from P7.2; `Φ = 600/ℛ = 3.0159×10⁻³ Wb (3.0159 mWb)`; `B = 0.7540 T`
@@ -627,8 +622,6 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P7.17**: Φ = 3.7500 mWb, L = 1.2500 H, W = 1.4063 J
 1. Formula: `Φ = N·I/ℛ`; `L = N²/ℛ`; `W = ½·L·I²`.
 2. Substitution: `Φ = 500×1.5/200000 = 3.7500 mWb`; `L = 500²/200000 = 1.2500 H`; `W = 0.5×1.25×1.5² = 1.4063 J`
-1. Formula: Stored energy `W = ½·L·i²` with L from Example 7.3 (2.0106 H).
-2. Substitution: `W = 0.5 × 2.0106 × 2² = 4.0212 J`
 
 - **P7.18**: Leq = L1 + L2 + 2M (instance L1 = 0.1, L2 = 0.05, M = 0.02: 0.1900 H)
 1. Formula: Series current i in both; total voltage `v = v1 + v2 = (L1 + M)i' + (M + L2)i'` by dots-aiding signs.
@@ -641,8 +634,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P8.1**: 639.36 V
 - **P8.2**: 100.0 (100:1)
 - **P8.3**: 30.0 W
-- **P8.4** on OC the applied voltage is rated, so core loss and magnetising current are at full-load values; on SC the voltage is tiny and under-represents the core
-- **P8.5** x* = 0.5000; etamax = 93.9849%
+- **P8.4**: on OC the applied voltage is rated, so core loss and magnetising current are at full-load values; on SC the voltage is tiny and under-represents the core
+- **P8.5**: x* = 0.5000; etamax = 93.9849%
 - **P8.6**: 200.0 A
 1. Formula: Ideal transformer current ratio inverse to voltage ratio: `I2 = I1·(V1/V2)`, ratio 100 meaning 11000 V → 110 V.
 2. Substitution: `I2 = 2 × 100 = 200.0 A`
@@ -691,8 +684,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P9.1**: 9.0 N
 - **P9.2**: 3.375 V
 - **P9.3**: 300.0 W
-- **P9.4** 1400.0000 rpm
-- **P9.5** factor 1.2500 (ω = Eb/(kΦ) with Φ × 0.8)
+- **P9.4**: 1400.0000 rpm
+- **P9.5**: factor 1.2500 (ω = Eb/(kΦ) with Φ × 0.8)
 - **P9.6**: 150.0 V
 1. Formula: Generator EMF: `Eg = (Φ·Z·N/60)·(P/A)`.
 2. Substitution: `Eg = (0.015 × 600 × 1000/60) × 1 = 150.0 V`
@@ -705,13 +698,9 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P9.9**: Eb = 222.0000 V, kΦ = 1.7666, T = 35.3326 N·m
 1. Formula: `Eb = V − Ia·Ra`; `kΦ = Eb/ω`; `T = kΦ·Ia`.
 2. Substitution: `Eb = 230 − 20×0.4 = 222.0000 V`; `ω = 125.6637 rad/s`; `kΦ = 222/125.6637 = 1.7666`; `T = 1.7666×20 = 35.3326 N·m`
-1. Formula: Back-EMF equation: `Ia = (V − Eb)/Ra`.
-2. Substitution: `Eb = 230 − 20×0.4 = 222.0000 V`; `kΦ = 1.7666`; `T = 35.3326 N·m`
 - **P9.10**: 4440.0000 W
 1. Formula: Electromechanical power `Pm = Eb·Ia` for the motor of P9.9.
 2. Substitution: `Pm = 222 × 20 = 4440.0000 W`
-1. Formula: Electromechanical power `Pm = Eb·Ia` at the P9.7 operating point.
-2. Substitution: `Pm = 190 × 5 = 950.0 W`
 - **P9.11**: 18.0 N
 1. Formula: Lorentz force `F = B·i·l`.
 2. Substitution: `F = 0.6 × 40 × 0.75 = 18.0 N`
@@ -745,8 +734,8 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P10.1**: 3000 rpm
 - **P10.2**: 4.0%
 - **P10.3**: 750 rpm
-- **P10.4** s = 0.0333; f2 = 1.6667 Hz
-- **P10.5** P = 6.0000 poles
+- **P10.4**: s = 0.0333; f2 = 1.6667 Hz
+- **P10.5**: P = 6.0000 poles
 - **P10.6**: 2.5 Hz
 1. Formula: Rotor (slip) frequency `fr = s·f`.
 2. Substitution: `fr = 0.05 × 50 = 2.5 Hz`
@@ -793,10 +782,10 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 ### Chapter 11 problems
 
 - **P11.1**: 50.0 Hz
-- **P11.2** dP/ddelta = 31176.9145 W/rad at delta = 30°
-- **P11.3** 10.0000° per step; 36.0000 steps/rev
-- **P11.4** dP/dδ → 0 (Pmax·cos90° = 0): no restoring torque; the machine pulls out of synchronism beyond δ = 90°
-- **P11.5** absorbs reactive (lagging) vars: Ef < the over-excited value makes Q negative at fixed V
+- **P11.2**: dP/ddelta = 31176.9145 W/rad at delta = 30°
+- **P11.3**: 10.0000° per step; 36.0000 steps/rev
+- **P11.4**: dP/dδ → 0 (Pmax·cos90° = 0): no restoring torque; the machine pulls out of synchronism beyond δ = 90°
+- **P11.5**: absorbs reactive (lagging) vars: Ef < the over-excited value makes Q negative at fixed V
 - **P11.6**: 28.6479 N·m
 1. Formula: `T = P/ω` with `ω = 2πN/60`.
 2. Substitution: `T = 3000/(1000 × 2π/60) = 28.6479 N·m`
@@ -836,17 +825,17 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 2. Substitution: `360/1.8 = 200.0 steps/rev`
 - **P11.18**: dP/dδ = Pmax·cosδ = 90774.3072 W/rad at δ = 20°
 1. Formula: Real part of `3·V·[(Ef∠δ − V)/(jXs)]*` simplifies to `(3VEf/Xs)sinδ`.
-2. Substitution: `dP/dδ = 96600 × cos20° = 90782.8 W/rad`
+2. Substitution: `dP/dδ = 96600 × cos20° = 90774.3072 W/rad`
 - **P11.19**: Xs ≤ 1.2880 Ω per phase
 1. Formula: `Pmax = 3VEf/Xs ≥ 150000` solved for Xs.
 2. Substitution: `Xs ≤ 3×230×280/150000 = 1.2880 Ω`
 ### Chapter 12 problems
 
-- **P12.1** 1000.0000 Ω/V
-- **P12.2** 0.0100 Ω (0.010002 Ω exact)
-- **P12.3** 4.6875 A
-- **P12.4** MI torque ∝ I² (always deflecting the same way, responds to RMS); PMMC torque ∝ I (reverses with current, reads average)
-- **P12.5** PMMC: Td ∝ I and restoring torque ∝ θ, so θ ∝ I (uniform). MI: Td ∝ I², so θ ∝ I² (cramped low end)
+- **P12.1**: 1000.0000 Ω/V
+- **P12.2**: 0.0100 Ω (0.010002 Ω exact)
+- **P12.3**: 4.6875 A
+- **P12.4**: MI torque ∝ I² (always deflecting the same way, responds to RMS); PMMC torque ∝ I (reverses with current, reads average)
+- **P12.5**: PMMC: Td ∝ I and restoring torque ∝ θ, so θ ∝ I (uniform). MI: Td ∝ I², so θ ∝ I² (cramped low end)
 - **P12.6**: 1991.8 W
 1. Formula: Wattmeter reads average power `P = V·I·cosφ`.
 2. Substitution: `P = 230 × 10 × 0.866 = 1991.8 W`
@@ -865,19 +854,15 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P12.11**: Rx = 468.1275 Ω
 1. Formula: `Rx = P·S/R` at balance (ratio arms).
 2. Substitution: `Rx = 100×470/100.4 = 468.1275 Ω`
-- **P12.12**: Rsh = 0.010002 Ω, Psh = 0.2500 W
-1. Formula: `Rsh = Rm/(n−1)` with `n = I/Ig`; `Psh = (I−Ig)²·Rsh`.
-2. Substitution: `n = 5000`; `Rsh = 50/4999 = 0.010002 Ω`; `Psh = 4.999²×0.010002 = 0.2500 W`
-1. Formula: Total series resistance `= V/Ifsd`; multiplier `= total − Rm`.
-2. Substitution: `250/0.001 = 250000 Ω`; minus `50 Ω` gives `249950 Ω`
+- **P12.12**: Rmult(10 V) = 9950 Ω, Rmult(50 V) = 49950 Ω, sensitivity = 1000 Ω/V
+1. Formula: Total resistance `Rtot = Vrange/Ig`; multiplier `Rmult = Rtot − Rm`; sensitivity `S = 1/Ig` Ω/V.
+2. Substitution: `Rtot(10 V) = 10/0.001 = 10000 Ω`, `Rmult = 10000 − 50 = 9950 Ω`; `Rtot(50 V) = 50/0.001 = 50000 Ω`, `Rmult = 49950 Ω`; `S = 1/0.001 = 1000 Ω/V`
 - **P12.13**: 0.3000 kWh
 1. Formula: `Energy = P × t`.
 2. Substitution: `1 kW × 0.3 h = 0.3 kWh`
 - **P12.14**: If = 10.6443 A; Vtouch = 208.7114 V; Ibody = 208.7114 mA. The 10.64 A fault will not trip a 16 A/32 A MCB; a 30 mA RCD is required to clear the fault in milliseconds.
 1. Formula: Parallel pair `RE ∥ Rbody`; `Ifault = V/(Rloop + RE ∥ Rbody)`; `Vtouch = Ifault × (RE ∥ Rbody)`; `Ibody = Vtouch/Rbody`.
 2. Substitution: `RE ∥ Rbody = 20×1000/1020 = 19.6078 Ω`; `Ifault = 230/(2.0 + 19.6078) = 10.6443 A`; `Vtouch = 10.6443 × 19.6078 = 208.7114 V`. 10.64 A < 16 A, so no MCB trip; RCD required.
-1. Formula: Fault loop with body in parallel with earth: `Rpar = RE∥Rbody`; `Ifault = V/(2.0 + Rpar)`; `Vtouch = Ifault·Rpar`; `Ibody = Vtouch/Rbody`.
-2. Substitution: `Rpar = 19.6078 Ω`; `Ifault = 10.6443 A`; `Vtouch = 208.7114 V`; `Ibody = 208.71 mA`
 - **P12.15**: E = 39.7887 lux
 1. Formula: `E = Φ/(4πd²)` for isotropic emission.
 2. Substitution: `E = 2000/(4π×2²) = 39.7887 lux`
@@ -896,9 +881,9 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 2. Substitution: `Rsh = 50/19999 = 0.0025001 Ω`
 ### Appendix A problems
 
-- **PA.1** 159.1549 Hz
-- **PA.2** silicon ≈ 0.6–0.7 V; ideal = 0 V with zero resistance above the knee
-- **PA.3** gain → 0 like 1/f; op-amp gain-bandwidth and slew limits dominate in practice
+- **PA.1**: 159.1549 Hz
+- **PA.2**: silicon ≈ 0.6–0.7 V; ideal = 0 V with zero resistance above the knee
+- **PA.3**: gain → 0 like 1/f; op-amp gain-bandwidth and slew limits dominate in practice
 - **PA.4**: 330 ohm
 1. Formula: Series resistor from KVL: `R = (Vs − Vf)/If`.
 2. Substitution: `R = (9 − 2)/0.0212121 = 330.0 Ω`
@@ -914,25 +899,33 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **PA.8**: gain -15.0
 1. Formula: Inverting gain: `Av = −Rf/Rin`.
 2. Substitution: `Av = −33/2.2 = −15.0`
-- **PA.9** Av = -188.0000
+- **PA.9**: Av = -188.0000
 1. Formula: `gm = Ic/VT` with `VT = 25 mV`; bypassed emitter `Av = −gm·RC`.
 2. Substitution: `gm = 0.001/0.025 = 40.0000 mS`; `Av = −0.040×4700 = -188.0000`
 - **PA.10**: 19.0986 V
 1. Formula: Half-wave average: `Vdc = Vm/π` (ideal diode).
 2. Substitution: `Vdc = 60/π = 19.0986 V`
-- **PA.11** -1.5000 V
-- **PA.12** RL,min = 79.6875 Ω
-- **PA.13** -2.0000 V
-- **PA.14** 103.1864 V
-- **PA.15** 7068.2060 Ω (approx 7.0682 kΩ)
+- **PA.11**: -1.5000 V
+1. Formula: Summing amplifier `vo = −(RF/R1)V1 − (RF/R2)V2` (virtual earth).
+2. Substitution: `vo = −(10/10)(1) − (10/10)(0.5) = −1.5000 V`
+- **PA.12**: RL,min = 79.6875 Ω
+1. Formula: Series current `Is = (Vs − Vz)/Rs`; the zener keeps at least `Iz,min`, so `IL,max = Is − Iz,min` and `RL,min = Vz/IL,max`.
+2. Substitution: `Is = (12 − 5.1)/100 = 0.069 A`; `IL,max = 0.069 − 0.005 = 0.064 A`; `RL,min = 5.1/0.064 = 79.6875 Ω`
+- **PA.13**: -2.0000 V
+1. Formula: Differentiator `vo = −RC·dvin/dt` (constant input slope).
+2. Substitution: slope `2 V/ms = 2000 V/s`; `vo = −(10000 × 0.1×10⁻⁶) × 2000 = −2.0000 V`
+- **PA.14**: 103.1864 V
+1. Formula: Half-wave average with diode drop `Vdc ≈ Vm/π − VD/2`.
+2. Substitution: `Vm = 325.2691 V` (230√2 peak); `Vdc ≈ 325.2691/π − 0.7/2 = 103.5364 − 0.35 = 103.1864 V`
+- **PA.15**: 7068.2060 Ω (approx 7.0682 kΩ)
 1. Formula: `Rin(base) = β(re + RE)` with `re = VT/IE = 25 Ω`; stage total `Rin(base) ∥ R1 ∥ R2`.
 2. Substitution: `Rin(base) = 100×(25 + 470) = 49500 Ω`; `49500 ∥ 8245.6140 Ω = 7068.2060 Ω`
-- **PA.16** follows within -5.0000 V to +5.0000 V; clipped outside
+- **PA.16**: follows within -5.0000 V to +5.0000 V; clipped outside
 1. Formula: Ideal biased clipper passes the input between its reference rails and clamps at the rails outside them.
 2. Substitution: rails at `+5 V` and `−5 V`: `−5 V ≤ vo ≤ +5 V` passes unchanged; beyond ±5 V the output is clipped at the rail
-- **PA.17** Av = −gm·RC (instance gm = 40.0000 mS, RC = 4.7 kΩ: −188.0000)
+- **PA.17**: Av = −gm·RC (instance gm = 40.0000 mS, RC = 4.7 kΩ: −188.0000)
 1. Formula: Bypassed emitter sits at AC ground; `vce = −gm·vbe·RC`, so `Av = vce/vbe = −gm·RC` with `gm = Ic/VT`, `VT = 25 mV`.
 2. Substitution: `gm = 0.001/0.025 = 40.0000 mS`; `Av = −0.040×4700 = -188.0000`
-- **PA.18** RC = 5000.0000 Ω
+- **PA.18**: RC = 5000.0000 Ω
 1. Formula: `Av = −gm·RC` solved for `RC = |Av|/gm` with `gm = Ic/VT`, `VT = 25 mV`.
 2. Substitution: `gm = 0.001/0.025 = 40.0000 mS`; `RC = 200/0.040 = 5000.0000 Ω`

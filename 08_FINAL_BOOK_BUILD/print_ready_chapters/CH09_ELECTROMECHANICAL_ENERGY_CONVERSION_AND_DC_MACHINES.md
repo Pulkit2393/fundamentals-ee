@@ -159,7 +159,7 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 **Worked Example 9.6 — coupled electromechanical dynamic model.**
 
-**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.002 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3 and 9.7.8), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
+**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.002 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3 and 9.7.15), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
 
 **Solution:**
 
@@ -212,6 +212,8 @@ Armature current creates its own mmf. It distorts main flux under the poles. Net
 ## 9.7 Deep dives
 
 
+### 9.7.1 Terminal droop worked
+
 **Worked Example 9.9 — terminal droop.**
 
 **Problem:** Generated emf 250 V (flux and speed fixed). Load 100 A. Find the terminal voltage under load.
@@ -231,11 +233,11 @@ Armature current creates its own mmf. It distorts main flux under the poles. Net
 ![Figure 9.3: DC machine torque-speed characteristics compared](../../06_BOOK_ASSETS/figures/fig35_dc_torque_speed.png)
 
 
-### 9.7.1 Pioneer spotlight: Gramme and Siemens
+### 9.7.2 Pioneer spotlight: Gramme and Siemens
 
 Zénobe Gramme's ring armature (early 1870s) made DC generation practical. Werner von Siemens demonstrated the dynamo-electric principle at scale. Reversibility (same machine motors or generates) was shown experimentally within years. Chapter 9 equations are their machines, algebraised.
 
-### 9.7.2 Common errors clinic
+### 9.7.3 Common errors clinic
 
 - **Starterless switching.** Standstill current is ruinous (Example 9.5).
 - **Confusing `E_b` sign.** Back EMF opposes supply in motoring.
@@ -244,18 +246,24 @@ Zénobe Gramme's ring armature (early 1870s) made DC generation practical. Werne
 - **Efficiency stage mixing.** Separate copper, iron, mechanical losses.
 
 
-**Commutation awareness `[Advanced Extension]` (merged).** Coils shorted by brushes must reverse current without sparking. Armature reaction distorts flux at the commutator zone. Interpoles add compensating mmf in larger machines. Excessive sparking signals overload, worn brushes or weak fields. BEE scope: recognise causes and remedies qualitatively.
 
-**commutator maintenance signals (merged).** Healthy commutator: smooth, evenly coloured bars, no threading or burning. Threading (grooves) follows abrasive brush dust; burning follows overload or brushgear misalignment (Section 9.7.3 identification). Skimming/undercutting restores geometry in overhaul practice beyond BEE scope. Brush spring pressure sets contact drop stability — the 2 V brush allowance in Example 9.9 droop arithmetic assumes healthy gear.
 
-### 9.7.3 Concept check
+### 9.7.4 Commutation and commutator care
+
+Coils shorted by brushes must reverse current without sparking. Armature reaction distorts flux at the commutator zone. Interpoles add compensating mmf in larger machines. Excessive sparking signals overload, worn brushes or weak fields. BEE scope: recognise causes and remedies qualitatively.
+
+Healthy commutator: smooth, evenly coloured bars, no threading or burning. Threading (grooves) follows abrasive brush dust; burning follows overload or brushgear misalignment. Skimming/undercutting restores geometry in overhaul practice beyond BEE scope. Brush spring pressure sets contact drop stability — the 2 V brush allowance in Example 9.9 droop arithmetic assumes healthy gear.
+
+
+
+### 9.7.5 Concept check
 
 **Q1.** Generator emf proportional to? **Answer:** Flux × speed (with machine constant).
 **Q2.** Motor torque from? **Answer:** `E_b I_a / ω`.
 **Q3.** Shunt motor speed on load? **Answer:** Slight fall (armature drop).
 **Q4.** Cumulative compound? **Answer:** Series field aids shunt; flat characteristic.
 
-### 9.7.4 torque from developed power
+### 9.7.6 Torque from developed power
 
 **Worked Example 9.10 — electromagnetic torque.**
 
@@ -285,31 +293,39 @@ Torque: T = Pm/ω = 11000/157.0796 = 70.0282 N·m
 
 **Engineering check:** Appendix B L10 efficiency runs follow this exact chain. ✓
 
-### 9.7.5 series motor character
+### 9.7.7 Series motor character
 
 Unsaturated series motor: `Φ ∝ Ia`, so `T ∝ Ia^2`. Starting torque is enormous for its frame size — traction and hoists love it. Speed inversely tracks load: unload a series motor and it races dangerously. Never belt-drive a series motor where belt breakage means runaway.
 
-Saturation softens the square law toward linear at high Ia. Universal motors (Chapter 11) are laminated series motors for AC duty. DC traction heritage: tram, trolleybus, early metro stock. Modern metro stock favours induction drives; series knowledge remains examination core. Speed control by field diverter or armature resistance parallels shunt methods with reversed effect sizes.
+Saturation softens the square law toward linear at high Ia. Universal motors (Chapter 11) are laminated series motors for AC duty. DC traction heritage: tram, trolleybus, early metro stock. Modern metro stock favours induction drives; series knowledge remains core material. Speed control by field diverter or armature resistance parallels shunt methods with reversed effect sizes.
 
 
-Shunt: droop (Section 9.7.1). Series: rising characteristic, unstable for constant-voltage duty. Cumulative compound: series turns aid shunt — flat or rising terminal curve. Differential compound: series turns oppose — steep droop, suits welding sources. Level compounding trims exactly flat at rated load. Over-compounding raises voltage with load to feed long lines. Welding generators deliberately droop: current limits itself as arc shortens. Each compounding choice is an external-characteristic specification. Read the curve shape, name the compounding. Examinations ask precisely this.
+### 9.7.8 Compounding external characteristics
 
+Shunt: droop (Section 9.7.1). Series: rising characteristic, unstable for constant-voltage duty. Cumulative compound: series turns aid shunt — flat or rising terminal curve. Differential compound: series turns oppose — steep droop, suits welding sources. Level compounding trims exactly flat at rated load. Over-compounding raises voltage with load to feed long lines. Welding generators deliberately droop: current limits itself as arc shortens. Each compounding choice is an external-characteristic specification. Read the curve shape, name the compounding.
+
+
+### 9.7.9 Braking methods
 
 Dynamic braking: disconnect armature from supply, connect braking resistor. Back EMF drives current through resistor; torque reverses; kinetic energy becomes heat. Regenerative braking: raise Eb above supply (overspeed or field boost); power flows back. Plugging: reverse supply polarity while rotating. Violent, effective, rarely used. Modern drives blend regenerative and resistive braking electronically. Aircraft and elevators depend on controlled braking categories. BEE scope: energy path bookkeeping for each method. Stopping energy is never destroyed; it is relocated as heat or returned electricity.
 
 
+### 9.7.10 Efficiency test methods
+
 Direct loading wastes power in the load bank. Swinburne test (no-load) extrapolates losses to any load: fast, approximate, ignores stray-load variation. Hopkinson test (back-to-back pair) circulates power: economical, needs two identical machines. Brake test measures shaft output directly: definitive, wasteful, small machines only. Retardation test separates friction/windage from iron loss. Each method trades accuracy against energy cost. Appendix B uses direct methods at bench scale. Large-machine acceptance testing still debates these classical methods in standards committees.
 
-### 9.7.6 speed control methods recap
+### 9.7.11 Speed control methods recap
 
 Three handles exist: armature voltage, field flux, armature resistance. Voltage control: smooth, efficient, needs a variable source (Ward-Leonard historically, electronic drives today). Flux control: weakening raises speed above rated; strengthening is thermally limited. Shunt machines only (series flux follows current automatically). Resistance control: simple, wasteful, drooping. Legacy crane duty. Modern practice pairs voltage control (below base speed, constant torque) with flux weakening (above base speed, constant power).
 
-The torque-speed envelope becomes rectangular: full torque to base, full power beyond. AC drives (Chapters 10-11) replicate the envelope with frequency and voltage scaling. Examination answers should name the handle, direction of effect, and efficiency cost in one breath. Series motors add diverter and tap field windings as extra handles.
+The torque-speed envelope becomes rectangular: full torque to base, full power beyond. AC drives (Chapters 10-11) replicate the envelope with frequency and voltage scaling. A complete answer names the handle, direction of effect, and efficiency cost in one breath. Series motors add diverter and tap field windings as extra handles.
 
 
-Starter steps bound current between a safe peak and a torque-sufficient floor (Section 9.7.2). Timing relays or back-EMF contactors advance steps automatically. No-volt release drops the starter on supply failure, preventing surprise restart. Overload relays trip on sustained excess current. Field-discharge resistors guard inductive energy (Chapter 3) when field circuits open under control. Overspeed protection watches shunt motors against field failure (Section 9.7.5 clinic). Appendix B safety section repeats these at bench scale: verify field circuit integrity before energising any running shunt machine. Protection is control philosophy expressed in hardware.
+### 9.7.12 Starter steps and protection
 
-### 9.7.7 series motor speed-load shape
+Starter steps bound current between a safe peak and a torque-sufficient floor. Timing relays or back-EMF contactors advance steps automatically. No-volt release drops the starter on supply failure, preventing surprise restart. Overload relays trip on sustained excess current. Field-discharge resistors guard inductive energy (Chapter 3) when field circuits open under control. Overspeed protection watches shunt motors against field failure (Section 9.7.3 clinic). Appendix B safety section repeats these at bench scale: verify field circuit integrity before energising any running shunt machine. Protection is control philosophy expressed in hardware.
+
+### 9.7.13 Series motor speed-load shape
 
 **Worked Example 9.11 — why series speed collapses under load.**
 
@@ -327,14 +343,16 @@ Starter steps bound current between a safe peak and a torque-sufficient floor (S
 
 5. Saturation softens both ratios at heavy currents; armature resistance trims Eb further.
 
-6. Unload the machine toward zero current and flux vanishes with it — speed races toward destruction (Section 9.7.5 clinic). Series motors are never run unloaded or belt-broken.
+6. Unload the machine toward zero current and flux vanishes with it — speed races toward destruction (Section 9.7.3 clinic). Series motors are never run unloaded or belt-broken.
 
 **Engineering check:** State the two proportionalities (`T ∝ Ia^2` unsaturated; `N ∝ Eb/Φ`) before numbers. ✓
 
 
-Load current mmf distorts the main flux pole-to-pole (cross-magnetising) and weakens it net at heavy load (demagnetising component in saturated designs). Consequences stack: flux distortion shifts the neutral axis (brush shift historically compensated), sparking worsens at the commutator (Section 9.7.3), generated EMF falls slightly beyond resistance droop. Interpoles restore local commutating flux in larger machines. Compensating windings cancel armature mmf outright in premium designs. Generator terminal droop (Section 9.7.1) deepens under reaction; compounding (Section 9.6) compensates. A complete answer lists four items: distortion, weakening, sparking, remedies.
+### 9.7.14 Armature reaction
 
-### 9.7.8 shunt torque-speed ladder unified
+Load current mmf distorts the main flux pole-to-pole (cross-magnetising) and weakens it net at heavy load (demagnetising component in saturated designs). Consequences stack: flux distortion shifts the neutral axis (brush shift historically compensated), sparking worsens at the commutator (Section 9.7.4), generated EMF falls slightly beyond resistance droop. Interpoles restore local commutating flux in larger machines. Compensating windings cancel armature mmf outright in premium designs. Generator terminal droop (Section 9.7.1) deepens under reaction; compounding (Section 9.6) compensates. A complete answer lists four items: distortion, weakening, sparking, remedies.
+
+### 9.7.15 Shunt torque-speed ladder unified
 
 The droop method of Worked Example 9.6 and the torque identity `T = Eb·Ia/ω` together price every load point of a shunt motor. One worked audit first, then the ladder it belongs to — the per-point drills collapse into a single comparative table because flux is constant and only `Eb` sags.
 
@@ -368,7 +386,7 @@ Method summary for ladder questions: first declare the flux assumption (constant
 The copper-loss column climbs quadratically behind the torque column (`125 W` at 25 A to `720 W` at 60 A, from `Ia^2Ra` with `Ra = 0.2 Ω`), so efficiency peaks somewhere mid-ladder where copper loss and the roughly fixed stray losses cross — the staged-losses audit in numbers. Continuous ratings sit near that efficiency peak, not at the thermal edge, and service-factor overloads spend the thermal margin the ladder's top rung has already priced.
 
 
-### 9.7.9 saturation softens series torque
+### 9.7.16 Saturation softens series torque
 
 **Worked Example 9.13 — flux stops doubling.**
 
@@ -384,16 +402,16 @@ The copper-loss column climbs quadratically behind the torque column (`125 W` at
 
 4. Design reading: traction motors saturate by intent at working currents for contained torque peaks.
 
-**Engineering check:** Examination answers state the saturation assumption explicitly whenever flux values are given or sketched. ✓
+**Engineering check:** Complete answers state the saturation assumption explicitly whenever flux values are given or sketched. ✓
 
-### 9.7.10 armature circuit voltage balance
+### 9.7.17 Armature circuit voltage balance
 
 Every operating point obeys `V = Eb + IaRa + brush drops`. Example chain at 45 A: `230 = 221 + 9 + brush allowance` (brush drop folded into the Eb definition here; Example 9.9 generator accounting showed it explicitly on the generation side).
 
 Measuring Eb directly is impossible on a running machine; back-calculation from V, Ia, Ra and brush data is the working method. Locked-rotor and running points are the same equation at s extremes (motor family Chapter 10 shares the structure). Voltage-balance questions collapse to one-line substitutions; the trap is the Eb sign convention between motor and generator.
 
 
-The same voltage balance reads `V = Eb + IaRa` motoring and `Eg = V + IaRa` generating (brush drops aside). Sign discipline separates the modes. Reversibility lets one machine be tested in either direction — Hopkinson back-to-back testing (Section 9.7.10 efficiency methods) exploits exactly this symmetry. Examiners swap modes mid-question. Rewrite the balance with mode-appropriate sign before substituting numbers.
+The same voltage balance reads `V = Eb + IaRa` motoring and `Eg = V + IaRa` generating (brush drops aside). Sign discipline separates the modes. Reversibility lets one machine be tested in either direction — Hopkinson back-to-back testing (Section 9.7.10 efficiency methods) exploits exactly this symmetry. Mode swaps mid-question are common. Rewrite the balance with mode-appropriate sign before substituting numbers.
 
 ## 9.8 Chapter summary
 

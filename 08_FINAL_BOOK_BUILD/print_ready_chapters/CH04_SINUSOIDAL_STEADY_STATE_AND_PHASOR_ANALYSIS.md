@@ -236,6 +236,8 @@ Mesh equations (Chapter 1) keep their shape with `Z` in place of `R` and phasors
 ## 4.8 Deep dives
 
 
+### 4.8.1 Parallel branches worked
+
 **Worked Example 4.10 — parallel branches.**
 
 **Problem:** 230 V rms feeds 46 Ω in parallel with capacitance `X_C = 23 Ω`. Find the branch currents and the total supply current.
@@ -257,17 +259,19 @@ Total: 5 + j10 = 11.1803∠63.4349° A
 **Engineering check:** Supply sees mostly reactive current. Chapter 5 correction applies directly here. ✓
 
 
+### 4.8.2 Two-mesh phasor analysis worked
+
 Mesh impedances: `Z1 = 30 + j40 Ω` (mesh 1 only), `Z2 = j30 Ω` (shared), `Z3 = 40 - j30 Ω` (mesh 2 only). Source `100∠0° V` in mesh 1. Equations: `(Z1+Z2)I1 - Z2 I2 = 100`; `-Z2 I1 + (Z2+Z3) I2 = 0`, i.e. `(30+j70)I1 - j30 I2 = 100` and `-j30 I1 + 40 I2 = 0`.
 
 Determinant: `Δ = (30+j70)(40) − (−j30)(−j30) = 1200 + j2800 + 900 = 2100 + j2800`. Cramer numerators: `Δ1 = 100×40 − (−j30)×0 = 4000`; `Δ2 = (30+j70)×0 − 100×(−j30) = j3000`. Hence: `I1 = 1.1429∠-53.1301° A`, `I2 = 0.8571∠36.8699° A`. Voltage across `Z1`: `I1·Z1 = 57.1429∠0.0000° V`.
 *Check:* `Z1` drop is in phase with source here, a coincidence of chosen numbers.
 Method matters more than the coincidence: mesh rules from DC carry over verbatim with `Z`.
 
-### 4.8.1 Pioneer spotlight: rotating fields
+### 4.8.3 Pioneer spotlight: rotating fields
 
 Nikola Tesla's 1888 polyphase patents turned rotating fields into industry. Ferraris independently described the rotating field in Europe the same era. Chapter 6 waves and Chapter 10 motors are their joint legacy. Write history humbly: simultaneous invention is normal when components ripen together. The engineering content (120-degree windings, balanced currents) is the engineering content that matters.
 
-### 4.8.2 Common errors clinic
+### 4.8.4 Common errors clinic
 
 - **Adding voltage magnitudes in series AC.** Add phasors; then magnitude.
 - **Mixing peak and rms.** Convert once at the boundary; stay rms inside.
@@ -275,17 +279,21 @@ Nikola Tesla's 1888 polyphase patents turned rotating fields into industry. Ferr
 - **Degrees/radians in `ωt`.** `ω` is rad/s. Calculator mode must match.
 - **Combining different frequencies.** Chapter 5, Section 5.5. Never.
 
+### 4.8.5 Average-reading instruments
 
-**average reading instruments (merged).** PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 10.7 percent low. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
+PMMC deflection follows average current. On AC it reads zero. Moving-iron deflection follows mean-square, hence RMS. Rectifier meters rectify, then average, then scale by 1.1107 form factor. Square-wave input to a sine-calibrated rectifier meter reads 10.7 percent low. Digital meters sample and compute true RMS directly. Instrument choice must match waveform knowledge. Laboratory Appendix B flags which bench meters are true-RMS. Heating and fuse behaviour always follow true RMS regardless of meter.
 
-### 4.8.3 Concept check
+
+
+
+### 4.8.6 Concept check
 
 **Q1.** Why is inductor current zero-average power? **Answer:** Voltage and current are 90° apart; cos90 = 0.
 **Q2.** Lagging pf means which load? **Answer:** Inductive.
 **Q3.** Admittance reciprocates impedance how? **Answer:** `Y = 1/Z` (siemens vs ohms).
 **Q4.** Mesh analysis in AC differs from DC how? **Answer:** Only `R→Z`, values→phasors.
 
-### 4.8.4 waveform statistics
+### 4.8.7 Waveform statistics
 
 RMS value depends on waveform shape, not just peak.
 **Worked Example 4.11 — three shapes, one peak each.**
@@ -307,7 +315,7 @@ RMS value depends on waveform shape, not just peak.
 6. Moving-iron meters read true RMS. Average-responding meters assume sine calibration. Non-sinusoidal loads (rectifiers, drives) punish that assumption.
 
 **Engineering check:** Chapter 4 phasor methods assume sinusoids at one frequency; distorted waveforms decompose into harmonics (Fourier), each phasor-solvable. ✓
-### 4.8.5 series RL phasor worked
+### 4.8.8 Series RL phasor worked
 
 **Worked Example 4.12 — coil-resistor branch.**
 
@@ -334,30 +342,34 @@ RMS value depends on waveform shape, not just peak.
 **Engineering check:** Apparent power: `230 × 4.6 = 1058 VA`. Check: `√(634.8^2 + 846.4^2) = 1058.0`. ✓
 
 
+### 4.8.9 Complex power packaged
+
 Complex power `S = V·I*` (conjugate current) packages P and Q together. `S = P + jQ` with Q positive for inductive (lagging) loads by convention here. Magnitudes: `|S| = V_rms × I_rms`. Angles: angle of S equals voltage angle minus current angle. Conjugate mistakes flip Q sign and invert conclusions. Write the convention on the rough-work page before computing. Capacitor compensation (Chapter 5) subtracts vars algebraically in this language. Power factor correction sizing becomes one subtraction, as Worked Example 5.3 shows.
 
 
-Reactances scale with frequency: `XL` proportional to f; `XC` inversely proportional. At 50 Hz a 0.1 H coil is `j31.416 Ω`. At 100 Hz it doubles. The same capacitor halves its reactance when frequency doubles. Aviation 400 Hz systems therefore use smaller magnetics. Railway 25 Hz and historic 16⅔ Hz tracts yield bulkier apparatus. Every reactance quoted without frequency is meaningless. State the frequency with every impedance in examinations. Chapter 5 builds resonance on exactly this scaling.
+### 4.8.10 Frequency scaling of reactances
 
-### 4.8.6 RMS phasors versus amplitude phasors `[Advanced Extension]`
+Reactances scale with frequency: `XL` proportional to f; `XC` inversely proportional. At 50 Hz a 0.1 H coil is `j31.416 Ω`. At 100 Hz it doubles. The same capacitor halves its reactance when frequency doubles. Aviation 400 Hz systems therefore use smaller magnetics. Railway 25 Hz and historic 16⅔ Hz tracts yield bulkier apparatus. Every reactance quoted without frequency is meaningless. State the frequency with every impedance, every time. Chapter 5 builds resonance on exactly this scaling.
+
+### 4.8.11 RMS phasors versus amplitude phasors `[Advanced Extension]`
 
 Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`. Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors for power chapters and amplitude phasors where waveforms are drawn.
 
 Declaring the convention on the rough page costs one line and prevents the confusion. Chapter 0 drills (Worked Drill 0.1 pattern) generate amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude. Angle information is convention-independent. Magnitudes scale; phases do not. Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
 
-### 4.8.7 harmonics awareness
+### 4.8.12 Harmonics awareness
 
 Real supplies distort under nonlinear loads such as rectifiers, variable-speed drives and LED drivers. The distorted waveform decomposes into the fundamental (50 Hz) plus harmonics at integer multiples. Third, fifth and seventh harmonics dominate typical industrial distortion. Phasor analysis applies independently at each harmonic frequency because reactances scale with frequency (Section 4.8.10). Currents at harmonics heat conductors and transformers without delivering useful fundamental power.
 
-Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations (Chapter 6 context). Transformer derating for harmonic-rich loads (K-factor ratings) exists precisely because eddy losses scale with harmonic frequency squared (Section 7.7.1). Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.8.8). BEE scope is awareness: named harmonics, heating consequences, meter honesty. Fourier analysis is a later course owning the mathematics.
+Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations (Chapter 6 context). Transformer derating for harmonic-rich loads (K-factor ratings) exists precisely because eddy losses scale with harmonic frequency squared (Section 7.7.2). Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.8.5). BEE scope is awareness: named harmonics, heating consequences, meter honesty. Fourier analysis is a later course owning the mathematics.
 
-### 4.8.8 power factor penalties in tariffs
+### 4.8.13 Power factor penalties in tariffs
 
 Utilities bill industrial consumers partly on maximum demand (kVA) and partly on energy (kWh), with power-factor incentives or penalties around contractual thresholds. A lagging installation forces the utility to carry extra current for the same delivered watts, heating feeders and consuming transformer capacity. Correction capacitors (Worked Example 5.3, Chapter 5 method) repay themselves through both channels: demand charges fall with current, and feeder losses fall with current squared.
 
-Over-correction is penalised symmetrically at leading pf in many tariffs, and light-load leading vars raise bus voltage. Automatic correction banks switch capacitor steps with load to track a target pf band. Detuning reactors in banks prevent harmonic resonance with supply inductance (Section 5.6). Domestic consumers historically ignore pf; only their energy (kWh) is billed, with modern smart meters adding demand and pf recording. Examination arithmetic mirrors the tariff logic: compute current before and after correction, then losses. Worked Example 5.3 completed that chain.
+Over-correction is penalised symmetrically at leading pf in many tariffs, and light-load leading vars raise bus voltage. Automatic correction banks switch capacitor steps with load to track a target pf band. Detuning reactors in banks prevent harmonic resonance with supply inductance (Section 5.6.14). Domestic consumers historically ignore pf; only their energy (kWh) is billed, with modern smart meters adding demand and pf recording. Tariff arithmetic mirrors the same logic: compute current before and after correction, then losses. Worked Example 5.3 completed that chain.
 
-### 4.8.9 parallel branches phasor sum
+### 4.8.14 Parallel branches phasor sum
 
 **Worked Example 4.13 — RL branch paralleled with a capacitor.**
 
@@ -386,7 +398,9 @@ Magnitude: |I| = √(2.76² + 1.38²) = 3.0858 A. Angle: atan(−1.38/2.76) = �
 **Engineering check:** Active power stays 634.80 W: check `230 × 3.0858 × 0.8944 = 634.8 W`. ✓
 
 
-Plotting impedance as frequency sweeps draws a locus: resistance verticals, reactance horizontals. Series RC loci drop vertically as frequency rises; series RL loci climb. Resonance (Chapter 5) is the locus crossing the real axis. Phasor diagrams rotate along the locus. Smith charts (later courses) fold this locus onto a circle for transmission lines. Bench LCR meters report the moving point numerically. Graphical locus reading prevents algebraic slips: if the computed angle sign contradicts the locus quadrant, stop and find the error. Examinations rarely require loci, but the picture disciplines every phasor answer.
+### 4.8.15 Locus and phasor-addition drills
+
+Plotting impedance as frequency sweeps draws a locus: resistance verticals, reactance horizontals. Series RC loci drop vertically as frequency rises; series RL loci climb. Resonance (Chapter 5) is the locus crossing the real axis. Phasor diagrams rotate along the locus. Smith charts (later courses) fold this locus onto a circle for transmission lines. Bench LCR meters report the moving point numerically. Graphical locus reading prevents algebraic slips: if the computed angle sign contradicts the locus quadrant, stop and find the error. Locus sketching is rarely required, but the picture disciplines every phasor answer.
 
 
 **Worked Example 4.14 — add two phasors honestly.**
@@ -411,7 +425,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 6. Chapter 6 neutral currents and Chapter 11 generated-emf sums are this drill with engineering costumes.
 
-**Engineering check:** Calculator polar-rectangular keys exist, but examinations without calculators reward this manual route. Practise until the rectangle conversion is reflex. ✓
+**Engineering check:** Calculator polar-rectangular keys exist, but the manual route remains worth practising. Practise until the rectangle conversion is reflex. ✓
 
 
 **Worked Example 4.15 — capacitor alone on mains.**
@@ -431,18 +445,21 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 **Engineering check:** Series connection with resistance rotated that pure lead back by 72.5594° of resistive opposition. ✓
 
 
-Reactive power sloshes between source and storage elements twice per cycle without net delivery. Lines and transformers carry that sloshing current and heat for it (I<sup>2</sup>R) without product. Local correction (Chapter 5) parks the slosh at the load, shortening its journey. Utility var support from synchronous condensers (Section 11.4.4) injects controllable slosh at bus level.
+### 4.8.16 Reactive power circulation
 
-Voltage regulation couples to var flows because reactance drops dominate network voltage profiles. Amps are the currency; watts are the goods; vars are the transport cost. Compute all three quantities distinctly. Conflating VA with W is the classic zero-mark error (Section 8.8.2 clinic echoes it).
+Reactive power sloshes between source and storage elements twice per cycle without net delivery. Lines and transformers carry that sloshing current and heat for it (I<sup>2</sup>R) without product. Local correction (Chapter 5) parks the slosh at the load, shortening its journey. Utility var support from synchronous condensers (Section 11.4.7) injects controllable slosh at bus level.
+
+Voltage regulation couples to var flows because reactance drops dominate network voltage profiles. Amps are the currency; watts are the goods; vars are the transport cost. Compute all three quantities distinctly. Conflating VA with W is the classic error (Section 8.8.3 clinic echoes it).
 
 
-Reactance tables at multiple frequencies belong in every design notebook. An inductor chosen at 50 Hz behaves entirely differently at drive frequencies to 400 Hz (Section 4.6), pulling resonance points with it. Filter corners, motor slip frequencies (Chapter 10: 2 Hz rotor), and harmonic orders all live on this dial. Rule of thumb anchors: at 50 Hz, 1 mH ≈ j0.3142 Ω; 1 µF ≈ −j3183.1 Ω. Scale linearly or inversely from there. Examinations state frequency in every stem; answers omitting it are incomplete by definition.
 
-### 4.8.10 admittance arithmetic drill
+### 4.8.17 Admittance arithmetic drill
 
 Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`. Branch 2 admittance: `Y2 = 1/(−j40) = +j0.0250 S`. Total: `Y = 0.0120 + j0.0090 S`, magnitude `0.0150 S`, angle `36.8699°`. Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`. ✓ Direct impedance-parallel arithmetic gives the same 3.4500 A.
 
 Conductance 0.0120 S carries all the wattage: `P = V^2G = 52900 × 0.0120 = 634.8000 W`. ✓ Susceptance net +0.0090 S (capacitive) sets the leading angle. Two independent routes converging is the verification habit of this book. Parallels belong to admittance; series belong to impedance; mixed networks convert once at the boundary.
+
+### 4.8.18 Sketch-first discipline
 
 Sketch-first discipline closes this chapter's method: draw the phasor diagram with lengths to a stated scale and the reference direction marked, predict the quadrant of the result current, and only then substitute numbers. Most sign errors in AC steady-state work are visible on the sketch before any arithmetic exists — a current drawn lagging where the load is capacitive, or a voltage triangle that refuses to close.
 

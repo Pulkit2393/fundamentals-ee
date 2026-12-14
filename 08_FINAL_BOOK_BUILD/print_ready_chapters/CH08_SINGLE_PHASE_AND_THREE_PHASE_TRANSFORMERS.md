@@ -271,13 +271,15 @@ Chapter 6 relations apply per phase. Rating is `√3 V_L I_L` exactly as for loa
 ## 8.8 Deep dives
 
 
+### 8.8.1 All-day efficiency
+
 Distribution transformers stay energised 24 hours. Core loss runs all day. Copper loss follows load. Example unit (Examples 8.3-8.6): core 80 W always; copper 120 W at full load. Suppose average load is 40 percent (x<sup>2</sup> = 0.16): average copper loss `120 × 0.16 = 19.2000 W`. Average output at pf 0.8: `0.4 × 4000 = 1600 W`. All-day efficiency: `1600/(1600 + 80 + 19.2) = 94.1620%`. Designers therefore bias peak efficiency toward light load for distribution duty. Power transformers peak near full load instead. Duty decides design.
 
-### 8.8.1 Pioneer spotlight: Gibbs and Stanley
+### 8.8.2 Pioneer spotlight: Gibbs and Stanley
 
 Willard Gibbs mathematically founded transformer theory in 1884. William Stanley built practical units and demonstrated AC distribution. Together they made Chapter 8 testable technology within a decade. OC and SC tests in Appendix B are their programme reduced to bench practice.
 
-### 8.8.2 Common errors clinic
+### 8.8.3 Common errors clinic
 
 - **OC test at rated current.** Wrong. OC is rated voltage; SC is rated current.
 - **Referring impedances without `a^2`.** HV referral multiplies ohms by `a^2`.
@@ -285,21 +287,36 @@ Willard Gibbs mathematically founded transformer theory in 1884. William Stanley
 - **Maximum efficiency at full load always.** Only when losses happen to match there.
 - **Autotransformer isolation assumed.** Shared winding means no isolation.
 
+### 8.8.4 Percent impedance as voltage
 
-**Inrush awareness `[Advanced Extension]` (merged).** Energising a transformer can saturate the core transiently. Magnetising inrush peaks many times rated current for cycles. Protection must ride through inrush without tripping on genuine faults. Harmonic restraint in relays distinguishes the two. BEE scope needs awareness, not relay settings.
+Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Sections 8.8.8 and 8.8.17). Regulation estimates (Example 8.10: 9.1962 percent lagging) and fault division (Sections 8.8.9 and 8.8.17 coupling) both consume this single number. Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum. BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
 
-**Parallel operation conditions `[Advanced Extension]` (merged).** Transformers in parallel must share load stably. Requirements: same voltage ratio, same polarity marks, similar percent impedance, same phase group (three-phase). Ratio mismatch circulates current even at no load. Impedance mismatch unbalances sharing. Polarity errors short the secondaries. Appendix B polarity experiment (L17) exists for this reason.
+Percent impedance is simultaneously a regulation figure and a fault-current divider: prospective short-circuit current ≈ rated current ÷ (%Z/100). The Example 8.12 unit at 8 percent passes about 12.5 times rated current into a bolted LV fault. Utility transformers specify low %Z for regulation; industrial units may specify higher %Z to limit fault duty on switchgear. Impedance is therefore an economic safety valve printed on the nameplate. Inrush (Section 8.8.6) and through-fault mechanical forces (Section 7.7.13) complete the short-circuit story. Regulation and fault division pair naturally in single questions. Answer both from %Z without re-deriving.
 
-**impedance voltage language (merged).** Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Sections 8.8.7 and 8.8.10). Regulation estimates (Example 8.10: 9.1962 percent lagging) and fault division (Sections 8.8.7 and 8.8.10 coupling) both consume this single number. Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum. BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
 
-### 8.8.3 Concept check
+
+
+
+
+
+### 8.8.5 Parallel operation conditions `[Advanced Extension]`
+
+Transformers in parallel must share load stably. Requirements: same voltage ratio, same polarity marks, similar percent impedance, same phase group (three-phase). Ratio mismatch circulates current even at no load. Impedance mismatch unbalances sharing. Polarity errors short the secondaries. Appendix B polarity experiment (L17) exists for this reason.
+
+
+### 8.8.6 Magnetising inrush awareness `[Advanced Extension]`
+
+Energising a transformer can saturate the core transiently. Magnetising inrush peaks many times rated current for cycles. Protection must ride through inrush without tripping on genuine faults. Harmonic restraint in relays distinguishes the two. BEE scope needs awareness, not relay settings.
+
+
+### 8.8.7 Concept check
 
 **Q1.** Core loss depends mainly on? **Answer:** Voltage (flux), present whenever energised.
 **Q2.** Copper loss depends on? **Answer:** Current squared.
 **Q3.** Regulation sign for leading load? **Answer:** Can be negative (rise).
 **Q4.** Ideal transformer magnetising current? **Answer:** Zero (infinite permeability idealisation).
 
-### 8.8.4 OC and SC tests with numbers
+### 8.8.8 OC and SC tests with numbers
 
 **Worked Example 8.9 — separations from nameplate tests.**
 
@@ -327,7 +344,7 @@ Willard Gibbs mathematically founded transformer theory in 1884. William Stanley
 
 **Engineering check:** Percent resistance 5%, percent reactance 8.6603%. ✓
 
-### 8.8.5 regulation from percent values
+### 8.8.9 Regulation from percent values
 
 Approximate regulation at load fraction x, pf cos φ: `regulation ≈ x·(%R·cosφ ± %X·sinφ) %` with lagging positive.
 **Worked Example 8.10 — regulation from percent values.**
@@ -353,7 +370,7 @@ Approximate regulation at load fraction x, pf cos φ: `regulation ≈ x·(%R·co
 ![Figure 8.3: Transformer phasor diagram at lagging power factor](../../06_BOOK_ASSETS/figures/fig33_transformer_phasor.png)
 
 
-### 8.8.6 efficiency curve points
+### 8.8.10 Efficiency curve points
 
 Losses: core 120 W constant; copper 200 W at full load (Worked Examples 8.9-8.10 basis, rescaled here for one consistent unit). Let x = fraction of full load, pf = 0.8, full-load output = 4000 VA × 0.8 = 3200 W.
 - x = 0.25: copper `0.0625×200 = 12.5000 W`; output 800 W; η = `800/932.5 = 85.79%`.
@@ -362,12 +379,19 @@ Losses: core 120 W constant; copper 200 W at full load (Worked Examples 8.9-8.10
 At xmax losses are equal (120 W each side near enough): output `0.7746×3200 = 2478.7 W`; η = `2478.7/(2478.7+240) = 91.17%`. Distribution transformers peak near 50 percent load (all-day duty, Section 8.8.1). Generator step-up units peak near full load. Duty profile, not elegance, sets the design point.
 
 
-Three-phase units connect windings star, delta, or zigzag per side. Group numbers encode phase displacement between HV and LV line voltages. Parallel operation demands identical groups (Section 8.8.2). Star-star needs three-limbed cores or 5-limb designs for zero-sequence flux paths. Delta windings trap triplen harmonics in the mesh. Earthing transformers deliberately create neutral points for protection. BEE scope: read connection symbols (Dyn11, Yy0) and state why groups must match. Full vector-group theory belongs to power-systems courses. Nameplate reading skill, however, is tested everywhere.
+### 8.8.11 Three-phase connections and vector groups
 
+Three-phase units connect windings star, delta, or zigzag per side. Group numbers encode phase displacement between HV and LV line voltages. Parallel operation demands identical groups (Section 8.8.5). Star-star needs three-limbed cores or 5-limb designs for zero-sequence flux paths. Delta windings trap triplen harmonics in the mesh. Earthing transformers deliberately create neutral points for protection. BEE scope: read connection symbols (Dyn11, Yy0) and state why groups must match. Full vector-group theory belongs to power-systems courses. Nameplate reading skill, however, is tested everywhere.
+
+
+### 8.8.12 Cooling classes and insulation life
 
 Insulation life halves roughly every 8-10°C of extra hotspot temperature. ONAN (oil natural, air natural) suits distribution ratings. ONAF adds fans. OFAF forces oil circulation for large power units. Rating plates state kVA at a declared temperature rise over ambient. Overloading beyond plate kVA spends insulation life, not just efficiency. Buchholz relays gas-protect oil units against internal faults. Silica-gel breathers keep moisture out of conservator air. BEE awareness suffices: cooling codes, life-temperature law, protection names.
 
-### 8.8.7 autotransformer economics
+Nameplate kVA assumes declared ambient and cooling class. Cyclic overloads within thermal time constants are permissible where standards allow; sustained overload spends insulation life by the halving law (8–10°C per halving). Emergency ratings exist for restoration duty with defined life expenditure. Transformers loafing below rating age gracefully. Cool is kind to insulation. Monitoring (winding temperature indicators, dissolved gas) converts ratings from paper to supervised practice. BEE scope: nameplate literacy plus the life-temperature law.
+
+
+### 8.8.13 Autotransformer economics
 
 **Worked Example 8.11 — copper saving.**
 
@@ -391,7 +415,7 @@ Insulation life halves roughly every 8-10°C of extra hotspot temperature. ONAN 
 
 **Engineering check:** Ratio extremes (400→40 V) erase the advantage and forbid most autotransformer use. ✓
 
-### 8.8.8 three-phase transformer currents
+### 8.8.14 Three-phase transformer currents
 
 **Worked Example 8.12 — nameplate arithmetic.**
 
@@ -409,21 +433,22 @@ Insulation life halves roughly every 8-10°C of extra hotspot temperature. ONAN 
 
 5. Cable and busbar sizing start from line currents; winding heating follows phase currents.
 
-6. Short-circuit current at LV terminals with 8 percent impedance: `144.3376/0.08 = 1804.22 A` prospective (before source impedance). Protection and busbar bracing (Section 7.7.1) size against this figure, not load current.
+6. Short-circuit current at LV terminals with 8 percent impedance: `144.3376/0.08 = 1804.22 A` prospective (before source impedance). Protection and busbar bracing (Section 7.7.13) size against this figure, not load current.
 
 7. Nameplate kVA, voltages and %Z are therefore a complete protection-sizing dataset in miniature.
 
 **Engineering check:** Appendix B L17 measures ratio on the bench directly, closing the loop between paper and hardware. ✓
 
 
+### 8.8.15 Tap changers
+
 Transformers slightly misset ratio leave bus voltages high or low across load cycles. Off-circuit tap changers adjust ratio in ±2.5 percent steps with the unit de-energised. On-load tap changers (OLTC) switch taps under load via diverter switches and reactors, regulating voltage continuously. OLTC maintenance is specialised: contact wear, oil carbonisation and diverter timing all need care.
 
-Distribution-level voltage complaints often trace to a stuck tap position rather than a fault. Regulation curves (Section 8.8) quantify why taps compensate inherent load droop. BEE scope: purpose, step size order, maintenance caution. Electromechanical design belongs elsewhere. Smart regulators increasingly automate OLTC under SCADA supervision.
+Distribution-level voltage complaints often trace to a stuck tap position rather than a fault. Regulation curves (Section 8.8.9) quantify why taps compensate inherent load droop. BEE scope: purpose, step size order, maintenance caution. Electromechanical design belongs elsewhere. Smart regulators increasingly automate OLTC under SCADA supervision.
 
 
-Core laminations change dimensions cyclically under magnetisation (magnetostriction), producing the familiar 100 Hz hum on 50 Hz systems (twice frequency because strain peaks at both flux polarities). Noise rises steeply near and above the knee; overfluxing announces itself acoustically before thermally. Step-lapped joints and grain-oriented steel are the modern acoustic answers. Sound level ratings appear on large unit datasheets for urban substation planning. The hum is thus a diagnostic instrument: sudden change means developing mechanical or saturation trouble.
 
-### 8.8.9 efficiency at three load points
+### 8.8.16 Efficiency at three load points
 
 **Worked Example 8.13 — the curve in numbers.**
 
@@ -437,23 +462,19 @@ Core laminations change dimensions cyclically under magnetisation (magnetostrict
 
 3. Full load (x = 1.0): output 3200 W; copper 200 W; η = `3200/3520 = 90.9091%`.
 
-4. Peak sits between three-quarter and full load, consistent with `xmax = 0.7746` from Section 8.8 (peak η ≈ 91.17%).
+4. Peak sits between three-quarter and full load, consistent with `xmax = 0.7746` from Section 8.8.10 (peak η ≈ 91.17%).
 
-5. The curve's flat top means modest overloads cost little efficiency but spend thermal life (Section 8.8 cooling classes).
+5. The curve's flat top means modest overloads cost little efficiency but spend thermal life (Section 8.8.12 cooling classes).
 
-6. Examiners typically demand η at two loads plus xmax. Compute all three; the set cross-validates itself.
+6. Compute η at two loads plus xmax; the set cross-validates itself.
 
 **Engineering check:** All-day efficiency (8.8.1) weights points by duty histogram. ✓
 
 
-Percent impedance is simultaneously a regulation figure and a fault-current divider: prospective short-circuit current ≈ rated current ÷ (%Z/100). The Example 8.12 unit at 8 percent passes about 12.5 times rated current into a bolted LV fault. Utility transformers specify low %Z for regulation; industrial units may specify higher %Z to limit fault duty on switchgear.
-
-Impedance is therefore an economic safety valve printed on the nameplate. Inrush (Section 8.8.3) and through-fault mechanical forces (Section 7.7.1) complete the short-circuit story. BEE examinations pair regulation and fault division in single questions. Answer both from %Z without re-deriving.
 
 
-Nameplate kVA assumes declared ambient and cooling class (Section 8.8). Cyclic overloads within thermal time constants are permissible where standards allow; sustained overload spends insulation life by the halving law (8–10°C per halving). Emergency ratings exist for restoration duty with defined life expenditure. Transformers loafing below rating age gracefully. Cool is kind to insulation. Monitoring (winding temperature indicators, dissolved gas) converts ratings from paper to supervised practice. BEE scope: nameplate literacy plus the life-temperature law.
 
-### 8.8.10 single-phase rating currents
+### 8.8.17 Single-phase rating currents
 
 **Worked Example 8.14 — fifty kilovolt-amperes, one phase.**
 
@@ -482,7 +503,7 @@ Nameplate kVA assumes declared ambient and cooling class (Section 8.8). Cyclic o
 
 1. At 8 percent impedance: prospective LV fault current `≈ 144.3376/0.08 = 1804.22 A` (source impedance neglected; real values sit lower).
 
-2. Busbar bracing forces scale with current squared (Section 7.7.1 force law): a 10 percent current excess adds 21 percent force. Margins are squared quantities.
+2. Busbar bracing forces scale with current squared (Section 7.7.13 force law): a 10 percent current excess adds 21 percent force. Margins are squared quantities.
 
 **Engineering check:** Protection pickup settings coordinate between load current (144.3376 A class) and fault floor (1804.22 A class): a wide, forgiving window — the practical gift of percent impedance. ✓
 

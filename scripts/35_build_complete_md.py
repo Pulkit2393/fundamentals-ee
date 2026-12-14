@@ -156,13 +156,37 @@ for code, label, title, md in chapters:
         parts.append(sec)
 
 out = ''.join(parts)
-# hygiene: no HTML inside backticks in the unified manuscript
-def _fix(seg):
-    seg = re.sub(r'<sup>([^<]+)</sup>', r'^\1', seg)
-    seg = re.sub(r'<sub>([^<]+)</sub>', r'_\1', seg)
-    return seg
-out = '\n'.join('`'.join(_fix(s) if k % 2 == 1 else s for k, s in enumerate(ln.split('`')))
-                if ln.count('`') >= 2 else ln for ln in out.splitlines()) + '\n'
+# hygiene: convert every <sup>/<sub> HTML tag to clean Unicode
+# superscripts/subscripts at assembly time (canonical drafts keep the
+# HTML forms for the PDF/DOCX renderers). Unmappable content falls back
+# to caret/underscore notation so no raw HTML reaches the .md export.
+_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶',
+        '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼',
+        '(': '⁽', ')': '⁾', 'a': 'ᵃ', 'b': 'ᵇ', 'c': 'ᶜ', 'd': 'ᵈ', 'e': 'ᵉ',
+        'f': 'ᶠ', 'g': 'ᵍ', 'h': 'ʰ', 'i': 'ⁱ', 'j': 'ʲ', 'k': 'ᵏ', 'l': 'ˡ',
+        'm': 'ᵐ', 'n': 'ⁿ', 'o': 'ᵒ', 'p': 'ᵖ', 'r': 'ʳ', 's': 'ˢ', 't': 'ᵗ',
+        'u': 'ᵘ', 'v': 'ᵛ', 'w': 'ʷ', 'x': 'ˣ', 'y': 'ʸ', 'z': 'ᶻ', ' ': ' '}
+_SUB = {'0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆',
+        '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '−': '₋', '=': '₌',
+        'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ',
+        'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ',
+        'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ', ' ': ' '}
+
+def _conv_sup(m):
+    body = m.group(1)
+    if all(c in _SUP for c in body):
+        return ''.join(_SUP[c] for c in body)
+    return '^(' + body + ')'
+
+def _conv_sub(m):
+    body = m.group(1)
+    if all(c in _SUB for c in body):
+        return ''.join(_SUB[c] for c in body)
+    return '_' + body
+
+out = re.sub(r'<sup>([^<]+)</sup>', _conv_sup, out)
+out = re.sub(r'<sub>([^<]+)</sub>', _conv_sub, out)
+assert '<sup>' not in out and '<sub>' not in out, 'raw HTML sup/sub remains in .md export'
 OUT.write_text(out, encoding='utf-8')
 print(f'wrote {OUT} bytes={OUT.stat().st_size} lines={out.count(chr(10))}')
 imgs = re.findall(r'\]\(([^)]+)\)', out)

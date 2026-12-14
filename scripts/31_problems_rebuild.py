@@ -556,10 +556,10 @@ add_problem(p, 'B', 'P12.903', "Wheatstone bridge at balance with `Rx = P·S/R`,
 set_answer('TMP12-P12.903', 'Rx = 468.1275 Ω',
            "`Rx = P·S/R` at balance (ratio arms).",
            "`Rx = 100×470/100.4 = 468.1275 Ω`", "100*470/100.4")
-add_problem(p, 'B', 'P12.904', "Multiplier: a 50 Ω, 1 mA movement is to measure 250 V DC. Find the series multiplier resistance. `[B]`", 'CH12 add B2')
-set_answer('TMP12-P12.904', 'Rsh = 0.010002 Ω, Psh = 0.2500 W',
-           "Total series resistance `= V/Ifsd`; multiplier `= total − Rm`.",
-           "`n = 5000`; `Rsh = 50/4999 = 0.010002 Ω`; `Psh = 4.999²×0.010002 = 0.2500 W`", "50/4999")
+add_problem(p, 'B', 'P12.904', "A 50 Ω, 1 mA PMMC movement is extended to a dual-range voltmeter covering 10 V and 50 V full-scale. Find the series multiplier resistance for each range and the voltmeter sensitivity in Ω/V. `[B]`", 'CH12 add B2')
+set_answer('TMP12-P12.904', 'Rmult(10 V) = 9950 Ω, Rmult(50 V) = 49950 Ω, sensitivity = 1000 Ω/V',
+           "Total resistance `Rtot = Vrange/Ig`; multiplier `Rmult = Rtot − Rm`; sensitivity `S = 1/Ig` Ω/V.",
+           "`Rtot(10 V) = 10/0.001 = 10000 Ω`, `Rmult = 10000 − 50 = 9950 Ω`; `Rtot(50 V) = 50/0.001 = 50000 Ω`, `Rmult = 49950 Ω`; `S = 1/0.001 = 1000 Ω/V`", "10/0.001-50")
 add_problem(p, 'B', 'P12.905', "Running cost: a 1 kW heater runs for 0.3 h. Find the energy used, in kWh. `[B]`", 'CH12 add B3')
 set_answer('TMP12-P12.905', '0.3000 kWh',
            "`Energy = P × t`.",

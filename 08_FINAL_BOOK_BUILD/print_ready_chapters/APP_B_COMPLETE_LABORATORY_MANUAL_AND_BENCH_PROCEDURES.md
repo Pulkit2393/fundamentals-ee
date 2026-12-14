@@ -383,7 +383,7 @@ Observation tables carry both predicted and measured columns. Discrepancy beyond
 
 ### B.17.7 Machine Experiments Care Points
 
-L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.2). Rotation direction is verified with a bump start before coupling loads. Loading steps follow starter discipline: current bounded, brush condition observed. Induction experiments (L11) add sequence verification before first run (Section 6.7.1): reversed rotation on coupled pumps damages seals.
+L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.3). Rotation direction is verified with a bump start before coupling loads. Loading steps follow starter discipline: current bounded, brush condition observed. Induction experiments (L11) add sequence verification before first run (Section 6.7.11): reversed rotation on coupled pumps damages seals.
 
 Transformer tests (L17) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher. Instrument transformers in use during machine labs obey the never-open CT rule (CT secondary-readings deep dive, Section 12.7). Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
 
@@ -413,7 +413,7 @@ Transformer tests (L17) respect open-circuit test voltages: rated voltage on the
 
 ### B.17.9 Uncertainty Statements
 
-Report results as value ± uncertainty with the basis named: meter class, tolerance stack, repeat scatter. Example phrasing: "4.79 V ± 0.05 V (class-1 meter, 10 V range, full-scale basis)". Full-scale accuracy basis (Section 12.7.4 error language) converts class percent into absolute volts at the range in use, not at the reading.
+Report results as value ± uncertainty with the basis named: meter class, tolerance stack, repeat scatter. Example phrasing: "4.79 V ± 0.05 V (class-1 meter, 10 V range, full-scale basis)". Full-scale accuracy basis (Section 12.7.9 error language) converts class percent into absolute volts at the range in use, not at the reading.
 
 Repeat readings scatter; their standard deviation estimates random uncertainty. Systematic terms dominate student benches usually. Significant figures follow from the uncertainty digit: round the value to match. Viva questions probe whether stated uncertainties are decorous or decorative. Honest uncertainty is a professional signature, not an admission of weakness.
 
@@ -431,7 +431,7 @@ Repeat readings scatter; their standard deviation estimates random uncertainty. 
 
 3. Report: `4.794 V` with scatter noted, rounded to the uncertainty digit as `4.79 ± 0.02 V` style per Section B.17.2.
 
-4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Worked Example B.1 percentage-error method; Section 12.7.4 error language).
+4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Worked Example B.1 percentage-error method; Section 12.7.9 error language).
 
 5. Distinguish the two error families in every report's error section. State the distinction explicitly in every report.
 
@@ -441,7 +441,7 @@ Repeat readings scatter; their standard deviation estimates random uncertainty. 
 
 L4 (Thevenin/Norton) bench networks mirror the Chapter 2 Norton worked example (Worked Example 2.13): predicted `Vth = 4.8000 V`, `Rth = 2.4000 Ω`, `IN = Vth/Rth = 2.0000 A` at the chosen component values, before wiring anything. Never measure `IN` with a dead short: use the L4 half-voltage method (a load equal to `Rth` pulls the terminal voltage to `Vth/2`) or the slope of the measured V–I bench line, whose intercept is `Vth` and whose slope magnitude is `Rth`.
 
-Measured Vth within meter-class tolerance (Section 12.7.4 error language) validates both wiring and theory. Any direct current measurement still carries meter burden — loading literacy again (Example B.2) — which is why the half-voltage and slope methods above are preferred over a short-circuit reading. Deviation hunts follow the checklist in Section B.17.4 (pre-lab): continuity first, component second, theory last. Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
+Measured Vth within meter-class tolerance (Section 12.7.9 error language) validates both wiring and theory. Any direct current measurement still carries meter burden — loading literacy again (Example B.2) — which is why the half-voltage and slope methods above are preferred over a short-circuit reading. Deviation hunts follow the checklist in Section B.17.4 (pre-lab): continuity first, component second, theory last. Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
 
 ### B.17.12 L5 Half-Life Reading
 
@@ -467,7 +467,7 @@ With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spa
 
 ### B.17.14 Settling-Time Reporting
 
-Quote settling as 5τ (99.33 percent) by default (Worked Example 3.14; Section 3.6.10). Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately. State the percentage band with every settling claim. Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
+Quote settling as 5τ (99.33 percent) by default (Worked Example 3.14; Section 3.6.12). Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately. State the percentage band with every settling claim. Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
 
 ### B.17.15 L7 Resonance Bench Design
 
@@ -533,7 +533,7 @@ Lamp loads at pf ≈ 1.0 split total power evenly between wattmeters (tanφ ≈ 
 
 2. Relative residual: `0.01/2.04 × 100 = 0.4902%`.
 
-3. Report the residual with meter class context (Section 12.7.4 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
+3. Report the residual with meter class context (Section 12.7.9 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
 
 4. Zeroing meters before the residual run removes offset contributions (Section B.17.2 zero error).
 
@@ -555,7 +555,7 @@ Prediction columns per the report discipline of Section B.0: lamp-only (pf ≈ 1
 
 2. Bench reading: 3.98 V. Error: `(3.98 − 4)/4 × 100 = −0.50%`.
 
-3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.7.4 error language (full-scale basis)), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
+3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.7.9 error language (full-scale basis)), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
 
 4. Report format: predicted, measured, signed error, dominant contributor named. "Agrees with theory" without numbers earns nothing.
 

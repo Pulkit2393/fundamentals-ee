@@ -8,7 +8,7 @@ Passive circuits and machines explain how power flows, but they cannot decide, a
 
 ## A.0 Why a bridge appendix
 
-Combined BEEE courses teach three electrical units first, then diode and transistor units. AICTE pairs Basic Electrical Engineering with Basic Electronics companions. State BEEE syllabi follow the same pattern. This appendix teaches the electronics half to the same self-contained standard. Physics first, equations second, one worked number per idea.
+Combined BEEE courses teach three electrical units first, then diode and transistor units. State BEEE syllabi follow the same pattern. This appendix teaches the electronics half to the same self-contained standard. Physics first, equations second, one worked number per idea.
 
 ## A.1 Semiconductor diode `[Combined BEEE Bridge]`
 
@@ -184,6 +184,8 @@ Input high turns the N-device on and the P-device off, pulling output low; input
 ## A.5 Deep dives
 
 
+### A.5.1 Divider bias worked
+
 **Worked Example A.8 — divider bias point.**
 
 **Problem:** 12 V supply. Divider: R1 = 47 kohm (to +12 V), R2 = 10 kohm (to ground). Find the bias point VB, IB and IC.
@@ -202,39 +204,69 @@ Input high turns the N-device on and the P-device off, pulling output low; input
 
 **Engineering check:** That stiffness rule is the design lesson. ✓
 
-### A.5.1 Common errors clinic
+### A.5.2 Common errors clinic
 
 - **Op-amp open-loop thinking.** Negative feedback is the operating mode.
 - **Logic level mixing.** TTL, CMOS and 5 V assumptions differ. Check datasheets.
 - **BJT region confusion.** Saturation vs active regions flip gain assumptions.
 - **Diode idealisation beyond scope.** 0.7 V is an approximation, not a law.
 
+### A.5.3 Gain-bandwidth intuition
 
-**Bridge usage guidance `[Combined BEEE Bridge]` (merged).** Students from combined BEEE syllabi will recognise Sections A.2-A.4 immediately. Pure-BEE students should read for orientation only. Exam scope still follows their own university tag. Nothing in this appendix replaces dedicated electronics courses.
-
-**Temperature sensitivity awareness `[Combined BEEE Bridge]` (merged).** Diode and BJT voltages drift with temperature. Silicon pn forward voltage falls roughly 2 mV per °C rise. Leakage current doubles roughly every 10 °C. Compensation diodes and emitter degeneration fight that drift. Bridge scope flags the effect; device courses quantify it.
-
-**comparator versus amplifier `[Combined BEEE Bridge]` (merged).** Open-loop op-amp saturates rail-to-rail by input sign: a comparator, not an amplifier. Schmitt triggers add hysteresis so noise cannot chatter the output near threshold crossings. ADC inputs (digitisation beyond bridge scope) depend on such disciplined thresholds. Negative feedback (all Section A.3 configurations) is what converts the same silicon into linear service.
-
-**diode temperature drift quantified `[Combined BEEE Bridge]` (merged).** Forward voltage falls about 2 mV/°C (Section A.5.2). A 25°C rise shifts a silicon diode drop by roughly −50 mV. Bias networks with emitter degeneration absorb analogous BJT VBE drift by holding IE steadier than VBE. Diode-connected transistor temperature sensors exploit the drift law deliberately (PTAT cores in IC sensors). Bridge scope: sign, magnitude order, one compensation idea.
-
-**transistor ratings landscape `[Combined BEEE Bridge]` (merged).** Collector stands off supply plus inductive kick transients; VCEO/VCE rounding in datasheets bounds safe operation. Base-emitter junctions tolerate only volts; reverse protection diodes guard careless drive circuits. Thermal resistance (junction-to-case-to-ambient chain) converts dissipation into temperature rise exactly like Chapter 1 conduction arithmetic. Safe-operating-area curves bound simultaneous voltage-current excursions, especially in linear service. Bridge scope: vocabulary and the thermal-chain analogy.
+Op-amp gain-bandwidth product stays roughly constant for internally compensated amplifiers: gain × bandwidth ≈ fixed. The Example A.11 inverting gain of −10.0000 therefore carries five times the closed-loop bandwidth of a −50 design on the same device. Emitter degeneration trades gain for the same conservation (Example A.17 arithmetic). Bridge scope: state the trade in one sentence. Device courses derive it from pole locations.
 
 
-**rail headroom bookkeeping `[Combined BEEE Bridge]` (merged).** Every Example A.11-A.4 output must fit inside rails minus headroom (typically 1–2 V for non-rail-to-rail devices). Summer Example A.19: −2.0000 V output on ±12 V rails leaves 10 V headroom — comfortable. Inverter Example A.20 clipping case (−15.0000 V demanded) violates headroom on both polarities' peaks. Rail-to-rail output stages shrink headroom to millivolts at doubled cost class. Datasheet literacy decides.
 
-**differential amplifier idea `[Combined BEEE Bridge]` (merged).** Two-input differential stage outputs proportional to `V+ − V−` with common-mode rejection of shared interference. Instrumentation amplifiers chain three op-amps for high input impedance plus single-resistor gain setting. Sensor bridges (Section A.5.10 chains) terminate here: microvolt differentials become volt-level logic-ready signals. Common-mode rejection ratio (CMRR) grades interference immunity in decibels on datasheets. Bridge scope: configuration recognition and the subtraction formula.
 
-**gain-bandwidth intuition `[Advanced Extension]` (merged).** Op-amp gain-bandwidth product stays roughly constant for internally compensated amplifiers: gain × bandwidth ≈ fixed. The Example A.11 inverting gain of −10.0000 therefore carries five times the closed-loop bandwidth of a −50 design on the same device. Emitter degeneration trades gain for the same conservation (Example A.14 arithmetic). Bridge scope: state the trade in one sentence. Device courses derive it from pole locations.
 
-### A.5.2 Concept check
+
+
+
+
+
+
+
+### A.5.4 Differential amplifier idea
+
+Two-input differential stage outputs proportional to `V+ − V−` with common-mode rejection of shared interference. Instrumentation amplifiers chain three op-amps for high input impedance plus single-resistor gain setting. Sensor bridges (Section A.5.19 chains) terminate here: microvolt differentials become volt-level logic-ready signals. Common-mode rejection ratio (CMRR) grades interference immunity in decibels on datasheets. Bridge scope: configuration recognition and the subtraction formula.
+
+
+### A.5.5 Rail headroom bookkeeping
+
+Every op-amp example output must fit inside rails minus headroom (typically 1–2 V for non-rail-to-rail devices). Summer Example A.19: −2.0000 V output on ±12 V rails leaves 10 V headroom — comfortable. The inverting-amplifier clipping cases (Section A.3) demanding −15.0000 V violate headroom on both polarities' peaks. Rail-to-rail output stages shrink headroom to millivolts at doubled cost class. Datasheet literacy decides.
+
+
+### A.5.6 Transistor ratings landscape
+
+Collector stands off supply plus inductive kick transients; VCEO/VCE rounding in datasheets bounds safe operation. Base-emitter junctions tolerate only volts; reverse protection diodes guard careless drive circuits. Thermal resistance (junction-to-case-to-ambient chain) converts dissipation into temperature rise exactly like Chapter 1 conduction arithmetic. Safe-operating-area curves bound simultaneous voltage-current excursions, especially in linear service. Bridge scope: vocabulary and the thermal-chain analogy.
+
+
+### A.5.7 Comparator versus amplifier
+
+Open-loop op-amp saturates rail-to-rail by input sign: a comparator, not an amplifier. Schmitt triggers add hysteresis so noise cannot chatter the output near threshold crossings. ADC inputs (digitisation beyond bridge scope) depend on such disciplined thresholds. Negative feedback (all Section A.3 configurations) is what converts the same silicon into linear service.
+
+
+### A.5.8 Temperature sensitivity and diode drift
+
+Diode and BJT voltages drift with temperature. Silicon pn forward voltage falls roughly 2 mV per °C rise. Leakage current doubles roughly every 10 °C. Compensation diodes and emitter degeneration fight that drift. Bridge scope flags the effect; device courses quantify it.
+
+Forward voltage falls about 2 mV/°C. A 25°C rise shifts a silicon diode drop by roughly −50 mV. Bias networks with emitter degeneration absorb analogous BJT VBE drift by holding IE steadier than VBE. Diode-connected transistor temperature sensors exploit the drift law deliberately (PTAT cores in IC sensors). Bridge scope: sign, magnitude order, one compensation idea.
+
+
+
+### A.5.9 How to use this appendix
+
+Students from combined BEEE syllabi will recognise Sections A.2-A.4 immediately. Pure-BEE students should read for orientation only. Assessment scope still follows their own university tag. Nothing in this appendix replaces dedicated electronics courses.
+
+
+### A.5.10 Concept check
 
 **Q1.** Diode forward drop (Si)? **Answer:** About 0.7 V.
 **Q2.** Ideal op-amp input current? **Answer:** Zero.
 **Q3.** NOT gate output for input 1? **Answer:** 0.
 **Q4.** Emitter resistor purpose? **Answer:** Bias stability (degeneration).
 
-### A.5.3 rectifier arithmetic `[Combined BEEE Bridge]`
+### A.5.11 Rectifier arithmetic `[Combined BEEE Bridge]`
 
 **Worked Example A.9 — half-wave versus bridge.**
 
@@ -266,7 +298,7 @@ Input high turns the N-device on and the P-device off, pulling output low; input
 
 **Engineering check:** Appendix B L13 measures these waveforms on the bench. ✓
 
-### A.5.4 CE amplifier gain worked `[Combined BEEE Bridge]`
+### A.5.12 CE amplifier gain worked `[Combined BEEE Bridge]`
 
 **Worked Example A.10 — small-signal gain.**
 
@@ -294,7 +326,7 @@ Voltage gain: Av = −RC/re' = −2200/25 = −88
 
 **Engineering check:** Saturation clipping caps undistorted swing at the quiescent point. ✓
 
-### A.5.5 op-amp worked gains `[Combined BEEE Bridge]`
+### A.5.13 Op-amp worked gains `[Combined BEEE Bridge]`
 
 **Worked Example A.11 — inverting configuration.**
 
@@ -321,15 +353,21 @@ Voltage gain: Av = −RC/re' = −2200/25 = −88
 **Engineering check:** Electronics courses derive frequency response and stability fully. ✓
 
 
+### A.5.14 Logic families: CMOS and TTL
+
 CMOS: complementary MOSFETs, near-zero static current, rail-to-rail swings. TTL legacy: bipolar loads with defined thresholds; largely historical now. LVCMOS and 1.8 V/3.3 V rails dominate embedded interfacing. Noise margins shrink as supplies fall. Input thresholds sit near half-supply (CMOS) with wide forbidden zones. Never tie inputs floating: leakage plus noise equals random states. Pull-ups/pull-downs define idle states deterministically. Level shifting connects unlike families safely. Microcontroller pins announce thresholds in datasheets; read them before wiring. Bridge scope: state conventions and safe practices; device courses quantify timing.
 
+
+### A.5.15 LEDs, photodiodes and optoisolators
 
 LED forward voltage depends on semiconductor bandgap (colour). Red ≈ 1.8 V, green ≈ 2.2 V, blue/white ≈ 3.2 V class. Series resistor sets current: `R = (Vsupply − Vf)/If`. Example: 9 V supply, red LED at 10 mA: `R = (9 − 1.8)/0.010 = 720 Ω`. Photodiodes reverse-operate as light-controlled current sources. Solar cells are photodiodes harvesting power (Section 12.6 survey). Optical isolators pair LED with photodiode for galvanic signal crossing. Indicator and sensing roles dominate bridge awareness. Brightness follows current, not voltage. Never drive LEDs from stiff voltage sources directly.
 
 
+### A.5.16 Combinational logic essentials
+
 Enumerate all input combinations row by row. AND: output 1 only when all inputs 1. OR: output 1 when any input 1. XOR: output 1 when inputs differ. NAND and NOR are universal: either alone builds all others. De Morgan: `NOT(A AND B) = (NOT A) OR (NOT B)`. Minimisation (Karnaugh maps) is beyond bridge scope but named for recognition. Combinational outputs depend only on present inputs; sequential circuits remember. Flip-flops (memory elements) belong to the sequential family. Bridge scope ends at confident truth-table reading.
 
-### A.5.6 capacitor-input filter ripple `[Combined BEEE Bridge]`
+### A.5.17 Capacitor-input filter ripple `[Combined BEEE Bridge]`
 
 **Worked Example A.12 — ripple sizing.**
 
@@ -350,14 +388,18 @@ Enumerate all input combinations row by row. AND: output 1 only when all inputs 
 **Engineering check:** Chapter 12 power supplies inherit this arithmetic at every bench. ✓
 
 
+### A.5.18 Transistor as a switch
+
 The same BJT serves two masters. As amplifier it idles mid-load-line for linear swing. As switch it slams between cutoff and saturation for minimal dissipation. Saturation voltage `VCE(sat)` near 0.2–0.3 V times collector current gives on-state loss. Storage time delays turn-off from saturation; Baker clamps and Schottky transistors shorten it.
 
 Base drive `IB = IC/forced-beta` (10 in switching design) guarantees saturation across device spread. MOSFET switches displaced BJTs in most power roles for gate-drive simplicity. Bridge scope: state the two operating philosophies and the forced-beta rule. Relays, displays and motor interfaces all switch transistors this way daily.
 
 
-Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follower) → scaling amplifier (Example A.11 gains) → ADC or meter. Each stage's input impedance protects the previous stage's calibration. Loading errors (Appendix B on meter loading) apply identically. Offset errors accumulate: zero the chain with a known input before recording signals. Shielding and twisted pairs guard microvolt nodes against mains pickup. Bridge students will design these chains; pure-BEE students recognise the architecture in instruments (Chapter 12).
+### A.5.19 Sensor signal chains
 
-### A.5.7 bridge output after diode drops `[Combined BEEE Bridge]`
+Resistive sensor → divider (Section A.5.1 divider arithmetic) → buffer (gain +1 follower) → scaling amplifier (Example A.11 gains) → ADC or meter. Each stage's input impedance protects the previous stage's calibration. Loading errors (Appendix B on meter loading) apply identically. Offset errors accumulate: zero the chain with a known input before recording signals. Shielding and twisted pairs guard microvolt nodes against mains pickup. Bridge students will design these chains; pure-BEE students recognise the architecture in instruments (Chapter 12).
+
+### A.5.20 Bridge output after diode drops `[Combined BEEE Bridge]`
 
 **Worked Example A.13 — honest DC level.**
 
@@ -394,7 +436,7 @@ Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follow
 
 **Engineering check:** Bridge scope: PIV = Vm recognition plus margin habit. ✓
 
-### A.5.8 half-wave average with diode drop `[Combined BEEE Bridge]`
+### A.5.21 Half-wave average with diode drop `[Combined BEEE Bridge]`
 
 **Worked Example A.15 — honest rectified average.**
 
@@ -415,9 +457,11 @@ Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follow
 **Engineering check:** Filter capacitor-input analogies (Example A.12) peak toward Vm minus drops. ✓
 
 
+### A.5.22 Bias stiffness check
+
 **Worked Example A.16 — bias stiffness check.**
 
-**Problem:** Divider bias of Example A.6: `IE = 1.4053 mA`. Assume β = 100. Find IB and check the divider stiffness against β spread.
+**Problem:** Divider bias of Section A.5.1: `IE = 1.4053 mA`. Assume β = 100. Find IB and check the divider stiffness against β spread.
 
 **Solution:**
 
@@ -429,7 +473,7 @@ Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follow
 
 **Engineering check:** Beta spread (50–200 across devices) moves IB two-fold while VB barely shifts under stiff bias. That insensitivity is the design intent. ✓
 
-### A.5.9 amplifier input resistance `[Combined BEEE Bridge]`
+### A.5.23 Amplifier input resistance `[Combined BEEE Bridge]`
 
 **Worked Example A.17 — base input resistance, bypassed versus not.**
 
@@ -441,15 +485,17 @@ Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follow
 
 2. Emitter unbypassed (RE = 470 Ω): `Rin(base) = β·(re' + RE) = 100 × 495 = 49500 Ω` (49.50 kΩ).
 
-3. Same degeneration resistor that collapsed gain twenty-fold (Example A.14: −88 → −4.4444) raises input resistance twenty-fold. Gain-bandwidth-stability trades are one resistor deep.
+3. Unbypassed degeneration gain: `Av = −RC/(re' + RE) = −2200/(25 + 470) = −4.4444` — the same (re' + RE) = 495 Ω term that raised Rin(base) to 49500 Ω in step 2 collapses the fully bypassed gain (−RC/re' = −2200/25 = −88) twenty-fold.
 
-4. Stage input resistance puts the bias divider `R1 ∥ R2 = 47 kΩ ∥ 10 kΩ = 8.2456 kΩ` in parallel with `Rin(base)`: bypassed `Rin(stage) = 8.2456 ∥ 2.50 = 1.9184 kΩ`; unbypassed `Rin(stage) = 8.2456 ∥ 49.50 = 7.0682 kΩ`. With a 10 kΩ source the delivered fraction is `1.9184/(10 + 1.9184) = 16.10 percent` bypassed and `7.0682/(10 + 7.0682) = 41.41 percent` unbypassed — even the unbypassed stage loses most of the signal, and the bypassed stage loses five-sixths of it.
+4. Same degeneration resistor that collapsed gain twenty-fold (−88 → −4.4444, step 3) raises input resistance twenty-fold. Gain-bandwidth-stability trades are one resistor deep.
 
-5. Design moral: bypass capacitors buy gain with input loading. Capacitor-input coupling networks (Section A.5.1 divider stiffness family) face the identical trade.
+5. Stage input resistance puts the bias divider `R1 ∥ R2 = 47 kΩ ∥ 10 kΩ = 8.2456 kΩ` in parallel with `Rin(base)`: bypassed `Rin(stage) = 8.2456 ∥ 2.50 = 1.9184 kΩ`; unbypassed `Rin(stage) = 8.2456 ∥ 49.50 = 7.0682 kΩ`. With a 10 kΩ source the delivered fraction is `1.9184/(10 + 1.9184) = 16.10 percent` bypassed and `7.0682/(10 + 7.0682) = 41.41 percent` unbypassed — even the unbypassed stage loses most of the signal, and the bypassed stage loses five-sixths of it.
+
+6. Design moral: bypass capacitors buy gain with input loading. Capacitor-input coupling networks (Section A.5.22 divider stiffness family) face the identical trade.
 
 **Engineering check:** Compute Rin(base) and Av together. Both formulas share the `(re' + RE)` term — spot it and the algebra halves. ✓
 
-### A.5.10 full-wave ripple factor `[Combined BEEE Bridge]`
+### A.5.24 Full-wave ripple factor `[Combined BEEE Bridge]`
 
 **Worked Example A.18 — ripple quality numbers.**
 
@@ -463,10 +509,12 @@ Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follow
 
 3. Capacitor filtering (Example A.12 ripple pp = 2.1277 V at 100 mA/470 µF) then divides ripple by orders of magnitude.
 
-4. Regulator stages (Example A.9 zener family, IC regulators beyond bridge scope) polish the remainder.
+4. Regulator stages (Section A.1.5 zener family, IC regulators beyond bridge scope) polish the remainder.
 
 **Engineering check:** Ripple factor definitions vary by author (rms ripple vs peak-to-peak); state the definition with every quoted figure. ✓
 
+
+### A.5.25 Summer and buffer worked
 
 **Worked Example A.19 — two inputs, one output.**
 
@@ -487,7 +535,7 @@ Resistive sensor → divider (Example A.6 arithmetic) → buffer (gain +1 follow
 
 **Worked Example A.20 — buffer delivering load current.**
 
-**Problem:** Follower of Example A.4 (`Vin = 3.30 V`) loaded with `RL = 1 kΩ` to ground. Find the load current and the op-amp output current.
+**Problem:** Follower of Section A.3 (`Vin = 3.30 V`) loaded with `RL = 1 kΩ` to ground. Find the load current and the op-amp output current.
 
 **Solution:**
 

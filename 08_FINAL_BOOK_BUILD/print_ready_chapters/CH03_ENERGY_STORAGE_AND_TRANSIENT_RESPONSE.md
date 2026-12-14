@@ -228,7 +228,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Engineering check:** Energy sloshes between `L` and `C` while `R` removes it. ✓
 
-**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0^2 = 1/(LC)` gives the standard form `s^2 + 2αs + ω0^2 = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α^2 − ω0^2)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.7 component set `L = 0.1 H`, `C = 100 µF`.
+**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0^2 = 1/(LC)` gives the standard form `s^2 + 2αs + ω0^2 = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α^2 − ω0^2)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.9 component set `L = 0.1 H`, `C = 100 µF`.
 
 **Worked Example 3.8 — overdamped ring-down worked.**
 
@@ -294,7 +294,7 @@ Series critical resistance: `R_crit = 2√(L/C)`. Parallel critical resistance: 
 
 Storage elements are states: with `x1 = vC` and `x2 = iL` for the series RLC loop, KVL and the capacitor law give `dx1/dt = x2/C` and `dx2/dt = −(R/L)·x2 − x1/L`, i.e. `ẋ = Ax` with `A = [[0, 1/C], [−1/L, −R/L]]` (source-free; an input adds a `Bu` term). The eigenvalues of A — roots of `det(sI − A) = 0` — are the characteristic roots of Section 3.4: `det(sI − A) = s^2 + (R/L)s + 1/(LC) = s^2 + 2αs + ω0^2`.
 
-For the Section 3.6.7 values (R = 2000 Ω): `s^2 + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s^-1`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
+For the Section 3.6.9 values (R = 2000 Ω): `s^2 + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s^-1`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
 
 ## 3.5 Step response bookkeeping `[Advanced Extension]`
 
@@ -349,6 +349,8 @@ x(t) = x_forced(t) + x_natural(t)
 **Engineering check:** Limits check: `t=0` gives −5 V ✓. Large `t` gives 20 V ✓
 
 
+### 3.6.3 Resistor-independent discharge energy
+
 **Worked Example 3.13 — resistor-independent energy.**
 
 **Problem:** `C = 100 µF` at 100 V discharges through any resistor. Find the stored energy and state where it goes on discharge.
@@ -363,11 +365,11 @@ x(t) = x_forced(t) + x_natural(t)
 
 **Engineering check:** Energy conservation audits transient solutions: integrate or compare endpoints. ✓
 
-### 3.6.3 Pioneer spotlight: Heaviside and operational thinking
+### 3.6.4 Pioneer spotlight: Heaviside and operational thinking
 
 Oliver Heaviside (1850–1925) recast circuit theory into operational form. Differentiation became multiplication, integration became division. Steinmetz phasors (Chapter 0) are the sinusoidal branch of that programme. Modern Laplace-domain analysis in later courses is its full flowering. BEE scope needs only the time-domain recipes here. Knowing the lineage helps: Chapter 0 algebra and Chapter 3 exponentials are one idea twice.
 
-### 3.6.4 Common errors clinic
+### 3.6.5 Common errors clinic
 
 - **Jumping `v_C` or `i_L`.** Continuity forbids it (finite instruments assumed).
 - **Wrong post-switch resistance.** Redraw after switching; then find `R_seen`.
@@ -375,17 +377,21 @@ Oliver Heaviside (1850–1925) recast circuit theory into operational form. Diff
 - **Sign of inductor voltage on discharge.** Passive sign gives negative. Say so explicitly.
 - **Time constant in wrong units.** Seconds only after µF→F and kΩ→Ω conversions.
 
+### 3.6.6 Laplace viewpoint (awareness) `[Advanced Extension]`
 
-**Laplace viewpoint (awareness) `[Advanced Extension]` (merged).** The Laplace transform turns differential equations into algebra. Replace `d/dt` by the complex variable `s`; initial conditions become source terms. Transfer functions `H(s)` then describe every linear network uniformly. Poles of `H(s)` are the natural frequencies of Chapter 3. Resonance peaks of Chapter 5 are pole proximity effects on the imaginary axis. Stability is pole location: left half-plane means decay. Full Laplace machinery belongs to later courses. BEE scope: recognise `s`-domain language when it appears in advanced references.
+The Laplace transform turns differential equations into algebra. Replace `d/dt` by the complex variable `s`; initial conditions become source terms. Transfer functions `H(s)` then describe every linear network uniformly. Poles of `H(s)` are the natural frequencies of Chapter 3. Resonance peaks of Chapter 5 are pole proximity effects on the imaginary axis. Stability is pole location: left half-plane means decay. Full Laplace machinery belongs to later courses. BEE scope: recognise `s`-domain language when it appears in advanced references.
 
-### 3.6.5 Concept check
+
+
+
+### 3.6.7 Concept check
 
 **Q1.** Why is capacitor current maximal at charging start? **Answer:** Voltage across R is maximal (capacitor at zero volts).
 **Q2.** What sets discharge speed in RC? **Answer:** `T = RC` with R seen by the capacitor.
 **Q3.** Overdamped, critical, underdamped in order of `α` vs `ω0`? **Answer:** `α>ω0`, `α=ω0`, `α<ω0`.
 **Q4.** Final value after infinite time with DC source? **Answer:** Steady-state circuit value (capacitor open, inductor short).
 
-### 3.6.6 RL step response with numbers
+### 3.6.8 RL step response with numbers
 
 **Worked Example 3.14 — energising a coil.**
 
@@ -411,7 +417,7 @@ Response: i(t) = 10(1 - e^(-20t)) A
 
 **Engineering check:** Slope matches L·di/dt = v at t = 0+. ✓
 
-### 3.6.7 second-order damping cases `[Advanced Extension]`
+### 3.6.9 Second-order damping cases `[Advanced Extension]`
 
 Series RLC: undamped natural frequency `ω0 = 1/√(LC)`. For `L = 0.1 H`, `C = 100 µF`: `ω0 = 316.2278 rad/s`, `f0 = 50.3292 Hz`. Damping coefficient `α = R/(2L)`. Critical resistance: `R_crit = 2√(L/C) = 63.2456 Ω`.
 
@@ -421,13 +427,13 @@ Series RLC: undamped natural frequency `ω0 = 1/√(LC)`. For `L = 0.1 H`, `C = 
 
 Quality factor `Q = ω0/(2α) = √(L/C)/R` summarises the same physics. High Q rings long. Low Q settles fast. Chapter 5 resonance is this circuit driven sinusoidally at `ω0`.
 
-### 3.6.8 measuring transients in the laboratory
+### 3.6.10 Measuring transients in the laboratory
 
 Appendix B L5 charges a capacitor through a resistor and records voltage against time. Two extraction methods agree within bench error. The 63.2 percent crossing reads τ directly from the graph. The tangent-at-origin method extrapolates the initial slope to the final-value asymptote; their intersection sits at exactly t = τ. Students should compute both and report the spread as part of uncertainty. Oscilloscope triggering must be stable at the step instant; otherwise successive sweeps smear the curve. Single-shot capture or a triggered sweep synchronized to the switch is mandatory for honest records.
 
 Probe loading matters: a ×1 probe presents roughly 1 MΩ with large capacitance that can distort fast transients. Use ×10 probes for anything quicker than milliseconds. Source resistance adds to the circuit R. Function generators present 50 Ω output impedance; series experiments must include it in τ calculations when R is small. Thevenin thinking (Chapter 2) applies to test equipment too. Switch bounce re-triggers charging steps on mechanical switches. Electronic stepping (function generator square wave) avoids the artefact entirely and is the professional choice. Record switch model and probe setting in the report. Reproducibility demands it.
 
-### 3.6.9 capacitor charge sharing `[Advanced Extension]`
+### 3.6.11 Capacitor charge sharing `[Advanced Extension]`
 
 **Worked Example 3.15 — the missing energy.**
 
@@ -449,7 +455,7 @@ Probe loading matters: a ×1 probe presents roughly 1 MΩ with large capacitance
 
 **Engineering check:** Always audit charge and energy separately. Charge conserves; energy audits reveal hidden losses. ✓
 
-### 3.6.10 discharge landmarks unified
+### 3.6.12 Discharge landmarks unified
 
 One exponential, read at fixed fractions of the time constant, replaces a family of separate drills. Voltage and current fall as `e^(-t/τ)`; stored energy falls as the square, `e^(-2t/τ)`, so energy landmarks run twice as fast as the quantities that carry them. Growth processes mirror decay: `1 − e^(-t/τ)` reaches half value at the same instant decay reaches its half.
 

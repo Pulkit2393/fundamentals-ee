@@ -644,7 +644,7 @@ Replace one column at a time by the constants to get `Dx`, `Dy`, `Dz`.
 
 2. Always write the three determinants explicitly.
 
-3. Arithmetic slips, not method slips, cost marks here.
+3. Arithmetic slips, not method slips, dominate errors here.
 
 4. Always substitute back. It costs ten seconds and saves the question.
 
