@@ -311,3 +311,12 @@ DOCX 11,706,413 B (9a33f6fd…df46cd), MD 560,895 B (b4cc93bd…ec6);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (88,355 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 11 runs from zero after this commit.
+
+## Verification pass 1 attempt 11 — CLEAN (counter 1 of 2)
+
+All four fresh rotated readers (QA CH01/CH07/CH09/App.A; QB
+CH02/CH06/CH08/App.B; QC CH03/CH04/CH10/App.C; QD CH00/CH05/CH11/CH12)
+reported NO ERRORS FOUND after complete reads and python3 recomputation.
+No manuscript changes. Clean-pass counter: 1 of 2 consecutive.
+Pass 2 runs identically from zero after this record commit; "done" is
+declared only if pass 2 also returns zero errors.
