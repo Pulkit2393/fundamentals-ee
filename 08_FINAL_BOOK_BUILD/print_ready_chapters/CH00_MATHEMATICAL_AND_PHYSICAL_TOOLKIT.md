@@ -404,7 +404,7 @@ Result: 0.4 sin(5) = -0.3836
 A circuit with one inductor or one capacitor changes exponentially. Its governing equation has the form:
 
 ```
-T (dx/dt) + x = x_final
+τ (dx/dt) + x = x_final
 ```
 
 Here `x` is the current or voltage of interest. `τ` is the time constant, measured in seconds (not the temperature symbol `T` of Section 0.1.1). `x_final` is the value `x` approaches as time grows large. This single shape covers every first-order circuit in Chapter 3.
@@ -492,7 +492,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 
 ### 0.10.1 The e-folding idea
 
-Raising `e` to a power `−t/τ` shrinks by the factor `e` whenever `t` grows by `τ`. That shrinking step is called one time constant. After five time constants the remainder is below one percent. Engineers therefore say a transient is "over" after about `5T`. Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
+Raising `e` to a power `−t/τ` shrinks by the factor `e` whenever `t` grows by `τ`. That shrinking step is called one time constant. After five time constants the remainder is below one percent. Engineers therefore say a transient is "over" after about `5τ`. Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
 
 ```
 ratio in decibels = 20 log10 (amplitude ratio)

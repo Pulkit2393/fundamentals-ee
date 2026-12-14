@@ -330,7 +330,9 @@ Stored energy: `W = ½L1i1^2 + ½L2i2^2 ± Mi1i2`. Sign follows flux aiding or o
 
 ### 7.7.11 Hysteresis loop reading
 
-Loop area (B vs H axes) equals hysteresis energy loss per cycle per unit volume. Steep initial slope means high permeability: easy magnetisation. Remanence `Br` is flux left at H = 0. Coercivity `Hc` is reverse field to demagnetise. Soft magnets (transformers, motors): high μ, low Hc, narrow loops. Permanent magnets occupy the opposite corner: high Br and Hc, square loops. Ferrites trade saturation flux for high-frequency low loss. Material choice is loop-shape choice. Chapter 8 core-loss separation (hysteresis vs eddy) reads directly off such loops.
+Loop area (B vs H axes) equals hysteresis energy loss per cycle per unit volume. Steep initial slope means high permeability: easy magnetisation. Remanence `Br` is flux left at H = 0. Coercivity `Hc` is reverse field to demagnetise. Soft magnets (transformers, motors): high μ, low Hc, narrow loops.
+
+Permanent magnets occupy the opposite corner: high Br and Hc, square loops. Ferrites trade saturation flux for high-frequency low loss. Material choice is loop-shape choice. Chapter 8 measures only the sum `Pc` (hysteresis plus eddy) from the open-circuit test; separating the two mechanisms needs tests at varying frequency and flux, beyond a single loop reading.
 
 
 ### 7.7.12 Magnetic shielding and core technologies
@@ -346,7 +348,7 @@ Two parallel conductors 0.1 m apart carrying 100 A each attract with: `F/L = μ0
 
 **Worked Example 7.11 — believing B-H, not wishes.**
 
-**Problem:** Coil drives `NI = 400 A-t` around a core path of length `l = 0.4 m`. Find H and B, and state whether the core saturates.
+**Problem:** Coil drives `NI = 400 A-t` around a core path of length `l = 0.4 m`, with `μr = 1000` (linear model; knee near 1.5–2 T). Find H and B, and state whether the core saturates.
 
 **Solution:**
 

@@ -75,7 +75,7 @@ Part 1 collects every formula in the book, chapter by chapter. Part 2 keys every
 
 ### Chapter 11 — Synchronous and special
 - `f=PN/120`, `N=120f/P`.
-- Stepper step angle: VR/unipolar `360/(m Nr)`; bipolar hybrid `360/(2 m Nr)`.
+- Stepper step angle: VR `360/(m Nr)`; hybrid (unipolar or bipolar) `360/(2 m Nr)`.
 - Synchronous phasor: `Ef = V + j Ia Xs` (generator convention).
 - Power-angle: `P3ph = (3 Vph Ef/Xs) sin δ`; stiffness `dP/dδ = Pmax cos δ`.
 

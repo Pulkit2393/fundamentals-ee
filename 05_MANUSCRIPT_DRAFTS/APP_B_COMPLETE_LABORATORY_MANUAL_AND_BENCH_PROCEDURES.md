@@ -87,14 +87,14 @@ Reconnect varied loads and compare currents with the equivalent prediction. Neve
 ## B.5 Experiment L5 — RC charging transient
 
 **Aim.** Observe capacitor charging and estimate the time constant.
-**Apparatus.** DC supply, switch, resistor, capacitor, DSO or data logger, stopwatch.
-**Circuit.** Supply → switch → R → C → ground; DSO across C. Close switch to charge (record rise), open to discharge through R (record fall).
+**Apparatus.** DC supply, changeover (SPDT) switch, resistor, capacitor, DSO or data logger, stopwatch.
+**Circuit.** Supply → changeover (SPDT) switch pole → R → C → ground; DSO across C. Pole to supply charges C through R (record rise); pole thrown to ground discharges C through R (record fall) — R must bridge C in both positions.
 **Parts (bench values).** Supply 10 V DC; R = 10 kΩ; C = 47 µF electrolytic (τ = 0.47 s class — time with stopwatch as cross-check); DSO 1 MΩ input ≫ R.
 **Theory link.** Chapter 3, Section 3.1.
 **Procedure.** Charge from zero. Record voltage at timed instants.
 Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Observations.** Table: `t (ms) | v_C (V)`.
-**Calculations.** Experimental `T` from the 63.2 percent crossing. Compare with `RC`.
+**Calculations.** Experimental `τ` from the 63.2 percent crossing. Compare with `RC`.
 **Precautions.** Discharge the capacitor before rewiring. DSO ground clip to the 0 V rail only (Section B.0 warning): the clip is mains-earthed.
 **Viva.** Why does current start maximum? What limits charging speed?
 
@@ -103,7 +103,7 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Aim.** Measure impedance and power factor of series RL and RC circuits.
 **Apparatus.** AC supply (isolated, fused), resistor, coil/capacitor, voltmeters, ammeter, wattmeter.
 **Circuit.** Isolated AC source → ammeter → series R–L (power-factor run) or R–C; voltmeters across the series pair and across the reactive element; wattmeter across the whole pair.
-**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; variac 0–110 V on the secondary, run at ≤30 V (I = 0.2849 A, resistor dissipation 3.82 W); meters true-rms 0–1 A / 0–30 V.
+**Parts (bench values).** Isolation transformer 230/110 V fused; R = 47 Ω/5 W; choke L ≈ 0.3 H (XL ≈ 94 Ω at 50 Hz) or C = 10 µF/450 V; variac 0–110 V on the secondary, run at ≤30 V (I = 0.2849 A, resistor dissipation 3.81 W); meters true-rms 0–1 A / 0–30 V.
 **Theory link.** Chapter 4, Sections 4.4 to 4.5.
 **Procedure.** Measure supply voltage, element voltages and current.
 Compute `|Z|`, phase angle and pf (three-voltmeter check).
@@ -118,7 +118,7 @@ Repeat with wattmeter direct power reading.
 **Aim.** Locate resonance by current maximum and find `Q` and bandwidth.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
 **Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage) and across L–C pair for magnification readings; sweep frequency through resonance.
-**Parts (bench values).** Generator 0.02–20 kHz sine (20 Hz–20 kHz); R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA.
+**Parts (bench values).** Generator 0.02–20 kHz sine (20 Hz–20 kHz); R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA with drive limited to ≤2 V rms at resonance (`I = V/10 ≤ 0.2 A`); for 10 V drive use a 0–1 A meter and expect ≈63 V across the coil.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
@@ -247,7 +247,7 @@ Measure a known current/voltage with and without the extended meter in circuit.
 **Aim.** Wire a domestic lighting circuit safely on a training board.
 **Apparatus.** Training board with service-main terminals (isolated supply), energy meter, distribution board with MCBs/fuse, lamps, two-way and three-way switches, earth electrode/pit model, earth tester.
 **Circuit.** Isolated service-main → energy meter → distribution board (main switch, MCBs per circuit) → lighting circuits with two-way (staircase) and three-way switching; earth electrode model with tester leads to board earth bar. No live mains work — all switching observed dead or on the isolated training supply.
-**Parts (bench values).** Training board with 230 V isolated incomer; MCBs 6 A/16 A Type B; earth pit model with adjustable electrode resistance 0.5–100 Ω; two-way switches ×2, three-way ×3 for the staircase sub-circuit.
+**Parts (bench values).** Training board with 230 V isolated incomer; MCBs 6 A/16 A Type B; earth pit model with adjustable electrode resistance 0.5–100 Ω; two-way switches ×2, intermediate (crossover) switch ×1 for the three-point staircase sub-circuit.
 **Theory link.** Chapter 12, Section 12.4.
 **Procedure.** Identify service mains, meter board and distribution board connections.
 Wire one-way switching. Rewire for two-way control of one lamp from two points.

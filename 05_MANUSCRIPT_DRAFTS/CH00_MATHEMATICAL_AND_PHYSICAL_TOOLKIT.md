@@ -488,7 +488,7 @@ A circuit with one inductor or one capacitor changes exponentially.
 Its governing equation has the form:
 
 ```
-T (dx/dt) + x = x_final
+τ (dx/dt) + x = x_final
 ```
 
 Here `x` is the current or voltage of interest.
@@ -602,7 +602,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 Raising `e` to a power `−t/τ` shrinks by the factor `e` whenever `t` grows by `τ`.
 That shrinking step is called one time constant.
 After five time constants the remainder is below one percent.
-Engineers therefore say a transient is "over" after about `5T`.
+Engineers therefore say a transient is "over" after about `5τ`.
 Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
 
 ```

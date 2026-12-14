@@ -174,3 +174,30 @@ DOCX 11,704,473 B (ecffd35f…b56), MD 556,563 B (6308ff36…5c);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (87,634 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 5 runs from zero after this commit.
+
+## Verification pass 1 attempt 5 — 21 findings, 20 fixed (counter still 0)
+
+Fresh reversed-partition readers. Verified centrally and fixed via
+`scripts/48_pass1_attempt5_fixes.py` (idempotent, rerun 0 edits): CH00 §0.8.1
+template `T` → `τ` and §0.10.1 `5T` → `5τ` (completing the τ unification);
+CH04 §4.0 transient pointer → §4.8.19; CH07 Ex.7.8 stem gains μr = 1000/knee,
+§7.7.11 core-loss scope corrected (Chapter 8 measures sum Pc only); CH08
+§8.8.11 zero-sequence path corrected (five-limb only), Ex.8.7 parenthetical →
+transformed VA, Ex.8.10/Ex.8.15 stems gain their impedance values; CH09 §9.1
+reluctance wording scoped to rotor conductors; CH10 Ex.10.14 stem gains
+s = 0.04; CH11 Ex.11.4 stem gains Xs = 5 Ω, §11.4.26 voltage scaling split
+(damper squared, pull-in linear at fixed field); CH12 §12.4.1 gains the
+5 percent/3 percent drop limits behind Worked Example 1.18; App.A §A.1.1
+gm chain corrected (`1/gm = VT/IC`; `re' = VT/IE = α/gm`); App.B L5 switch →
+changeover SPDT (single series switch could never discharge through R),
+L5 calculations `T` → `τ`, L6 dissipation 3.82 → 3.81 W (recomputed
+I²R = 3.8137 W), L7 drive level ≤2 V rms stated for the 200 mA meter (10 V
+drive needs 1 A range, ≈63 V coil), L16 three-way ×3 → intermediate
+(crossover) ×1; App.C C.1 stepper grouping aligned with §11.3.2. Overturned:
+CH07 Ex.7.3 currents are explicit hypotheticals at point of use with the stem
+ask complete.
+Rebuild: 231 pp (badge 230→231), PDF 13,036,913 B (390241af…cfe),
+DOCX 11,705,020 B (20ab745d…ec9), MD 557,763 B (3d4e71f8…e7b);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(87,836 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 6 runs from zero after this commit.

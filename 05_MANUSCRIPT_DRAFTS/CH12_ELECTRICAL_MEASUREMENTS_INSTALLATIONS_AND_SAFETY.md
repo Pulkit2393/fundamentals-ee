@@ -171,7 +171,7 @@ A main switch, energy meter, RCCB and branch MCBs/fuses follow.
 Ring or radial circuits feed socket outlets and lighting points.
 Conductor colours identify phase, neutral and earth.
 Circuit sizing follows load current with safety margin.
-Voltage drop limits conductor length for a given size.
+Voltage drop limits conductor length for a given size. A commonly applied design limit is 5 percent of nominal voltage for power circuits (3 percent for lighting), as used in Worked Example 1.18.
 
 ### 12.4.2 Fuses and MCBs
 

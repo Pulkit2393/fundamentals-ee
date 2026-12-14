@@ -15,7 +15,7 @@ Induction motors (Chapter 10) run from AC with no commutator.
 Direct current cannot use transformers at all.
 That single fact decided the structure of every power system on Earth.
 This chapter studies one sinusoid of fixed frequency in steady state.
-Transients from switching AC are handled by phasor-plus-transient thinking in Chapter 5 notes.
+Transients from switching AC are handled by phasor-plus-transient thinking in Section 4.8.19 of this chapter (Worked Example 4.19).
 
 ## 4.1 Producing a sinusoid
 

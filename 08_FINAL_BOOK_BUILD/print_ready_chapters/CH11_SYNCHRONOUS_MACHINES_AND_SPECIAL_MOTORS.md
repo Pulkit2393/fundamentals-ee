@@ -128,7 +128,7 @@ A reluctance motor aligns its rotor to minimum reluctance each cycle. No rotor c
 
 **Worked Example 11.4 — generated emf behind synchronous impedance.**
 
-**Problem:** Terminal voltage `230∠0° V` rms. Load current `10∠-36.8699° A` (pf 0.8 lagging). Find the generated emf phasor Ef.
+**Problem:** Terminal voltage `230∠0° V` rms. Load current `10∠-36.8699° A` (pf 0.8 lagging), synchronous reactance `Xs = 5 Ω`. Find the generated emf phasor Ef.
 
 **Solution:**
 
@@ -519,7 +519,7 @@ Magnitude: |Ef| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345�
 
 ### 11.4.26 Pull-in to synchronism
 
-Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.4.12 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
+Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (damper run-up torque follows the voltage-squared family, Chapter 10 star ratios; synchronising pull-in torque falls linearly with voltage at fixed field). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.4.12 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
 
 ## 11.5 Chapter summary
 

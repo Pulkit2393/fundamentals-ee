@@ -428,7 +428,7 @@ Starting-to-rated torque ratios on datasheets answer breakaway questions before 
 
 **Worked Example 10.12 — V/f scaling below base.**
 
-**Problem:** Four-pole motor on a drive at 40 Hz (constant V/f). Find the synchronous speed at 40 Hz and the flux and torque there.
+**Problem:** Four-pole motor on a drive at 40 Hz (constant V/f), slip `s = 0.04`. Find the synchronous speed at 40 Hz and the flux and torque there.
 
 **Solution:**
 

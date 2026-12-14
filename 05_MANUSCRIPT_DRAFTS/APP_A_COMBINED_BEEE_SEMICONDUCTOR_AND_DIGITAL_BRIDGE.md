@@ -22,7 +22,7 @@ Joining them forms a depletion layer with a built-in barrier.
 Forward bias (P positive) narrows the barrier and current flows readily.
 Reverse bias widens the barrier and blocks current (leakage aside).
 Silicon forward drop at working currents is about 0.7 V.
-Quantitatively the junction obeys the Shockley equation `I = IS(e^(V/VT) − 1)`, with `IS` the saturation current and thermal voltage `VT = kT/q ≈ 25 mV` at room temperature (`25.85 mV` at 300 K exactly; this book uses 25 mV throughout). Differentiating at the bias point gives the small-signal diode resistance `rd = VT/I`, and the transistor transconductance used everywhere below follows the same law: since `IC = IS·e^(VBE/VT)`, `gm = dIC/dVBE = IC/VT`, hence `re = 1/gm = VT/IE` — derived from the exponential, not quoted.
+Quantitatively the junction obeys the Shockley equation `I = IS(e^(V/VT) − 1)`, with `IS` the saturation current and thermal voltage `VT = kT/q ≈ 25 mV` at room temperature (`25.85 mV` at 300 K exactly; this book uses 25 mV throughout). Differentiating at the bias point gives the small-signal diode resistance `rd = VT/I`, and the transistor transconductance used everywhere below follows the same law: since `IC = IS·e^(VBE/VT)`, `gm = dIC/dVBE = IC/VT`, so `1/gm = VT/IC`; the emitter resistance used below is `re' = VT/IE = α/gm` with `α = IC/IE` — derived from the exponential, not quoted (`re' = 1/gm` only under `IC ≈ IE`).
 
 **Worked Example A.1 — diode current.**
 

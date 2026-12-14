@@ -51,7 +51,7 @@ Fleming's left-hand rule gives force direction for motors. Fleming's right-hand 
 
 Power check ties the pair together. Mechanical power `F v` equals electrical power `e i`: `F v = (B i l) v` and `e i = (B l v) i`. Both are `B i l v`. Energy conservation holds exactly. Every DC machine design is this identity repeated over many conductors.
 
-**Torque from co-energy (bridge to Chapter 7).** The `T = kΦ·Ia` law of this chapter is the conductor-level view of `T = ∂W'm/∂θ` at fixed current (Section 7.6.2): slotted iron teeth moving through the air-gap field change the magnetic co-energy with rotor position, and the derivative is the torque — acting on teeth as well as on the conductors in them. The two views agree numerically; the co-energy view explains why torque persists (with ripple) even when conductor force geometry is awkward, and why reluctance machines (Chapter 11) produce torque with no conductor force at all.
+**Torque from co-energy (bridge to Chapter 7).** The `T = kΦ·Ia` law of this chapter is the conductor-level view of `T = ∂W'm/∂θ` at fixed current (Section 7.6.2): slotted iron teeth moving through the air-gap field change the magnetic co-energy with rotor position, and the derivative is the torque — acting on teeth as well as on the conductors in them. The two views agree numerically; the co-energy view explains why torque persists (with ripple) even when conductor force geometry is awkward, and why reluctance machines (Chapter 11) produce torque with no rotor-conductor force at all — the co-energy gradient acts on the salient iron itself.
 
 ## 9.2 DC generator
 

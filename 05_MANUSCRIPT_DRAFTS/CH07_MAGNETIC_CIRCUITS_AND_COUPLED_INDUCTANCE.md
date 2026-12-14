@@ -399,7 +399,7 @@ Soft magnets (transformers, motors): high μ, low Hc, narrow loops.
 Permanent magnets occupy the opposite corner: high Br and Hc, square loops.
 Ferrites trade saturation flux for high-frequency low loss.
 Material choice is loop-shape choice.
-Chapter 8 core-loss separation (hysteresis vs eddy) reads directly off such loops.
+Chapter 8 measures only the sum `Pc` (hysteresis plus eddy) from the open-circuit test; separating the two mechanisms needs tests at varying frequency and flux, beyond a single loop reading.
 
 
 ### 7.7.12 Magnetic shielding and core technologies
@@ -430,7 +430,7 @@ Recognising the family resemblance accelerates every machines chapter.
 
 **Worked Example 7.8 — believing B-H, not wishes.**
 
-**Problem:** Coil drives `NI = 400 A-t` around a core path of length `l = 0.4 m`. Find H and B, and state whether the core saturates.
+**Problem:** Coil drives `NI = 400 A-t` around a core path of length `l = 0.4 m`, with `μr = 1000` (linear model; knee near 1.5–2 T). Find H and B, and state whether the core saturates.
 
 **Solution:**
 

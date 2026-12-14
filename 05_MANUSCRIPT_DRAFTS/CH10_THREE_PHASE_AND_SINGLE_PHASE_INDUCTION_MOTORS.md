@@ -515,7 +515,7 @@ BEE scope: sketch both curves, mark intersections, state stability.
 
 **Worked Example 10.14 — V/f scaling below base.**
 
-**Problem:** Four-pole motor on a drive at 40 Hz (constant V/f). Find the synchronous speed at 40 Hz and the flux and torque there.
+**Problem:** Four-pole motor on a drive at 40 Hz (constant V/f), slip `s = 0.04`. Find the synchronous speed at 40 Hz and the flux and torque there.
 
 **Solution:**
 

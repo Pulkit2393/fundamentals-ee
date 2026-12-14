@@ -237,7 +237,7 @@ An autotransformer shares one winding between input and output. Only the differi
 
 **Worked Example 8.7 — autotransformer saving.**
 
-**Problem:** A 2500 VA, 2300/2000 V autotransformer winding. Find the VA handled magnetically (the autotransformer saving).
+**Problem:** A 2500 VA, 2300/2000 V autotransformer winding. Find the VA handled magnetically (the transformed VA).
 
 **Solution:**
 
@@ -382,7 +382,9 @@ At xmax losses are equal (120 W each side near enough): output `0.7746×3200 = 2
 
 ### 8.8.11 Three-phase connections and vector groups
 
-Three-phase units connect windings star, delta, or zigzag per side. Group numbers encode phase displacement between HV and LV line voltages. Parallel operation demands identical groups (Section 8.8.5). Star-star needs three-limbed cores or 5-limb designs for zero-sequence flux paths. Delta windings trap triplen harmonics in the mesh. Earthing transformers deliberately create neutral points for protection. BEE scope: read connection symbols (Dyn11, Yy0) and state why groups must match. Full vector-group theory belongs to power-systems courses. Nameplate reading skill, however, is tested everywhere.
+Three-phase units connect windings star, delta, or zigzag per side. Group numbers encode phase displacement between HV and LV line voltages. Parallel operation demands identical groups (Section 8.8.5). Star-star needs five-limb cores for an iron zero-sequence flux path; three-limbed units close zero-sequence flux only through air, tank and oil (high reluctance, stray heating — Section 7.7.15).
+
+Delta windings trap triplen harmonics in the mesh. Earthing transformers deliberately create neutral points for protection. BEE scope: read connection symbols (Dyn11, Yy0) and state why groups must match. Full vector-group theory belongs to power-systems courses. Nameplate reading skill, however, is tested everywhere.
 
 
 ### 8.8.12 Cooling classes and insulation life
@@ -420,7 +422,7 @@ Nameplate kVA assumes declared ambient and cooling class. Cyclic overloads withi
 
 **Worked Example 8.12 — nameplate arithmetic.**
 
-**Problem:** Unit: 100 kVA, 11 kV / 400 V, three-phase. Find the HV and LV full-load line currents.
+**Problem:** Unit: 100 kVA, 11 kV / 400 V, three-phase, 8 percent impedance. Find the HV and LV full-load line currents and the prospective LV short-circuit current.
 
 **Solution:**
 
@@ -479,7 +481,7 @@ Distribution-level voltage complaints often trace to a stuck tap position rather
 
 **Worked Example 8.14 — fifty kilovolt-amperes, one phase.**
 
-**Problem:** Unit: 50 kVA, 400/230 V single-phase. Find the primary and secondary full-load currents.
+**Problem:** Unit: 50 kVA, 400/230 V single-phase, 6 percent impedance. Find the primary and secondary full-load currents and the prospective short-circuit current.
 
 **Solution:**
 

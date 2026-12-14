@@ -271,7 +271,7 @@ Short-circuit currents rise. Protection must respect that.
 
 **Worked Example 8.7 — autotransformer saving.**
 
-**Problem:** A 2500 VA, 2300/2000 V autotransformer winding. Find the VA handled magnetically (the autotransformer saving).
+**Problem:** A 2500 VA, 2300/2000 V autotransformer winding. Find the VA handled magnetically (the transformed VA).
 
 **Solution:**
 
@@ -437,7 +437,7 @@ Duty profile, not elegance, sets the design point.
 Three-phase units connect windings star, delta, or zigzag per side.
 Group numbers encode phase displacement between HV and LV line voltages.
 Parallel operation demands identical groups (Section 8.8.5).
-Star-star needs three-limbed cores or 5-limb designs for zero-sequence flux paths.
+Star-star needs five-limb cores for an iron zero-sequence flux path; three-limbed units close zero-sequence flux only through air, tank and oil (high reluctance, stray heating — Section 7.7.15).
 Delta windings trap triplen harmonics in the mesh.
 Earthing transformers deliberately create neutral points for protection.
 BEE scope: read connection symbols (Dyn11, Yy0) and state why groups must match.
@@ -491,7 +491,7 @@ BEE scope: nameplate literacy plus the life-temperature law.
 
 **Worked Example 8.10 — nameplate arithmetic.**
 
-**Problem:** Unit: 100 kVA, 11 kV / 400 V, three-phase. Find the HV and LV full-load line currents.
+**Problem:** Unit: 100 kVA, 11 kV / 400 V, three-phase, 8 percent impedance. Find the HV and LV full-load line currents and the prospective LV short-circuit current.
 
 **Solution:**
 
@@ -553,7 +553,7 @@ Smart regulators increasingly automate OLTC under SCADA supervision.
 
 **Worked Example 8.15 — fifty kilovolt-amperes, one phase.**
 
-**Problem:** Unit: 50 kVA, 400/230 V single-phase. Find the primary and secondary full-load currents.
+**Problem:** Unit: 50 kVA, 400/230 V single-phase, 6 percent impedance. Find the primary and secondary full-load currents and the prospective short-circuit current.
 
 **Solution:**
 

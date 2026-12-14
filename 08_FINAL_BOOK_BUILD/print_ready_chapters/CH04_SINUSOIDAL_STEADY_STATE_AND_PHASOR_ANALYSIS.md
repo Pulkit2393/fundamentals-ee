@@ -8,7 +8,9 @@ Before phasors, every AC network was a stack of coupled differential equations i
 
 ## 4.0 Why alternating current won
 
-Generation, transmission and use of sinusoidal AC interlock. Sinusoidal signals are the measures of this chapter: phasors turn them into algebra. A rotating coil in a magnetic field produces a sine wave naturally. Transformers (Chapter 8) change AC voltage levels efficiently. Induction motors (Chapter 10) run from AC with no commutator. Direct current cannot use transformers at all. That single fact decided the structure of every power system on Earth. This chapter studies one sinusoid of fixed frequency in steady state. Transients from switching AC are handled by phasor-plus-transient thinking in Chapter 5 notes.
+Generation, transmission and use of sinusoidal AC interlock. Sinusoidal signals are the measures of this chapter: phasors turn them into algebra. A rotating coil in a magnetic field produces a sine wave naturally. Transformers (Chapter 8) change AC voltage levels efficiently. Induction motors (Chapter 10) run from AC with no commutator.
+
+Direct current cannot use transformers at all. That single fact decided the structure of every power system on Earth. This chapter studies one sinusoid of fixed frequency in steady state. Transients from switching AC are handled by phasor-plus-transient thinking in Section 4.8.19 of this chapter (Worked Example 4.16).
 
 ## 4.1 Producing a sinusoid
 
