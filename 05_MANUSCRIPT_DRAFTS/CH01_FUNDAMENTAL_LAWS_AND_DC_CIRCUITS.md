@@ -265,12 +265,12 @@ current favours the easy path.
 Kirchhoff's current law (KCL) states charge conservation at a node.
 The algebraic sum of currents entering a node is zero.
 Equivalently, current in equals current out.
-A node is any junction of three or more branches.
+A node is any point where two or more elements meet; an essential node joins three or more branches and carries a KCL equation. A two-element junction (a plain series connection) is a node but needs no equation — a trivial node.
 KCL holds at every instant, even during transients.
 
 ### 1.4.2 Voltage law: energy around a loop
 
-Kirchhoff's voltage law (KVL) states energy conservation around a loop.
+Kirchhoff's voltage law (KVL) states energy conservation around a loop. Behind the lumped rule sits the field law `∮E·dl = −dΦ/dt ≈ 0` at circuit scale (Section 1.0.1, negligible enclosed flux change), so voltage drops are path-independent and KVL is exact for lumped loops — not an approximation pasted on afterwards.
 Traverse a closed loop in one direction.
 Add rises and subtract drops (or the reverse, consistently).
 The algebraic sum around the loop is zero.
@@ -569,17 +569,17 @@ The transformer equivalent circuit (Chapter 8) is this same source model, refine
 
 **Worked Example 1.18 — a 50 m copper run.**
 
-**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm², resistivity `1.68×10⁻⁸ Ω·m`. Find the one-way resistance of the run.
+**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm², resistivity `1.72×10⁻⁸ Ω·m`. Find the one-way resistance of the run.
 
 **Solution:**
 
-1. `One-way resistance: R = ρl/A = 1.68×10⁻⁸ × 50 / 2.5×10⁻⁶ = 0.336 Ω`.
+1. `One-way resistance: R = ρl/A = 1.72×10⁻⁸ × 50 / 2.5×10⁻⁶ = 0.344 Ω`.
 
-2. At 16 A the one-way drop is `0.336 × 16 = 5.376 V`; the loop (go and return) doubles this to 10.752 V, about 4.7 percent of 230 V.
+2. At 16 A the one-way drop is `0.344 × 16 = 5.504 V`; the loop (go and return) doubles this to 11.008 V, about 4.79 percent of 230 V.
 
 3. That percentage is the real design constraint on long socket circuits, not heating alone. Standards therefore cap circuit voltage drop (commonly 5 percent for power circuits in Indian practice) and force larger conductors on long runs.
 
-4. Heating check: `I²R` per conductor is `256 × 0.336 = 86.016 W` dissipated along the run — the economic cost of undersizing, paid forever as energy.
+4. Heating check: `I²R` per conductor is `256 × 0.344 = 88.064 W` dissipated along the run — the economic cost of undersizing, paid forever as energy.
 
 5. Aluminium feeders appear cheaper per metre but need roughly 1.6 times the cross-section for equal resistance, and jointing demands care. Copper dominates final circuits for exactly these reasons.
 
@@ -619,10 +619,10 @@ Chapter 9 generators obey the same terminal equation with armature resistance in
 - **P1.11** A single loop contains a 12 V source aiding, a 4 V source opposing, and 4 Ω and 6 Ω resistors in series. Find the loop current and the voltage across the 6 Ω resistor. `[B]`
 - **P1.12** Two nodes A and B: a 20 V source feeds A through 5 Ω; 10 Ω connects A to B; 5 Ω connects B to ground; a 10 V source feeds B through 10 Ω. Find VA and VB. `[B]`
 - **P1.13** A 48 V DC source feeds a 20 Ω load through 0.8 Ω of cable resistance. Find the load current, the load voltage, and the power wasted in the cable. `[B]`
-- **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
+- **P1.14** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and an independent 5 V source (rise in the mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
 
 **Section C — extension.**
-- **P1.15** Five amperes flow for two minutes through a conductor. Find the charge transferred in coulombs. `[C]`
+- **P1.15** A 50 µF capacitor is charged from 120 V through 10 kΩ. Find the final charge, the stored energy, and the time constant. `[C]`
 - **P1.16** Derive the current-divider rule `I1 = Is·R2/(R1 + R2)` for two parallel resistors from KCL and Ohm's law. `[C]`
 - **P1.17** A heater element rated 1000 W at 230 V (hot resistance) is connected to a 200 V supply. Find its hot resistance and the power drawn, stating the constant-resistance assumption. `[C]`
 - **P1.18** Design a nichrome heater element (ρ = 1.1×10⁻⁶ Ω·m) of 2 m length for 8 Ω hot resistance. Find the required wire diameter. `[C]`

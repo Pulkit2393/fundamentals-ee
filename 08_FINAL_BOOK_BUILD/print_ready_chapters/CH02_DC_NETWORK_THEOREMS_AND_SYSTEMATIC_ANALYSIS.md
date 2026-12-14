@@ -67,7 +67,7 @@ one voltage source Vth in series with one resistance Rth
 
 `Vth` is the open-circuit voltage at the terminals. `Rth` is the resistance seen from the terminals with independent sources dead. Dependent sources stay alive when `Rth` is measured. Here `I_sc` is the short-circuit current at the terminals. The general method is the external test source: deactivate the independent sources, leave any dependent sources active, apply a test voltage `vtest` at the terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The ratio `Rth = V_oc/I_sc` works only while independent sources remain active in the circuit.
 
-**Structural proof (Thevenin).** Any linear one-port obeys an affine terminal law `V = a − R·I` (two unknowns, fixed by two measurements: open-circuit voltage and any one loaded point). The Thevenin claim is that this law is the whole behaviour of the port: the port's interior can be replaced by one source `Vth = a` in series with one resistance `Rth = R` without changing any terminal current for any load, because an affine law has exactly two degrees of freedom and the equivalent circuit supplies exactly two. Norton's form is the same line read as `I = Isc − V/Rth`. Substitution (Chapter 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
+**Structural proof (Thevenin, by superposition and a test source).** Apply superposition at the port. (a) With the port open and the internal independent sources active, the terminal voltage is `V = Voc`. (b) Deactivate every independent source (voltage sources shorted, current sources opened) and drive the port with an external test current source `itest` drawn from the positive terminal: dependent sources stay active, and the port voltage that results is `V = Rth·itest`, where `Rth` is whatever resistance the deactivated interior presents — the external test-source method of Section 2.1.1. (c) Superpose (a) and (b): with the sources live and a load drawing current `I` from the port, `V = Voc − Rth·I`. That affine law is therefore derived, not assumed: `Vth = Voc` and `Rth` from step (b) reproduce every terminal pair the interior can produce, which is exactly the claim of Thevenin's theorem. Norton's form is the same line read as `I = Isc − V/Rth` with `Isc = Voc/Rth`. Substitution (Section 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
 ### 2.2.2 Recipe
 
@@ -138,9 +138,9 @@ I = 12 × 0.6667/(0.6667 + 4) = 1.7143 A
 
 ### 2.3.2 Matrix formulation: nodal equations as Gv = i
 
-Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections.
+Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections. Cramer's rule (Chapter 0) solves such systems determinant by determinant — exact but blind; Gaussian elimination solves the same system by operations that scale to large networks.
 
-Cramer's rule (Chapter 0) solves such systems determinant by determinant — exact but blind; Gaussian elimination solves the same system by operations that scale to large networks. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
+For larger systems the same matrix is solved by Gaussian elimination (Chapter 0, Section 0.5.2); Modified Nodal Analysis extends it with source currents as extra unknowns where a voltage source meets a node directly. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
 
 ## 2.4 Source transformation
 
@@ -281,9 +281,9 @@ Three-terminal resistor groups appear as delta (Δ) or star (Y). Balanced groups
 
 4. Unbalanced groups need the general formulas.
 
-5. This book needs only the balanced case for motor starting (Chapter 10).
+5. Unbalanced groups need the general formulas. With delta branch impedances `ZAB`, `ZBC`, `ZCA` (branches AB, BC, CA), the equivalent star branches are `ZA = ZAB·ZCA/(ZAB+ZBC+ZCA)`, `ZB = ZBC·ZAB/(ZAB+ZBC+ZCA)`, `ZC = ZCA·ZBC/(ZAB+ZBC+ZCA)` — products sharing the corner, over the perimeter sum. Balanced check: all branches `Z` give `Z/3` per star arm, recovering step 2. (The balanced case is the one motor starting in Chapter 10 needs; the general form belongs in every unbalanced analysis and in Appendix C.)
 
-**Engineering check:** Unbalanced conversion is left as guided reading in Appendix C notes. ✓
+**Engineering check:** Balanced limit `Z/3` per arm ✓ against step 2 (10 Ω star ↔ 30 Ω delta); the unbalanced corner-product form is verified by terminal resistances agreeing in both conversion directions. ✓
 
 ## 2.8 Reciprocity, substitution and Tellegen: statements
 
@@ -490,7 +490,7 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - **P2.10** A balanced star has three 10 Ω resistors. Find the equivalent balanced delta. `[B]`
 - **P2.11** Three-source superposition: node A receives 12 V through 2 Ω and 6 V through 1 Ω; a 3 A source directed into A; load 4 Ω from A to ground. Find VA by nodal equation (superposition sum). `[B]`
 - **P2.12** Node A joins a 20 V source through 4 Ω and a 10 V source through 2 Ω, with a 5 Ω load from A to ground. Find VA by superposition. `[B]`
-- **P2.13** Reciprocity numeric: T-network with 1 Ω (port-1 arm), 4 Ω shunt, 9 Ω (port-2 arm). With 8 V driving port 1 (port 2 open), find the open-circuit voltage at port 2; repeat reversed (8 V at port 2) and compare transfer impedances. `[B]`
+- **P2.13** Reciprocity numeric: T-network with 1 Ω (port-1 arm), 4 Ω shunt, 9 Ω (port-2 arm). With 8 V driving port 1 (port 2 open), find the open-circuit voltage at port 2; repeat reversed (8 V at port 2) and compare transfer impedances. (Reciprocity equates transfer impedances, not voltage gains: the two voltage ratios differ because the port arms differ.) `[B]`
 
 **Section C — extension.**
 - **P2.14** A network has `Vth = 12 V` and `Rth = 8 Ω`. Find the maximum load power and the optimal load. `[C]`
@@ -499,5 +499,6 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[C]`
 - **P2.18** Derive the maximum-power condition RL = Rth for a DC Thevenin source by differentiating `PL = Vth^2·RL/(Rth + RL)^2` with respect to RL. `[C]`
 - **P2.19** Design: a source has Vth = 20 V, Rth = 2 Ω. Choose RL for at least 90% delivery efficiency; find RL and the delivered power at that choice. `[C]`
+- **P2.20** Two meshes share 3 Ω. Mesh 1: 10 V source, own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` (rise in mesh-2 clockwise direction), clockwise i2. Find i1 and i2. `[B]`
 
 Answers to all problems are in Appendix C.

@@ -144,7 +144,7 @@ Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtra
 ## B.10 Experiment L10 — DC shunt motor characteristics
 
 **Aim.** Record speed and torque behaviour of a DC shunt motor.
-**Apparatus.** DC motor coupled to brake/generator load, supplies, tachometer.
+**Apparatus.** DC motor coupled to prony-brake/generator load, supplies, tachometer, spring balance. Torque is measured, not inferred: brake torque `T = (W1 − W2)·r` with `W1, W2` the spring-balance readings at brake radius `r` (weigh both hangings with the brake unloaded and loaded).
 **Theory link.** Chapter 9, Sections 9.3 to 9.5.
 **Procedure.** Start through starter steps. Load in steps.
 Record `V, I_a, N` at each load. Note field rheostat effect on speed.
@@ -159,7 +159,7 @@ Record `V, I_a, N` at each load. Note field rheostat effect on speed.
 **Apparatus.** Cage induction motor, brake load, tachometer, ammeter, star-delta starter.
 **Theory link.** Chapter 10, Sections 10.2 to 10.5.
 **Procedure.** Run at no load and loaded steps. Record speed each time.
-Compare DOL and star starting currents with a clamp meter.
+Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mode — the DOL transient lasts only a few cycles, and a slow averaging clamp understates it badly.
 **Observations.** Table: load | speed | slip | starting current (each method).
 **Calculations.** Slip percent. Starting current ratio star/DOL (≈1/3).
 **Precautions.** Secure coupling. Do not stall the motor for readings.
@@ -295,7 +295,7 @@ Straight-line fits pass by eye through the cloud centroid.
 Slope and intercept get physical units and meanings stated in text.
 Resonance curves (L7) plot current against frequency, peak marked.
 Charge curves (L5) fit exponential shape; linearise via logarithms when required.
-Saturation curves (L15) show the knee honestly; do not force straight lines.
+Saturation curves (transformer magnetisation, L8) show the knee honestly; do not force straight lines.
 Graph title states experiment identity for filing.
 Poorly labelled graphs are the commonest report defect in laboratory work.
 
@@ -477,7 +477,7 @@ Viva defence rehearses from the two columns: theory predicted, bench confirmed w
 
 1. `Bandwidth: Δf = f0/Q = 316.2296/4.2275 = 74.803 Hz`.
 
-2. Half-power frequencies (symmetric approximation): `f1 = 316.2296 − 37.4015 = 278.8281 Hz`; `f2 = 353.6311 Hz`.
+2. Half-power frequencies (exact roots, Chapter 5 Section 5.3.2 — geometric, not arithmetic, symmetry): `f1 = 281.0322 Hz`; `f2 = 355.8352 Hz` (product `= 316.2296²` ✓; the arithmetic shortcut would misplace `f1` by 2.2 Hz at this Q).
 
 3. Procedure: peak current first (resonance), then sweep to 0.7071×peak on each side.
 

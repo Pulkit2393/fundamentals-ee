@@ -18,12 +18,13 @@ capacitor:   i_C = C dv_C/dt
 ```
 
 Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation per independent storage element. Chapter 0, Sections 0.8 and 0.9, taught how to solve those equations. This chapter applies the recipes to circuits.
+**Zero-input / zero-state view.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). The first-order template `x_final + (x(0+) − x_final)·e^(−t/T)` is exactly that sum: `x_final` is the zero-state steady term and the exponential carries the zero-input decay that enforces the initial condition. Naming the split matters: superposition (Chapter 2) is what licenses it, and second-order circuits below are read the same way.
 
 ## 3.1 RC circuits: charging and discharging
 
 ### 3.1.1 Charging from rest
 
-A source `Vs` charges capacitor `C` through resistor `R`. KVL gives `RC dv_C/dt + v_C = Vs`. Time constant is `T = RC`. With `v_C(0) = 0`:
+A source `Vs` charges capacitor `C` through resistor `R`. KVL gives `RC dv_C/dt + v_C = Vs`. Written as `dv_C/dt = (Vs − v_C)/(RC)`, separation of variables `dv_C/(Vs − v_C) = dt/(RC)` integrates to the exponential below — the Chapter 0 template is this integration, done once here in circuit dress. Time constant is `T = RC`. With `v_C(0) = 0`:
 
 ```
 v_C(t) = Vs (1 - e^(-t/T))
@@ -77,7 +78,7 @@ T = RC
 
 ### 3.2.1 Current rise from rest
 
-A source `Vs` drives inductor `L` through resistor `R`. KVL gives `L di_L/dt + R i_L = Vs`. Time constant is `T = L/R`. With `i_L(0) = 0`:
+A source `Vs` drives inductor `L` through resistor `R`. KVL gives `L di_L/dt + R i_L = Vs`. Written as `di_L/dt = (Vs − R·i_L)/L`, separation of variables `di_L/(Vs − R·i_L) = dt/L` integrates (left side `−(1/R)·ln(Vs − R·i_L)`) to `i_L(t) = (Vs/R)(1 − e^(−Rt/L))` with `i_L(0) = 0` — the dual of the RC integration in Section 3.1.1. Time constant is `T = L/R`. With `i_L(0) = 0`:
 
 ```
 i_L(t) = (Vs/R) (1 - e^(-t/T))
@@ -124,11 +125,11 @@ An RL circuit switched onto AC carries the steady-state phasor response plus a d
 
 2. Time constant: `τ = L/R = 0.01 s` (decay rate `R/L = 100 s^-1`).
 
-3. Complete response: `i(t) = 9.8659·sin(314.1593t − 72.3432°) + K·e^(−100t) A`. Initial condition `i(0+) = 0`: `K = −9.8659·sin(−72.3432°) = +9.4011 A`.
+3. Complete response: `i(t) = 9.8659·sin(314.1593t − 1.2626) + K·e^(−100t) A` (the 72.3432° lag written in radians, as a sine argument demands: 72.3432° = 1.2626 rad). Initial condition `i(0+) = 0`: `K = −9.8659·sin(−1.2626) = +9.4011 A`.
 
-4. So `i(t) = 9.8659·sin(314.1593t − 72.3432°) + 9.4011·e^(−100t) A`: a transient nearly as large as the steady peak, decaying in about 10 ms, is the price of switching at voltage zero.
+4. So `i(t) = 9.8659·sin(314.1593t − 1.2626) + 9.4011·e^(−100t) A`: a transient nearly as large as the steady peak, decaying in about 10 ms, is the price of switching at voltage zero. (The phasor shortcut used in step 1 is formalised in Chapter 4; here it is borrowed arithmetic, flagged as such.)
 
-**Engineering check:** At `t = 0`: `9.8659·sin(−72.3432°) = −9.4011 A` cancels the transient term exactly. ✓
+**Engineering check:** At `t = 0`: `9.8659·sin(−1.2626) = −9.4011 A` cancels the transient term exactly. ✓
 
 ## 3.3 Non-zero initial energy and complete response
 
@@ -292,9 +293,9 @@ Series critical resistance: `R_crit = 2√(L/C)`. Parallel critical resistance: 
 
 ### 3.4.4 State-space form
 
-Storage elements are states: with `x1 = vC` and `x2 = iL` for the series RLC loop, KVL and the capacitor law give `dx1/dt = x2/C` and `dx2/dt = −(R/L)·x2 − x1/L`, i.e. `ẋ = Ax` with `A = [[0, 1/C], [−1/L, −R/L]]` (source-free; an input adds a `Bu` term). The eigenvalues of A — roots of `det(sI − A) = 0` — are the characteristic roots of Section 3.4: `det(sI − A) = s^2 + (R/L)s + 1/(LC) = s^2 + 2αs + ω0^2`.
+Storage elements are states: with `x1 = vC` and `x2 = iL` for the series RLC loop, KVL and the capacitor law give `dx1/dt = x2/C` and `dx2/dt = −(R/L)·x2 − x1/L`, i.e. `ẋ = Ax` with `A = [[0, 1/C], [−1/L, −R/L]]` (source-free as written; with a source `u = Vs(t)` in the same loop, `ẋ = Ax + Bu` with `B = [[0], [1/L]]` — one input column per independent source, one row per state, by the same KVL/capacitor-law bookkeeping; capacitor-only loops and inductor cut-sets can force impulsive states, degenerate cases flagged here so the matrix form is never trusted blindly on multi-loop topologies).
 
-For the Section 3.6.9 values (R = 2000 Ω): `s^2 + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s^-1`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
+The eigenvalues of A — roots of `det(sI − A) = 0` — are the characteristic roots of Section 3.4: `det(sI − A) = s^2 + (R/L)s + 1/(LC) = s^2 + 2αs + ω0^2`. For the Section 3.6.9 values (R = 2000 Ω): `s^2 + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s^-1`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
 
 ## 3.5 Step response bookkeeping `[Advanced Extension]`
 
@@ -481,6 +482,22 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 Energy landmarks halve twice as fast (square law): a capacitor storing `5 J` falls to `5·e^-2 = 0.6767 J` (13.53 percent) after one τ, because energy squares the voltage ratio (36.79 percent squared). The inductor row tells the same story in amperes, starting from the 10 A steady current under 100 V of Worked Example 3.14: at one τ the freewheel current is `3.6788 A`, at two τ `1.3534 A`, at three τ `0.4979 A`.
 
 Radioactive decay, capacitor discharge and drug clearance share this landmark vocabulary because the mathematics is identical; the voltage-versus-energy half-life distinction (factor two) is exactly what the table makes unavoidable. Pulsed-power engineers budget shot energy at these landmarks: a discharge bank delivers most of its joules inside the first time constant whatever the resistor — resistance chooses when, not how much. Thermal fusing integrates `I^2R` likewise: energy-based trip curves are this chapter's integrals wearing protection costumes.
+
+**Worked Example 3.17 — parallel RLC step response.** The series examples above have a parallel dual worth one full solution, because tank energy (Chapter 5) is this circuit ringing.
+
+**Problem:** Parallel `R = 100 Ω`, `L = 0.1 H`, `C = 25 µF`, all initially relaxed. A 1 A DC current step is applied at `t = 0`. Find `v(t)` and `i_L(t)`.
+
+**Solution:**
+
+1. Characteristic roots: `α = 1/(2RC) = 200 s^-1`, `ω0 = 1/√(LC) = 632.4555 rad/s`, so `ωd = √(ω0^2 − α^2) = √(400000 − 40000) = 600 rad/s` — underdamped.
+
+2. Capacitor voltage form `v(t) = e^(−αt)(A cos ωdt + B sin ωdt)`. `v(0) = 0` gives `A = 0`. KCL at `t = 0+` (inductor current still zero, resistor current zero): `C·dv/dt(0+) = 1 A`, so `dv/dt(0+) = 1/C = 40000 V/s` and `B·ωd = 40000`, `B = 66.6667 V`.
+
+3. `v(t) = 66.6667·e^(−200t)·sin(600t) V`. Steady state `v(∞) = 0`: the inductor ends as a short carrying the full 1 A.
+
+4. Inductor current by integration, `i_L(t) = (1/L)∫v dt`: `i_L(t) = 1 − e^(−200t)·(cos 600t + (1/3)·sin 600t) A` (zero at `t = 0` ✓, tending to 1 A ✓).
+
+**Engineering check:** Energy sloshes between L and C under the `e^(−200t)` envelope while R drains it — the time-domain face of Chapter 5's parallel resonance. ✓
 
 ## 3.7 Chapter summary
 

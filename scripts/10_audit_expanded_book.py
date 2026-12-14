@@ -135,7 +135,7 @@ def _f4(v):
 
 
 spot = [
-    ("CH01", _f4(1.68e-8*50/2.5e-6), "feeder resistance 0.3360"),
+    ("CH01", _f4(1.72e-8*50/2.5e-6), "feeder resistance 0.3440"),
     ("CH02", _f4(20**2/(4*8)), "Pmax 12.5000/12.5"),
     ("CH03", _f4(10*(1-math.exp(-1))), "RL i(tau) 6.3212"),
     ("CH04", _f4(230/50), "series RL current 4.6000/4.6"),

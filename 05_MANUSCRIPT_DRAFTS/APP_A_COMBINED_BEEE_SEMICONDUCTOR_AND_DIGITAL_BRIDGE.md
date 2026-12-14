@@ -22,6 +22,7 @@ Joining them forms a depletion layer with a built-in barrier.
 Forward bias (P positive) narrows the barrier and current flows readily.
 Reverse bias widens the barrier and blocks current (leakage aside).
 Silicon forward drop at working currents is about 0.7 V.
+Quantitatively the junction obeys the Shockley equation `I = IS(e^(V/VT) − 1)`, with `IS` the saturation current and thermal voltage `VT = kT/q ≈ 25 mV` at room temperature (`25.85 mV` at 300 K exactly; this book uses 25 mV throughout). Differentiating at the bias point gives the small-signal diode resistance `rd = VT/I`, and the transistor transconductance used everywhere below follows the same law: since `IC = IS·e^(VBE/VT)`, `gm = dIC/dVBE = IC/VT`, hence `re = 1/gm = VT/IE` — derived from the exponential, not quoted.
 
 **Worked Example A.1 — diode current.**
 
@@ -193,6 +194,9 @@ BEE bridge scope stops at truth tables, number systems and gate identities.
 ### A.4.3 MOSFET switch and CMOS inverter `[Combined BEEE Bridge]`
 
 The enhancement MOSFET is a voltage-controlled switch: gate insulated from the channel, so steady gate current is (ideally) zero and drain current is set by gate voltage above threshold. As a switch it drops millivolts when on and blocks the supply when off, dissipating appreciable power only during transitions. Pair a P-channel device (source to +VDD) with an N-channel device (source to ground), gates tied as one input, drains tied as output: the CMOS inverter. Input high turns the N-device on and the P-device off, pulling output low; input low reverses both. Between transitions one device is always off, so static power is leakage-scale — the reason CMOS dominates digital integration. Truth table: Vin 0 → Vout 1; Vin 1 → Vout 0 (logic levels, not volts, in the digital abstraction).
+Quantitative device equations (the bridge's one MOSFET model): with `k = μCox(W/L)` and threshold `VT`,
+triode: `ID = k[(VGS − VT)VDS − VDS²/2]` (`VDS < VGS − VT`);
+saturation: `ID = (k/2)(VGS − VT)²(1 + λVDS)` (`VDS ≥ VGS − VT`, `λ` the channel-length modulation). On-resistance in deep triode is `≈ 1/[k(VGS − VT)]` — the "millivolts when on" of the switch picture, with its controlling variables named.
 
 ## A.5 Deep dives
 
@@ -211,9 +215,9 @@ The enhancement MOSFET is a voltage-controlled switch: gate insulated from the c
 
 3. Emitter current: `IE = 1.4053 mA`.
 
-4. Collector current approximately IE (alpha near 1).
+4. With `β = 100` stated (a bias point without β is unfinished): base current `IB = IE/(β+1) = 1.4053/101 = 0.0139139 mA = 13.9139 µA`, and collector current `IC = β·IB = 1.3914 mA` (approximately `IE`, alpha near 1).
 
-5. Stiff divider (divider current ≫ base current) keeps bias stable.
+5. Stiff-divider check: divider current `12/(47+10) kΩ = 210.5 µA` is about fifteen times `IB`, so base loading shifts `VB` by under 7 percent — the stiffness rule quantified. (Thevenin view: `Rth = 47∥10 = 8.2456 kΩ` behind `VB,th = 2.1053 V`.)
 
 **Engineering check:** That stiffness rule is the design lesson. ✓
 

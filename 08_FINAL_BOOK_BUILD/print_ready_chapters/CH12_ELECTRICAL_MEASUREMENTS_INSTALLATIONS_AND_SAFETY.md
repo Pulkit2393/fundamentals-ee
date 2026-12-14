@@ -172,7 +172,7 @@ Ibody = Vtouch / Rbody
 
 Low `RE` protects twice: it raises fault current so the breaker or RCD trips fast, and it keeps the touch voltage down to the `Ifault × RE` share. A high-resistance earth is doubly dangerous — touch voltage stays high while fault current may stay too small to trip an overcurrent device — which is why residual-current devices (Section 12.4.4) accompany earthing. **TN-S versus TT.** In a TN-S system the fault returns through a low-impedance protective-earth conductor (`RE = 0.5 Ω` with external loop resistance `Rext = 2.0 Ω`): `Ifault = 230/(2.0 + 0.5) = 92 A`, which trips a 16 A Type-B MCB magnetically in under 0.1 s, and the touch voltage stays near `92 × 0.5 = 46 V`.
 
-In a TT earth-electrode system (`RE = 10 Ω` or `100 Ω`) the return path is the electrode itself: `Ifault` falls to `19.3 A` or `2.48 A` — neither trips a 32 A MCB — while `Vtouch` remains `191 V` to `225 V`, lethal and persistent. That contrast is why a TT electrode must be paired with a 30 mA RCD, which senses the imbalance directly and clears the fault in milliseconds.
+In a TT earth-electrode system (`RE = 10 Ω` or `100 Ω`) the return path is the electrode itself: `Ifault` falls to `19.3 A` or `2.48 A` — neither trips a 32 A MCB — while `Vtouch` remains `191 V` to `225 V`, lethal and persistent. That contrast is why a TT electrode must be paired with a 30 mA RCD, which senses the imbalance directly and clears the fault in milliseconds. The TT loop also carries the source transformer's earth resistance `RB` in series with `RE`, lowering fault current still further and throwing more of the 230 V drop outside the protected installation — one more reason the RCD, not the MCB, carries TT protection duty.
 
 **Worked Example 12.7 — touch voltage versus earth resistance.**
 
@@ -507,6 +507,12 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 3. Task-area uniformity fails first at edges where cosine and distance compound — layout spacing rules (Section 12.5 illumination note) exist to bound this falloff.
 
 **Engineering check:** Glare assessment additionally uses source luminance in view direction, a stricter quantity than task illuminance. ✓
+
+### 12.7.21 Modern digital instrumentation
+
+Analog movements (Sections 12.4–12.5) survive in laboratories, but measurement practice is digital, and its error physics differs. An ADC samples a waveform at `fs`; sampling below twice the highest significant frequency aliases components into false low frequencies, so anti-alias filtering or adequate `fs` is a measurement-design decision, not a detail. A digital storage oscilloscope presents `1 MΩ ∥ ~15 pF` at its input: at 50 Hz that parallel pair draws about `230 µA` at 230 V (loading a high-impedance node measurably), and at 10 MHz the 15 pF alone is a `≈1.06 kΩ` shunt — probe compensation (a ×10 probe's 9 MΩ divider trimmed against its own capacitance) exists to keep that load from rewriting the circuit under test, and the compensated probe's effective input is `10 MΩ ∥ ~10–15 pF`.
+
+Bench true-RMS digital multimeters compute RMS from samples, so crest factor (Chapter 4) and bandwidth, not form factor, set their accuracy on distorted waves — the average-responding meter's `1.1107` assumption is designed out. Two classical torque laws complete the picture: the electrodynamometer wattmeter develops mean torque proportional to `V·I·cosφ` (hence reads average power directly, Section 12.5's relative), and the induction energy meter's aluminium disc torque follows the same average-power law through eddy currents — both are Chapter 7 co-energy derivatives wearing instrument dress, now mostly replaced by sampled-power arithmetic that computes `Σv(t)·i(t)/N` explicitly.
 
 ## 12.8 Chapter summary
 

@@ -29,6 +29,7 @@ Use this appendix to check method and units, not to replace attempts.
 - Max power: `RL=Rth`, `P_max=Vth^2/(4 Rth)`.
 - Source transform: `V` series `R` equals `V/R` parallel `R`.
 - Delta to star divide by 3 (balanced). Star to delta multiply by 3.
+- Unbalanced Δ→Y: `ZA = ZAB·ZCA/(ZAB+ZBC+ZCA)`, `ZB = ZBC·ZAB/(sum)`, `ZC = ZCA·ZBC/(sum)` — corner products over the perimeter sum (Chapter 2, Worked Example 2.10).
 
 ### Chapter 3 — Transients
 - Continuity: `v_C` and `i_L` cannot jump.
@@ -225,7 +226,7 @@ The book is engineered so that this checklist, followed honestly, substitutes fo
 
 ### Index of worked examples by chapter
 
-CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1–1.16 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.16 (16). CH04: Worked Examples 4.1–4.15 (15). CH05: Worked Examples 5.1–5.15 (15). CH06: Worked Examples 6.1–6.13 (13). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1–10.12 (12). CH11: Worked Examples 11.1–11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13).
+CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1–1.16 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.17 (17). CH04: Worked Examples 4.1–4.15 (15). CH05: Worked Examples 5.1–5.15 (15). CH06: Worked Examples 6.1–6.14 (14). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1–10.12 (12). CH11: Worked Examples 11.1–11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13).
 Numbering is continuous within each file; use find-on-page in the PDF for any value.
 
 
@@ -314,12 +315,12 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P1.13**: I = 2.3077 A, VL = 46.1538 V, Pcable = 4.2604 W
 1. Formula: Series loop `I = V/(RL + Rcable)`; `VL = I·RL`; `Pcable = I²·Rcable`.
 2. Substitution: `I = 48/20.8 = 2.3077 A`; `VL = 2.3077×20 = 46.1538 V`; `Pcable = 2.3077²×0.8 = 4.2604 W`
-- **P1.14**: i1 = 2.3529 A, i2 = 0.5882 A
-1. Formula: Mesh equations: `5i1 − 3i2 = 10` and `−3i1 + 4i2 + 2i1 = 0` (dependent rise moved to the drop side).
-2. Substitution: `−i1 + 4i2 = 0` gives `i1 = 4i2`; `20i2 − 3i2 = 10` gives `i2 = 0.5882 A`, `i1 = 2.3529 A`
-- **P1.15**: 600 C
-1. Formula: Charge: `Q = I·t` with t in seconds.
-2. Substitution: `Q = 5 × 120 = 600 C`
+- **P1.14**: i1 = 2.2727 A, i2 = 0.4545 A
+1. Formula: Mesh equations (both clockwise, shared 3 Ω): `5i1 − 3i2 = 10` and `−3i1 + 4i2 = −5` (mesh-2 source is a rise in the clockwise direction).
+2. Substitution: from mesh 2, `i1 = (4i2 + 5)/3`; in mesh 1: `5(4i2+5)/3 − 3i2 = 10` gives `11i2 = 5`, `i2 = 0.4545 A`, `i1 = 2.2727 A`
+- **P1.15**: 6.0000 mC; 0.3600 J; 0.5000 s
+1. Formula: Final charge `Q = C·V`; stored energy `W = (1/2)CV²`; charging time constant `τ = RC`.
+2. Substitution: `Q = 50×10⁻⁶ × 120 = 6.0000 mC`; `W = 0.5 × 50×10⁻⁶ × 120² = 0.3600 J`; `τ = 10×10³ × 50×10⁻⁶ = 0.5000 s`
 - **P1.16**: I1 = Is·R2/(R1 + R2) (e.g. Is = 5 A, R1 = 6 Ω, R2 = 4 Ω: I1 = 2.0000 A)
 1. Formula: Parallel branches share voltage `V`: `I1 = V/R1`, `I2 = V/R2`, `Is = I1 + I2`; eliminate V.
 2. Substitution: `V = Is·(R1R2/(R1+R2))`; `I1 = V/R1 = Is·R2/(R1+R2) = 5×4/10 = 2 A`
@@ -364,6 +365,7 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P2.13**: forward V2 = 6.4000 V; reverse V1 = 2.4615 V; Zt = 4.0000 Ω both ways
 1. Formula: Forward: input `8/(1+4) = 1.6 A`, output `1.6×4 = 6.4 V`. Reverse: input `8/(9+4)` A, output `8×4/13 = 2.4615 V`. Transfer impedance (shared arm) is 4 Ω both ways.
 2. Substitution: forward `Zt = 6.4/1.6 = 4 Ω`; reverse `Vout = 8×4/13 = 2.4615 V`, `Zt = 2.4615/(8/13) = 4 Ω`
+Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates transfer impedances, not voltage gains.
 - **P2.14**: P_max = 4.5 W at R_L = 8 ohm
 1. Formula: Maximum power transfer: `RL = Rth`; `Pmax = Vth²/(4·Rth)`.
 2. Substitution: `Pmax = 144/32 = 4.5 W` at `RL = 8 Ω`
@@ -383,6 +385,9 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P2.19**: RL = 18.0000 Ω; P = 18.0000 W
 1. Formula: Efficiency `η = RL/(RL + Rth) ≥ 0.9` gives `RL ≥ 9·Rth = 18 Ω`; power `PL = Vth²RL/(Rth+RL)²`.
 2. Substitution: `PL = 400×18/20² = 18.0 W`
+- **P2.20**: i1 = 2.3529 A, i2 = 0.5882 A
+1. Formula: Mesh equations: `5i1 − 3i2 = 10` and `−3i1 + 4i2 + 2i1 = 0` (dependent rise moved to the drop side).
+2. Substitution: `−i1 + 4i2 = 0` gives `i1 = 4i2`; `20i2 − 3i2 = 10` gives `i2 = 0.5882 A`, `i1 = 2.3529 A`
 ### Chapter 3 problems
 
 - **P3.1**: 0.5413 A
@@ -541,7 +546,7 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P6.6**: 0 A (three equal phasors 120° apart sum to zero)
 - **P6.7**: 18.3294 kW
 1. Formula: Balanced three-phase power: `P = √3·VL·IL·cosφ`.
-2. Substitution: `P = 1.732 × 415 × 30 × 0.85 = 18.3294 kW`
+2. Substitution: `P = √3 × 415 × 30 × 0.85 = 18.3294 kW`
 - **P6.8**: P = 4800.0000 W, phi = 40.8934°, pf = 0.7559 lagging
 1. Formula: Sum `W1 + W2 = P`; `tanφ = √3(W2 − W1)/(W1 + W2)` (W2 is the larger, B-line meter).
 2. Substitution: `tanφ = 1.7321×2400/4800 = 0.8660`; `φ = 40.8934°`; `pf = cosφ = 0.7559`
@@ -550,10 +555,10 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 2. Substitution: `IL = √3 × 400/50 = 13.8564 A`
 - **P6.10**: 718.8011 V
 1. Formula: Star: `VL = √3·Vph`.
-2. Substitution: `VL = 1.732 × 415 = 718.8011 V`
+2. Substitution: `VL = √3 × 415 = 718.8011 V`
 - **P6.11**: 17.3205 kVA
 1. Formula: Apparent power `S = √3·VL·IL`.
-2. Substitution: `S = 1.732 × 400 × 25 = 17.3205 kVA`
+2. Substitution: `S = √3 × 400 × 25 = 17.3205 kVA`
 
 - **P6.12**: 17.3205 kVA
 1. Formula: Open-delta capacity is `√3` times one unit rating (0.5774 = 1/√3 of the 30 kVA closed bank, or 0.866 of the two surviving units' 20 kVA total).
@@ -717,17 +722,17 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P9.15**: factor 1.3333
 1. Formula: At fixed terminal voltage Eb ≈ V is constant and `Eb ∝ Φ·n`, so speed scales as `1/Φ`.
 2. Substitution: Flux ×0.75 `→` speed factor `1/0.75 = 1.3333`
-- **P9.16**: 9.0718 N·m
-1. Formula: `T = P/ω` with `ω = 2πN/60`.
-2. Substitution: `T = 950/(1000 × 2π/60) = 9.0718 N·m`
+- **P9.16**: 9.0718 N·m at 1000 rpm; 10.0798 N·m at 900 rpm
+1. Formula: `T = P/ω` with `ω = 2πN/60`; at constant power torque trades inversely with speed.
+2. Substitution: `T = 950/(1000 × 2π/60) = 9.0718 N·m`; at 900 rpm `ω = 94.2478 rad/s`, `T = 950/94.2478 = 10.0798 N·m` (same power, slower shaft, proportionally larger torque — the control implication).
 - **P9.17**: 1111.1111 rpm
 1. Formula: `n ∝ 1/Φ` at fixed voltage (resistance drop neglected).
 2. Substitution: `n2 = 1000/0.9 = 1111.1111 rpm`
 - **P9.18**: T = 53.4760 N·m for the instance
-1. Formula: Co-energy derivative at constant current gives `T = kΦ·Ia` (kΦ constant at fixed flux).
+1. Formula: Doubly-excited co-energy `W'm = (1/2)L1If² + (1/2)L2Ia² + M(θ)If·Ia` (Section 7.6.2); the cross term differentiates to `If·Ia·dM/dθ`, and the commutator reverses `Ia` in step with the sign of `M(θ)` each pole pitch, so the pitch average is `T = kΦ·Ia` with `kΦ = If·⟨dM/dθ⟩` (Section 9.1).
 2. Substitution: `T = 1.3369 × 40 = 53.4760 N·m`
 - **P9.19**: Rf2 = 253.0000 Ω (23.0000 Ω rheostat added)
-1. Formula: Speed `∝ 1/Φ ∝ 1/If`; 1.10× speed needs `If2 = If1/1.10`, `Rf2 = V/If2`.
+1. Formula: Below saturation `Φ ∝ If` and speed `∝ 1/Φ`, hence speed `∝ 1/If` (the unsaturated approximation the stem states); 1.10× speed needs `If2 = If1/1.10`, `Rf2 = V/If2`.
 2. Substitution: `If1 = 1.0 A`; `If2 = 0.9091 A`; `Rf2 = 230/0.9091 = 253.0 Ω`
 ### Chapter 10 problems
 
@@ -763,9 +768,9 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P10.14**: Zbr = 2.5000∠+32.0000° Ω (Req = 2.1201 Ω, Xeq = 1.3248 Ω)
 1. Formula: `Zbr = V/I` magnitude and angle; components from cos/sin of 32°.
 2. Substitution: `|Zbr| = 100/40 = 2.5 Ω` at `+32°` (inductive: current lags voltage); `Req = 2.5cos32° = 2.1201 Ω`, `Xeq = 2.5sin32° = 1.3248 Ω`
-- **P10.15**: 30.0 A
-1. Formula: Star starting cuts line current to one third of DOL: `Istar = IDOL/3`.
-2. Substitution: `IDOL = 6 × 15 = 90 A`; `Istar = 90/3 = 30.0 A`
+- **P10.15**: 30.0 A; 10.3923 kVA full-load; 20.7846 kVA star-start
+1. Formula: Star connection puts `V/√3` on each winding: line current `Istar = IDOL/3`; input `S = √3·VL·I`; starting torque `∝ Vphase²` falls to 1/9 of DOL torque while current falls only to 1/3 — torque falls faster than current.
+2. Substitution: `IDOL = 6 × 15 = 90 A`; `Istar = 90/3 = 30.0 A`; `SFL = √3 × 400 × 15 = 10392.3 VA`; `Sstar = √3 × 400 × 30 = 20784.6 VA`.
 - **P10.16**: 31.831 N·m
 1. Formula: `T = Pg/ωs` at `ns = 1500 rpm`.
 2. Substitution: `T = 5000/(1500 × 2π/60) = 31.831 N·m`
@@ -811,9 +816,9 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 - **P11.13**: P = 33039.1000 W (approx; exact 3·230·280/2·sin20°)
 1. Formula: `P3φ = (3·V·Ef/Xs)·sinδ`.
 2. Substitution: `P = 96600 × 0.34202 = 33039.1 W`
-- **P11.14**: 1200.0 rpm
-1. Formula: `ns = 120·f/P`.
-2. Substitution: `ns = 120 × 60/6 = 1200.0 rpm`
+- **P11.14**: 1200.0 rpm; 125.6637 rad/s; 1.8750°
+1. Formula: `ns = 120·f/P`; `ωm = 2π·ns/60`; bipolar hybrid step angle `β = 360°/(2·m·Nr)`.
+2. Substitution: `ns = 120 × 60/6 = 1200.0 rpm`; `ωm = 2π × 1200/60 = 125.6637 rad/s`; `β = 360/(2 × 4 × 24) = 1.8750°`.
 - **P11.15**: 2.0944 kW
 1. Formula: Mechanical power `P = T·ω` with `ω = 2πN/60`.
 2. Substitution: `P = 20 × 1000 × 2π/60 = 2.0944 kW`
@@ -871,7 +876,7 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 2. Substitution: `Rpar = 9.8039 Ω`; `Ifault = 19.4850 A`; `Vtouch = 191.0299 V`; `Ibody = 382.06 mA`
 - **P12.17**: 2771.281292 W
 1. Formula: Balanced total power `P = √3·VL·IL·cosφ`.
-2. Substitution: `P = 1.732 × 400 × 5 × 0.8 = 2771.2813 W`
+2. Substitution: `P = √3 × 400 × 5 × 0.8 = 2771.2813 W`
 
 - **P12.18**: Td = 4.0000 µN·m (4×10⁻⁶ N·m) for the instance
 1. Formula: Each side conductor carries `F = BIl`; two sides at radius w/2 give torque `2·F·(w/2)·N`.

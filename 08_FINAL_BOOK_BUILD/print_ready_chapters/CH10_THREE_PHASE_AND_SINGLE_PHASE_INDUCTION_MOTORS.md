@@ -65,6 +65,8 @@ Rotor speed `n_r` is always below `n_s` under load. At `n_r = n_s`, relative mot
 
 ## 10.3 Power flow and torque
 
+**Derivation (why the rotor branch is `R2'/s`).** At rotor frequency `sf` the rotor loop obeys `E2 = I2(R2 + jsX2)` with rotational emf `E2 = s·E20` proportional to slip, because the field sweeps past the rotor conductors at relative speed `s·ωs` (`E ∝ relative speed × flux`). Divide the whole equation by `s`: `E20 = I2(R2/s + jX2)`. One slip-frequency ampere produces the same rotating MMF as one stator-frequency ampere, so refer by `a^2` (Chapter 8 referral): the stator sees `E20'` behind `R2'/s + jX2'`. Resistance divides by `s` because emf and reactance both scale with `s` while rotor resistance does not. Split `R2'/s = R2' + R2'(1−s)/s`: the first term, dissipating `3|I2'|^2R2' = s·Pg`, is rotor copper loss; the second, delivering `3|I2'|^2R2'(1−s)/s = (1−s)·Pg`, is the mechanical power. Air-gap power `Pg = 3|I2'|^2R2'/s` thus divides in the exact ratio `s: (1−s)` under the fence below — derived, not asserted.
+
 Power crosses the air gap magnetically. Call it gap power `P_g`. Its split is fixed by slip:
 
 ```
@@ -119,9 +121,9 @@ State that E2 is the standstill per-phase rotor emf. Confusing running E2/s with
 
 **Solution:**
 
-1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. Core-loss resistance (stator copper at 6 A neglected against the stated 900 W, an approximation to declare): `Rc = Vph^2/(900/3) = 53333.3/300 = 177.7778 Ω`.
+1. Per-phase no-load voltage: `Vph = 400/√3 = 230.9401 V`. The 900 W no-load input is not all core loss: stator copper takes `3 × 6^2 × 0.4 = 43.2 W`, leaving `856.8 W` of core loss plus friction and windage lumped together, so the extracted `Rc = Vph^2/(856.8/3) = 186.7414 Ω` is an apparent (core + rotational) resistance, declared as such. Separating the two needs the standard two-voltage no-load test (core loss ∝ V<sup>2</sup>, friction roughly constant) — one test alone cannot.
 
-2. Magnetising current: core component `Ic = 230.9401/177.7778 = 1.299 A`; magnetising component `Imag = √(6^2 − 1.2990^2) = 5.8577 A`; `Xm = 230.9401/5.8577 = 39.4251 Ω`.
+2. Magnetising current from the apparent `Rc`: core component `Ic = 230.9401/186.7414 = 1.2367 A`; magnetising component `Imag = √(6^2 − 1.2367^2) = 5.8712 A`; `Xm = 230.9401/5.8712 = 39.3346 Ω` (slightly understated because friction inflates the `Ic` share — the declared approximation of step 1).
 
 3. Blocked rotor (s = 1): per-phase power `800 W` at 30 A gives `Req = 800/30^2 = 0.8889 Ω = R1 + R2'`, so `R2' = 0.8889 − 0.4 = 0.4889 Ω`.
 
@@ -156,7 +158,9 @@ At standstill slip is unity. Rotor impedance is low and current demand is high. 
 
 ## 10.6 Single-phase induction motors
 
-A single stator winding makes a pulsating field, not a rotating one. Pulsation equals two counter-rotating fields. At standstill their torques cancel exactly. Net starting torque is zero. Capacitor-start and split-phase designs unbalance the fields at starting. A second winding displaced in space and phase creates genuine rotation. A centrifugal switch removes the starting winding near full speed. Shaded-pole motors accept weak starting for tiny loads. Fans, pumps and refrigerators rely on these machines daily. Once rotating, the dominant forward field sustains operation.
+A single stator winding makes a pulsating field, not a rotating one. Pulsation equals two counter-rotating fields. At standstill their torques cancel exactly. Net starting torque is zero. Capacitor-start and split-phase designs unbalance the fields at starting. A second winding displaced in space and phase creates genuine rotation. A centrifugal switch removes the starting winding near full speed. Shaded-pole motors accept weak starting for tiny loads. Fans, pumps and refrigerators rely on these machines daily. Once rotating, the dominant forward field sustains operation. Quantitatively this is the double-revolving-field decomposition: a pulsating MMF of amplitude `F` equals two rotating MMFs of amplitude `F/2` travelling in opposite directions (Section 10.1).
+
+The rotor therefore sees slip `s` against the forward field and slip `2−s` against the backward field, and the single-phase equivalent circuit is the series sum of the two directional rotor branches (`Z = Zf + Zb`, each a magnetising branch in parallel with its slip-scaled rotor branch — `R2'/s` forward, `R2'/(2−s)` backward). At standstill `s = 2−s = 1`: the torques cancel exactly and ZIR-style starting torque is zero, as stated above. Running near `s ≈ 0`, the backward branch sits near blocked-rotor impedance and contributes loss without useful torque — the intrinsic efficiency penalty of single-phase operation, removed only by the auxiliary-winding tricks named above.
 
 ## 10.7 Speed control awareness `[Advanced Extension]`
 
@@ -233,7 +237,7 @@ Full-load speed on the plate (1440 rpm class) minus synchronous speed (1500) yie
 
 4. Rotor frequency: `f2 = s·f1 = 0.04 × 50 = 2 Hz`.
 
-5. Rotor currents alternate at 2 Hz: slow enough to image thermally.
+5. Rotor currents alternate at 2 Hz: slow enough to image thermally. (The equivalent circuit of Section 10.3 is exactly this `s`-scaling made algebraic.)
 
 6. At standstill s = 1 and rotor frequency equals supply frequency (50 Hz).
 
@@ -467,7 +471,7 @@ Starting-to-rated torque ratios on datasheets answer breakaway questions before 
 - **P10.14** Blocked-rotor test referred to primary: 100 V applied gives 40 A at 32° lag. Find the series impedance components. `[B]`
 
 **Section C — extension.**
-- **P10.15** DOL inrush is six times a 15 A full-load current. Find star-start line current. `[C]`
+- **P10.15** A 400 V motor takes 15 A full-load; DOL inrush is six times full-load current. Find (a) the star-start line current, (b) the input kVA at full load and at star starting, and (c) why starting torque falls by more than the current ratio suggests. `[C]`
 - **P10.16** Gap power is 5 kW at `n_s = 1500 rpm`. Find torque. `[C]`
 - **P10.17** Gap power 10000 W, stator losses 1000 W, mechanical/friction losses 400 W, slip 0.04. Find shaft power and overall efficiency. `[C]`
 - **P10.18** Derive `sm = R2'/√(Rth^2 + (Xth + X2')^2)` by differentiating the Thevenin torque expression with respect to s. `[C]`

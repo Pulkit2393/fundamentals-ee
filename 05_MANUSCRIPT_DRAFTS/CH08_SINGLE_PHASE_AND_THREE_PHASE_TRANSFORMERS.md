@@ -124,6 +124,9 @@ R_c  (core-loss resistance, parallel)     X_m  (magnetising reactance, parallel)
 R_eq (winding resistance, series)         X_eq (leakage reactance, series)
 ```
 
+**Derivation (coupled coils to T-equivalent).** Refer the secondary to the primary (`a = N1/N2`, primed quantities, `I2'` flowing out of the positive secondary terminal). Chapter 7's coupled-coil equations, at angular frequency `ω`:
+`V1 = R1I1 + jωL1I1 − jωM·I2'` and `V2' = jωM·I1 − jωL2'I2' − R2'I2'`.
+Name the magnetising inductance `Lm = M²/L2` (primary reference) and split each self-inductance as magnetising plus leakage: `L1 = (L1 − Lm) + Lm`, `L2' = (L2' − a²Lm) + a²Lm`. With `Im = I1 − I2'` the equations regroup into `V1 = R1I1 + jX1I1 + jXm·Im` and `V2' = jXm·Im − jX2'I2' − R2'I2'`, where `X1 = ω(L1 − Lm)`, `X2' = ω(L2' − a²Lm)`, `Xm = ωLm`. Read as a circuit: leakage arms `R1 + jX1` and `R2' + jX2'` in series with the shunt branch `jXm` between them — the T-equivalent, derived rather than narrated. (Moving the shunt branch to the primary terminals, neglecting the small drops across it, gives the cantilever approximate circuit of most hand calculations.)
 Refer all values to one side by `a²` scaling.
 Series elements `R_eq, X_eq` cause regulation and copper loss.
 Shunt elements `R_c, X_m` cause no-load current and core loss.
@@ -208,7 +211,7 @@ Regulation is the no-load-to-full-load voltage rise. The approximate formula dro
 
 3. Resolving the drop along the voltage axis: `V2₀ − V2 ≈ I2·R2·cosφ + I2·X2·sinφ` for lagging power factor. For leading power factor the reactive term changes sign: `I2·R2·cosφ − I2·X2·sinφ`.
 
-4. Divide by the rated secondary voltage and multiply by 100, defining `R% = I_rated·R2/V_rated × 100` and `X% = I_rated·X2/V_rated × 100`: `%R ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. Rated secondary voltage equals the no-load voltage at rated primary voltage, so the rating base and the no-load base coincide; Section 8.5 defines percent regulation on the full-load voltage, and that basis is used consistently here and in Worked Examples 8.4–8.5.
+4. Divide by the full-load secondary voltage `V2` and multiply by 100, defining `R% = I_rated·R2/V2,rated × 100` and `X% = I_rated·X2/V2,rated × 100` on the rated (full-load) base of Section 8.5: `%R ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. The rated base is the full-load voltage by definition — it is not the no-load voltage `V2₀`, which is higher by roughly the regulation itself. Replacing `V2₀` by `V2` in the denominator of step 3 changes the result only at second order (the same order already discarded), so the full-load base costs nothing and matches the definition used throughout this chapter.
 
 The ± sign carries the physics. State that the approximation neglects the quadrature drop's second-order effect on magnitude, exact by phasor geometry when needed.
 
@@ -223,7 +226,7 @@ P_cu(x) = x² × P_cu_full-load
 
 `x` is load fraction. Core loss is constant at rated voltage.
 Copper loss varies with current squared.
-Maximum efficiency occurs when copper loss equals core loss:
+Differentiate before asserting: with `x` the load fraction, output `x·S·pf` (writing `S` for rated throughput), `η(x) = x·S·pf/(x·S·pf + Pcore + x²·Pcu,FL)`. The quotient derivative collapses to numerator proportional to `Pcore − x²·Pcu,FL`, vanishing exactly when `x²·Pcu,FL = Pcore`. Maximum efficiency occurs when copper loss equals core loss:
 
 ```
 x² P_cu,FL = P_core
@@ -377,9 +380,9 @@ Energising a transformer can saturate the core transiently. Magnetising inrush p
 
 2. Core-loss resistance: `Rc = V²/P0 = 160000/120 = 1333.3333 Ω`.
 
-3. Magnetising reactance (approx., neglect Rc branch current detail): `Xm ≈ V/I0 = 266.6667 Ω`.
+3. Magnetising component (vector subtraction, exact): core-loss component `Iw = P0/V = 120/400 = 0.3 A`; magnetising component `Im = √(1.50² − 0.3²) = 1.4697 A`; `Xm = V/Im = 400/1.4697 = 272.1655 Ω`.
 
-4. Refined vector subtraction gives Xm ≈ 271 Ω; the approximation suffices for BEE tests.
+4. The crude `V/I0 = 266.6667 Ω` (ignoring the core-loss component) understates `Xm` by 2 percent; the vector subtraction above is the subtraction to quote.
 
 5. Short-circuit test at rated current 10 A: `Vsc = 40 V`, `Psc = 200 W`.
 

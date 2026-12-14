@@ -67,9 +67,15 @@ Reading real and imaginary parts:
 
 `P3φ = (3·V·Ef/Xs)·sinδ`,    `Q3φ = (3V/Xs)·(Ef·cosδ − V)`.
 
-Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost. (2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin.
+Salient rotors (`Xd ≠ Xq`) add the reluctance term `Prel = (3V^2/2)(1/Xq − 1/Xd)·sin2δ` to the power below: torque persists even at `Ef = 0`, peaking at `δ = 45°` rather than 90°. Round-rotor `Xd = Xq` kills it, recovering the formulas above. Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost.
 
-(3) Reactive control: at fixed δ (fixed mechanical load), raising Ef (field current) raises Q delivered — the vertical axis of the V-curves (Figure 11.4) — while P stays put. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(Ia*) = 3 × 230 × 12` directly.
+(2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin. (3) Reactive control: at fixed δ (fixed mechanical load), raising Ef (field current) raises Q delivered — the vertical axis of the V-curves (Figure 11.4) — while P stays put. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(Ia*) = 3 × 230 × 12` directly.
+
+### 11.2.4 Measuring Xs: open-circuit and short-circuit tests
+
+`Xs` is measured, not guessed. Open-circuit test: drive the unloaded alternator at rated speed, vary field current, record terminal voltage — the open-circuit characteristic (OCC). Short-circuit test: short the terminals, vary field current, record armature current — rated current is reached at a field current `If,sc`. At that same field current the OCC gives the internal emf `Ef` that the short-circuit current overcomes, so per phase `Xs = Ef/(√3·Isc,ph)` in star terms `Xs = Ef,ph/Isc` (armature resistance Ra, measured separately by a DC millivolt drop test at standstill, is usually a few percent of Xs and is neglected in the power-angle formulas with the neglect stated).
+
+Non-linearity of the OCC (saturation) makes synchronous-reactance values test-dependent; the unsaturated value from the initial slope and the saturated value at rated voltage bracket practice, and nameplate `Xs` states which. This is the alternator counterpart of Chapter 8's open/short-circuit transformer tests: two boundary conditions separate what one equation mixes.
 
 ## 11.3 Special motors survey
 
@@ -271,7 +277,9 @@ Series-wound commutator motor with laminated core runs on AC or DC. Current reve
 
 ### 11.4.11 Servo systems
 
-Servo = motor plus position sensor plus controller closing a follow-up loop. Command angle arrives; encoder reports actual angle; drive corrects error. AC servos use induction or permanent-magnet synchronous motors with VFDs. DC servos survive in education kits and legacy equipment. Steps lose count silently; servos never guess. Bandwidth (loop speed) limits how violently the shaft tracks commands. Robot joints, antenna positioners, throttle actuators: all servos. BEE scope: block diagram literacy — command, comparator, drive, motor, feedback. Your laboratory meets an open-loop stepper (Appendix B); contrast its honesty limits.
+Servo = motor plus position sensor plus controller closing a follow-up loop. Command angle arrives; encoder reports actual angle; drive corrects error. AC servos use induction or permanent-magnet synchronous motors with VFDs. DC servos survive in education kits and legacy equipment. Steps lose count silently; servos never guess.
+
+Bandwidth (loop speed) limits how violently the shaft tracks commands. Robot joints, antenna positioners, throttle actuators: all servos. BEE scope: block diagram literacy — command, comparator, drive, motor, feedback. An open-loop stepper makes the same point on any bench: commanded steps are assumed, never verified, which is its honesty limit.
 
 
 ### 11.4.12 Brushless DC drives
@@ -295,7 +303,7 @@ Reluctance torque arises from rotor anisotropy: flux prefers low-reluctance axis
 | Traction legacy | Series DC / induction | Torque character vs maintenance |
 | Precision synchronous | Synchronous motor | Exact speed, pf control |
 
-Start from duty (speed class, control class, environment), finish at machine. Nameplate data (Appendix B L11) validates the choice afterwards. Justified selection earns more than memorised lists.
+Start from duty (speed class, control class, environment), finish at machine. Nameplate data validates the choice afterwards. Justified selection earns more than memorised lists.
 
 
 DC shunt: near-constant, field weakening upward (Chapter 9). Induction: slip-dependent, VFD-flexible (Chapter 10). Synchronous: locked to grid; exciter adjusts pf only (this chapter). Universal: series droop, voltage-controlled easily. Stepper: discrete steps; speed is pulse frequency. Servo: whatever the loop commands, within torque/speed envelope. Each family anchors speed to a different physical reference. Confusing references (expecting slip in synchronous machines) is the classic error. State the reference first in every speed-control answer.
@@ -540,7 +548,7 @@ Pull-in to synchronism after damper-cage run-up requires load angle capture with
 - **P11.13** Per phase: `V = 230 V`, `Ef = 280 V`, `Xs = 2 Ω`, δ = 20°. Find total active power. `[B]`
 
 **Section C — extension.**
-- **P11.14** Find synchronous speed: 6 poles at 60 Hz. `[C]`
+- **P11.14** (a) Find synchronous speed and rotor mechanical angular speed for a 6-pole generator at 60 Hz. (b) A bipolar hybrid stepper has 24 rotor teeth and 4 phases. Find its step angle. `[C]`
 - **P11.15** Torque is 20 N·m at 1000 rpm. Find mechanical power in kW. `[C]`
 - **P11.16** A bipolar hybrid stepper has 50 rotor teeth and 5 phases. Find the full-step angle. `[C]`
 - **P11.17** For P11.11, find steps per revolution. `[C]`

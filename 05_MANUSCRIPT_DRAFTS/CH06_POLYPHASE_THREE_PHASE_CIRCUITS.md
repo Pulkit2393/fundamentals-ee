@@ -214,8 +214,7 @@ a three-phase system needs less conductor metal than a single-phase system.
 Constant instantaneous power also removes torque pulsation in motors.
 Those two advantages, plus transformer compatibility (Chapter 8),
 explain the universal choice of three-phase transmission.
-Quantitative copper comparisons belong to power-system courses.
-Here the qualitative reasons suffice for BEE scope.
+The copper claim quantifies in four lines. Fix line voltage `VL`, transmitted power `P`, power factor, distance `l`, and allowed loss. Single-phase (two wires): `I1 = P/(VL·pf)`, loss `2·I1²·ρl/A1`. Three-phase star (three wires): `I3 = P/(√3·VL·pf) = I1/√3`, loss `3·I3²·ρl/A3`. Equal loss at equal distance gives `A3 = A1/2` per conductor, so total metal `3·A3 = 1.5·A1` against single-phase `2·A1`: three-phase needs 0.75 of the copper (a 25 percent saving) at the same line voltage — the comparison must hold `VL` fixed, never 230 V against 400 V.
 
 ## 6.7 Deep dives
 
@@ -487,7 +486,7 @@ Recognising decomposition as "balanced systems, solved separately, then added" c
 
 **Worked Example 6.15 — readings for the motor example.**
 
-**Problem:** Balanced load absorbs `P = 17107.4658 W` at pf 0.85 (415 V delta motor). Find both wattmeter readings for this load.
+**Problem:** Balanced load absorbs `P = 17107.4658 W` at pf 0.85 (415 V, delta-connected motor load). Find both wattmeter readings for this load.
 
 **Solution:**
 
@@ -533,6 +532,22 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 4. Reactive twin: `Qph = Vph²·X/|Z|²`, total likewise ×3.
 
 **Engineering check:** Total: `3 × 2296.34 = 6889 W` (6889.0022 with unrounded intermediates). ✓ Matches the Worked Example 6.6 line-formula result scaled to 415 V. ✓
+
+**Worked Example 6.17 — feeding a delta load through line impedance.** Every balanced example so far assumed `Zline = 0`; real feeders do not oblige, and the delta load then forces a `Δ→Y` conversion before the per-phase circuit exists.
+
+**Problem:** A 400 V (line) balanced source feeds a balanced delta load (branch impedance `30 + j40 Ω`) through line impedance `0.5 + j1.5 Ω` per conductor. Find the line current, the load phase voltage, and the power delivered to the load.
+
+**Solution:**
+
+1. Convert the load: `ZY = ZΔ/3 = 10 + j13.3333 Ω` per phase (Section 2.7). The source phase voltage is `400/√3 = 230.9401 V`.
+
+2. Per-phase loop: `Ztot = (0.5 + j1.5) + (10 + j13.3333) = 10.5 + j14.8333 Ω`, `|Ztot| = 18.173 Ω`. Line (phase) current: `I = 230.9401/18.173 = 12.7075 A`.
+
+3. Load phase voltage: `Vph,load = I·|ZY| = 12.7075 × 16.6667 = 211.7915 V` — the line impedance has already dropped about 19 V per phase before the load sees anything.
+
+4. Power to the load: `P = 3 × I² × 10 = 3 × 161.4806 × 10 = 4844.4071 W`. Line loss (`3 × I² × 0.5 = 242.2 W`) is spent delivering it: end-to-end efficiency `4844.4/(4844.4 + 242.2) = 95.24%`.
+
+**Engineering check:** With `Zline = 0` the load would take `3 × (230.9401² × 10/277.7778) = 5760 W`; the feeder impedance both starves the load voltage and taxes the transfer — exactly why delta loads are never analysed from the source terminals alone. ✓
 
 ## 6.8 Chapter summary
 

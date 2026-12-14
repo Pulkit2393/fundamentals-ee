@@ -232,7 +232,9 @@ The conjugate of `a + jb` is `a - jb`. Its angle has the opposite sign. Its magn
 
 ### 0.4.1 From sine wave to phasor
 
-A sinusoid has the form `v(t) = V_m sin(ωt + θ)`. Here `V_m` is the peak value. `ω` is the angular frequency in radians per second. `θ` is the phase angle at time zero. The phasor of this sinusoid is `V = V_m∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
+A sinusoid has the form `v(t) = V_m sin(ωt + θ)`. Chapter 0 keeps the sine reference for waveform bookkeeping; Chapters 4 onward use cosine-reference RMS phasors `v(t) = Re{V e^(jωt)}` (Section 4.3), with `sin(ωt+θ) = cos(ωt+θ−90°)` converting between them. Here `V_m` is the peak value. `ω` is the angular frequency in radians per second.
+
+`θ` is the phase angle at time zero. The phasor of this sinusoid is `V = V_m∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
 
 A cosine reference is equally common. Since `sin(x) = cos(x - 90°)`, the same physical wave `v(t) = 50 sin(ωt + 30°)` also equals `50 cos(ωt - 60°)`. Its cosine-reference phasor is `50∠-60°`. State the reference once, then never change it mid-problem.
 
@@ -291,7 +293,9 @@ If `D = 0`, the equations are either dependent or contradictory. Dependent equat
 
 ### 0.5.2 Three unknowns
 
-With three unknowns, write the coefficient determinant `D` of the 3×3 array. Replace one column at a time by the constants column to get `Dx`, `Dy`, `Dz`. Then `x = Dx/D`, `y = Dy/D`, `z = Dz/D`. A 3×3 determinant is evaluated by expanding along any row or column. Computer algebra was used to prepare every three-unknown answer in this book. You are expected to set up the arrays correctly and check by substitution. Chapter 2 uses this method for three-mesh circuits.
+With three or more unknowns, determinants stop paying: four 3×3 determinants mean dozens of multiplications, and rounding hides inside each. Gaussian elimination is the book's method beyond 2×2. Stack the equations, then eliminate one unknown at a time: subtract a multiple of the first equation from each later equation to push zeros under the diagonal, then a multiple of the second from the third.
+
+The result is triangular; back-substitution then reads the unknowns off from last to first. The operations are reversible, so the solution set never changes, and the row count tells you at a glance whether the system is singular, dependent, or inconsistent. Chapter 2 writes three-mesh circuits exactly this way (and Modified Nodal Analysis generalises the stacking to whole networks). Set up the array correctly, eliminate systematically, and still check by substitution in the original equations.
 
 ## 0.6 Differentiation: measuring the rate of change
 
@@ -498,7 +502,7 @@ A factor of ten in amplitude is 20 dB. A factor of two is about 6.02 dB. Memoris
 
 ## 0.11 Deep dives
 
-### 0.11.1 Three unknowns by Cramer's rule
+### 0.11.1 Three unknowns by Gaussian elimination
 
 Chapter 2 mesh analysis with three meshes needs a 3×3 solve. The pattern extends directly. Determinant `D` uses all nine coefficients. Replace one column at a time by the constants to get `Dx`, `Dy`, `Dz`.
 
@@ -508,11 +512,11 @@ Chapter 2 mesh analysis with three meshes needs a 3×3 solve. The pattern extend
 
 **Solution:**
 
-1. Computer algebra gives `x = 1`, `y = 2`, `z = 3`.
+1. Eliminate: second minus twice first gives `−3y − z = −9`, i.e. `3y + z = 9`. Third minus first gives `y − 2z = −4`.
 
-2. Always write the three determinants explicitly.
+2. Back-substitute: from `z = 9 − 3y` in `y − 2z = −4`: `y − 18 + 6y = −4`, so `7y = 14`, `y = 2`, then `z = 3`, and `x = 6 − 2 − 3 = 1`.
 
-3. Arithmetic slips, not method slips, dominate errors here.
+3. Check in the originals: `1 + 2 + 3 = 6` ✓; `2 − 2 + 3 = 3` ✓; `1 + 4 − 3 = 2` ✓. Arithmetic slips, not method slips, dominate errors here.
 
 4. Always substitute back. It costs ten seconds and saves the question.
 
@@ -591,7 +595,7 @@ Mega is 10<sup>6</sup>, milli is 10<sup>-3</sup>. `MW` and `mW` differ by 10<sup
 **Answer:** `e^-2 = 0.1353` remains, so 86.47 percent is complete.
 
 **Q4.** When is Cramer's rule useless?
-**Answer:** When the determinant is zero. Dependent or contradictory equations follow; reinterpret the circuit.
+**Answer:** When the determinant is zero (dependent or contradictory equations follow; reinterpret the circuit) — and, by hand, beyond 2×2, where Gaussian elimination (Section 0.5.2) replaces it.
 
 **Q5.** Why check by substitution?
 **Answer:** It verifies the original equations directly, catching transcription and arithmetic slips that determinant routines hide.

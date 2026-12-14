@@ -63,7 +63,7 @@ X_C = 1/(ωC) = 1/(2πfC)
 
 Admittance `Y = 1/Z` serves parallel circuits. Conductance `G` and susceptance `B` are its real and imaginary parts. Reactance is measured in ohms. Susceptance is measured in siemens. Lagging current means inductive load. Leading current means capacitive load.
 
-**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{V·e^(jωt)}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·V·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — and products of sinusoids at one frequency behave the same way, so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Convention lock for this book: phasors in Chapter 4 onward are RMS phasors unless peak Vm is explicitly declared, following the passive sign convention (current entering the positive terminal of a passive load).
+**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{V·e^(jωt)}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·V·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Only linear operations map this way: sums and derivatives at one frequency are safe, but products are not — `Re{V·e^(jωt)}·Re{I·e^(jωt)}` is not `Re{V·I·e^(j2ωt)}`, because a product of sinusoids creates DC and `2ω` terms. That failure is exactly why average power needs the conjugate product `S = V·I*` (Chapter 5) and why instantaneous power pulsates at twice the frequency. Convention lock for this book: phasors in Chapter 4 onward are RMS phasors unless peak Vm is explicitly declared, following the passive sign convention (current entering the positive terminal of a passive load).
 
 ## 4.4 Each element alone
 
@@ -353,7 +353,7 @@ Reactances scale with frequency: `XL` proportional to f; `XC` inversely proporti
 
 ### 4.8.11 RMS phasors versus amplitude phasors `[Advanced Extension]`
 
-Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`. Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors for power chapters and amplitude phasors where waveforms are drawn.
+Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`. Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors throughout Chapters 4–8; amplitude (peak) phasors appear only inside an explicitly written waveform equation `v(t) = Re{V e^(jωt)}`, and the factor ½ in `P = ½VmIm·cosφ` must then be carried through every power step.
 
 Declaring the convention on the rough page costs one line and prevents the confusion. Chapter 0 drills (Worked Drill 0.1 pattern) generate amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude. Angle information is convention-independent. Magnitudes scale; phases do not. Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
 
@@ -371,31 +371,31 @@ Over-correction is penalised symmetrically at leading pf in many tariffs, and li
 
 ### 4.8.14 Parallel branches phasor sum
 
-**Worked Example 4.13 — RL branch paralleled with a capacitor.**
+**Worked Example 4.13 — RL branch paralleled with a capacitor (fresh numbers).**
 
-**Problem:** Branch 1 of Example 4.5 (`30 + j40 Ω`) across 230 V, paralleled with a pure capacitor `XC = 100 Ω`. Find the total line current and the improved power factor.
+**Problem:** Branch 1: `25 + j60 Ω` (a fresh branch, not Example 4.5's) across 230 V, paralleled with a pure capacitor `XC = 120 Ω`. Find the total line current and the improved power factor.
 
 **Solution:**
 
-1. Branch 1 (Example 4.5): `30 + j40 Ω` across 230 V draws `I1 = 4.60∠−53.1301° A = 2.76 − j3.68 A`.
+1. Branch 1: `25 + j60 Ω` across 230 V draws `I1 = 230/65 ∠−67.3801° = 3.5385∠−67.3801° A = 1.3611 − j3.2663 A` (starting pf `25/65 = 0.3846` lagging).
 
-2. Branch 2: pure capacitor `XC = 100 Ω` draws `I2 = 230/100 ∠90° = 2.30∠90° A = j2.30 A`.
+2. Branch 2: pure capacitor `XC = 120 Ω` draws `I2 = 230/120 ∠90° = 1.9167∠90° A = j1.9167 A`.
 
-3. Total line current: `I = I1 + I2 = 2.76 − j1.38 A`.
+3. Total line current: `I = I1 + I2 = 1.3611 − j1.3496 A`.
 
 ```
-Magnitude: |I| = √(2.76² + 1.38²) = 3.0858 A. Angle: atan(−1.38/2.76) = −26.565°
+Magnitude: |I| = √(1.3611² + 1.3496²) = 1.9167 A. Angle: atan(−1.3496/1.3611) = −44.7603°
 ```
 
-4. Power factor improves from 0.60 to `cos(26.565°) = 0.8944` lagging without any wattage change (capacitor consumes none).
+4. Power factor improves from 0.3846 to `cos(44.7603°) = 0.7101` lagging without any wattage change (capacitor consumes none).
 
-5. Reactive balance: inductive 846.4 var against capacitive `230 × 2.3 = 529.0 var`, net 317.4 var lagging.
+5. Reactive balance: inductive `230 × 3.2663 = 751.2 var` against capacitive `230 × 1.9167 = 440.8 var`, net 310.4 var lagging.
 
 6. This is power-factor correction in embryo (sized properly in Worked Example 5.3). Partial correction is often the economic optimum.
 
 7. Series thinking fails here: each branch keeps full voltage. Parallels add currents phasorially; that is the entire method.
 
-**Engineering check:** Active power stays 634.80 W: check `230 × 3.0858 × 0.8944 = 634.8 W`. ✓
+**Engineering check:** Active power stays 313.0 W: check `230 × 1.9167 × 0.7101 = 313.0 W` against branch 1 alone, `230 × 3.5385 × 0.3846 = 313.0 W`. ✓
 
 
 ### 4.8.15 Locus and phasor-addition drills

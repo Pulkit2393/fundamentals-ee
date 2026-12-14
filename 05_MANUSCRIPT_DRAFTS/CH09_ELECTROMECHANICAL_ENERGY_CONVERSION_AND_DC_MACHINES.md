@@ -113,6 +113,10 @@ The generated EMF is one conductor's average emf multiplied by the conductors in
 
 Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P) suits low-voltage high-current machines — naming the application completes the selection reasoning.
 
+### 9.2.2 Self-excitation and critical field resistance
+
+A shunt generator needs no external exciter: residual flux in the poles generates a small emf `E0` at speed, that emf drives current through the parallel field winding, the current strengthens the flux, and the strengthened flux generates more emf — voltage bootstraps itself upward along the open-circuit characteristic (OCC) until the field-resistance line `Ef = If·Rf` meets the saturation curve. Two conditions govern whether buildup happens at all. Polarity must aid the residual flux (reverse the field connections or prime the field briefly if it does not). And `Rf` must lie below the critical resistance `Rcrit`, the slope of the tangent to the OCC at the origin: above `Rcrit` the resistance line never catches the curve and voltage stalls near `E0`; below it, buildup proceeds to the intersection point, where saturation caps further rise. More speed lowers the effective critical resistance in proportion (the OCC stretches vertically with speed while the `Rf` line does not), which is why a machine that builds up at rated speed may fail to build up when cranked slowly. Compounding and separate excitation (Section 9.2.1) are arrangements for controlling exactly this equilibrium.
+
 ## 9.3 DC motor
 
 Supply voltage drives current into armature conductors.
@@ -160,17 +164,17 @@ The physics does not change.
 
 **Worked Example 9.5 — starting current problem.**
 
-**Problem:** Machine data: `V = 250 V`, `R_a = 12 Ω` (textbook-scale example). Find the running armature current and the starting current at standstill.
+**Problem:** Machine data: `V = 250 V`, `R_a = 1.2 Ω`, running back emf `E_b = 244 V`. Find the running armature current and the starting current at standstill.
 
 **Solution:**
 
-1. `Running with E_b = 190 V: I_a = (250 - 190)/12 = 5 A`.
+1. `Running with E_b = 244 V: I_a = (250 − 244)/1.2 = 5 A`.
 
-2. At standstill without a starter: `I_a = 250/12 = 20.8333 A`.
+2. At standstill without a starter: `I_a = 250/1.2 = 208.3333 A` — over forty times running current, because back emf (the machine's own brake) is zero at `ω = 0`.
 
-3. Fourfold excess explains the starter requirement.
+3. A fortyfold excess explains the starter requirement: Section 9.3's stepped starter inserts resistance that the back emf progressively replaces as speed rises.
 
-**Engineering check:** Armature copper loss running: `5² × 12 = 300 W`. ✓
+**Engineering check:** Armature copper loss running: `5² × 1.2 = 30 W` — 0.024 percent of terminal volts dropped in the winding, the realistic scale a `12 Ω` armature (60 V drop at 5 A) would have destroyed. ✓
 
 ### Core Derivation — DC motor electromagnetic torque T = (1/2π)·Φ·Z·Ia·(P/A)
 
@@ -530,9 +534,9 @@ Mode swaps mid-question are common. Rewrite the balance with mode-appropriate si
 
 **Section C — extension.**
 - **P9.15** Flux falls by 25 percent at fixed armature voltage. Find speed factor. `[C]`
-- **P9.16** Power developed is 950 W at 1000 rpm. Find torque. `[C]`
+- **P9.16** Power developed is 950 W at 1000 rpm. Find torque. If the same shaft power is delivered at 900 rpm instead, find the new torque and comment on the control implication. `[C]`
 - **P9.17** Speed is 1000 rpm. Flux falls 10 percent. Find new speed (resistance drop neglected). `[C]`
 - **P9.18** Derive `T = kΦ·Ia` from co-energy (`T = ∂W′m/∂θ|i`) for a slotted machine, and evaluate T for `kΦ = 1.3369`, `Ia = 40 A`. `[C]`
-- **P9.19** Design field control: shunt motor field at 230 V has Rf1 = 230 Ω. Choose total field resistance for 1.10× no-load speed (flux inversely proportional to If). `[C]`
+- **P9.19** Design field control: shunt motor field at 230 V has Rf1 = 230 Ω (field current 1.0 A). Choose total field resistance for 1.10× no-load speed, assuming unsaturated flux proportional to field current, so speed (inversely proportional to flux) is inversely proportional to If. `[C]`
 
 Answers to all problems are in Appendix C.

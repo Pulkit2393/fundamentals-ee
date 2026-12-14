@@ -149,6 +149,8 @@ Quality factor measures selectivity:
 Q = ω0 L / R = 1/(ω0 C R) = (1/R) √(L/C)
 ```
 
+Derivation: half power means `|Z|² = 2R²`, i.e. `(ωL − 1/(ωC))² = R²`. Taking roots, `ωL − 1/(ωC) = ±R`; multiplying by `ω/L`-form `ω² ∓ (R/L)·ω − 1/(LC) = 0` gives the exact half-power angular frequencies `ω1,2 = ∓α + √(α² + ω0²)` with `α = R/(2L)`. Subtracting the roots, `Δω = R/L = ω0/Q`, hence `BW = Δf = R/(2πL) = f0/Q` in hertz. The product `ω1·ω2 = ω0²` (geometric mean at `ω0`) is the exact statement behind every "symmetric approximation": arithmetic symmetry `f0 ± Δf/2` errs increasingly as Q falls.
+
 Bandwidth (between half-power frequencies) is:
 
 ```
@@ -289,6 +291,7 @@ Maximum average power from a reactive source needs complex conjugate load: `Z_L 
 
 The impedance values of Worked Example 5.6 convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points.
 Transfer-function view: with `H(jω) = Vout/Vin`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic. For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners.
+ In `s`-language the same curves are pole diagrams: the series RLC band-pass `H(s) = sRC/(s² + (R/L)s + 1/(LC))` carries poles at `s = −α ± √(α² − ω0²)` (Section 3.4.4's characteristic roots), and `α` sets both the bandwidth (Section 5.3.2) and the corner rounding seen here. Negative feedback and filter synthesis later in a controls course are pole placement by other names.
  Slope reasoning comes first; points second.
 
 ### 5.6.4 Pioneer spotlight: Steinmetz system
@@ -336,7 +339,7 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 
 5. Bandwidth: `Δω = R/L = 100 rad/s`, i.e. `Δf = 15.9155 Hz`.
 
-6. Half-power frequencies: `100 ± 7.9577 Hz`.
+6. Half-power frequencies (exact roots, Section 5.3.2): `f1 = 92.3584 Hz`, `f2 = 108.2739 Hz` — geometrically centred (`f1·f2 = 10000 = f0²`), not arithmetically symmetric.
 
 7. Voltage magnification: component voltage at resonance is Q times supply voltage.
 
@@ -378,7 +381,7 @@ Chapter 3 ring frequency and Chapter 5 resonance frequency are the same `ω0`. Q
 
 **Solution:**
 
-1. At anti-resonance the tank presents a purely resistive impedance, the dynamic resistance:
+1. A coil whose loss sits in series (R with L) converts, near `ω0`, to a parallel resistance: series-to-parallel conversion at fixed frequency gives `Rp = R(1 + QL²)` with `QL = ω0L/R`, which for `QL ≫ 1` relaxes to `Rp ≈ QL²·R = (ω0L)²/R = L/(RC)`. The tank's anti-resonance peak is that value, the dynamic resistance `Rd` (here `QL = 6.2832`, so the relaxation is fair but not exact: `R(1+QL²) = 404.7848 Ω` at `ω0` versus `Rd = 394.7841 Ω`). At anti-resonance the tank therefore presents a purely resistive impedance:
 
 ```
 Rd = L/(R·C) = 0.1/(10 × 25.3303×10⁻⁶) = 394.7841 Ω
@@ -428,7 +431,7 @@ Always ask where `ω0` falls in any LC installation before energising. Five seco
 
 **Solution:**
 
-1. Half-power (3 dB) frequencies: `f1 = 100 − 7.9577 = 92.0423 Hz`; `f2 = 100 + 7.9577 = 107.9577 Hz`. (For high Q the edges sit symmetrically in angular frequency; exact roots differ negligibly here.)
+1. Half-power (3 dB) frequencies, exact roots of Section 5.3.2 with `α = R/(2L) = 50 rad/s` and `ω0 = 628.3185 rad/s`: `ω1,2 = ∓50 + √(50² + 628.3185²)`, giving `f1 = 92.3584 Hz` and `f2 = 108.2739 Hz`. The arithmetic-symmetric shortcut `f0 ± Δf/2` would print 92.0423 / 107.9577 Hz — wrong by 0.32 Hz already at `Q = 6.28`, and the error grows as Q falls. Geometric check: `92.3584 × 108.2739 = 10000.0 = f0²` ✓.
 
 2. At f1 and f2 the current falls to `1/√2 = 0.7071` of its resonant peak and power to half.
 
@@ -486,15 +489,15 @@ Always ask where `ω0` falls in any LC installation before energising. Five seco
 
 ### 5.6.17 Resonance arithmetic drills
 
-**Worked Example 5.13 — hundred-volt drive.**
+**Worked Example 5.13 — off-resonance drive at 120 Hz.**
 
-**Problem:** Series branch of Worked Example 5.9 at resonance (pure 10 Ω) driven by 100 V. Find the current.
+**Problem:** Series branch of Worked Example 5.9 (`R = 10 Ω`, `L = 0.1 H`, `C = 25.3303 µF`, resonant at 100 Hz) driven by 100 V at 120 Hz. Find the current and the element voltages.
 
 **Solution:**
 
-1. Same branch at resonance (pure 10 Ω) driven by 100 V: current `I = 100/10 = 10 A`; coil and capacitor voltages each `10 × 62.8319 = 628.319 V`.
+1. At 120 Hz: `ω = 753.9822 rad/s`, `XL = 75.3982 Ω`, `XC = 52.3599 Ω`, net `X = 23.0384 Ω` inductive, `|Z| = √(10² + 23.0384²) = 25.1151 Ω`. Current `I = 100/25.1151 = 3.9817 A`.
 
-2. Supply 100 V produces 628 V across storage elements — magnification Q = 6.2832 applied directly.
+2. Element voltages: `VL = I·XL = 3.9817 × 75.3982 = 300.2113 V`; `VC = I·XC = 3.9817 × 52.3599 = 208.48 V`. Off resonance the magnifications no longer match and neither equals `Q × 100 V` — Q-times-supply is a resonance-only relation.
 
 3. Insulation and capacitor voltage ratings must cover resonance transients during sweep or tuning, even when steady operating voltage is modest.
 
@@ -503,21 +506,21 @@ Always ask where `ω0` falls in any LC installation before energising. Five seco
 **Engineering check:** Resonance is energy circulation; ratings follow circulation. ✓
 
 
-**Worked Example 5.14 — fractional bandwidth.**
+**Worked Example 5.14 — selectivity design: choosing R.**
 
-**Problem:** Series branch of Worked Example 5.9: resonance at `f0 = 100 Hz` with quality factor `Q = 6.2832`. Find the fractional bandwidth in percent.
+**Problem:** A receiver front-end must pass 100 Hz but halve the current at 130 Hz for the same drive voltage. Using the series branch elements of Worked Example 5.9 (`L = 0.1 H`, `C = 25.3303 µF`), find the largest series resistance R meeting the specification, and the resulting Q.
 
 **Solution:**
 
-1. Bandwidth: `Δf = f0/Q = 100/6.2832 = 15.9155 Hz`.
+1. Halved current means `|Z(130 Hz)| = 2R` (resonant current is `V/R`). At 130 Hz: `XL = 81.6814 Ω`, `XC = 48.3322 Ω`, net `X = 33.3492 Ω`. The condition `R² + X² = (2R)²` gives `X² = 3R²`, so `Rmax = X/√3 = 19.2542 Ω`.
 
-2. Fractional bandwidth: `Δf/f0 × 100 = 15.9155%`.
+2. Resulting `Q = ω0L/R = 62.8319/19.2542 = 3.2632`, fractional bandwidth `1/Q = 30.6%`. Any R above 19.2542 Ω fails the 130 Hz rejection; below it, selectivity improves at the price of insertion loss and component voltage stress (Worked Example 5.13's numbers).
 
 3. Filter datasheets quote fractional bandwidth when centre frequencies vary across a product family; Q then reads off directly.
 
 4. Narrowband RF channels live below 1 percent fractional bandwidth (crystal territory). Audio tone controls live at tens of percent. Power-frequency correction banks avoid the resonance band altogether by detuning (Sections 5.6, 5.8 extended studies).
 
-**Engineering check:** Since `Q = f0/Δf`, fractional bandwidth is simply `100/Q` percent: `100/6.2832 = 15.9155%`. Both routes agree. ✓
+**Engineering check:** At `R = 19.2542 Ω`: `|Z(130)| = √(19.2542² + 33.3492²) = 38.5084 Ω = 2R` ✓ — current exactly halved against resonance, as specified.
 
 **Worked Example 5.15 — tank var circulation.**
 
