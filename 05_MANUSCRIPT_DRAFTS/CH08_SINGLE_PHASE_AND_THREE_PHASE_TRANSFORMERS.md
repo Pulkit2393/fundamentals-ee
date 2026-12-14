@@ -107,7 +107,8 @@ Core-loss component `Iw = Pc/V` is in phase with voltage.
 `Ic` (core-loss, sometimes written `Iw`) plus `Im` gives `I0` by phasor sum:
 
 ```
-I0² = Im² + Iw²        Pc = V × Iw
+I0² = Im² + Iw²
+Pc = V × Iw
 ```
 
 Core loss `Pc` is hysteresis plus eddy loss at rated flux.
@@ -216,7 +217,8 @@ The ± sign carries the physics. State that the approximation neglects the quadr
 Efficiency is output over input:
 
 ```
-η = P_out / (P_out + P_core + P_cu)        P_cu(x) = x² × P_cu_full-load
+η = P_out / (P_out + P_core + P_cu)
+P_cu(x) = x² × P_cu_full-load
 ```
 
 `x` is load fraction. Core loss is constant at rated voltage.
@@ -224,7 +226,8 @@ Copper loss varies with current squared.
 Maximum efficiency occurs when copper loss equals core loss:
 
 ```
-x² P_cu,FL = P_core        x = √(P_core / P_cu,FL)
+x² P_cu,FL = P_core
+x = √(P_core / P_cu,FL)
 ```
 
 **Worked Example 8.6 — efficiency figures.**
@@ -354,7 +357,7 @@ OC and SC tests in Appendix B are their programme reduced to bench practice.
 
 ### Extended study: OC and SC tests with numbers
 
-**Worked Example 8.7 — separations from nameplate tests.**
+**Worked Example 8.20 — separations from nameplate tests.**
 
 **Problem:** Unit: 4000 VA, 400/400 V isolation (a = 1 for arithmetic clarity; referral identical). Find %R and %X from the nameplate tests.
 
@@ -508,7 +511,7 @@ The hum is thus a diagnostic instrument: sudden change means developing mechanic
 
 **Worked Example 8.11 — the curve in numbers.**
 
-**Problem:** Unit of Examples 8.7-8.8: core loss 120 W constant, full-load copper loss 200 W, full-load output 3200 W at pf 0.8. Find the efficiency at quarter, three-quarter and full load.
+**Problem:** Unit of Worked Examples 8.20-8.8: core loss 120 W constant, full-load copper loss 200 W, full-load output 3200 W at pf 0.8. Find the efficiency at quarter, three-quarter and full load.
 
 **Solution:**
 
@@ -587,7 +590,7 @@ BEE scope: fluent conversion between the three statements (ohms, volts at test, 
 
 **Worked Example 8.21 — standing loss percentage.**
 
-**Problem:** Unit of Examples 8.7–8.20: core loss 120 W on a 4000 VA rating. Find the standing core loss as a percentage of rated VA.
+**Problem:** Unit of Worked Examples 8.20–8.8: core loss 120 W on a 4000 VA rating. Find the standing core loss as a percentage of rated VA.
 
 **Solution:**
 
@@ -623,11 +626,11 @@ BEE scope: fluent conversion between the three statements (ohms, volts at test, 
 - **P8.10** Primary has 1000 turns at 2300 V. Secondary has 100 turns. Find secondary voltage (ideal). `[B]`
 - **P8.11** Two 230 V secondary transformers, `%Z = 5%`, are paralleled with a 0.5% voltage-ratio mismatch. Estimate the circulating current as a percentage of rated. `[B]`
 - **P8.12** Open-circuit test: 230 V applied to LV, no-load current 1 A at 0.2 pf. Find Rc and Xm. `[B]`
-- **P8.13** Short-circuit test: rated 5 A needs only 20 V applied (400 V rated); input 80 W. Find Zeq, Heq, Xeq and %Z. `[B]`
+- **P8.13** Short-circuit test: rated 5 A needs only 20 V applied (400 V rated); input 80 W. Find Zeq, Req, Xeq and %Z. `[B]`
 
 **Section C — extension.**
-- **P8.14** For P8.6 losses, find load fraction for maximum efficiency. `[C]`
-- **P8.15** For P8.6 at pf 0.9, find maximum efficiency. `[C]`
+- **P8.14** For P8.9 losses, find load fraction for maximum efficiency. `[C]`
+- **P8.15** For P8.9 at pf 0.9, find maximum efficiency. `[C]`
 - **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[B]`
 - **P8.17** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
 - **P8.18** Derive that regulation is maximum when `tanφ = %X/%R` (lagging) and state why a small `%R` transformer regulates worst at a leading pf. `[C]`

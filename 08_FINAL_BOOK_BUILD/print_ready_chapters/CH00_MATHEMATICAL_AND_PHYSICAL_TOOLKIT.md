@@ -136,7 +136,7 @@ A complex number is written `a + jb`. Here `a` is the real part and `b` is the i
 Rectangular form lists the two parts directly: `a + jb`. Polar form lists a magnitude and an angle: `M∠θ`. The magnitude is `M = √(a^2 + b^2)`. The angle is `θ = tan^-1(b/a)`, with care about the quadrant. Conversion back to rectangular form uses:
 
 ```
-a = M cos θ        b = M sin θ
+a = M cos θ b = M sin θ
 ```
 
 Euler's relation links the two forms in one line:
@@ -231,7 +231,7 @@ The conjugate of `a + jb` is `a - jb`. Its angle has the opposite sign. Its magn
 
 ### 0.4.1 From sine wave to phasor
 
-A sinusoid has the form `v(t) = V_m sin(ωt + θ)`. Here `V_m` is the peak value. `ω` is the angular frequency in radians per second. `θ` is the phase angle at time zero. The phasor of this sinusoid is `**V** = V_m∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
+A sinusoid has the form `v(t) = V_m sin(ωt + θ)`. Here `V_m` is the peak value. `ω` is the angular frequency in radians per second. `θ` is the phase angle at time zero. The phasor of this sinusoid is `V = V_m∠θ` when the sine form is the reference. All sinusoids in one circuit share the same `ω`. So their phasors can be added and divided like complex numbers. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. Chapter 4 uses these two facts on every page.
 
 A cosine reference is equally common. Since `sin(x) = cos(x - 90°)`, the same physical wave `v(t) = 50 sin(ωt + 30°)` also equals `50 cos(ωt - 60°)`. Its cosine-reference phasor is `50∠-60°`. State the reference once, then never change it mid-problem.
 
@@ -257,7 +257,7 @@ A cosine reference is equally common. Since `sin(x) = cos(x - 90°)`, the same p
 
 ### 0.4.2 Impedance in one paragraph
 
-Impedance `**Z**` is phasor voltage divided by phasor current. A resistor has impedance `R`, a pure real number. An inductor has impedance `jωL`, purely imaginary and positive. A capacitor has impedance `1/(jωC) = -j/(ωC)`, purely imaginary and negative. Chapter 4 derives each of these results. Here they are stated only so the symbols are not strangers later.
+Impedance `Z` is phasor voltage divided by phasor current. A resistor has impedance `R`, a pure real number. An inductor has impedance `jωL`, purely imaginary and positive. A capacitor has impedance `1/(jωC) = -j/(ωC)`, purely imaginary and negative. Chapter 4 derives each of these results. Here they are stated only so the symbols are not strangers later.
 
 ## 0.5 Determinants and Cramer's rule
 
@@ -268,7 +268,7 @@ Many circuit steps produce two unknown quantities at once. The unknowns might be
 For equations `a1 x + b1 y = c1` and `a2 x + b2 y = c2`, define `D = a1 b2 - a2 b1`. If `D` is not zero, the solution is:
 
 ```
-x = (c1 b2 - c2 b1) / D        y = (a1 c2 - a2 c1) / D
+x = (c1 b2 - c2 b1) / D y = (a1 c2 - a2 c1) / D
 ```
 
 If `D = 0`, the equations are either dependent or contradictory. Dependent equations describe the same line. Contradictory equations describe parallel lines that never meet. In circuits, `D = 0` usually signals a degenerate circuit model worth re-examining, not a number to force through the formula.

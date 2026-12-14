@@ -24,7 +24,7 @@ Four quantities describe every magnetic problem.
 Material law links `B` and `H`:
 
 ```
-B = μ H        μ = μ0 μr        μ0 = 4π × 10^-7 H/m
+B = μ H μ = μ0 μr μ0 = 4π × 10^-7 H/m
 ```
 
 `μr` is relative permeability. Iron alloys reach `μr` of thousands when unsaturated. Air has `μr = 1` always. That contrast explains gap dominance in Section 7.3.
@@ -34,7 +34,7 @@ B = μ H        μ = μ0 μr        μ0 = 4π × 10^-7 H/m
 For a uniform path of length `l` and area `A`:
 
 ```
-R_m = l/(μ A)        F = Φ R_m        permeance P_m = 1/R_m
+R_m = l/(μ A) F = Φ R_m permeance P_m = 1/R_m
 ```
 
 Series paths add reluctances. Parallel paths add permeances. Exactly like resistances and conductances. Leakage flux takes unintended parallel paths. Fringing spreads flux at gaps and enlarges effective area. Both effects are corrections, estimated after the ideal calculation. Chapter 8 transformers minimise leakage by coupling windings on one core.
@@ -397,19 +397,19 @@ Unintended air paths between core limbs add parallel reluctances stealing flux f
 
 ### 7.7.22 Permeance Viewpoint `[Advanced Extension]`
 
-Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calculation: permeances `5.0000 µH`-class units (1/200000 = 5.0000×10<sup>-6</sup> Wb/A-t) sum to `8.3333×10^-6`, inverting to the 120000 equivalent. Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
+Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (`ℛ1 = 200000`, `ℛ2 = 300000 A-t/Wb`): permeances `5.0000 µWb/A-t` (1/200000 = 5.0000×10<sup>-6</sup> Wb/A-t) and `3.3333×10^-6 Wb/A-t` (1/300000) sum to `8.3333×10^-6 Wb/A-t`, inverting to the 120000 A-t/Wb equivalent. Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
 
 ### 7.7.23 Saturation Ceiling Check
 
 **Worked Example 7.13 — when linear L lies.**
 
-**Problem:** Series path of Examples 7.9/7.16 carries Φ = 0.001 Wb. Suppose pole area `A = 5×10^-4 m^2` (Example 7.9 core). Find the flux density B and judge saturation against the knee.
+**Problem:** Series path of Worked Example 7.9 carries Φ = 0.001 Wb. Suppose pole area `A = 5×10^-4 m^2` (the Worked Example 7.9 core: `N = 200` turns, 1 mm air gap). Find the flux density B and judge saturation against the knee.
 
 **Solution:**
 
 1. `Flux density: B = Φ/A = 0.001/0.0005 = 2 T`.
 
-2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The linear inductance `L = 0.125 H` from the series-reluctance calculation overstates incremental inductance here.
+2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The core's linear inductance, computed explicitly as `L = N^2/ℛtot = 200^2/1.5915×10^6 = 0.0251 H` (gap reluctance `ℛgap = 10^-3/(4π×10^-7 × 5×10^-4) = 1.5915×10^6 A-t/Wb`, iron path neglected as in Worked Example 7.9), overstates incremental inductance here.
 
 3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Section 7.8 saturation discipline.
 
@@ -443,7 +443,7 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calcul
 - **P7.13** Gapped core: iron `le = 0.4 m`, `μr = 1000`; gap `lg = 0.5 mm`; `A = 4×10^-4 m^2`; `N = 250`. Find L. `[B]`
 
 **Section C — extension.**
-- **P7.14** For P7.5 coils in series opposition, find total inductance. `[C]`
+- **P7.14** For P7.4 coils in series opposition, find total inductance. `[C]`
 - **P7.15** An air gap carries `B = 1 T`. Find `H` in the gap and explain the design consequence. `[C]`
 - **P7.16** `M = 0.12 H`, `L1 = 0.09 H`, `L2 = 0.25 H`. Find `k`. `[C]`
 - **P7.17** The solenoid of Worked Example 7.4 carries 2 A. Find stored energy. `[C]`

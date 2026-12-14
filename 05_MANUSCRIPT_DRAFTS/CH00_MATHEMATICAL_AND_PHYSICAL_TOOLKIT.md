@@ -175,7 +175,8 @@ The angle is `θ = tan^-1(b/a)`, with care about the quadrant.
 Conversion back to rectangular form uses:
 
 ```
-a = M cos θ        b = M sin θ
+a = M cos θ
+b = M sin θ
 ```
 
 Euler's relation links the two forms in one line:
@@ -283,7 +284,7 @@ A sinusoid has the form `v(t) = V_m sin(ωt + θ)`.
 Here `V_m` is the peak value.
 `ω` is the angular frequency in radians per second.
 `θ` is the phase angle at time zero.
-The phasor of this sinusoid is `**V** = V_m∠θ` when the sine form is the reference.
+The phasor of this sinusoid is `V = V_m∠θ` when the sine form is the reference.
 All sinusoids in one circuit share the same `ω`.
 So their phasors can be added and divided like complex numbers.
 Differentiation becomes multiplication by `jω`.
@@ -318,7 +319,7 @@ State the reference once, then never change it mid-problem.
 
 ### 0.4.2 Impedance in one paragraph
 
-Impedance `**Z**` is phasor voltage divided by phasor current.
+Impedance `Z` is phasor voltage divided by phasor current.
 A resistor has impedance `R`, a pure real number.
 An inductor has impedance `jωL`, purely imaginary and positive.
 A capacitor has impedance `1/(jωC) = -j/(ωC)`, purely imaginary and negative.
@@ -340,7 +341,8 @@ define `D = a1 b2 - a2 b1`.
 If `D` is not zero, the solution is:
 
 ```
-x = (c1 b2 - c2 b1) / D        y = (a1 c2 - a2 c1) / D
+x = (c1 b2 - c2 b1) / D
+y = (a1 c2 - a2 c1) / D
 ```
 
 If `D = 0`, the equations are either dependent or contradictory.

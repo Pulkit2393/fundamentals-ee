@@ -37,7 +37,8 @@ Time constant is `T = RC`.
 With `v_C(0) = 0`:
 
 ```
-v_C(t) = Vs (1 - e^(-t/T))        i_C(t) = (Vs/R) e^(-t/T)
+v_C(t) = Vs (1 - e^(-t/T))
+i_C(t) = (Vs/R) e^(-t/T)
 ```
 
 At `t = 0` the capacitor acts like a short circuit.
@@ -65,7 +66,8 @@ Voltage rises to `Vs`.
 With the source disconnected, the capacitor empties through `R`:
 
 ```
-v_C(t) = V0 e^(-t/T)        T = RC
+v_C(t) = V0 e^(-t/T)
+T = RC
 ```
 
 **Worked Example 3.2 — RC discharge.**
@@ -197,7 +199,9 @@ A series loop of `R`, `L`, `C` with initial energy obeys:
 
 ```
 L d²q/dt² + R dq/dt + q/C = 0        (q = capacitor charge, i = dq/dt)
-α = R/(2L)        ω0 = 1/√(LC)        ωd = √(ω0² - α²)  when α < ω0
+α = R/(2L)
+ω0 = 1/√(LC)
+ωd = √(ω0² - α²)  when α < ω0
 ```
 
 Regimes follow Chapter 0, Section 0.9.
@@ -419,7 +423,7 @@ Knowing the lineage helps: Chapter 0 algebra and Chapter 3 exponentials are one 
 
 ### Extended study: RL step response with numbers
 
-**Worked Example 3.7 — energising a coil.**
+**Worked Example 3.14 — energising a coil.**
 
 **Problem:** `L = 0.5 H`, `R = 10 Ω`, step source 100 V applied at t = 0, initial current zero. Find i(t) and its values at one, three and five time constants.
 
@@ -533,7 +537,7 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 
 **Engineering check:** Charging landmarks are the complements: 63.2 / 86.5 / 95.0 / 99.3 percent reached at 1τ / 2τ / 3τ / 5τ, which is why oscilloscope traces are sanity-checked by eye against these percentages before anything is measured precisely. ✓
 
-Energy landmarks halve twice as fast (square law): a capacitor storing `5 J` falls to `5·e^-2 = 0.6767 J` (13.53 percent) after one τ, because energy squares the voltage ratio (36.79 percent squared). The inductor row tells the same story in amperes, starting from the 10 A steady current under 100 V of Example 3.7: at one τ the freewheel current is `3.6788 A`, at two τ `1.3534 A`, at three τ `0.4979 A`.
+Energy landmarks halve twice as fast (square law): a capacitor storing `5 J` falls to `5·e^-2 = 0.6767 J` (13.53 percent) after one τ, because energy squares the voltage ratio (36.79 percent squared). The inductor row tells the same story in amperes, starting from the 10 A steady current under 100 V of Worked Example 3.14: at one τ the freewheel current is `3.6788 A`, at two τ `1.3534 A`, at three τ `0.4979 A`.
 Radioactive decay, capacitor discharge and drug clearance share this landmark vocabulary because the mathematics is identical; examiners probe exactly the voltage-versus-energy half-life distinction (factor two) that the table makes unavoidable.
 Pulsed-power engineers budget shot energy at these landmarks: a discharge bank delivers most of its joules inside the first time constant whatever the resistor — resistance chooses when, not how much. Thermal fusing integrates `I²R` likewise: energy-based trip curves are this chapter's integrals wearing protection costumes.
 

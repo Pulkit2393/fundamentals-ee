@@ -133,7 +133,7 @@ SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`
 **Procedure.** Connect wattmeters in standard two-wattmeter arrangement.
 Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtract then.
 **Observations.** Table: load | W1 | W2 | sum | pf from tan formula.
-**Calculations.** `P = W1 ± W2`; `tan φ = √3(W1-W2)/(W1+W2)`.
+**Calculations.** `P = W1 ± W2`; `tan φ = √3(W2-W1)/(W1+W2)`.
 **Precautions.** Phase sequence matters for meter roles. Label lines R, Y, B.
 **Viva.** When does one wattmeter read negative?
 

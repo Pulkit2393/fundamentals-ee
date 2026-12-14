@@ -12,7 +12,7 @@ Average power does useful work. Resonance also governs magnetic energy exchange,
 
 ## 5.1 Average, reactive and apparent power
 
-For rms phasors `**V**`, `**I**` with load angle `φ` (voltage minus current):
+For rms phasors `V`, `I` with load angle `φ` (voltage minus current):
 
 ```
 P = V_rms I_rms cos φ        average power, watts Q = V_rms I_rms sin φ        reactive power, var (positive inductive) S = V_rms I_rms              apparent power, VA pf = cos φ = P/S
@@ -21,7 +21,7 @@ P = V_rms I_rms cos φ        average power, watts Q = V_rms I_rms sin φ       
 Complex power compresses all three:
 
 ```
-**S** = **V I*** = P + jQ
+S = V I* = P + jQ
 ```
 
 The star is the conjugate of current (Chapter 0). Positive `Q` means inductive (lagging) load. Negative `Q` means capacitive (leading) load. Resistor absorbs `P` only. Ideal `L` and `C` absorb and return `Q` only. Inductors and capacitors exchange energy every quarter cycle.
@@ -67,7 +67,7 @@ Expand with `cos(2ωt − φ) = cos2ωt·cosφ + sin2ωt·sinφ` and name `P = V
 
 `p(t) = P·(1 − cos 2ωt) − Q·sin 2ωt`
 
-The oscillation amplitude is `√(P^2 + Q^2) = |S|`, which is why Worked Example 5.7 extrema sit at `P ± |S|`. In phasors, average products pick the conjugate: `**S** = **V**·**I*** = P + jQ`, because `Re{**V**·**I***} = Vrms·Irms·cosφ` while `Im{**V**·**I***} = Vrms·Irms·sinφ` for lagging current — the conjugate is what turns the current angle negative in the product. This one convention (current conjugate, never both) is used book-wide.
+The oscillation amplitude is `√(P^2 + Q^2) = |S|`, which is why Worked Example 5.7 extrema sit at `P ± |S|`. In phasors, average products pick the conjugate: `S = V·I* = P + jQ`, because `Re{V·I*} = Vrms·Irms·cosφ` while `Im{V·I*} = Vrms·Irms·sinφ` for lagging current — the conjugate is what turns the current angle negative in the product. This one convention (current conjugate, never both) is used book-wide.
 
 ![Figure 5.2: Power triangle](../../06_BOOK_ASSETS/figures/fig14_power_triangle.png)
 
@@ -116,7 +116,7 @@ After: 5000/230 = 21.7391 A
 Series `RLC` impedance is `Z = R + j(ωL - 1/(ωC))`. Reactances cancel when `ωL = 1/(ωC)`. Resonant angular frequency and frequency are:
 
 ```
-ω0 = 1/√(LC)        f0 = 1/(2π√(LC))
+ω0 = 1/√(LC) f0 = 1/(2π√(LC))
 ```
 
 At resonance `Z = R`, current is maximal and in phase with supply. Power factor is unity. Inductor and capacitor voltages are equal and opposite. Each can far exceed supply voltage. That magnification is series resonance's gift and hazard.
@@ -132,7 +132,7 @@ Q = ω0 L / R = 1/(ω0 C R) = (1/R) √(L/C)
 Bandwidth (between half-power frequencies) is:
 
 ```
-BW = f0 / Q = R/(2πL)        in hertz
+BW = f0 / Q = R/(2πL) in hertz
 ```
 
 High `Q` means sharp peak and narrow bandwidth. Low `Q` means broad, forgiving response. Radio tuning exploits high `Q`. Power circuits avoid accidental resonance at operating frequency.
@@ -245,7 +245,7 @@ Maximum average power from a reactive source needs complex conjugate load: `Z_L 
 
 ### 5.6.3 Reading Bode magnitudes `[Advanced Extension]`
 
-The impedance values of Worked Example 5.10 convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points. Transfer-function view: with `H(jω) = **V**out/**V**in`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic.
+The impedance values of Worked Example 5.6 convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points. Transfer-function view: with `H(jω) = Vout/Vin`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic.
 
 For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners. Slope reasoning comes first; points second.
 
@@ -361,7 +361,7 @@ Two tuned circuits coupled at coefficient k split into two resonance peaks when 
 
 **Worked Example 5.10 — half-power frequencies locate the edges.**
 
-**Problem:** Series branch of Example 5.5: `f0 = 100 Hz`, bandwidth `Δf = 15.9155 Hz`. Find the half-power frequencies f1 and f2 and the quality factor Q.
+**Problem:** Series branch of Worked Example 5.8: `f0 = 100 Hz`, bandwidth `Δf = 15.9155 Hz`. Find the half-power frequencies f1 and f2 and the quality factor Q.
 
 **Solution:**
 
@@ -381,13 +381,13 @@ Two tuned circuits coupled at coefficient k split into two resonance peaks when 
 
 Network resonance between cable capacitance and transformer inductance inverts during light-load switching, producing sustained overvoltages (ferroresonance family, Section 5.5 hazards). Harmonic currents from drives amplify through capacitor banks whose resonance aligns with a harmonic order. Detuning reactors retune banks below the fifth harmonic typically.
 
-series-compensated transmission lines cancel line reactance at fundamental to transfer more power — deliberate utility-scale resonance management. The Chapter 5 vocabulary (f0, Q, magnification) operates at every voltage level here. Protection philosophy: detect, detune locally, or ride through with rated margins. BEE scope: name the phenomenon and the detuning remedy in one line each.
+Series-compensated transmission lines cancel line reactance at fundamental to transfer more power — deliberate utility-scale resonance management. The Chapter 5 vocabulary (f0, Q, magnification) operates at every voltage level here. Protection philosophy: detect, detune locally, or ride through with rated margins. BEE scope: name the phenomenon and the detuning remedy in one line each.
 
 ### 5.6.19 Tank Current Minimum in Numbers
 
 **Worked Example 5.11 — parallel tank line current.**
 
-**Problem:** Tank of Example 5.7: dynamic resistance `Rd = 394.7841 Ω` at 100 Hz anti-resonance. Find the line current at 230 V excitation.
+**Problem:** Tank of Worked Example 5.9: dynamic resistance `Rd = 394.7841 Ω` at 100 Hz anti-resonance. Find the line current at 230 V excitation.
 
 **Solution:**
 
@@ -405,7 +405,7 @@ series-compensated transmission lines cancel line reactance at fundamental to tr
 
 ### 5.6.20 Tank Circulation at Mains Voltage
 
-**Worked Example 5.12 — branch current in the Example 5.7 tank.**
+**Worked Example 5.12 — branch current in the Worked Example 5.9 tank.**
 
 **Problem:** Tank elements `L = 0.1 H` (XL = 62.8319 Ω at 100 Hz) and `C = 25.3303 µF` (XC = 62.8319 Ω), excited at 230 V. Find the branch circulating current and its ratio to the line current.
 
@@ -413,7 +413,7 @@ series-compensated transmission lines cancel line reactance at fundamental to tr
 
 1. Branch circulating current: `Ibranch = 230/62.8319 = 3.6606 A`.
 
-2. Line current at anti-resonance: `230/394.7841 = 0.5826 A` (Example 5.8).
+2. Line current at anti-resonance: `230/394.7841 = 0.5826 A` (Worked Example 5.11).
 
 3. Ratio 6.2832 = Q, as duality demands.
 
@@ -435,7 +435,7 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 
 **Worked Example 5.13 — hundred-volt drive.**
 
-**Problem:** Same branch at resonance (pure 10 Ω) driven by 100 V. Find the current.
+**Problem:** Series branch of Worked Example 5.8 at resonance (pure 10 Ω) driven by 100 V. Find the current.
 
 **Solution:**
 
@@ -453,7 +453,7 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 
 **Worked Example 5.14 — fractional bandwidth.**
 
-**Problem:** Series branch of Example 5.5: resonance at `f0 = 100 Hz` with quality factor `Q = 6.2832`. Find the fractional bandwidth in percent.
+**Problem:** Series branch of Worked Example 5.8: resonance at `f0 = 100 Hz` with quality factor `Q = 6.2832`. Find the fractional bandwidth in percent.
 
 **Solution:**
 
@@ -510,9 +510,9 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 - **P5.13** A resonator has f0 = 200 Hz and bandwidth 25 Hz (half-power). Find Q. `[B]`
 
 **Section C — extension.**
-- **P5.14** For the circuit of P5.5 and P5.6 taken together, find resonant bandwidth. `[C]`
+- **P5.14** For the circuit of P5.8, find resonant bandwidth. `[C]`
 - **P5.15** A series resonant circuit has `Q = 5`. With 20 V rms at resonance, find inductor voltage magnitude. `[C]`
-- **P5.16** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.5. `[C]`
+- **P5.16** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.3. `[C]`
 - **P5.17** A 10 kW load at 230 V has pf 0.7071 lagging. Find supply current before correction and capacitor vars for unity correction. `[C]`
 - **P5.18** Derive from `p(t) = P(1 − cos2ωt) − Q sin2ωt` that the extrema are `P ± |S|`. `[C]`
 - **P5.19** Design: choose C for a parallel tank with `L = 10 µH` resonant at 1 MHz. `[C]`

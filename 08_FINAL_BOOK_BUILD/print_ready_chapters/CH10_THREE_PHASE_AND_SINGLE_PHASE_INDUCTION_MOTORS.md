@@ -44,7 +44,7 @@ n_s = 120 f / P        rpm, with P = number of poles
 Rotor conductors cut the rotating field. Emf is induced; rotor currents flow. Rotor frequency is slip frequency:
 
 ```
-s = (n_s - n_r)/n_s        f_r = s × f
+s = (n_s - n_r)/n_s f_r = s × f
 ```
 
 Rotor speed `n_r` is always below `n_s` under load. At `n_r = n_s`, relative motion vanishes. Induction vanishes. Torque vanishes. A loaded induction motor must slip to work.
@@ -323,7 +323,7 @@ Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor coppe
 
 4. Shaft speed 1440 rpm (Example 10.6). Shaft torque a shade lower after friction/windage.
 
-5. Compare Example 10.9 (20 kW, s = 0.05): rotor heating doubled by both Pg and s growth. Thermal design follows the product.
+5. Rotor heating grows with both Pg and s together (a 20 kW drive at s = 0.05 would dissipate `0.05 × 20000 = 1000 W` in the rotor, against 600 W here). Thermal design follows the product.
 
 **Engineering check:** Slip is thus simultaneously a speed measurement, a frequency ratio (Rotor Hz) and a loss fraction. Teach all three readings as one concept. ✓
 
@@ -345,7 +345,7 @@ DOL inrush of 5–7× full-load current decays as speed rises and slip falls (ro
 
 3. The cancellation `Pm = (1−s)Pg` is why both routes agree; any disagreement in examination answers signals an arithmetic slip.
 
-4. Audit habit: compute torque once from Pg/ωs and once from Pm/ωr (Example 10.9 pattern) whenever data allows.
+4. Audit habit: compute torque once from Pg/ωs and once from Pm/ωr (Worked Example 10.3 pattern) whenever data allows.
 
 **Engineering check:** Reports presenting both routes remain correct even under rounding drift. ✓
 

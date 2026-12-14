@@ -98,7 +98,7 @@ Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P
 Supply voltage drives current into armature conductors. Forces on conductors produce torque. Rotation induces back emf `E_b` opposing the supply. Armature circuit equation becomes:
 
 ```
-V = E_b + I_a R_a        I_a = (V - E_b)/R_a
+V = E_b + I_a R_a I_a = (V - E_b)/R_a
 ```
 
 Power flow has three stages. Electrical input: `P_in = V I_a`. Armature copper loss: `P_cu = I_a^2 R_a`. Electromechanical power: `P_m = E_b I_a`. Shaft power subtracts iron, friction and windage losses. Torque follows from `P_m = T ω`.
@@ -344,11 +344,11 @@ Load current mmf distorts the main flux pole-to-pole (cross-magnetising) and wea
 
 ### 9.7.16 Shunt Torque-Speed Ladder Unified
 
-The droop method of Example 9.13 and the torque identity `T = Eb·Ia/ω` together price every load point of a shunt motor. One worked audit first, then the ladder it belongs to — the per-point drills collapse into a single comparative table because flux is constant and only `Eb` sags.
+The droop method of Worked Example 9.6 and the torque identity `T = Eb·Ia/ω` together price every load point of a shunt motor. One worked audit first, then the ladder it belongs to — the per-point drills collapse into a single comparative table because flux is constant and only `Eb` sags.
 
 **Worked Example 9.12 — forty-five amperes, droop and torque together.**
 
-**Problem:** Shunt motor of Example 9.13 (230 V, Ra = 0.2 Ω, flux constant) at `Ia = 45 A`, 1500 rpm class (`ω = 157.0796 rad/s`). Find Eb, the speed ratio and the shaft torque at 45 A.
+**Problem:** Shunt motor of Worked Example 9.6 (230 V, Ra = 0.2 Ω, flux constant) at `Ia = 45 A`, 1500 rpm class (`ω = 157.0796 rad/s`). Find Eb, the speed ratio and the shaft torque at 45 A.
 
 **Solution:**
 

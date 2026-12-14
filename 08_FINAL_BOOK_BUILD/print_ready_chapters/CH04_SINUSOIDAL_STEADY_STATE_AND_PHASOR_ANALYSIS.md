@@ -45,17 +45,17 @@ Rms earns its place through heating. Average power in a resistor is `V_rms I_rms
 
 ## 4.3 Phasors for circuit analysis
 
-Chapter 0 froze a sinusoid into magnitude and angle. Now the payoff arrives. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. KCL and KVL keep their form with phasors replacing instantaneous values. Ohm's law generalises to `**V** = **Z I**` with impedance `**Z**`. Every DC method from Chapters 1 and 2 carries over with complex numbers.
+Chapter 0 froze a sinusoid into magnitude and angle. Now the payoff arrives. Differentiation becomes multiplication by `jω`. Integration becomes division by `jω`. KCL and KVL keep their form with phasors replacing instantaneous values. Ohm's law generalises to `V = Z I` with impedance `Z`. Every DC method from Chapters 1 and 2 carries over with complex numbers.
 
 Three element impedances cover all linear AC circuits:
 
 ```
-resistor     Z = R inductor     Z = jωL = jX_L          X_L = ωL = 2πfL capacitor    Z = 1/(jωC) = -jX_C     X_C = 1/(ωC) = 1/(2πfC)
+resistor     Z = R inductor     Z = jωL = jX_L X_L = ωL = 2πfL capacitor    Z = 1/(jωC) = -jX_C X_C = 1/(ωC) = 1/(2πfC)
 ```
 
-Admittance `**Y** = 1/**Z**` serves parallel circuits. Conductance `G` and susceptance `B` are its real and imaginary parts. Reactance is measured in ohms. Susceptance is measured in siemens. Lagging current means inductive load. Leading current means capacitive load.
+Admittance `Y = 1/Z` serves parallel circuits. Conductance `G` and susceptance `B` are its real and imaginary parts. Reactance is measured in ohms. Susceptance is measured in siemens. Lagging current means inductive load. Leading current means capacitive load.
 
-**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{**V**·e^(jωt)}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·**V**·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — and products of sinusoids at one frequency behave the same way, so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Convention lock for this book: phasors below are RMS phasors unless a peak value is written explicitly; the reference direction (current leaving the positive terminal, cosine reference) is fixed in Section 4.0 and never changes mid-example.
+**Derivation (why phasors work).** Write any sinusoid as the real part of a rotating complex exponential: `v(t) = Re{V·e^(jωt)}` with constant complex amplitude **V**. Differentiation acts on the exponential alone: `dv/dt = Re{jω·V·e^(jωt)}`. Differentiation has become multiplication by `jω` — proved, not asserted — and products of sinusoids at one frequency behave the same way, so every `d/dt` in a circuit equation maps to `jω` and every `∫dt` to `1/(jω)`. Convention lock for this book: phasors in Chapter 4 onward are RMS phasors unless peak Vm is explicitly declared, following the passive sign convention (current entering the positive terminal of a passive load).
 
 ## 4.4 Each element alone
 
@@ -120,7 +120,9 @@ Capacitor current leads its voltage by a quarter cycle. Proof: `i = C dv/dt`; di
 Series impedances add as complex numbers:
 
 ```
-Z = R + j(X_L - X_C)        |Z| = √(R² + (X_L - X_C)²)        φ = tan^-1((X_L - X_C)/R)
+Z = R + j(X_L - X_C)
+|Z| = √(R² + (X_L - X_C)²)
+φ = tan^-1((X_L - X_C)/R)
 ```
 
 Current magnitude is `V_rms/|Z|`. Power factor is `cos φ = R/|Z|`. Lagging when `X_L > X_C`. Leading when `X_C > X_L`. Unity when reactances cancel (Chapter 5 resonance).
@@ -221,7 +223,7 @@ Total current is the phasor sum of branch currents. Magnitudes alone never add u
 
 ## 4.7 Phasor-domain systematic analysis `[Advanced Extension]`
 
-Mesh equations (Chapter 1) keep their shape with `**Z**` in place of `R` and phasors in place of DC values. Nodal equations keep their shape with `**Y**` in place of `G`. Thevenin equivalents carry over with complex `**Z**_th`. Superposition still needs independent sources alone, one frequency at a time. Warning: phasors of different frequencies never combine directly. Solve each frequency separately, then add time-domain results (Chapter 5, Section 5.6).
+Mesh equations (Chapter 1) keep their shape with `Z` in place of `R` and phasors in place of DC values. Nodal equations keep their shape with `Y` in place of `G`. Thevenin equivalents carry over with complex `Z_th`. Superposition still needs independent sources alone, one frequency at a time. Warning: phasors of different frequencies never combine directly. Solve each frequency separately, then add time-domain results (Chapter 5, Section 5.6).
 
 ## 4.8 Deep dives
 
@@ -251,7 +253,7 @@ Total: 5 + j10 = 11.1803∠63.4349° A
 
 Mesh impedances: `Z1 = 30 + j40 Ω` (mesh 1 only), `Z2 = j30 Ω` (shared), `Z3 = 40 - j30 Ω` (mesh 2 only). Source `100∠0° V` in mesh 1. Equations: `(Z1+Z2)I1 - Z2 I2 = 100`; `-Z2 I1 + (Z2+Z3) I2 = 0`. Computer algebra (complex arithmetic) gives: `I1 = 1.1429∠-53.1301° A`, `I2 = 0.8571∠36.8699° A`. Voltage across `Z1`: `I1·Z1 = 57.1429∠0.0000° V`.
 *Check:* `Z1` drop is in phase with source here, a coincidence of chosen numbers.
-Method matters more than the coincidence: mesh rules from DC carry over verbatim with `**Z**`.
+Method matters more than the coincidence: mesh rules from DC carry over verbatim with `Z`.
 
 ### 4.8.4 Pioneer spotlight: rotating fields
 
@@ -277,7 +279,7 @@ Nikola Tesla's 1888 polyphase patents turned rotating fields into industry. Ferr
 RMS value depends on waveform shape, not just peak.
 **Worked Example 4.11 — three shapes, one peak each.**
 
-**Problem:** Sine, square, and triangular waves all peak at 311 V. Find the RMS value of each. (For the 325 V peak of Section 4.2, use 229.81 V.)
+**Problem:** Sine, square, and triangular waves all peak at 311 V. Find the RMS value of each. (For the 325 V peak of Worked Example 0.2, use 229.81 V.)
 
 **Solution:**
 
@@ -340,7 +342,7 @@ Reactances scale with frequency: `XL` proportional to f; `XC` inversely proporti
 
 Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`. Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors for power chapters and amplitude phasors where waveforms are drawn.
 
-Declaring the convention on the rough page costs one line and prevents the confusion. Chapter 0 drills (Drill 0.2 pattern) generate amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude. Angle information is convention-independent. Magnitudes scale; phases do not. Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
+Declaring the convention on the rough page costs one line and prevents the confusion. Chapter 0 drills (Worked Drill 0.1 pattern) generate amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude. Angle information is convention-independent. Magnitudes scale; phases do not. Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
 
 ### 4.8.14 Harmonics Awareness
 
@@ -416,7 +418,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 **Worked Example 4.15 — capacitor alone on mains.**
 
-**Problem:** `C = 10 µF` across 230 V, 50 Hz. Reactance `XC = 318.3099 Ω` (Example 4.6). Find the branch current and the reactive power.
+**Problem:** `C = 10 µF` across 230 V, 50 Hz. Reactance `XC = 318.3099 Ω`. Find the branch current and the reactive power.
 
 **Solution:**
 
@@ -428,7 +430,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 4. The 90° lead is the reference direction against which inductive lag is measured in every phasor diagram.
 
-**Engineering check:** Series connection with resistance (Example 4.6) rotated that pure lead back by 72.5594° of resistive opposition. ✓
+**Engineering check:** Series connection with resistance rotated that pure lead back by 72.5594° of resistive opposition. ✓
 
 ### 4.8.20 Reactive Power Circulation `[Advanced Extension]`
 
@@ -469,7 +471,7 @@ The sketch also exposes which quantities the question holds fixed: supply phasor
 
 **Section B — standard.**
 - **P4.7** Series circuit: `R = 24 Ω`, `X_L = 32 Ω`, 100 V rms. Find `|Z|`, current and power factor. `[B]`
-- **P4.8** Series circuit: `R = 8 Ω`, `X_L = 6 Ω`, `X_C = 14 Ω`, source `50∠0° V`. Find `**Z**` and `**I**` in polar form. `[B]`
+- **P4.8** Series circuit: `R = 8 Ω`, `X_L = 6 Ω`, `X_C = 14 Ω`, source `50∠0° V`. Find `Z` and `I` in polar form. `[B]`
 - **P4.9** Find current when 230 V rms, 50 Hz feeds a pure 0.2 H inductor. `[B]`
 - **P4.10** Find current when 230 V rms, 50 Hz feeds a pure 50 µF capacitor. `[B]`
 - **P4.11** For a 200 V peak sine wave, find rms and half-cycle average values. `[B]`

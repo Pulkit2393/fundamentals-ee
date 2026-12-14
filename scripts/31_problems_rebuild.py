@@ -415,10 +415,10 @@ add_problem(p, 'B', 'P8.904', "Open-circuit test: 230 V applied to LV, no-load c
 set_answer('TMP08-P8.904', 'Rc = 1150.0000 Ω; Xm = 234.7369 Ω',
            "Core-loss component `Iw = I0·cosφ`; magnetising `Im = I0·sinφ`; `Rc = V/Iw`, `Xm = V/Im`.",
            "`Iw = 0.2 A`, `Rc = 230/0.2 = 1150 Ω`; `Im = 0.9798 A`, `Xm = 230/0.9798 = 234.7369 Ω`", "230/0.979796")
-add_problem(p, 'B', 'P8.905', "Short-circuit test: rated 5 A needs only 20 V applied (400 V rated); input 80 W. Find Zeq, Heq, Xeq and %Z. `[B]`", 'CH08 add B3')
-set_answer('TMP08-P8.905', 'Zeq = 4.0000 Ω, Heq = 3.2000 Ω, Xeq = 2.4000 Ω; %Z = 5.0000%',
-           "`Zeq = Vsc/Isc`; `Heq = Psc/Isc²`; `Xeq = √(Zeq² − Heq²)`; `%Z = Vsc/Vrated × 100`.",
-           "`Zeq = 20/5 = 4 Ω`; `Heq = 80/25 = 3.2 Ω`; `Xeq = √(16 − 10.24) = 2.4 Ω`; `%Z = 5.00%`", "20/400*100")
+add_problem(p, 'B', 'P8.905', "Short-circuit test: rated 5 A needs only 20 V applied (400 V rated); input 80 W. Find Zeq, Req, Xeq and %Z. `[B]`", 'CH08 add B3')
+set_answer('TMP08-P8.905', 'Zeq = 4.0000 Ω, Req = 3.2000 Ω, Xeq = 2.4000 Ω; %Z = 5.0000%',
+           "`Zeq = Vsc/Isc`; `Req = Psc/Isc²`; `Xeq = √(Zeq² − Req²)`; `%Z = Vsc/Vrated × 100`.",
+           "`Zeq = 20/5 = 4 Ω`; `Req = 80/25 = 3.2 Ω`; `Xeq = √(16 − 10.24) = 2.4 Ω`; `%Z = 5.00%`", "20/400*100")
 add_problem(p, 'C', 'P8.906', "Derive that regulation is maximum when `tanφ = %X/%R` (lagging) and state why a small `%R` transformer regulates worst at a leading pf. `[C]`", 'CH08 add C1')
 set_answer('TMP08-P8.906', 'tanφ = %X/%R = 1.8276 at %R = 2.40, %X = 4.3863 (φ = 61.3265°, instance check)',
            "Differentiate `%R·cosφ + %X·sinφ` with respect to φ: derivative zero at `tanφ = %X/%R`.",

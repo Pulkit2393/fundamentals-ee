@@ -65,13 +65,13 @@ R_sh = I_m R_m / (I - I_m)
 
 **Worked Example 12.1 — shunt design.**
 
-**Problem:** Movement: `I_m = 1 mA`, `R_m = 100 Ω`. Desired range: 10 A. Find the shunt resistance for a 10 A range.
+**Problem:** Movement: `I_m = 1 mA`, `R_m = 50 Ω`. Desired range: 10 A. Find the shunt resistance for a 10 A range.
 
 **Solution:**
 
-1. `R_sh = 0.001 × 100/(10 - 0.001) = 0.010001 Ω`.
+1. `R_sh = 0.001 × 50/(10 - 0.001) = 0.0050005 Ω` (= 50/9999 Ω).
 
-2. About ten milliohms carries 9.999 A of the 10 A.
+2. About five milliohms carries 9.999 A of the 10 A (shunt dissipation `9.999² × 0.0050005 ≈ 0.50 W` at full scale).
 
 **Engineering check:** Shunt wattage rating must exceed `I_shunt² × R_sh` with margin. ✓
 
@@ -144,7 +144,8 @@ Four arms form two dividers across a supply; a detector bridges their midpoints.
 Balance (zero detector current) occurs when the divider ratios match:
 
 ```
-R1/R2 = R3/Rx   so   Rx = R2·R3/R1
+R1/R2 = R3/Rx
+so Rx = R2·R3/R1
 ```
 
 At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector (Figure 12.2).
@@ -288,7 +289,7 @@ A 30 m run of 2.5 mm² copper (ρ = 1.68×10⁻⁸ ohm-m):
 `R_loop = 2 × 1.68e-8 × 30 / 2.5e-6 = 0.4032 Ω`.
 At 16 A the drop is `6.4512 V` (about 2.8 percent of 230 V).
 Long thin runs eat voltage budget and waste heat.
-Conductor sizing balances drop, heating and protection together (Chapter 1, Section 12.5).
+Conductor sizing balances drop, heating and protection together (Chapter 1, Section 1.7.15; Section 12.4).
 
 ### 12.7.3 Earthing resistance awareness
 

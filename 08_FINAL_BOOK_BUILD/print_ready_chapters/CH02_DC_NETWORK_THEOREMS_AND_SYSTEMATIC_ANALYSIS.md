@@ -65,13 +65,13 @@ Any linear two-terminal network behaves, at its terminals, exactly like:
 one voltage source Vth in series with one resistance Rth
 ```
 
-`Vth` is the open-circuit voltage at the terminals. `Rth` is the resistance seen from the terminals with independent sources dead. Dependent sources stay alive when `Rth` is measured. Then `Rth = V_oc / I_sc` is the safe general definition. `I_sc` is the short-circuit current at the terminals.
+`Vth` is the open-circuit voltage at the terminals. `Rth` is the resistance seen from the terminals with independent sources dead. Dependent sources stay alive when `Rth` is measured. Here `I_sc` is the short-circuit current at the terminals. The general method is the external test source: deactivate the independent sources, leave any dependent sources active, apply a test voltage `vtest` at the terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The ratio `Rth = V_oc/I_sc` works only while independent sources remain active in the circuit.
 
 **Structural proof (Thevenin).** Any linear one-port obeys an affine terminal law `V = a − R·I` (two unknowns, fixed by two measurements: open-circuit voltage and any one loaded point). The Thevenin claim is that this law is the whole behaviour of the port: the port's interior can be replaced by one source `Vth = a` in series with one resistance `Rth = R` without changing any terminal current for any load, because an affine law has exactly two degrees of freedom and the equivalent circuit supplies exactly two. Norton's form is the same line read as `I = Isc − V/Rth`. Substitution (Chapter 2.8) is the operational twin: two networks with identical terminal laws are interchangeable everywhere.
 
 ### 2.2.2 Recipe
 
-Step one: remove the load branch. Step two: find open-circuit voltage by nodal or mesh analysis. Step three: find `Rth` by deactivation, or by `V_oc/I_sc` when dependent sources block deactivation. Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
+Step one: remove the load branch. Step two: find open-circuit voltage by nodal or mesh analysis. Step three: find `Rth` by deactivation, or by the external test-source method (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when dependent sources block deactivation. (`V_oc/I_sc` works only while independent sources remain active.) Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
 
 **Worked Example 2.2 — Thevenin equivalent of the Section 2.1 circuit.**
 
@@ -327,7 +327,7 @@ It is power balance generalised to every branch. Chapter 4 recovers ordinary pow
 | Many parallel branches at one node | Nodal analysis |
 | Planar ladder / few windows | Mesh analysis |
 | Several independent sources only | Superposition |
-| Dependent sources present | Nodal or mesh, then `V_oc/I_sc` if Thevenin needed |
+| Dependent sources present | Nodal or mesh, then test-source `Rth = vtest/itest` if Thevenin needed |
 | Balanced three-terminal group | Delta-star conversion |
 
 Graph viewpoint (extension): branches and nodes form a graph. A tree spans all nodes with the fewest branches. Tie-set (fundamental loop) matrices write every KVL equation at once. Cut-set matrices write every KCL equation at once. Computer circuit simulators solve exactly those matrix equations. Hand analysis in this book is the same mathematics, done transparently.
@@ -374,7 +374,7 @@ Gustav Kirchhoff (1824–1887) stated the junction and loop laws in 1845 as a st
 
 - **Deactivating dependent sources.** They stay. Always.
 - **Superposing power.** Currents and voltages superpose; squares do not.
-- **Thevenin resistance by deactivation with dependent sources.** Use `V_oc/I_sc`.
+- **Thevenin resistance by deactivation with dependent sources.** Use the external test source (`Rth = vtest/itest`); `V_oc/I_sc` works only while independent sources remain active.
 - **Maximum power everywhere.** Power systems optimise efficiency and regulation instead.
 - **Delta-star on unbalanced groups with ÷3.** Balanced shortcut only. Unbalanced needs full formulas.
 
@@ -406,7 +406,7 @@ Power balance is the examiner's favourite trap and the student's best audit. Tot
 
 **Worked Example 2.13 — current-source form.**
 
-**Problem:** Take the Example 2.5 network: 12 V source behind 6 Ω, terminal pair across a 4 Ω resistor to ground. Thevenin values were `Vth = 4.80 V`, `Rth = 2.40 Ω`. Find the Norton equivalent at the terminals.
+**Problem:** 12 V source behind 6 Ω, terminal pair across a 4 Ω resistor to ground. Thevenin values are `Vth = 4.80 V`, `Rth = 2.40 Ω`. Find the Norton equivalent at the terminals.
 
 **Solution:**
 
@@ -442,7 +442,7 @@ Power balance is the examiner's favourite trap and the student's best audit. Tot
 
 6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Confusing the two is the standard error here.
 
-**Engineering check:** Power balance verification (Section 2.6) closes every network solution: generated equals absorbed, to rounding. ✓
+**Engineering check:** Power balance verification (Section 2.8; Section 2.10.2) closes every network solution: generated equals absorbed, to rounding. ✓
 ### 2.10.14 Two-Port Networks `[Advanced Extension]`
 
 A two-port (quadripole) describes any network by its port voltages and currents without opening the box: `V1, I1` at the input pair, `V2, I2` at the output pair. Four parameter sets characterise it, chosen by which variables are independent.
@@ -474,7 +474,7 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 - Thevenin: `Vth` open-circuit volts in series with `Rth`. Norton: `IN = Vth/Rth` in parallel.
 - Source transformation swaps series-voltage and parallel-current forms freely.
 - Maximum power: `RL = Rth`, `P_max = Vth^2/(4Rth)`, efficiency only 50 percent.
-- Dependent sources stay alive in every theorem. Use `Rth = V_oc/I_sc` when deactivation fails.
+- Dependent sources stay alive in every theorem. Use the external test source (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when deactivation fails; `Rth = V_oc/I_sc` works only while independent sources remain active.
 - Balanced delta to star divides by 3. Star to delta multiplies by 3.
 
 ## 2.12 Problems

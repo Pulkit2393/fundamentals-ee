@@ -125,7 +125,7 @@ print(f'colon-normalized B/C answers: {norm}')
 # ---------- 2b. stale kept-answer fixes (Phase-1B values, verified) ----------
 ANSWER_FIXES = {
  'P11.16': '0.72 degrees',
- 'P11.17': '500.0 steps/rev',
+ 'P11.17': '200.0 steps/rev',
  'P12.14': 'If = 10.6443 A; Vtouch = 208.7114 V; Ibody = 208.7114 mA',
  'P12.16': 'Ifault = 19.4850 A; Vtouch = 191.0299 V; Ibody = 382.0598 mA',
 }

@@ -50,7 +50,7 @@ Part 1 collects every formula in the book, chapter by chapter. Part 2 keys every
 ### Chapter 6 — Three phase
 - Star: `V_L=sqrt(3) V_ph`, `I_L=I_ph`. Delta: `V_L=V_ph`, `I_L=sqrt(3) I_ph`.
 - Balanced `P=sqrt(3) V_L I_L cos(phi)=3 V_ph I_ph cos(phi)`.
-- Two wattmeters: `W1+W2=P`, `tan(phi)=sqrt(3)(W1-W2)/(W1+W2)`.
+- Two wattmeters: `W1+W2=P`, `tan(phi)=sqrt(3)(W2-W1)/(W1+W2)`.
 
 ### Chapter 7 — Magnetics
 - `B=mu H`, `mu=mu0 mu_r`, `mu0=4 pi e-7`.
@@ -519,7 +519,7 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 1. Formula: At resonance `Q = ω0·L/R` with `ω0 = 1/√(LC)`.
 2. Substitution: `ω0 = 1000 rad/s`; `Q = 1000 × 0.05/10 = 5.0`
 - **P5.14**: 31.831 Hz
-1. Formula: Bandwidth `Δf = f0/Q` using P5.5 resonant frequency and P5.6 quality factor.
+1. Formula: Bandwidth `Δf = f0/Q` using the P5.8 resonant frequency and quality factor.
 2. Substitution: `Δf = 159.1549/5 = 31.831 Hz`
 - **P5.15**: 100.0 V
 1. Formula: At resonance the inductor voltage magnifies: `VL = Q·V`.
@@ -530,9 +530,9 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 - **P5.10**: X<sub>C</sub> = 67.7255 ohm, I = 3.3961 A
 1. Formula: `XC = 1/(ωC)`; `I = V/XC`.
 2. Substitution: `XC = 1/(2π×50×47×10^-6) = 67.7255 Ω`; `I = 3.3961 A`
-- **P5.16**: 159.1549 Hz (same LC product 1.0e-6 as P5.5)
-1. Formula: `f0 = 1/(2π√(LC))`; compare the LC product with P5.5.
-2. Substitution: `f0 = 1/(2π√(0.2×5×10^-6)) = 159.1549 Hz` (same LC product 10<sup>-6</sup> as P5.5)
+- **P5.16**: 159.1549 Hz (same LC product 1.0e-6 as P5.3)
+1. Formula: `f0 = 1/(2π√(LC))`; compare the LC product with P5.3.
+2. Substitution: `f0 = 1/(2π√(0.2×5×10^-6)) = 159.1549 Hz` (same LC product 10<sup>-6</sup> as P5.3)
 - **P5.17**: I<sub>before</sub> = 61.4881 A, Q<sub>C</sub> = 10000.0 var
 1. Formula: Before: `I = P/(V·pf)`. Correction vars to unity: `QC = P·tanφ` with `tanφ = 1` at pf 0.7071.
 2. Substitution: `I = 10000/(230 × 0.7071) = 61.4881 A`; `QC = 10000 var`
@@ -616,8 +616,8 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 1. Formula: Mutual inductance `M = k·√(L1·L2)`.
 2. Substitution: `M = 0.9 × √(0.2 × 0.45) = 0.27 H`
 - **P7.14**: 0.11 H
-1. Formula: Series opposition: `L = L1 + L2 − 2M` with M from P7.5.
-2. Substitution: `L = 0.2 + 0.45 − 2 × 0.27 = 0.11 H`
+1. Formula: Series opposition: `L = L1 + L2 − 2M` with L1, L2, M from P7.4.
+2. Substitution: `L = 0.1 + 0.05 − 2 × 0.02 = 0.11 H`
 - **P7.3** Req = 120000.0000 A-t/Wb; φ = 5.0000 mWb
 - **P7.9**: 1.0 T
 1. Formula: Flux density `B = Φ/A`.
@@ -650,9 +650,9 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 - **P8.12**: Rc = 1150.0000 Ω; Xm = 234.7369 Ω
 1. Formula: Core-loss component `Iw = I0·cosφ`; magnetising `Im = I0·sinφ`; `Rc = V/Iw`, `Xm = V/Im`.
 2. Substitution: `Iw = 0.2 A`, `Rc = 230/0.2 = 1150 Ω`; `Im = 0.9798 A`, `Xm = 230/0.9798 = 234.7369 Ω`
-- **P8.13**: Zeq = 4.0000 Ω, Heq = 3.2000 Ω, Xeq = 2.4000 Ω; %Z = 5.0000%
-1. Formula: `Zeq = Vsc/Isc`; `Heq = Psc/Isc^2`; `Xeq = √(Zeq^2 − Heq^2)`; `%Z = Vsc/Vrated × 100`.
-2. Substitution: `Zeq = 20/5 = 4 Ω`; `Heq = 80/25 = 3.2 Ω`; `Xeq = √(16 − 10.24) = 2.4 Ω`; `%Z = 5.00%`
+- **P8.13**: Zeq = 4.0000 Ω, Req = 3.2000 Ω, Xeq = 2.4000 Ω; %Z = 5.0000%
+1. Formula: `Zeq = Vsc/Isc`; `Req = Psc/Isc^2`; `Xeq = √(Zeq^2 − Req^2)`; `%Z = Vsc/Vrated × 100`.
+2. Substitution: `Zeq = 20/5 = 4 Ω`; `Req = 80/25 = 3.2 Ω`; `Xeq = √(16 − 10.24) = 2.4 Ω`; `%Z = 5.00%`
 - **P8.18**: tanφ = %X/%R = 1.8276 at %R = 2.40, %X = 4.3863 (φ = 61.3265°, instance check)
 1. Formula: Differentiate `%R·cosφ + %X·sinφ` with respect to φ: derivative zero at `tanφ = %X/%R`.
 2. Substitution: `tanφ* = 4.3863/2.40 = 1.8276`; `φ* = 61.3265°`
@@ -672,7 +672,7 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 1. Formula: Maximum efficiency when copper loss equals core loss: `x^2·Pcu,fl = Pc`, so `x = √(Pc/Pcu,fl)`.
 2. Substitution: `x = √(90/110) = 0.9045`
 - **P8.15**: 95.7651%
-1. Formula: At x from P8.7, output `= x·4500 W`; losses `= 90 + x^2·110 = 180 W` (equal at the optimum).
+1. Formula: At the optimum x from P8.14, output `= x·4500 W`; losses `= 90 + x^2·110 = 180 W` (equal at the optimum).
 2. Substitution: `ηmax = 4070.36/(4070.36 + 180) = 95.7651%`
 - **P8.16**: lagging 4.5518%; leading -0.6107%
 1. Formula: `reg ≈ %R·cosφ + %X·sinφ` (lagging, +) / `%R·cosφ − %X·sinφ` (leading)`.
@@ -825,9 +825,9 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 - **P11.16**: 0.72 degrees
 1. Formula: Step angle (bipolar hybrid) `= 360/(2 × rotor teeth × phases)`.
 2. Substitution: `360/(2 × 50 × 5) = 0.72°`
-- **P11.17**: 500.0 steps/rev
-1. Formula: Steps per revolution `= 360/step angle` from P11.9.
-2. Substitution: `360/0.72 = 500.0 steps/rev`
+- **P11.17**: 200.0 steps/rev
+1. Formula: Steps per revolution `= 360/step angle` from P11.11.
+2. Substitution: `360/1.8 = 200.0 steps/rev`
 - **P11.9**: 444.0 V
 1. Formula: EMF equation per phase: `E = 4.44·f·Φm·N`.
 2. Substitution: `E = 4.44 × 50 × 0.01 × 200 = 444.0 V`

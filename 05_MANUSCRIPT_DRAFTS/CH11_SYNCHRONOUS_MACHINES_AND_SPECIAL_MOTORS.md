@@ -21,7 +21,8 @@ Special motors in Section 11.3 trade that rigidity for control or simplicity.
 Frequency, poles and speed obey one identity:
 
 ```
-f = P N / 120        alternatively N = 120 f / P
+f = P N / 120
+alternatively N = 120 f / P
 ```
 
 `f` in hertz, `N` in rpm, `P` pole count.
@@ -78,15 +79,15 @@ Torque: T = 5000/157.0796 = 31.831 N·m
 
 ### 11.2.3 Power-angle relation (derivation)
 
-Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. Generator convention: **Ef** leads **V** by load angle δ, so `**Ef** = Ef∠δ`, `**V** = V∠0°`. Armature current (out of the machine): `**Ia** = (**Ef** − **V**)/(jXs)`. Complex power (three-phase, Section 5.1 convention `**S** = 3**V**·**Ia***`):
+Round-rotor skeleton per phase (Figure 11.1): generated emf **Ef** behind synchronous reactance `jXs`, terminal voltage **V** as reference. Generator convention: **Ef** leads **V** by load angle δ, so `Ef = Ef∠δ`, `V = V∠0°`. Armature current (out of the machine): `Ia = (Ef − V)/(jXs)`. Complex power (three-phase, Section 5.1 convention `S = 3V·Ia*`):
 
-`**S** = 3V·j(Ef∠−δ − V)/Xs = (3VEf/Xs)·sinδ + j(3V/Xs)·(Ef·cosδ − V)`
+`S = 3V·j(Ef∠−δ − V)/Xs = (3VEf/Xs)·sinδ + j(3V/Xs)·(Ef·cosδ − V)`
 
 Reading real and imaginary parts:
 
 `P3φ = (3·V·Ef/Xs)·sinδ`,    `Q3φ = (3V/Xs)·(Ef·cosδ − V)`.
 
-Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost. (2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin. (3) Reactive control: at fixed δ (fixed mechanical load), raising Ef (field current) raises Q delivered — the vertical axis of the V-curves (Figure 11.4) — while P stays put. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(**Ia***) = 3 × 230 × 12` directly.
+Three consequences structure the rest of the chapter. (1) Pull-out: P peaks at δ = 90° where `sinδ = 1`; beyond it `dP/dδ < 0` and synchronism is lost. (2) Stiffness `dP/dδ = Pmax·cosδ` sets hunting frequency and stability margin. (3) Reactive control: at fixed δ (fixed mechanical load), raising Ef (field current) raises Q delivered — the vertical axis of the V-curves (Figure 11.4) — while P stays put. Numeric audit on Example 11.13: `Ef = 316.8912 V`, `δ = 17.6345°`, Xs = 8 Ω gives `P = (3×230×316.8912/8)·sin(17.6345°) = 8280 W`, matching `3·V·Re(Ia*) = 3 × 230 × 12` directly.
 
 ## 11.3 Special motors survey
 
@@ -606,7 +607,7 @@ Nameplate pull-in torque figures guard application selection for compressor duti
 - `f = PN/120`. Synchronous speed depends only on frequency and poles.
 - Alternator: rotating field, stationary armature, AVR holds voltage.
 - Synchronous motor: locked speed, V-curves for power-factor control.
-- Stepper step angle: `360/(teeth × phases)`.
+- Stepper step angle: VR/unipolar `360°/(m·Nr)`; bipolar hybrid `360°/(2·m·Nr)`.
 
 ## 11.6 Problems
 
@@ -631,7 +632,7 @@ Nameplate pull-in torque figures guard application selection for compressor duti
 - **P11.14** Find synchronous speed: 6 poles at 60 Hz. `[C]`
 - **P11.15** Torque is 20 N·m at 1000 rpm. Find mechanical power in kW. `[C]`
 - **P11.16** A bipolar hybrid stepper has 50 rotor teeth and 5 phases. Find the full-step angle. `[C]`
-- **P11.17** For P11.9, find steps per revolution. `[C]`
+- **P11.17** For P11.11, find steps per revolution. `[C]`
 - **P11.18** Derive `P3φ = (3·V·Ef/Xs)·sinδ` from `S = 3·V·I*` with `I = (Ef∠δ − V∠0)/jXs`, and evaluate stiffness at δ = 20° for Pmax = 96600 W. `[C]`
 - **P11.19** Design: choose Xs so that Pmax ≥ 150 kW with `V = 230 V`, `Ef = 280 V` per phase. `[C]`
 

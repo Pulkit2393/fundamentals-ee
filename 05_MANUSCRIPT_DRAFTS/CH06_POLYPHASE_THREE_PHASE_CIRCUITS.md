@@ -32,7 +32,8 @@ Phase voltage is voltage from line to neutral.
 For balanced voltages at 120 degrees apart:
 
 ```
-V_line = √3 × V_phase        I_line = I_phase
+V_line = √3 × V_phase
+I_line = I_phase
 ```
 
 **Worked Example 6.1 — star voltages.**
@@ -56,7 +57,8 @@ No neutral is needed.
 Each delta branch sits directly across a line voltage.
 
 ```
-V_line = V_phase        I_line = √3 × I_phase
+V_line = V_phase
+I_line = √3 × I_phase
 ```
 
 **Worked Example 6.2 — delta currents.**
@@ -77,7 +79,8 @@ Total power is three times per-phase power:
 
 ```
 P = 3 V_ph I_ph cos φ = √3 V_L I_L cos φ
-Q = √3 V_L I_L sin φ        S = √3 V_L I_L
+Q = √3 V_L I_L sin φ
+S = √3 V_L I_L
 ```
 
 Either line or phase values may be used, with matching current.
@@ -334,7 +337,8 @@ Difference: W2 - W1 = P·tanφ/√3 = 6400 × 0.75/1.7321 = 2771.2813 W
 ```
 
 ```
-Solve: W2 = (6400 + 2771.2813)/2 = 4585.6406 W; W1 = 6400 − 4585.6406 = 1814.3594 W
+Solve: W2 = (6400 + 2771.2813)/2 = 4585.6406 W
+W1 = 6400 − 4585.6406 = 1814.3594 W
 ```
 
 2. Both positive: pf above 0.5 lagging.
@@ -453,7 +457,7 @@ Examination method: convert, solve per-phase, convert back only if branch quanti
 
 3. Fuse selection per line uses 34.641 A class; motor thermal models reconstruct branch stress internally.
 
-4. Star reconnection of identical impedances drops total power to one-third (6400 W, Example 6.12 at 415 V scaled): connection is a power decision, not wiring taste.
+4. Star reconnection of identical impedances drops total power to one-third: star at 400 V yields `6400 W` (Worked Example 6.6), while star at 415 V yields `6889 W` as in Worked Example 6.16. Connection is a power decision, not wiring taste.
 
 **Engineering check:** Nameplate dual-voltage motors (230 Δ / 400 Y class) encode exactly this arithmetic in copper. ✓
 
@@ -488,7 +492,8 @@ BEE scope: name the three sets, their rotations, and the rotor-heating consequen
 3. Difference: `W2 − W1 = P·tanφ/√3 = 17107.4658 × 0.6197/1.7321 = 6121.2148 W`.
 
 ```
-Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W; W1 = 17107.4658 − 11614.3403 = 5493.1255 W
+Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W
+W1 = 17107.4658 − 11614.3403 = 5493.1255 W
 ```
 
 4. Both meters read positive: pf above 0.5 (Section 6.8 extended study rules).
@@ -497,7 +502,7 @@ Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W; W1 = 17107.4658 − 11614
 
 6. Audit: `√3·(W2 − W1)/(W1 + W2) = 1.7321 × 6121.2148/17107.4658 = 0.6197 = tanφ` — the √3 belongs in the difference, and omitting it is the classic arithmetic trap in this calculation.
 
-**Engineering check:** Audit by ratio: `(W1 − W2)/(W1 + W2) = 10602.255/17107.4658 = 0.6197 = tanφ`. ✓
+**Engineering check:** Audit by ratio: `√3·(W2 − W1)/(W1 + W2) = √3 × 6121.2148 / 17107.4658 = 0.6197 = tanφ`. ✓
 
 ### Extended study: unbalanced three-wire metering `[Advanced Extension]`
 
@@ -510,11 +515,11 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 
 **Worked Example 6.16 — third route to the same watts.**
 
-**Problem:** Star load of Example 6.12 (415 V, per-phase 16 + j12 Ω). Find per-phase power by the voltage-squared form and the total three-phase power.
+**Problem:** Star load of Worked Example 6.6 (per-phase 16 + j12 Ω) at 415 V. Find per-phase power by the voltage-squared form and the total three-phase power.
 
 **Solution:**
 
-1. Star load of Example 6.12 (415 V, per-phase 16 + j12 Ω): per-phase power via voltage-squared form: `Pph = Vph²·R/|Z|² = 239.6004² × 16/400`.
+1. Star load of Worked Example 6.6 (per-phase 16 + j12 Ω) at 415 V: per-phase power via voltage-squared form: `Pph = Vph²·R/|Z|² = 239.6004² × 16/400`.
 
 2. `239.6004² = 57408.35`; per-phase P = `57408.4 × 16/400 = 2296.34 W`.
 
@@ -522,7 +527,7 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 
 4. Reactive twin: `Qph = Vph²·X/|Z|²`, total likewise ×3.
 
-**Engineering check:** Total: `3 × 2296.34 = 6889 W` (6889.0022 with unrounded intermediates). ✓ Matches Examples 6.6/6.12 line-formula results. ✓
+**Engineering check:** Total: `3 × 2296.34 = 6889 W` (6889.0022 with unrounded intermediates). ✓ Matches the Worked Example 6.6 line-formula result scaled to 415 V. ✓
 
 ### Extended study: connection conversion caution
 
@@ -535,7 +540,7 @@ Branch-current answers drawn from converted equivalents are wrong. Label equival
 - Star: `V_L = √3 V_ph`, `I_L = I_ph`. Delta: `V_L = V_ph`, `I_L = √3 I_ph`.
 - Balanced power: `P = √3 V_L I_L cos φ = 3 V_ph I_ph cos φ`.
 - Solve one phase, multiply power by three.
-- Two wattmeters: sum is power; `tan φ = √3(W1-W2)/(W1+W2)`.
+- Two wattmeters: sum is power; `tan φ = √3(W2 - W1)/(W1 + W2)`.
 
 ## 6.9 Problems
 

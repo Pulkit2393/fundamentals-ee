@@ -33,7 +33,8 @@ Current is measured in amperes, symbol A.
 One ampere means one coulomb per second.
 
 ```
-i = dq/dt        q = ∫ i dt
+i = dq/dt
+q = ∫ i dt
 ```
 
 In steady DC, `q = i × t` because `i` is constant.
@@ -196,7 +197,8 @@ Their currents add.
 Conductances add:
 
 ```
-G_eq = G1 + G2 + G3 + ...        1/R_eq = 1/R1 + 1/R2 + ...
+G_eq = G1 + G2 + G3 + ...
+1/R_eq = 1/R1 + 1/R2 + ...
 ```
 
 For two resistors only, `R_eq = R1 R2 / (R1 + R2)`.
@@ -393,9 +395,9 @@ Step four: branch currents follow from Ohm's law on each branch.
 
 Magnetomotive force, flux, reluctance, permeability, leakage, fringing, Faraday's law and Fleming's rules are developed completely in Chapter 7, once the circuit laws of this chapter are secure. Only one bridge sentence is needed here: a coil carrying current `i` links flux to current through inductance, defined and used in Chapter 3 for energy storage and in Chapter 7 for magnetic circuits.
 
-## 1.8 Deep dives
+## 1.7 Deep dives
 
-### 1.8.1 Series-parallel combinations
+### 1.7.1 Series-parallel combinations
 
 Real boards mix both patterns.
 Reduce innermost groups first.
@@ -417,7 +419,7 @@ Untouched branches keep their values.
 
 **Engineering check:** drops sum to supply. Each parallel branch carries 2.5 A. Total 5 A ✓
 
-### 1.8.2 Energy billing arithmetic
+### 1.7.2 Energy billing arithmetic
 
 Meters count kilowatt-hours.
 A 2 kW heater runs 3 hours daily for 30 days.
@@ -426,7 +428,7 @@ At an illustrative tariff of ₹8 per unit, bill contribution is `180 × 8 = ₹
 Tariffs vary by state and slab. The multiplication habit does not.
 Always separate energy (kWh) from demand charge (kW).
 
-### 1.8.3 Aluminium heating worked
+### 1.7.3 Aluminium heating worked
 
 An aluminium conductor measures 0.403 Ω at 20 °C (`α = 0.00403/°C`).
 At 120 °C (rise of 100 °C): `R2 = 0.403 × (1 + 0.00403 × 100) = 0.5654 Ω`.
@@ -435,14 +437,14 @@ Joint heating spirals: hotter joints resist more, dissipate more, heat further.
 Copper (`α = 0.00393`) behaves similarly.
 Thermal margins belong in every installation design.
 
-### 1.8.4 Three power forms, one answer
+### 1.7.4 Three power forms, one answer
 
 For `V = 48 V`, `I = 4 A`, `R = 12 Ω`:
 `P = VI = 192 W`. `P = I²R = 16 × 12 = 192 W`. `P = V²/R = 2304/12 = 192 W`.
 Three routes, one value.
 Any correct form gives the same value. Verification uses a second form.
 
-### 1.8.5 Pioneer spotlight: Georg Simon Ohm
+### 1.7.5 Pioneer spotlight: Georg Simon Ohm
 
 Georg Simon Ohm (1789–1854) published his law in 1827.
 Colleagues initially mocked the abstract treatment.
@@ -452,21 +454,21 @@ The law itself is empirical for metals at fixed temperature.
 Chapter 1, Section 1.2.3 showed where it bends: heating changes resistance.
 Respect the domain of every law in this book.
 
-### 1.8.6 Common errors clinic
+### 1.7.6 Common errors clinic
 
 - **KCL sign chaos.** Pick entering positive once; never flip mid-node.
 - **Voltage division with current source feeding.** Division formulas assume the stated topology. Re-derive when topology changes.
 - **Forgetting heating.** Resistor values drift during measurements. Record temperature or keep currents modest.
 - **Scalar KVL in AC-preview.** DC chapter only. AC loops are Chapter 4 phasor sums.
 
-### 1.8.7 Concept check
+### 1.7.7 Concept check
 
 **Q1.** Why do resistances add in series? *Answer:* One current, voltages add (KVL).
 **Q2.** Why do conductances add in parallel? *Answer:* One voltage, currents add (KCL).
 **Q3.** A hotter copper coil: resistance up or down? *Answer:* Up. Metals have positive temperature coefficients.
 **Q4.** Street-light energy metering unit? *Answer:* Kilowatt-hour (kWh).
 
-### 1.8.8 Lived example: torch lamp circuit
+### 1.7.8 Lived example: torch lamp circuit
 
 Two cells give 3 V. A torch bulb presents about 6 Ω when hot.
 Current is `3/6 = 0.5 A`. Power in the filament is `3 × 0.5 = 1.5 W`.
@@ -475,7 +477,7 @@ Filament lamps therefore often fail at switch-on.
 The same thermal logic explains fuse behaviour in Chapter 12.
 Qualitative physics, quantitative habit: always ask what temperature does to resistance.
 
-### 1.8.9 Ladder reduction worked
+### 1.7.9 Ladder reduction worked
 
 **Worked Example 1.12 — three-rung ladder.**
 
@@ -498,17 +500,17 @@ Qualitative physics, quantitative habit: always ask what temperature does to res
 
 **Engineering check:** middle branch current `40/10 = 4 A`; far branch `40/20 = 2 A`; sum 6 A ✓
 
-### 1.8.10 Equipotential nodes and shorts
+### 1.7.10 Equipotential nodes and shorts
 
 Wires of negligible resistance join points at equal potential.
 Collapse each wire-connected group to one node before analysis.
 Chapter 1 nodal analysis already assumes this.
 A perfect short circuit is the limiting case: zero resistance, arbitrary current.
-Real shorts have wire resistance. Worked Example 0.18 quantified wire resistance.
+Real shorts have wire resistance. Worked Example 1.3 quantified wire resistance.
 Short-circuit currents are therefore finite and calculable.
 Protection sizing in Chapter 12 depends on that finiteness.
 
-### 1.8.11 When Ohm's law bends
+### 1.7.11 When Ohm's law bends
 
 Ohm's law is a material property near fixed temperature and modest fields.
 Filament lamps, thermistors and semiconductor junctions depart visibly.
@@ -609,17 +611,15 @@ Series cells add EMFs and internal resistances together; parallel cells average 
 State of charge moves both E and r, so a single-load test can mislead. Professional battery testers apply a standardised load near half the rated cranking amps and read voltage under that known stress.
 Chapter 9 generators obey the same terminal equation with armature resistance in the r role. The source model learned here returns throughout the book wearing different component costumes.
 
-## 1.9 Chapter summary
+## 1.8 Chapter summary
 
 - `v = iR`, `G = 1/R`, `R = ρl/A`, and `R2 = R1[1 + α(T2 - T1)]`.
 - Series resistances add. Parallel conductances add.
 - Voltage divides with resistance. Current divides against resistance.
 - KCL: currents at a node sum to zero. KVL: voltages around a loop sum to zero.
 - Mesh currents solve loops. Node voltages solve junctions.
-- `F = Ni`, `Φ = F/R_m`, `B = Φ/A`, `H = Ni/l`.
-- Induced emf opposes the flux change that caused it (Lenz).
 
-## 1.10 Problems
+## 1.9 Problems
 
 **Section A — conceptual.**
 - **P1.1** A 48 V source feeds a 12 Ω resistor. Find the current and the power absorbed. `[A]`

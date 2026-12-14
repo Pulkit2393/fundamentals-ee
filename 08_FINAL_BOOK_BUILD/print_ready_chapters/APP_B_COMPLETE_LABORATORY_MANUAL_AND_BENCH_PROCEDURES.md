@@ -151,7 +151,7 @@ Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtra
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
-**Calculations.** `P = W1 ± W2`; `tan φ = √3(W1-W2)/(W1+W2)`.
+**Calculations.** `P = W1 ± W2`; `tan φ = √3(W2-W1)/(W1+W2)`.
 **Precautions.** Phase sequence matters for meter roles. Label lines R, Y, B.
 **Viva.** When does one wattmeter read negative?
 
