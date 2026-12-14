@@ -471,7 +471,7 @@ Voltage dip studies belong to power-quality engineering built on Chapter 6 phaso
 ### Extended study: sequence components in one page `[Advanced Extension]`
 
 Any unbalanced three-phase set decomposes into three balanced sets: positive sequence (R-Y-B rotation), negative sequence (R-B-Y rotation), and zero sequence (all in phase).
-Each set is solved with balanced formulas (Section 6.6 extended study per-phase reduction) using sequence impedances of generators, transformers and lines.
+Each set is solved with balanced formulas (Section 6.3 per-phase reduction) using sequence impedances of generators, transformers and lines.
 Negative-sequence currents spin induction rotors backward relative to the field, heating rotor bars at double frequency — the physical root of phase-loss protection urgency.
 Zero-sequence currents need a neutral/earth return; their presence or absence diagnoses earthing arrangements on sight.
 Fortescue's decomposition is superposition (Chapter 2) applied to phasor sets. That is the whole doorway into the method.
@@ -496,7 +496,7 @@ Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W
 W1 = 17107.4658 − 11614.3403 = 5493.1255 W
 ```
 
-4. Both meters read positive: pf above 0.5 (Section 6.8 extended study rules).
+4. Both meters read positive: pf above 0.5 (Section 6.4 rules).
 
 5. Bench parallel: Appendix B L9 lamp loads at lower voltage rehearse the same connection discipline. Meter-ratio multipliers (CT/VT) scale both readings identically, preserving the ratio — pf recovery survives instrument transformers.
 
@@ -531,7 +531,7 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 
 ### Extended study: connection conversion caution
 
-Converting delta measurements to star equivalents preserves line quantities only (Section 6.8 extended study). Branch currents after conversion are fictitious equivalents, never winding currents.
+Converting delta measurements to star equivalents preserves line quantities only (Section 6.7.17). Branch currents after conversion are fictitious equivalents, never winding currents.
 Nameplate dual ratings (deep-dive connection-conversion caution) exist because both connections are real operating modes with different branch stresses.
 Branch-current answers drawn from converted equivalents are wrong. Label equivalents as equivalents.
 

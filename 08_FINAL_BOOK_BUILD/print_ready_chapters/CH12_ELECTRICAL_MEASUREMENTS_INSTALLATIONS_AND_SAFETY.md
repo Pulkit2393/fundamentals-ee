@@ -120,7 +120,8 @@ Energy (kWh) = revolutions / K
 Four arms form two dividers across a supply; a detector bridges their midpoints. Balance (zero detector current) occurs when the divider ratios match:
 
 ```
-R1/R2 = R3/Rx so Rx = R2·R3/R1
+R1/R2 = R3/Rx
+so Rx = R2·R3/R1
 ```
 
 At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector (Figure 12.2).
@@ -164,7 +165,9 @@ A fuse melts when current exceeds rating for long enough. An MCB trips magnetica
 Earthing connects exposed metalwork to the general mass of earth. During an insulation fault (a live conductor touching the metalwork) the fault loop runs source → line conductor → fault → earth path → back. A person touching the equipment bridges the same two points as the earth electrode, so body resistance `Rbody` stands in PARALLEL with earth-electrode resistance `RE` — not in series with it:
 
 ```
-Ifault = Vph / [Rsource + Rline + Rn + (RE ∥ Rbody)] Vtouch = Ifault × (RE ∥ Rbody) ≈ Ifault × RE   (Rbody >> RE) Ibody = Vtouch / Rbody
+Ifault = Vph / [Rsource + Rline + Rn + (RE ∥ Rbody)]
+Vtouch = Ifault × (RE ∥ Rbody) ≈ Ifault × RE   (Rbody >> RE)
+Ibody = Vtouch / Rbody
 ```
 
 Low `RE` protects twice: it raises fault current so the breaker or RCD trips fast, and it keeps the touch voltage down to the `Ifault × RE` share. A high-resistance earth is doubly dangerous — touch voltage stays high while fault current may stay too small to trip an overcurrent device — which is why residual-current devices (Section 12.4.4) accompany earthing.
@@ -188,7 +191,7 @@ Low `RE` protects twice: it raises fault current so the breaker or RCD trips fas
 
 ### 12.4.4 Residual-current protection awareness
 
-An RCCB compares phase and neutral currents. Imbalance above threshold trips the circuit in milliseconds. It protects people where fuses cannot (small leakage currents). It complements, never replaces, earthing and overcurrent protection. Wet-body contact lowers body resistance sharply. The same fault that gives 4.5 V on dry assumptions can give dangerous current when wet. Chapter problems quantify both cases.
+An RCCB compares phase and neutral currents. Imbalance above threshold trips the circuit in milliseconds. It protects people where fuses cannot (small leakage currents). It complements, never replaces, earthing and overcurrent protection. Wet-body contact lowers body resistance sharply. Wet skin drops `Rbody` sharply, so the same fault touch voltage drives an even higher `Ibody = Vtouch/Rbody` when wet, and rapid 30 mA RCD disconnection becomes essential. Chapter problems quantify both cases.
 
 ## 12.5 Illumination note
 

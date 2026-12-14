@@ -313,7 +313,7 @@ Voltage across `Z1`: `I1·Z1 = 57.1429∠0.0000° V`.
 *Check:* `Z1` drop is in phase with source here, a coincidence of chosen numbers.
 Method matters more than the coincidence: mesh rules from DC carry over verbatim with `Z`.
 
-### 4.8.4 Pioneer spotlight: rotating fields
+### 4.8.3 Pioneer spotlight: rotating fields
 
 Nikola Tesla's 1888 polyphase patents turned rotating fields into industry.
 Ferraris independently described the rotating field in Europe the same era.
@@ -321,7 +321,7 @@ Chapter 6 waves and Chapter 10 motors are their joint legacy.
 Write history humbly: simultaneous invention is normal when components ripen together.
 The engineering content (120-degree windings, balanced currents) is the engineering content that matters.
 
-### 4.8.5 Common errors clinic
+### 4.8.4 Common errors clinic
 
 - **Adding voltage magnitudes in series AC.** Add phasors; then magnitude.
 - **Mixing peak and rms.** Convert once at the boundary; stay rms inside.
@@ -329,7 +329,7 @@ The engineering content (120-degree windings, balanced currents) is the engineer
 - **Degrees/radians in `ωt`.** `ω` is rad/s. Calculator mode must match.
 - **Combining different frequencies.** Chapter 5, Section 5.5. Never.
 
-### 4.8.6 Concept check
+### 4.8.5 Concept check
 
 **Q1.** Why is inductor current zero-average power? *Answer:* Voltage and current are 90° apart; cos90 = 0.
 **Q2.** Lagging pf means which load? *Answer:* Inductive.
@@ -415,7 +415,7 @@ Angles: angle of S equals voltage angle minus current angle.
 Conjugate mistakes flip Q sign and invert conclusions.
 Write the convention on the rough-work page before computing.
 Capacitor compensation (Chapter 5) subtracts vars algebraically in this language.
-Power factor correction sizing becomes one subtraction, as Example 5.6 shows.
+Power factor correction sizing becomes one subtraction, as Worked Example 5.3 shows.
 
 ### Extended study: frequency matters
 
@@ -439,20 +439,20 @@ Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers repor
 ### Extended study: harmonics awareness
 
 Real supplies distort under nonlinear loads such as rectifiers, variable-speed drives and LED drivers. The distorted waveform decomposes into the fundamental (50 Hz) plus harmonics at integer multiples. Third, fifth and seventh harmonics dominate typical industrial distortion.
-Phasor analysis applies independently at each harmonic frequency because reactances scale with frequency (Section 4.6 extended study). Currents at harmonics heat conductors and transformers without delivering useful fundamental power.
+Phasor analysis applies independently at each harmonic frequency because reactances scale with frequency (Section 4.8.11). Currents at harmonics heat conductors and transformers without delivering useful fundamental power.
 Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations (Chapter 6 context).
 Transformer derating for harmonic-rich loads (K-factor ratings) exists precisely because eddy losses scale with harmonic frequency squared (Section 7.7.2).
-Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.4 extended study).
+Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.8.8).
 BEE scope is awareness: named harmonics, heating consequences, meter honesty. Fourier analysis is a later course owning the mathematics.
 
 ### Extended study: power factor penalties in tariffs
 
 Utilities bill industrial consumers partly on maximum demand (kVA) and partly on energy (kWh), with power-factor incentives or penalties around contractual thresholds. A lagging installation forces the utility to carry extra current for the same delivered watts, heating feeders and consuming transformer capacity.
-Correction capacitors (Example 5.6, Chapter 5 method) repay themselves through both channels: demand charges fall with current, and feeder losses fall with current squared.
+Correction capacitors (Worked Example 5.3, Chapter 5 method) repay themselves through both channels: demand charges fall with current, and feeder losses fall with current squared.
 Over-correction is penalised symmetrically at leading pf in many tariffs, and light-load leading vars raise bus voltage. Automatic correction banks switch capacitor steps with load to track a target pf band.
 Detuning reactors in banks prevent harmonic resonance with supply inductance (Section 5.6 extended study).
 Domestic consumers historically ignore pf; only their energy (kWh) is billed, with modern smart meters adding demand and pf recording.
-Examination arithmetic mirrors the tariff logic: compute current before and after correction, then losses. Example 5.6 completed that chain.
+Examination arithmetic mirrors the tariff logic: compute current before and after correction, then losses. Worked Example 5.3 completed that chain.
 
 ### Extended study: parallel branches phasor sum
 
@@ -476,7 +476,7 @@ Magnitude: |I| = √(2.76² + 1.38²) = 3.0858 A. Angle: atan(−1.38/2.76) = �
 
 5. Reactive balance: inductive 846.4 var against capacitive `230 × 2.3 = 529.0 var`, net 317.4 var lagging.
 
-6. This is power-factor correction in embryo (sized properly in Example 5.6). Partial correction is often the economic optimum.
+6. This is power-factor correction in embryo (sized properly in Worked Example 5.3). Partial correction is often the economic optimum.
 
 7. Series thinking fails here: each branch keeps full voltage. Parallels add currents phasorially; that is the entire method.
 
@@ -539,7 +539,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 Reactive power sloshes between source and storage elements twice per cycle without net delivery. Lines and transformers carry that sloshing current and heat for it (I²R) without product.
 Local correction (Chapter 5) parks the slosh at the load, shortening its journey.
-Utility var support from synchronous condensers (Section 11.6 extended study) injects controllable slosh at bus level.
+Utility var support from synchronous condensers (Section 11.4.8) injects controllable slosh at bus level.
 Voltage regulation couples to var flows because reactance drops dominate network voltage profiles.
 Amps are the currency; watts are the goods; vars are the transport cost.
 Examinations compute all three quantities distinctly. Conflating VA with W is the classic zero-mark error (Section 8.8.5 clinic echoes it).
@@ -556,7 +556,7 @@ Examinations state frequency in every stem; answers omitting it are incomplete b
 Branch 1 admittance: `Y1 = 1/(30 + j40) = (30 − j40)/2500 = 0.0120 − j0.0160 S`.
 Branch 2 admittance: `Y2 = 1/(−j40) = +j0.0250 S`.
 Total: `Y = 0.0120 + j0.0090 S`, magnitude `0.0150 S`, angle `36.8699°`.
-Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`. ✓ Same answer, reciprocal route.
+Line current: `I = V·Y = 230 × 0.0150 = 3.4500 A`. ✓ Direct impedance-parallel arithmetic gives the same 3.4500 A.
 Conductance 0.0120 S carries all the wattage: `P = V²G = 52900 × 0.0120 = 634.8000 W`. ✓
 Susceptance net +0.0090 S (capacitive) sets the leading angle.
 Two independent routes converging is the verification habit of this book. Parallels belong to admittance; series belong to impedance; mixed networks convert once at the boundary.
@@ -593,7 +593,7 @@ Sketch-first discipline closes this chapter's method: draw the phasor diagram wi
 
 **Section C — extension.**
 - **P4.16** Find the resonant frequency of `L = 0.1 H` with `C = 10 µF`. (Method in Chapter 5.) `[C]`
-- **P4.17** AC nodal: a 100∠0° V source feeds node A through (10 + j10) Ω. Node A connects to ground through 20 Ω and through j20 Ω in parallel. Find VA. `[B]`
+- **P4.17** AC nodal: a 100∠0° V source feeds node A through (10 + j10) Ω. Node A connects to ground through 20 Ω and through j20 Ω in parallel. Find VA. `[C]`
 - **P4.18** Derive the series RLC impedance angle formula θ = tan⁻¹[(ωL − 1/(ωC))/R] and state its value at resonance. `[C]`
 - **P4.19** Design: choose C so a series loop with `R = 25 Ω`, `L = 0.15 H` is at unity power factor at 50 Hz. `[C]`
 

@@ -84,7 +84,8 @@ Z_seen_at_primary = a² × Z_load_secondary
 With secondary open, primary draws only no-load current `I0`. `I0` has two components. Magnetising component `Im` lags flux voltage by 90 degrees. Core-loss component `Iw = Pc/V` is in phase with voltage. `Ic` (core-loss, sometimes written `Iw`) plus `Im` gives `I0` by phasor sum:
 
 ```
-I0² = Im² + Iw² Pc = V × Iw
+I0² = Im² + Iw²
+Pc = V × Iw
 ```
 
 Core loss `Pc` is hysteresis plus eddy loss at rated flux. It is present whenever the transformer is energised. Copper loss vanishes at no load because load current is zero.
@@ -94,7 +95,8 @@ Core loss `Pc` is hysteresis plus eddy loss at rated flux. It is present wheneve
 The standard per-phase equivalent circuit has four elements:
 
 ```
-R_c  (core-loss resistance, parallel)     X_m  (magnetising reactance, parallel) R_eq (winding resistance, series)         X_eq (leakage reactance, series)
+R_c  (core-loss resistance, parallel)     X_m  (magnetising reactance, parallel)
+R_eq (winding resistance, series)         X_eq (leakage reactance, series)
 ```
 
 Refer all values to one side by `a^2` scaling. Series elements `R_eq, X_eq` cause regulation and copper loss. Shunt elements `R_c, X_m` cause no-load current and core loss. Open-circuit and short-circuit tests measure the pairs separately. That separation is why two tests suffice for a four-element model.
@@ -186,13 +188,15 @@ The ± sign carries the physics. State that the approximation neglects the quadr
 Efficiency is output over input:
 
 ```
-η = P_out / (P_out + P_core + P_cu) P_cu(x) = x² × P_cu_full-load
+η = P_out / (P_out + P_core + P_cu)
+P_cu(x) = x² × P_cu_full-load
 ```
 
 `x` is load fraction. Core loss is constant at rated voltage. Copper loss varies with current squared. Maximum efficiency occurs when copper loss equals core loss:
 
 ```
-x² P_cu,FL = P_core x = √(P_core / P_cu,FL)
+x² P_cu,FL = P_core
+x = √(P_core / P_cu,FL)
 ```
 
 **Worked Example 8.6 — efficiency figures.**
@@ -353,7 +357,7 @@ Approximate regulation at load fraction x, pf cos φ: `regulation ≈ x·(%R·co
 
 ### 8.8.9 Efficiency Curve Points
 
-Losses: core 120 W constant; copper 200 W at full load (Examples 8.3-8.6 basis, rescaled here for one consistent unit). Let x = fraction of full load, pf = 0.8, full-load output = 4000 VA × 0.8 = 3200 W.
+Losses: core 120 W constant; copper 200 W at full load (Worked Examples 8.9-8.10 basis, rescaled here for one consistent unit). Let x = fraction of full load, pf = 0.8, full-load output = 4000 VA × 0.8 = 3200 W.
 - x = 0.25: copper `0.0625×200 = 12.5000 W`; output 800 W; η = `800/932.5 = 85.79%`.
 - x = 0.50: copper 50.0000 W; output 1600 W; η = `1600/1770 = 90.3955%`.
 - Maximum-efficiency load: `xmax = √(120/200) = 0.7746` (77.46 percent of full load).
@@ -459,7 +463,7 @@ Nameplate kVA assumes declared ambient and cooling class (Section 8.8). Cyclic o
 
 ### 8.8.19 Impedance Voltage Language
 
-Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Section 8.7). Regulation estimates (Example 8.10: 9.1962 percent lagging) and fault division (Section 8.7 coupling) both consume this single number. Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum. BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
+Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Sections 8.8.7 and 8.8.17). Regulation estimates (Example 8.10: 9.1962 percent lagging) and fault division (Sections 8.8.7 and 8.8.17 coupling) both consume this single number. Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum. BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
 
 ### 8.8.20 Single-Phase Rating Currents
 
@@ -540,7 +544,7 @@ Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V
 **Section C — extension.**
 - **P8.14** For P8.9 losses, find load fraction for maximum efficiency. `[C]`
 - **P8.15** For P8.9 at pf 0.9, find maximum efficiency. `[C]`
-- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[B]`
+- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[C]`
 - **P8.17** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
 - **P8.18** Derive that regulation is maximum when `tanφ = %X/%R` (lagging) and state why a small `%R` transformer regulates worst at a leading pf. `[C]`
 - **P8.19** Design: choose primary turns for a 2300/230 V, 50 Hz transformer with Φmax = 0.004 Wb. `[C]`

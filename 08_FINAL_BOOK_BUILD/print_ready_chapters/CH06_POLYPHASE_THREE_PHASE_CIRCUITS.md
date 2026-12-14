@@ -19,7 +19,8 @@ In star (Y), one end of each winding joins at a neutral point `N`. Line conducto
 For balanced voltages at 120 degrees apart:
 
 ```
-V_line = √3 × V_phase I_line = I_phase
+V_line = √3 × V_phase
+I_line = I_phase
 ```
 
 **Worked Example 6.1 — star voltages.**
@@ -44,7 +45,8 @@ V_line = √3 × V_phase I_line = I_phase
 In delta (Δ), windings join end-to-end in a ring. No neutral is needed. Each delta branch sits directly across a line voltage.
 
 ```
-V_line = V_phase I_line = √3 × I_phase
+V_line = V_phase
+I_line = √3 × I_phase
 ```
 
 **Worked Example 6.2 — delta currents.**
@@ -67,7 +69,9 @@ V_line = V_phase I_line = √3 × I_phase
 Total power is three times per-phase power:
 
 ```
-P = 3 V_ph I_ph cos φ = √3 V_L I_L cos φ Q = √3 V_L I_L sin φ S = √3 V_L I_L
+P = 3 V_ph I_ph cos φ = √3 V_L I_L cos φ
+Q = √3 V_L I_L sin φ
+S = √3 V_L I_L
 ```
 
 Either line or phase values may be used, with matching current. Mixing `V_L` with `I_ph` is the classic examination trap. Per-phase analysis reduces any balanced problem to Chapter 4. Solve one phase. Multiply power by three. Done.
@@ -105,7 +109,10 @@ The three `2ωt` terms are phasors 120° apart and cancel identically, for any l
 Two wattmeters measure three-phase power with any load connection. Each wattmeter sees one line voltage and one line current. With the standard connections of Figure 6.2 (W1: current coil in the R line, pressure coil across R–Y; W2: current coil in the B line, pressure coil across B–Y; Y is the common potential node):
 
 ```
-W1 = V_L I_L cos(30° + φ) W2 = V_L I_L cos(30° - φ) W1 + W2 = P_total tan φ = √3 (W2 - W1) / (W1 + W2)
+W1 = V_L I_L cos(30° + φ)
+W2 = V_L I_L cos(30° - φ)
+W1 + W2 = P_total
+tan φ = √3 (W2 - W1) / (W1 + W2)
 ```
 
 W1 (the R-line meter) reverses (reads negative) when `φ > 60°` lagging, i.e. pf below 0.5 lagging. Reverse its connections to read magnitude, then subtract it from W2 — or equivalently keep the signed (negative) W1 in the sum and difference formulas above. Chapter 12 turns this theory into bench procedure.
@@ -282,7 +289,8 @@ Difference: W2 - W1 = P·tanφ/√3 = 6400 × 0.75/1.7321 = 2771.2813 W
 ```
 
 ```
-Solve: W2 = (6400 + 2771.2813)/2 = 4585.6406 W W1 = 6400 − 4585.6406 = 1814.3594 W
+Solve: W2 = (6400 + 2771.2813)/2 = 4585.6406 W
+W1 = 6400 − 4585.6406 = 1814.3594 W
 ```
 
 2. Both positive: pf above 0.5 lagging.
@@ -379,7 +387,7 @@ Motor starting kVA dips bus voltage by roughly starting-kVA divided by fault-kVA
 
 ### 6.7.20 Sequence Components in One Page `[Advanced Extension]`
 
-Any unbalanced three-phase set decomposes into three balanced sets: positive sequence (R-Y-B rotation), negative sequence (R-B-Y rotation), and zero sequence (all in phase). Each set is solved with balanced formulas (Section 6.6 per-phase reduction) using sequence impedances of generators, transformers and lines. Negative-sequence currents spin induction rotors backward relative to the field, heating rotor bars at double frequency — the physical root of phase-loss protection urgency.
+Any unbalanced three-phase set decomposes into three balanced sets: positive sequence (R-Y-B rotation), negative sequence (R-B-Y rotation), and zero sequence (all in phase). Each set is solved with balanced formulas (Section 6.3 per-phase reduction) using sequence impedances of generators, transformers and lines. Negative-sequence currents spin induction rotors backward relative to the field, heating rotor bars at double frequency — the physical root of phase-loss protection urgency.
 
 Zero-sequence currents need a neutral/earth return; their presence or absence diagnoses earthing arrangements on sight. Fortescue's decomposition is superposition (Chapter 2) applied to phasor sets. That is the whole doorway into the method. BEE scope: name the three sets, their rotations, and the rotor-heating consequence. Numerical decomposition belongs to power-system analysis courses.
 
@@ -398,10 +406,11 @@ Zero-sequence currents need a neutral/earth return; their presence or absence di
 3. Difference: `W2 − W1 = P·tanφ/√3 = 17107.4658 × 0.6197/1.7321 = 6121.2148 W`.
 
 ```
-Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W W1 = 17107.4658 − 11614.3403 = 5493.1255 W
+Solve: W2 = (17107.4658 + 6121.2148)/2 = 11614.3403 W
+W1 = 17107.4658 − 11614.3403 = 5493.1255 W
 ```
 
-4. Both meters read positive: pf above 0.5 (Section 6.8 rules).
+4. Both meters read positive: pf above 0.5 (Section 6.4 rules).
 
 5. Bench parallel: Appendix B L9 lamp loads at lower voltage rehearse the same connection discipline. Meter-ratio multipliers (CT/VT) scale both readings identically, preserving the ratio — pf recovery survives instrument transformers.
 
@@ -433,7 +442,7 @@ Two-wattmeter sums total power correctly on any three-wire load, balanced or not
 
 ### 6.7.24 Connection Conversion Caution
 
-Converting delta measurements to star equivalents preserves line quantities only (Section 6.8). Branch currents after conversion are fictitious equivalents, never winding currents. Nameplate dual ratings (deep-dive connection-conversion caution) exist because both connections are real operating modes with different branch stresses. Branch-current answers drawn from converted equivalents are wrong. Label equivalents as equivalents.
+Converting delta measurements to star equivalents preserves line quantities only (Section 6.7.17). Branch currents after conversion are fictitious equivalents, never winding currents. Nameplate dual ratings (deep-dive connection-conversion caution) exist because both connections are real operating modes with different branch stresses. Branch-current answers drawn from converted equivalents are wrong. Label equivalents as equivalents.
 
 ## 6.8 Chapter summary
 

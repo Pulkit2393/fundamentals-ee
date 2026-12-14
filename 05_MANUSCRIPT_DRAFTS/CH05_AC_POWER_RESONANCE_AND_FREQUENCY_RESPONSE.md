@@ -267,7 +267,7 @@ Reactive power is the amplitude of that shuttle.
 
 1. From Worked Example 5.1: `P = 120 W`, `Q = 160 var`, so `|S| = √(120² + 160²) = 200 VA` at angle `φs = tan⁻¹(160/120) = 53.1301°`.
 
-2. Instantaneous power regroups as `p(t) = P − |S|·cos(2ωt − φs)`: the oscillation amplitude is |S| itself (derived in Section 5.2). The average over a cycle is P.
+2. Instantaneous power regroups as `p(t) = P − |S|·cos(2ωt − φs)`: the oscillation amplitude is |S| itself (derived in Section 5.1.1). The average over a cycle is P.
 
 3. Peak: `p_max = P + |S| = 120 + 200 = 320.0 W`, when the cosine equals −1.
 
@@ -340,25 +340,25 @@ Chapter 0 credited Steinmetz with phasors. His 1890s papers made AC design calcu
 
 ### 5.6.8 Selectivity in Practice
 
-Radio tuners are variable-capacitor resonance circuits. Turn the knob; capacitance changes; `f0` tracks the desired station. Q sets station separation ability. Bandwidth sets audio fidelity trade-off. Too-high Q slices sidebands and distorts speech. Too-low Q admits neighbouring stations as interference. Filter designers balance Q against loss from the start. Crystal filters push Q into the thousands for channel selection. BEE scope: compute f0, Q and bandwidth, and interpret the response curve. Appendix B L8 measures the half-power points on a bench network.
+Radio tuners are variable-capacitor resonance circuits. Turn the knob; capacitance changes; `f0` tracks the desired station. Q sets station separation ability. Bandwidth sets audio fidelity trade-off. Too-high Q slices sidebands and distorts speech. Too-low Q admits neighbouring stations as interference. Filter designers balance Q against loss from the start. Crystal filters push Q into the thousands for channel selection. BEE scope: compute f0, Q and bandwidth, and interpret the response curve. Appendix B L7 measures the half-power points on a bench network.
 
-### 5.6.10 Parallel Resonance Contrast
+### 5.6.9 Parallel Resonance Contrast
 
 Parallel RLC at resonance: impedance peaks (pure resistance `R` in the parallel-R form). Supply current minimises. Branch currents circulate at Q times line current. Tank circuits in oscillators exploit that circulating current. Duality with series resonance is exact: swap current and voltage roles. Anti-resonance is the older name for the parallel case. Coil resistance in practical inductors shifts and lowers the peak slightly. BEE scope includes both forms; write the dual explicitly to avoid mix-ups. Supplier current minimum is the parallel signature. Current maximum is series.
 
-### 5.6.11 Coupled Circuits Preview `[Advanced Extension]`
+### 5.6.10 Coupled Circuits Preview `[Advanced Extension]`
 
 Two coils sharing flux exchange energy at resonance frequencies that split apart. Reflected impedance appears in the primary: `Z_reflected = (ωM)²/Z_secondary`. Tuned transformers in radio exploited that reflection for selectivity. Power transformers (Chapter 8) operate far from tuning: flat response is the goal. Mutual inductance `M = k√(L1L2)` (Chapter 7) quantifies coupling tightness. Loose coupling (k small) suits signal transfer. Tight coupling (k → 1) suits power. Resonant wireless power transfer revives these equations in modern products. BEE scope stops at recognising reflected reactance/resistance signs.
 
-### 5.6.12 Damping and Transient Resonance Link `[Advanced Extension]`
+### 5.6.11 Damping and Transient Resonance Link `[Advanced Extension]`
 
 Chapter 3 ring frequency and Chapter 5 resonance frequency are the same `ω0`. Q measures both ringing persistence and steady-state sharpness. Switching a capacitor bank onto an inductive supply rings at network resonance. Capacitor-bank switching transients damage contacts for this reason. Detuning reactors move resonance away from harmonic frequencies. One parameter set (L, C, R) thus governs transients, resonance and filtering alike. Master `ω0 = 1/√(LC)` and `Q = ω0L/R`; the rest is commentary.
 
-### 5.6.13 Parallel Resonance Quantified
+### 5.6.12 Parallel Resonance Quantified
 
 **Worked Example 5.11 — dynamic resistance of a practical tank.**
 
-**Problem:** A coil `L = 0.1 H` with series loss `R = 10 Ω` parallels a lossless capacitor `C = 25.3303 µF` (the Section 5.5 branch values regrouped). Resonance remains near `f0 = 100 Hz`. Find Rd, Q and the bandwidth of the tank.
+**Problem:** A coil `L = 0.1 H` with series loss `R = 10 Ω` parallels a lossless capacitor `C = 25.3303 µF` (the Section 5.3 branch values regrouped). Resonance remains near `f0 = 100 Hz`. Find Rd, Q and the bandwidth of the tank.
 
 **Solution:**
 
@@ -426,11 +426,11 @@ BEE scope is recognition of the phenomena and the reflection formula.
 
 5. Crystal and ceramic filters achieve shape factors near unity; simple LC tanks remain sloppy and cheap. Application chooses.
 
-**Engineering check:** Quality factor by definition: `Q = f0/Δf = 100/15.9155 = 6.2832`. ✓ Matches `ω0L/R` from Section 5.5. Two routes, one number — the expected examination verification. ✓
+**Engineering check:** Quality factor by definition: `Q = f0/Δf = 100/15.9155 = 6.2832`. ✓ Matches `ω0L/R` from Section 5.3. Two routes, one number — the expected examination verification. ✓
 
 ### Extended study: resonance in power systems
 
-Network resonance between cable capacitance and transformer inductance inverts during light-load switching, producing sustained overvoltages (ferroresonance family, Section 5.5 extended study hazards).
+Network resonance between cable capacitance and transformer inductance inverts during light-load switching, producing sustained overvoltages (ferroresonance family, Section 5.6.14 hazards).
 Harmonic currents from drives amplify through capacitor banks whose resonance aligns with a harmonic order. Detuning reactors retune banks below the fifth harmonic typically.
 Series-compensated transmission lines cancel line reactance at fundamental to transfer more power — deliberate utility-scale resonance management.
 The Chapter 5 vocabulary (f0, Q, magnification) operates at every voltage level here.
@@ -449,11 +449,11 @@ BEE scope: name the phenomenon and the detuning remedy in one line each.
 
 2. The same tank at 100 V excitation circulates branch current `100/62.8319 = 1.5915 A` through coil and capacitor while drawing only `100/394.7841 = 0.2533 A` from the source.
 
-3. Circulating-to-line ratio ≈ Q = 6.2832, the parallel dual of series voltage magnification (Section 5.5 extended study).
+3. Circulating-to-line ratio ≈ Q = 6.2832, the parallel dual of series voltage magnification (Section 5.3).
 
 4. Component voltage ratings must respect circulation: capacitors across tanks see full tank voltage continuously.
 
-5. Off-resonance, tank impedance collapses toward the lower reactance branch and line current climbs steeply — the selectivity mechanism of Example 5.8.
+5. Off-resonance, tank impedance collapses toward the lower reactance branch and line current climbs steeply — the selectivity mechanism of Worked Example 5.9.
 
 **Engineering check:** Q measurement from tank impedance peak width repeats the series bandwidth arithmetic exactly. ✓
 
@@ -479,7 +479,7 @@ BEE scope: name the phenomenon and the detuning remedy in one line each.
 
 ### Extended study: measurement of Q
 
-Three bench routes: bandwidth ratio `Q = f0/Δf` (Example 5.8); voltage magnification ratio at resonance (Section 5.5); impedance peak width on the tank (Example 5.9).
+Three bench routes: bandwidth ratio `Q = f0/Δf` (Worked Example 5.9); voltage magnification ratio at resonance (Section 5.3); impedance peak width on the tank (Worked Example 5.11).
 Each reveals different instrument demands: frequency sweep, voltmeter ranges, impedance bridge.
 Lossy coils in iron-core inductors lower Q through hysteresis and eddy terms (Section 7.7.2 scalings) — frequency-dependent Q follows.
 Air-core RF coils reach Q in the hundreds; power-frequency iron chokes sit far lower.
@@ -490,7 +490,7 @@ State measurement frequency with every quoted Q, as Section 4.6 extended study d
 Cascaded tuned sections interact through loading unless buffered. Chebyshev filter theory staggers section resonances to shape flat passbands with steep skirts, trading ripple for selectivity.
 Insertion-loss design couples source and load resistances into the ladder from the start — the Chapter 2 loading lesson at system scale.
 BEE scope is recognition: coupled resonators, staggered tuning vocabulary, buffer necessity.
-Power-supply LC filters cascade sections for conducted-emission compliance (Section 5.5 extended study filter survey).
+Power-supply LC filters cascade sections for conducted-emission compliance (Section 5.6.13 filter survey).
 
 ### Extended study: magnification at higher drive
 

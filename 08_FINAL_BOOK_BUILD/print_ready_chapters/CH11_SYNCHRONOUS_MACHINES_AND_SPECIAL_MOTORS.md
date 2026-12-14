@@ -15,7 +15,8 @@ A synchronous machine rotor locks magnetically to the rotating field. Rotor spee
 Frequency, poles and speed obey one identity:
 
 ```
-f = P N / 120 alternatively N = 120 f / P
+f = P N / 120
+alternatively N = 120 f / P
 ```
 
 `f` in hertz, `N` in rpm, `P` pole count. Grid machines therefore run at discrete speeds: 3000, 1500, 1000, 750 rpm and below at 50 Hz.
@@ -300,7 +301,7 @@ Grid electricity still comes overwhelmingly from synchronous alternators. Hydro,
 
 2. At pf 0.8 leading (overexcited, compensating duty): `I = 9200/(√3 × 400 × 0.8) = 16.5989 A`, delivering `9200 × 0.75 = 6900 var` capacitive.
 
-3. Extra current heats windings without extra watts — the price of var support, exactly as Section 11.6 reasoned.
+3. Extra current heats windings without extra watts — the price of var support, exactly as Section 11.4.8 reasoned.
 
 4. Starting requires pony motor, damper-cage induction start, or VFD ramp. Damper windings (Section 11.4.2) double as the starting cage.
 
@@ -314,11 +315,11 @@ Grid electricity still comes overwhelmingly from synchronous alternators. Hydro,
 
 Synchronising a generator to a live bus demands: same voltage magnitude, same frequency (with slight slip for phase sweeping), same phase sequence, and phase coincidence at contact closure. Lamp methods (dark-lamp and bright-lamp) visualise phase windows on the bench. Modern synchroscopes automate the approach; automatic synchronisers close breakers at the computed instant.
 
-Mismatched voltage causes circulating reactive surges. Wrong sequence parallels two rotating fields opposed — mechanical destruction. Large grids synchronise continuously through power-system stabilisers and governors sharing droop (Section 11.5). BEE practical scope is the four conditions and the lamp method logic. Appendix B does not parallel alternators; the theory questions stand alone.
+Mismatched voltage causes circulating reactive surges. Wrong sequence parallels two rotating fields opposed — mechanical destruction. Large grids synchronise continuously through power-system stabilisers and governors sharing droop (Section 11.4.7). BEE practical scope is the four conditions and the lamp method logic. Appendix B does not parallel alternators; the theory questions stand alone.
 
 ### 11.4.20 Special Motors Selection Recap
 
-Universal motors win handheld tools and appliances where AC supply and speed control matter more than brush life. Steppers win open-loop positioning at modest speeds and torques. Servos win accuracy-critical axes at higher cost. BLDC/PMSM win efficiency-and-life-critical drives (fans, EVs, drones). Reluctance types win extreme-speed reliability niches. Table-reading examinations invert the matrix in Section 11.5: given symptoms, name the machine family. Humming induction single-phase (failed capacitor), sparking universal (worn brushes), silent stepper losing counts (overload mid-move): symptom diagnosis is a graduate skill this chapter seeds.
+Universal motors win handheld tools and appliances where AC supply and speed control matter more than brush life. Steppers win open-loop positioning at modest speeds and torques. Servos win accuracy-critical axes at higher cost. BLDC/PMSM win efficiency-and-life-critical drives (fans, EVs, drones). Reluctance types win extreme-speed reliability niches. Table-reading examinations invert the matrix in Section 11.4.15: given symptoms, name the machine family. Humming induction single-phase (failed capacitor), sparking universal (worn brushes), silent stepper losing counts (overload mid-move): symptom diagnosis is a graduate skill this chapter seeds.
 
 ### 11.4.21 Power Versus Load Angle `[Advanced Extension]`
 
@@ -384,7 +385,7 @@ Power-system stabilisers inject damping signals into the exciter to suppress hun
 
 3. Microstepping smooths motion and reduces resonance excitation; it does not multiply true positioning accuracy proportionally, because detent torque wells and load torque distort intermediate equilibria.
 
-4. Open-loop honesty limits (Section 11.4.6 clinic) apply at every subdivision.
+4. Open-loop honesty limits (Section 11.4.5 clinic) apply at every subdivision.
 
 5. Encoder-closed steppers report true position and alarm on lost steps.
 
@@ -435,7 +436,7 @@ Synchronous steady state admits zero slip by definition; transient hunting (Sect
 
 ### 11.4.28 Black-Start Awareness
 
-Grid restoration energises blocks from hydro or designated black-start units whose exciters and governors establish voltage/frequency islands. Synchronous condensers and hydro units anchor restoration islands because they synthesise voltage stiffly (Section 11.6 exciter note). Inverter-based resources increasingly qualify with grid-forming controls. BEE scope: vocabulary only (island, black start, cranking path).
+Grid restoration energises blocks from hydro or designated black-start units whose exciters and governors establish voltage/frequency islands. Synchronous condensers and hydro units anchor restoration islands because they synthesise voltage stiffly (Section 11.4.23 exciter note). Inverter-based resources increasingly qualify with grid-forming controls. BEE scope: vocabulary only (island, black start, cranking path).
 
 ### 11.4.29 Generated Emf Behind Larger Reactance `[Advanced Extension]`
 
@@ -467,7 +468,7 @@ Magnitude: |Eg| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345�
 
 ### 11.4.30 Pole-Count Speed Table
 
-Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 1000; 8P → 750 (Example 11.5); 12P → 500.0000 rpm (`120 × 50/12`). Hydro turbines favour high pole counts for low-speed water wheels; steam turbines favour 2-pole simplicity. Gearboxes decouple prime-mover speed from pole count where economics prefer (wind turbines, Section 11.6 generation mix). Examiners reverse the formula freely: given rpm and frequency, solve poles. `P = 120f/N` must be reflexive.
+Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 1000; 8P → 750 (Example 11.5); 12P → 500.0000 rpm (`120 × 50/12`). Hydro turbines favour high pole counts for low-speed water wheels; steam turbines favour 2-pole simplicity. Gearboxes decouple prime-mover speed from pole count where economics prefer (wind turbines, Section 11.4.17 generation mix). Examiners reverse the formula freely: given rpm and frequency, solve poles. `P = 120f/N` must be reflexive.
 
 ### 11.4.31 Leading-Pf Motor Current
 
@@ -485,14 +486,14 @@ Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 
 
 4. Plant compensation economics: synchronous motors at part load often run overexcited as rotating compensators, trading copper heat for avoided capacitor-bank cost.
 
-**Engineering check:** V-curve reading (Section 11.6): fixed kW, excitation rises through unity minimum into leading territory; current follows the V's right arm. ✓
+**Engineering check:** V-curve reading (Section 11.4.8): fixed kW, excitation rises through unity minimum into leading territory; current follows the V's right arm. ✓
 
 ![Figure 11.4: Synchronous machine V-curves](../../06_BOOK_ASSETS/figures/fig20_synchronous_vcurve.png)
 
 
 ### 11.4.32 Starting Pull-in Conditions
 
-Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.5 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
+Pull-in to synchronism after damper-cage run-up requires load angle capture within the swing energy the field can absorb. Reduced-voltage starting lengthens run-up but weakens pull-in torque (voltage-squared family, Chapter 10 star ratios). VFD starting eliminates the hazard class entirely by ramping frequency from standstill (Section 11.4.13 BLDC contrast for PM machines; synchronous drives follow analogous ramps). Nameplate pull-in torque figures guard application selection for compressor duties.
 
 ## 11.5 Chapter summary
 
@@ -505,14 +506,14 @@ Pull-in to synchronism after damper-cage run-up requires load angle capture with
 
 **Section A — conceptual.**
 - **P11.1** Find generated frequency: 4 poles at 1500 rpm. `[A]`
-- **P11.2** A round-rotor alternator has `Pmax = 36000 W`. Find the synchronising power coefficient (stiffness) at δ = 30°. `[B]`
+- **P11.2** A round-rotor alternator has `Pmax = 36000 W`. Find the synchronising power coefficient (stiffness) at δ = 30°. `[A]`
 - **P11.3** Variable-reluctance stepper: `m = 3` phases (unipolar drive), `Nr = 12` rotor teeth. Find step angle and steps per revolution. `[A]`
 - **P11.4** Limiting case: as δ → 90°, what happens to the synchronising stiffness dP/dδ, and what does that mean physically? `[A]`
 - **P11.5** Under-excited alternator at fixed load: does it deliver or absorb reactive power? `[A]`
 
 **Section B — standard.**
 - **P11.6** Synchronous motor shaft power 3 kW at 1000 rpm. Find torque. `[B]`
-- **P11.7** A generator delivers 500 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`
+- **P11.7** A generator delivers 15 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`
 - **P11.8** Find frequency: 10 poles at 600 rpm. `[B]`
 - **P11.9** Alternator phase: `f = 50 Hz`, peak flux 0.01 Wb, 200 turns. Find generated emf per phase. `[B]`
 - **P11.10** Find synchronous angular speed for a 2-pole, 50 Hz machine in rad/s. `[B]`

@@ -810,9 +810,9 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 - **P11.19**: Xs ≤ 1.2880 Ω per phase
 1. Formula: `Pmax = 3VEf/Xs ≥ 150000` solved for Xs.
 2. Substitution: `Xs ≤ 3×230×280/150000 = 1.2880 Ω`
-- **P11.7**: Ef = 1958.2578∠47.7386° V per phase
+- **P11.7**: Ef = 266.1836∠9.4008° V per phase
 1. Formula: `I = P/(3·V·pf)` at angle −36.8699°; `Ef = V + j·Ia·Xs`.
-2. Substitution: `I = 905.7971 A`; `Ef = 230 + j2×905.7971∠−36.8699° = 1316.9566 + j1449.2753 V`
+2. Substitution: `I = 15000/(3×230×0.8) = 27.1739 A`; `Ef = 230 + j2×27.1739∠−36.8699° = 262.6087 + j43.4783 V`
 - **P11.8**: 50.0 Hz
 1. Formula: Frequency `f = P·N/120`.
 2. Substitution: `f = 10 × 600/120 = 50.0 Hz`

@@ -672,7 +672,7 @@ Energy halves faster than voltage falls.
 
 **Engineering check:** That squared relationship returns in Chapter 3 discharge problems. ✓
 
-### 0.11.4 Decibels without tears
+### 0.11.3 Decibels without tears
 
 Amplitude ratios use `20 log10`.
 Power ratios use `10 log10`.
@@ -681,7 +681,7 @@ Doubling a power is +3.0103 dB.
 Memorise 6 dB per halving/doubling of amplitude and 3 dB per doubling of power.
 Chapter 5 bandwidth readings use exactly these benchmarks.
 
-### 0.11.5 Source-free RL decay worked
+### 0.11.4 Source-free RL decay worked
 
 **Worked Example 0.19 — inductor current decay.**
 
@@ -697,7 +697,7 @@ Chapter 5 bandwidth readings use exactly these benchmarks.
 
 **Engineering check:** The method is Chapter 0, Section 0.8 with `x_final = 0`. ✓
 
-### 0.11.6 Pioneer spotlight: Steinmetz and the phasor
+### 0.11.5 Pioneer spotlight: Steinmetz and the phasor
 
 Charles Proteus Steinmetz (1865–1923) turned AC analysis into algebra.
 His insight was audacious in the 1890s.
@@ -707,7 +707,7 @@ Generators, motors and transmission lines all became phasor diagrams.
 Modern simulation software still solves his equations, only faster.
 Every phasor diagram in Chapters 4 to 6 is his legacy.
 
-### 0.11.8 Common errors clinic
+### 0.11.6 Common errors clinic
 
 **Error 1: adding magnitudes instead of phasors.**
 Two voltages 138 V and 184 V in quadrature sum to 230 V, not 322 V.
@@ -732,7 +732,7 @@ Multiply by the conjugate over its magnitude squared.
 A negative exponent sign in the solution is correct.
 A negative time constant itself signals an algebra slip.
 
-### 0.11.9 Concept check (answers inline)
+### 0.11.7 Concept check (answers inline)
 
 **Q1.** Why does `j` appear in phasor algebra?
 *Answer:* `j` rotates by +90 degrees. Differentiation of a sine is a 90-degree shift, so `jω` performs it algebraically.
@@ -795,7 +795,7 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 ## 0.13 Problems
 
 **Section A — conceptual.**
-- **P0.1** Convert $40\angle-70°$ to rectangular form. `[A]`
+- **P0.1** Convert `40∠-70°` to rectangular form. `[A]`
 - **P0.2** Write `(3 + j4)(0.12 - j0.16)` without brackets and state the result. `[A]`
 - **P0.3** A cosine has `cos θ = 0.5` and `sin θ = 0.866`. Find `θ` in degrees. `[A]`
 - **P0.4** Find (a) the rms value of a 50 V peak sine wave, (b) the peak value of a 230 V rms sine wave. `[A]`
@@ -807,8 +807,8 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 - **P0.8** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
 - **P0.9** Solve by Cramer's rule: `3x + 2y = 16`; `x + 4y = 14`. Find x and y. `[B]`
 - **P0.10** Solve `2x + y = 7` and `x + 3y = 11` by Cramer's rule. `[B]`
-- **P0.11** A quantity has dimensions `[M L² T⁻³ I⁻²]`. Name the electrical quantity and give its unit symbol. `[A]`
-- **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm² cross-section (`ρ = 1.72×10⁻⁸ Ω·m`). State whether the result is milliohms or ohms. `[A]`
+- **P0.11** A quantity has dimensions `[M L² T⁻³ I⁻²]`. Name the electrical quantity and give its unit symbol. `[B]`
+- **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm² cross-section (`ρ = 1.72×10⁻⁸ Ω·m`). State whether the result is milliohms or ohms. `[B]`
 - **P0.13** Convert `(5 + j12)` to polar form, then divide by `(3∠40°)`. Give magnitude and angle. `[B]`
 - **P0.14** Current `i(t) = 8e^(−50t) A` flows in L = 0.2 H. Find vL at t = 0. `[B]`
 - **P0.15** Solve by determinant: `2x − y = 5`; `x + 3y = 10`. Find x and y. `[B]`

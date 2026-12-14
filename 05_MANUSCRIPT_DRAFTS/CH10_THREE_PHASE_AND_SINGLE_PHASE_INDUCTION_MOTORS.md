@@ -24,7 +24,8 @@ Balanced currents in them sum to a field of constant magnitude
 rotating at synchronous speed:
 
 ```
-n_s = 120 f / P        rpm, with P = number of poles
+n_s = 120 f / P
+rpm, with P = number of poles
 ```
 
 **Worked Example 10.1 — synchronous speeds.**
@@ -37,7 +38,7 @@ n_s = 120 f / P        rpm, with P = number of poles
 
 2. 6 poles: `n_s = 1000 rpm`.
 
-3. 2 poles: `n_s = 3000 rpm`.
+3. 8 poles: `n_s = 120 × 50/8 = 750 rpm`.
 
 4. More poles mean slower field.
 
@@ -374,7 +375,7 @@ Protection settings start from full-load current plus the factors tabulated ther
 
 ### Extended study: double-cage and deep-bar rotors
 
-Skin effect (Section 10.5 extended study) concentrates standstill rotor current at bar tops where resistance is high. High starting resistance gives high starting torque. At running slip, rotor frequency collapses to a few hertz, current distributes through the whole bar, resistance falls, efficiency rises.
+Skin effect (Worked Example 10.5, Section 10.8.7) concentrates standstill rotor current at bar tops where resistance is high. High starting resistance gives high starting torque. At running slip, rotor frequency collapses to a few hertz, current distributes through the whole bar, resistance falls, efficiency rises.
 Deep-bar design exploits geometry alone. Double-cage design adds a deliberate high-resistance outer cage over a low-resistance inner cage, sharpening the same effect.
 Both give cage motors wound-rotor starting character without slip rings.
 Cost: slightly higher running losses and more complex castings. Power quality (lower starting current) is the usual justification.
@@ -419,7 +420,7 @@ BEE scope: peak region, part-load penalties, sizing moral.
 
 ### Extended study: starting current signatures
 
-DOL inrush of 5–7× full-load current decays as speed rises and slip falls (rotor reactance collapses with frequency, Section 10.5 extended study).
+DOL inrush of 5–7× full-load current decays as speed rises and slip falls (rotor reactance collapses with frequency, Worked Example 10.5, Section 10.8.7).
 Star-delta caps line inrush at one-third (Example 10.7) with one-third torque.
 Soft starters ramp voltage: current and torque both follow voltage trajectory.
 VFDs start at low frequency under full flux: rated torque at near-rated current.
@@ -514,7 +515,7 @@ BEE scope: sketch both curves, mark intersections, state stability.
 ### Extended study: acceleration time intuition `[Advanced Extension]`
 
 Run-up time follows inertia times speed change divided by average accelerating torque: `t ≈ J·Δω/Tacc`.
-Flywheel-heavy loads (presses, shears, crushers) stretch star-delta acceleration beyond timer settings — current-relay changeover (Section 10.9 extended study) protects against premature delta transfer.
+Flywheel-heavy loads (presses, shears, crushers) stretch star-delta acceleration beyond timer settings — current-relay changeover (Section 10.8.9) protects against premature delta transfer.
 Locked-rotor heating during prolonged acceleration is the failure mode timers miss.
 BEE scope: the J·Δω/Tacc estimate with units discipline (kg·m² · rad/s / (N·m) = s).
 
@@ -527,7 +528,7 @@ Belt-drive slip masquerades as motor slip on coupled trains; measure shaft speed
 ### Extended study: locked-rotor endpoint
 
 At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety.
-Standstill reactance at 50 Hz rotor frequency (Section 10.5 extended study, 25× running reactance) governs starting current magnitude.
+Standstill reactance at 50 Hz rotor frequency (Worked Example 10.5, Section 10.8.7, 25× running reactance) governs starting current magnitude.
 Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
 
 ## 10.9 Chapter summary

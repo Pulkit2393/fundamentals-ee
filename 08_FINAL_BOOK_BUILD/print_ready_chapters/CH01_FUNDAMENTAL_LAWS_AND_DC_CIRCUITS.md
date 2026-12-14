@@ -25,7 +25,8 @@ Charge cannot accumulate at a node (the `∂q/∂t` displacement term is negligi
 Charge is the basic electrical quantity. It is measured in coulombs, symbol C. Current is the rate at which charge passes a point. Current is measured in amperes, symbol A. One ampere means one coulomb per second.
 
 ```
-i = dq/dt q = ∫ i dt
+i = dq/dt
+q = ∫ i dt
 ```
 
 In steady DC, `q = i × t` because `i` is constant. Five amperes flowing for two minutes move `5 × 120 = 600 C` of charge.
@@ -157,7 +158,8 @@ R_eq = R1 + R2 + R3 + ...
 Parallel elements share one voltage. Their currents add. Conductances add:
 
 ```
-G_eq = G1 + G2 + G3 + ... 1/R_eq = 1/R1 + 1/R2 + ...
+G_eq = G1 + G2 + G3 + ...
+1/R_eq = 1/R1 + 1/R2 + ...
 ```
 
 For two resistors only, `R_eq = R1 R2 / (R1 + R2)`. That shortcut is called product-over-sum. The equivalent is always smaller than the smallest branch. That fact is a fast sanity check.
@@ -251,7 +253,8 @@ Mesh analysis assigns one circulating current to each window (mesh). Step one: d
 1. Mesh equations (clockwise currents `i1`, `i2`):
 
 ```
-3 i1 + 2 (i1 - i2) = 12 2 (i2 - i1) + 6 i2 = -4
+3 i1 + 2 (i1 - i2) = 12
+2 (i2 - i1) + 6 i2 = -4
 ```
 
 2. Simplified:

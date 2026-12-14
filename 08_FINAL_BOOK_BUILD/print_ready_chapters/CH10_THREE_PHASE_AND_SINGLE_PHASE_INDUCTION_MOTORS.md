@@ -15,7 +15,8 @@ Stator windings create a magnetic field that rotates. Engineers utilize the conc
 Three stator windings sit 120 degrees apart. Balanced currents in them sum to a field of constant magnitude rotating at synchronous speed:
 
 ```
-n_s = 120 f / P        rpm, with P = number of poles
+n_s = 120 f / P
+rpm, with P = number of poles
 ```
 
 **Worked Example 10.1 — synchronous speeds.**
@@ -28,7 +29,7 @@ n_s = 120 f / P        rpm, with P = number of poles
 
 2. 6 poles: `n_s = 1000 rpm`.
 
-3. 2 poles: `n_s = 3000 rpm`.
+3. 8 poles: `n_s = 120 × 50/8 = 750 rpm`.
 
 4. More poles mean slower field.
 
@@ -44,7 +45,8 @@ n_s = 120 f / P        rpm, with P = number of poles
 Rotor conductors cut the rotating field. Emf is induced; rotor currents flow. Rotor frequency is slip frequency:
 
 ```
-s = (n_s - n_r)/n_s f_r = s × f
+s = (n_s - n_r)/n_s
+f_r = s × f
 ```
 
 Rotor speed `n_r` is always below `n_s` under load. At `n_r = n_s`, relative motion vanishes. Induction vanishes. Torque vanishes. A loaded induction motor must slip to work.
@@ -66,7 +68,9 @@ Rotor speed `n_r` is always below `n_s` under load. At `n_r = n_s`, relative mot
 Power crosses the air gap magnetically. Call it gap power `P_g`. Its split is fixed by slip:
 
 ```
-rotor copper loss   P_cu,r = s × P_g mechanical power    P_m = (1 - s) × P_g torque              T = P_g / ω_s
+rotor copper loss   P_cu,r = s × P_g
+mechanical power    P_m = (1 - s) × P_g
+torque              T = P_g / ω_s
 ```
 
 Torque uses synchronous angular speed, not rotor speed. That division is exact and worth memorising.
@@ -293,7 +297,7 @@ Thermal overload relays emulate motor heating through bimetal strips. Phase-loss
 
 ### 10.8.13 Double-Cage and Deep-Bar Rotors
 
-Skin effect (Section 10.5) concentrates standstill rotor current at bar tops where resistance is high. High starting resistance gives high starting torque. At running slip, rotor frequency collapses to a few hertz, current distributes through the whole bar, resistance falls, efficiency rises. Deep-bar design exploits geometry alone.
+Skin effect (Worked Example 10.6, Section 10.8.7) concentrates standstill rotor current at bar tops where resistance is high. High starting resistance gives high starting torque. At running slip, rotor frequency collapses to a few hertz, current distributes through the whole bar, resistance falls, efficiency rises. Deep-bar design exploits geometry alone.
 
 Double-cage design adds a deliberate high-resistance outer cage over a low-resistance inner cage, sharpening the same effect. Both give cage motors wound-rotor starting character without slip rings. Cost: slightly higher running losses and more complex castings. Power quality (lower starting current) is the usual justification. Why does rotor resistance appear high at starting? Frequency, therefore skin effect. That one sentence is the complete answer.
 
@@ -329,7 +333,7 @@ Premium-efficiency classes (IE3/IE4 style designations) shave stator/rotor coppe
 
 ### 10.8.17 Starting Current Signatures
 
-DOL inrush of 5–7× full-load current decays as speed rises and slip falls (rotor reactance collapses with frequency, Section 10.5). Star-delta caps line inrush at one-third (Example 10.8) with one-third torque. Soft starters ramp voltage: current and torque both follow voltage trajectory. VFDs start at low frequency under full flux: rated torque at near-rated current. Supply dip studies multiply starting kVA by source impedance — the utility cares about kVA, the motor about torque. Both views decide starter choice.
+DOL inrush of 5–7× full-load current decays as speed rises and slip falls (rotor reactance collapses with frequency, Worked Example 10.6, Section 10.8.7). Star-delta caps line inrush at one-third (Example 10.8) with one-third torque. Soft starters ramp voltage: current and torque both follow voltage trajectory. VFDs start at low frequency under full flux: rated torque at near-rated current. Supply dip studies multiply starting kVA by source impedance — the utility cares about kVA, the motor about torque. Both views decide starter choice.
 
 ### 10.8.18 Torque-Power Consistency Audit
 
@@ -415,7 +419,7 @@ Starting-to-rated torque ratios on datasheets answer breakaway questions before 
 
 ### 10.8.23 Acceleration Time Intuition `[Advanced Extension]`
 
-Run-up time follows inertia times speed change divided by average accelerating torque: `t ≈ J·Δω/Tacc`. Flywheel-heavy loads (presses, shears, crushers) stretch star-delta acceleration beyond timer settings — current-relay changeover (Section 10.9) protects against premature delta transfer. Locked-rotor heating during prolonged acceleration is the failure mode timers miss. BEE scope: the J·Δω/Tacc estimate with units discipline (kg·m<sup>2</sup> · rad/s / (N·m) = s).
+Run-up time follows inertia times speed change divided by average accelerating torque: `t ≈ J·Δω/Tacc`. Flywheel-heavy loads (presses, shears, crushers) stretch star-delta acceleration beyond timer settings — current-relay changeover (Section 10.8.9) protects against premature delta transfer. Locked-rotor heating during prolonged acceleration is the failure mode timers miss. BEE scope: the J·Δω/Tacc estimate with units discipline (kg·m<sup>2</sup> · rad/s / (N·m) = s).
 
 ### 10.8.24 Speed Reading As Diagnostics
 
@@ -423,7 +427,7 @@ Nameplate slip (Example 10.6: 4.0000 percent at full load) benchmarks field tach
 
 ### 10.8.25 Locked-Rotor Endpoint
 
-At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety. Standstill reactance at 50 Hz rotor frequency (Section 10.5, 25× running reactance) governs starting current magnitude. Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
+At s = 1 the ladder ends: entire Pg becomes rotor heat and developed power vanishes. Locked-rotor tests measure starting quantities at this endpoint under reduced voltage for safety. Standstill reactance at 50 Hz rotor frequency (Worked Example 10.6, Section 10.8.7, 25× running reactance) governs starting current magnitude. Protection must clear locked-rotor heating within rotor thermal time constants — seconds, not minutes.
 
 ## 10.9 Chapter summary
 

@@ -409,7 +409,7 @@ Approximate regulation at load fraction x, pf cos φ:
 
 ### Extended study: efficiency curve points
 
-Losses: core 120 W constant; copper 200 W at full load (Examples 8.3-8.6 basis, rescaled here for one consistent unit).
+Losses: core 120 W constant; copper 200 W at full load (Worked Examples 8.20-8.8 basis, rescaled here for one consistent unit).
 Let x = fraction of full load, pf = 0.8, full-load output = 4000 VA × 0.8 = 3200 W.
 - x = 0.25: copper `0.0625×200 = 12.5000 W`; output 800 W; η = `800/932.5 = 85.79%`.
 - x = 0.50: copper 50.0000 W; output 1600 W; η = `1600/1770 = 90.3955%`.
@@ -547,8 +547,8 @@ BEE scope: nameplate literacy plus the life-temperature law.
 
 ### Extended study: impedance voltage language
 
-Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Section 8.7 extended study).
-Regulation estimates (Example 8.8: 9.1962 percent lagging) and fault division (Section 8.7 extended study coupling) both consume this single number.
+Percent impedance restated as voltage: the short-circuit test voltage (40.0000 V on 400 V base) IS the percent impedance readout (Sections 8.8.7 and 8.8.17).
+Regulation estimates (Example 8.8: 9.1962 percent lagging) and fault division (Sections 8.8.7 and 8.8.17 coupling) both consume this single number.
 Utilities specify %Z in procurement because it prices protection, regulation and stability in one datum.
 BEE scope: fluent conversion between the three statements (ohms, volts at test, percent).
 
@@ -631,7 +631,7 @@ BEE scope: fluent conversion between the three statements (ohms, volts at test, 
 **Section C — extension.**
 - **P8.14** For P8.9 losses, find load fraction for maximum efficiency. `[C]`
 - **P8.15** For P8.9 at pf 0.9, find maximum efficiency. `[C]`
-- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[B]`
+- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[C]`
 - **P8.17** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
 - **P8.18** Derive that regulation is maximum when `tanφ = %X/%R` (lagging) and state why a small `%R` transformer regulates worst at a leading pf. `[C]`
 - **P8.19** Design: choose primary turns for a 2300/230 V, 50 Hz transformer with Φmax = 0.004 Wb. `[C]`

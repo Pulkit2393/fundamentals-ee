@@ -230,7 +230,7 @@ Imbalance above threshold trips the circuit in milliseconds.
 It protects people where fuses cannot (small leakage currents).
 It complements, never replaces, earthing and overcurrent protection.
 Wet-body contact lowers body resistance sharply.
-The same fault that gives 4.5 V on dry assumptions can give dangerous current when wet.
+Wet skin drops `Rbody` sharply, so the same fault touch voltage drives an even higher `Ibody = Vtouch/Rbody` when wet, and rapid 30 mA RCD disconnection becomes essential.
 Chapter problems quantify both cases.
 
 ## 12.5 Illumination note

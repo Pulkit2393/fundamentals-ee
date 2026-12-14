@@ -181,6 +181,38 @@ appc_t = open(glob.glob(f'{D}/APP_C*.md')[0]).read()
 cost = re.findall(r'\bcos t\b(?!ime)', appc_t)
 check(not cost, f'C4 zero bare "cos t" in AppC (hits={len(cost)})')
 
+# C5: fenced blocks must never flatten multiple equations onto one line
+# (regression: script13 prose-join + script11 buffer-join collapsed
+# multi-equation fences into single space-joined lines).
+import os
+FLAT_PATTERNS = [r'\bW W1 =', r'V_line\s*=.*I_line\s*=', r'a = M cos θ b =',
+                 r'resistor\s+Z\s*=.*inductor', r'Z = R \+ j\(X_L - X_C\) \|Z\|']
+def fence_flattened(path):
+    hits = []
+    if not os.path.exists(path):
+        return hits
+    inf = False
+    for ln, line in enumerate(open(path, encoding='utf-8').read().splitlines(), 1):
+        if line.lstrip().startswith('```'):
+            inf = not inf
+            continue
+        if not inf or not line.strip():
+            continue
+        for pat in FLAT_PATTERNS:
+            if re.search(pat, line):
+                hits.append((path, ln, line.strip()[:80]))
+                break
+        chunks = [c for c in re.split(r'\s{2,}', line.strip())
+                  if '=' in c and not c.strip().startswith('=')]
+        if len(chunks) >= 2:
+            hits.append((path, ln, line.strip()[:80]))
+    return hits
+
+flat_hits = []
+for f in sorted(glob.glob(f'{PR}/*.md')) + ['08_FINAL_BOOK_BUILD/Fundamentals_of_Electrical_Engineering.md']:
+    flat_hits.extend(fence_flattened(f))
+check(not flat_hits, f'C5 zero flattened fenced equations in print+exported MD (hits={flat_hits[:5]})')
+
 print()
 if fails:
     print(f'GATE A/B/C FAILED: {len(fails)}')

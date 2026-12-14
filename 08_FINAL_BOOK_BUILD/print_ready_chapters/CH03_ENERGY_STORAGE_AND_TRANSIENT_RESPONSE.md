@@ -13,7 +13,8 @@ An inductor stores energy in its magnetic field: `w_L = (1/2) L i_L^2`. A capaci
 Two constitutive laws govern the elements:
 
 ```
-inductor:    v_L = L di_L/dt capacitor:   i_C = C dv_C/dt
+inductor:    v_L = L di_L/dt
+capacitor:   i_C = C dv_C/dt
 ```
 
 Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation per independent storage element. Chapter 0, Sections 0.8 and 0.9, taught how to solve those equations. This chapter applies the recipes to circuits.
@@ -25,7 +26,8 @@ Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation 
 A source `Vs` charges capacitor `C` through resistor `R`. KVL gives `RC dv_C/dt + v_C = Vs`. Time constant is `T = RC`. With `v_C(0) = 0`:
 
 ```
-v_C(t) = Vs (1 - e^(-t/T)) i_C(t) = (Vs/R) e^(-t/T)
+v_C(t) = Vs (1 - e^(-t/T))
+i_C(t) = (Vs/R) e^(-t/T)
 ```
 
 At `t = 0` the capacitor acts like a short circuit. Current is maximal: `Vs/R`. At large `t` the capacitor acts like an open circuit. Current falls to zero. Voltage rises to `Vs`.
@@ -52,7 +54,8 @@ At `t = 0` the capacitor acts like a short circuit. Current is maximal: `Vs/R`. 
 With the source disconnected, the capacitor empties through `R`:
 
 ```
-v_C(t) = V0 e^(-t/T) T = RC
+v_C(t) = V0 e^(-t/T)
+T = RC
 ```
 
 **Worked Example 3.2 — RC discharge.**
@@ -178,7 +181,11 @@ With C = 10 µF: T = 1200 × 10×10^-6 = 0.012 s
 A series loop of `R`, `L`, `C` with initial energy obeys:
 
 ```
-L d²q/dt² + R dq/dt + q/C = 0        (q = capacitor charge, i = dq/dt) α = R/(2L) ω0 = 1/√(LC) ωd = √(ω0² - α²)  when α < ω0
+L d²q/dt² + R dq/dt + q/C = 0
+(q = capacitor charge, i = dq/dt)
+α = R/(2L)
+ω0 = 1/√(LC)
+ωd = √(ω0² - α²)  when α < ω0
 ```
 
 Regimes follow Chapter 0, Section 0.9. Underdamped current has the form `i(t) = e^(-αt) (A1 cos ωd t + A2 sin ωd t)`. Two initial values fix `A1` and `A2`. Continuity gives `v_C(0+)` directly. KVL at `t = 0+` gives `di/dt(0+)`.
@@ -221,7 +228,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 **Engineering check:** Energy sloshes between `L` and `C` while `R` removes it. ✓
 
-**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0^2 = 1/(LC)` gives the standard form `s^2 + 2αs + ω0^2 = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α^2 − ω0^2)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.9 component set `L = 0.1 H`, `C = 100 µF`.
+**Derivation (characteristic equation).** For the source-free series RLC loop, KVL gives `L·di/dt + R·i + (1/C)∫i dt = 0`; differentiating once: `i'' + (R/L)·i' + (1/LC)·i = 0`. Writing `2α = R/L` and `ω0^2 = 1/(LC)` gives the standard form `s^2 + 2αs + ω0^2 = 0` for trial solutions `e^(st)`. The roots `s = −α ± √(α^2 − ω0^2)` select the regime: real distinct roots (α > ω0) overdamped, repeated root (α = ω0) critically damped, complex pair (α < ω0) underdamped. Three worked source-free cases follow with the Section 3.6.8 component set `L = 0.1 H`, `C = 100 µF`.
 
 **Worked Example 3.8 — overdamped ring-down worked.**
 
@@ -287,7 +294,7 @@ Series critical resistance: `R_crit = 2√(L/C)`. Parallel critical resistance: 
 
 Storage elements are states: with `x1 = vC` and `x2 = iL` for the series RLC loop, KVL and the capacitor law give `dx1/dt = x2/C` and `dx2/dt = −(R/L)·x2 − x1/L`, i.e. `ẋ = Ax` with `A = [[−R/L, −1/L], [1/C, 0]]` (source-free; an input adds a `Bu` term). The eigenvalues of A — roots of `det(sI − A) = 0` — are the characteristic roots of Section 3.4: `det(sI − A) = s^2 + (R/L)s + 1/(LC) = s^2 + 2αs + ω0^2`.
 
-For the Section 3.6.9 values (R = 2000 Ω): `s^2 + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s^-1`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
+For the Section 3.6.8 values (R = 2000 Ω): `s^2 + 20000s + 100000 = 0`, roots `−5.0013` and `−19994.9987 s^-1`, matching the overdamped worked example exactly. State-space is therefore not a second theory: it is the same characteristic equation wearing matrix clothes, and the form that generalises to multi-state systems.
 
 ## 3.5 Step response bookkeeping `[Advanced Extension]`
 
@@ -504,9 +511,9 @@ Radioactive decay, capacitor discharge and drug clearance share this landmark vo
 **Section C — extension.**
 - **P3.13** Series RLC has `R = 40 Ω`, `L = 0.1 H`, `C = 100 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
 - **P3.14** Parallel RLC has `R = 250 Ω`, `L = 0.1 H`, `C = 10 µF`. Find `α`, `ω0`, `ωd` and the regime. `[C]`
-- **P3.15** Series RLC: `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find α, ω0, ωd and name the regime. `[B]`
+- **P3.15** Series RLC: `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find α, ω0, ωd and name the regime. `[C]`
 - **P3.16** In Worked Example 3.7, replace initial capacitor voltage by 15 V. Find the sine coefficient `A` in the underdamped current. `[C]`
-- **P3.17** Switched RL on DC: 24 V step applied to `R = 8 Ω`, `L = 0.4 H`, initial current 1 A (same direction as final). Write the complete current response and give τ and Iss. `[B]`
+- **P3.17** Switched RL on DC: 24 V step applied to `R = 8 Ω`, `L = 0.4 H`, initial current 1 A (same direction as final). Write the complete current response and give τ and Iss. `[C]`
 - **P3.18** Derive the RL discharge current from KVL (`L di/dt + Ri = 0`) including how τ = L/R appears. `[C]`
 - **P3.19** Design: choose R for critical damping of a series loop with `L = 0.2 H`, `C = 25 µF`. `[C]`
 

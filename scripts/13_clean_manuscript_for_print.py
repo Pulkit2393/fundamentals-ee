@@ -253,8 +253,20 @@ def split_long_paragraphs(lines):
                 or re.match(r"^\s*\d+\.\s", s))
 
     i = 0
+    in_fence = False
     while i < len(lines):
         ln = lines[i]
+        # Fenced code lines pass through verbatim, one per line: joining
+        # them as prose flattened multi-equation fences into single lines.
+        if ln.lstrip().startswith("```"):
+            in_fence = not in_fence
+            out.append(ln)
+            i += 1
+            continue
+        if in_fence:
+            out.append(ln)
+            i += 1
+            continue
         if not ln.strip() or special(ln):
             out.append(ln)
             i += 1

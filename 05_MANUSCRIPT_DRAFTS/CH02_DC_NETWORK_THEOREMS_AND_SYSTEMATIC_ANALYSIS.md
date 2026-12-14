@@ -229,6 +229,8 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 
 **Engineering check:** Appendix A returns to that case. ✓
 
+### 2.5.2 Supernode and supermesh analysis
+
 **Worked Example 2.17 — supernode analysis.**
 
 **Problem:** Node A connects to a 12 V source through 2 Ω and to ground through 8 Ω. Node B connects to ground through 6 Ω. A 4 V source connects directly between A and B (positive terminal at A). Find `VA` and `VB`.
@@ -261,6 +263,14 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 
 **Engineering check:** Outer-boundary audit: drops `2 × 3.3333 + 4 × 1.3333 = 6.6667 + 5.3333 = 12 V` balance the source. ✓
 
+## 2.6 Dependent sources `[Advanced Extension]`
+
+A dependent (controlled) source value is set by another voltage or current.
+Examples are `k·Vx` voltage sources and `g·Vx` current sources.
+Dependent sources stay active during superposition and Thevenin deactivation.
+KCL or KVL writes itself once the controlling variable is expressed in node voltages.
+No new law is needed.
+
 **Worked Example 2.19 — Thevenin resistance by test source (dependent sources only).**
 
 **Problem:** A one-port contains an 8 Ω resistor between terminals A–B in parallel with a dependent current source directed from B to A with value `0.1·VAB` (VAB is the terminal voltage). There are no independent sources. Find `Rth` at the terminals.
@@ -274,14 +284,6 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 3. `Rth = vtest/itest = 1/0.025 = 40 Ω`.
 
 **Engineering check:** The dependent source acts as a negative conductance of `−0.1 S` in parallel with the 8 Ω (`0.125 S`): net `0.025 S` is the reciprocal of 40 Ω. ✓
-
-## 2.6 Dependent sources `[Advanced Extension]`
-
-A dependent (controlled) source value is set by another voltage or current.
-Examples are `k·Vx` voltage sources and `g·Vx` current sources.
-Dependent sources stay active during superposition and Thevenin deactivation.
-KCL or KVL writes itself once the controlling variable is expressed in node voltages.
-No new law is needed.
 
 **Worked Example 2.6 — dependent current source.**
 
@@ -386,7 +388,7 @@ Hand analysis in this book is the same mathematics, done transparently.
 ### 2.10.1 Thevenin with a dependent source `[Advanced Extension]`
 
 Dependent sources block plain deactivation.
-The ratio `Rth = Voc/Isc` is valid only while at least one independent source is alive in the circuit: with no independent source present, both `Voc` and `Isc` are zero and the ratio is `0/0` — indeterminate, not a resistance. The general method is the external test source: deactivate every independent source (voltage sources shorted, current sources opened), leave the dependent sources active, apply a test voltage `vtest` at the load terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The worked test-source example in Section 2.2 applies this directly.
+The ratio `Rth = Voc/Isc` is valid only while at least one independent source is alive in the circuit: with no independent source present, both `Voc` and `Isc` are zero and the ratio is `0/0` — indeterminate, not a resistance. The general method is the external test source: deactivate every independent source (voltage sources shorted, current sources opened), leave the dependent sources active, apply a test voltage `vtest` at the load terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The worked test-source example in Section 2.6 applies this directly.
 
 **Worked Example 2.9 — dependent-source Thevenin.**
 
@@ -449,7 +451,7 @@ The rules have needed no correction since.
 **Q3.** Reciprocity requires which elements? *Answer:* Linear bilateral elements (R, L, C); dependent sources break it.
 **Q4.** Fastest method for repeated load trials? *Answer:* Thevenin equivalent.
 
-### 2.10.9 Lived example: car battery cranking
+### 2.10.7 Lived example: car battery cranking
 
 A car battery is a Thevenin source: about 12 V behind milliohms.
 Starter draw near 100 A drops terminals by `100 × 0.02 = 2 V` with 0.02 Ω internal resistance.
@@ -578,8 +580,8 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 **Section C — extension.**
 - **P2.14** A network has `Vth = 12 V` and `Rth = 8 Ω`. Find the maximum load power and the optimal load. `[C]`
 - **P2.15** Node `A` receives 15 V through 5 Ω, has 10 Ω to ground, and a dependent current source drawing `VA/8` amperes to ground. Find `VA`. `[C]`
-- **P2.16** Nodes A and B: A connects to ground through 5 Ω; B through 5 Ω; a 10 V source connects directly between A (positive) and B; a 12 V source feeds A through 3 Ω. Find VA and VB (supernode). `[B]`
-- **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[B]`
+- **P2.16** Nodes A and B: A connects to ground through 5 Ω; B through 5 Ω; a 10 V source connects directly between A (positive) and B; a 12 V source feeds A through 3 Ω. Find VA and VB (supernode). `[C]`
+- **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[C]`
 - **P2.18** Derive the maximum-power condition RL = Rth for a DC Thevenin source by differentiating `PL = Vth²·RL/(Rth + RL)²` with respect to RL. `[C]`
 - **P2.19** Design: a source has Vth = 20 V, Rth = 2 Ω. Choose RL for at least 90% delivery efficiency; find RL and the delivered power at that choice. `[C]`
 

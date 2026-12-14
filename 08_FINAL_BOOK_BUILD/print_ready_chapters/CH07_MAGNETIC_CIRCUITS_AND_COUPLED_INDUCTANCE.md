@@ -24,7 +24,9 @@ Four quantities describe every magnetic problem.
 Material law links `B` and `H`:
 
 ```
-B = μ H μ = μ0 μr μ0 = 4π × 10^-7 H/m
+B = μ H
+μ = μ0 μr
+μ0 = 4π × 10^-7 H/m
 ```
 
 `μr` is relative permeability. Iron alloys reach `μr` of thousands when unsaturated. Air has `μr = 1` always. That contrast explains gap dominance in Section 7.3.
@@ -34,7 +36,9 @@ B = μ H μ = μ0 μr μ0 = 4π × 10^-7 H/m
 For a uniform path of length `l` and area `A`:
 
 ```
-R_m = l/(μ A) F = Φ R_m permeance P_m = 1/R_m
+R_m = l/(μ A)
+F = Φ R_m
+permeance P_m = 1/R_m
 ```
 
 Series paths add reluctances. Parallel paths add permeances. Exactly like resistances and conductances. Leakage flux takes unintended parallel paths. Fringing spreads flux at gaps and enlarges effective area. Both effects are corrections, estimated after the ideal calculation. Chapter 8 transformers minimise leakage by coupling windings on one core.
@@ -51,7 +55,7 @@ Series paths add reluctances. Parallel paths add permeances. Exactly like resist
 
 3. `Without a gap, Φ = 400/318309.8862 = 1.2566×10^-3 Wb`.
 
-**Engineering check:** `B = 1.2566 T`, as found in Chapter 1. ✓
+**Engineering check:** `B = 1.2566 T`. ✓
 
 ![Figure 7.1: B-H curve and air gap](../../06_BOOK_ASSETS/figures/fig10_bh_curve_and_gap.png)
 
@@ -331,7 +335,7 @@ Two parallel conductors 0.1 m apart carrying 100 A each attract with: `F/L = μ0
 
 3. That value sits near the knee for typical electrical steel. Now double the drive to 800 A-t. Linear theory predicts B = 2.5133 T, beyond saturation flux (≈1.8–2.0 T for silicon steel). Reality: B barely rises; permeability collapses; reluctance surges; inductance falls.
 
-4. Any calculation landing above the material knee is therefore suspect and must be redone iteratively against the B-H curve. Gapped cores (Section 7.6) linearise this behaviour by letting the gap reluctance dominate, at the price of lower inductance per turn.
+4. Any calculation landing above the material knee is therefore suspect and must be redone iteratively against the B-H curve. Gapped cores (Section 7.3) linearise this behaviour by letting the gap reluctance dominate, at the price of lower inductance per turn.
 
 5. Transformers exploit the knee inversely: normal operation sits just below it for maximum flux per core kilogram, accepting magnetising-current harmonics as the cost.
 
@@ -355,7 +359,7 @@ Resonance method (Chapter 5) measures L precisely from a known capacitor and the
 
 Magnet MMF source behaviour differs: operating point slides along the demagnetisation curve determined by permeance coefficient (load line slope set by external circuit reluctance). Maximum energy product `(BH)max` grades magnet materials on datasheets. Ferrite, NdFeB and SmCo families trade strength, temperature range and cost.
 
-Motors with surface magnets (Chapter 11 PMSM) live on this load line: air gap reluctance (Section 7.6) sets the working point. Magnet temperature coefficients demand thermal checks; NdFeB weakens irreversibly beyond grade limits. Keeping magnets away from demagnetising ampere-turns is a design rule across machines chapters. BEE scope: load-line picture and (BH)max vocabulary.
+Motors with surface magnets (Chapter 11 PMSM) live on this load line: air gap reluctance (Section 7.3) sets the working point. Magnet temperature coefficients demand thermal checks; NdFeB weakens irreversibly beyond grade limits. Keeping magnets away from demagnetising ampere-turns is a design rule across machines chapters. BEE scope: load-line picture and (BH)max vocabulary.
 
 ### 7.7.17 Energy Stored in the Air Gap `[Advanced Extension]`
 
@@ -385,7 +389,7 @@ Leakage flux links only its own winding, behaving as series inductance in transf
 
 ### 7.7.19 Fringing and Effective Area `[Advanced Extension]`
 
-Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance. Reluctance falls slightly below the flush formula (Section 7.9 note). For small gaps relative to pole dimensions the correction is a few percent. Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple formulas — finite-element analysis territory. BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate). Measurement beats modelling at wide gaps. The laboratory gap experiment exists for this reason.
+Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance. Reluctance falls slightly below the flush formula (Sections 7.2 and 7.7.18 note). For small gaps relative to pole dimensions the correction is a few percent. Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple formulas — finite-element analysis territory. BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate). Measurement beats modelling at wide gaps. The laboratory gap experiment exists for this reason.
 
 ### 7.7.20 Window and Copper Filling
 
@@ -393,7 +397,7 @@ Core windows (the empty spaces coils occupy) limit total copper by fill factor: 
 
 ### 7.7.21 Leakage Paths As Parallel Reluctances
 
-Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Section 7.9 leakage management). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
+Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Sections 7.2 and 7.7.18 leakage management). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
 
 ### 7.7.22 Permeance Viewpoint `[Advanced Extension]`
 
@@ -411,7 +415,7 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (
 
 2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The core's linear inductance, computed explicitly as `L = N^2/ℛtot = 200^2/1.5915×10^6 = 0.0251 H` (gap reluctance `ℛgap = 10^-3/(4π×10^-7 × 5×10^-4) = 1.5915×10^6 A-t/Wb`, iron path neglected as in Worked Example 7.9), overstates incremental inductance here.
 
-3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Section 7.8 saturation discipline.
+3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Sections 7.4 and 7.7.13 saturation discipline.
 
 **Engineering check:** Always close magnetic designs with the B-versus-knee comparison. Inductance formulas without it are unfinished. ✓
 
@@ -428,7 +432,7 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (
 **Section A — conceptual.**
 - **P7.1** A coil has `N = 300`, `i = 2 A`, mean length 0.3 m, `μr = 1200`. Find `H` and linear-model `B`. Why would a real core differ? `[A]`
 - **P7.2** Find reluctance for `l = 0.5 m`, `μr = 500`, `A = 4×10^-3 m^2`. `[A]`
-- **P7.3** Parallel magnetic paths: reluctances `ℛ1 = 200000` and `ℛ2 = 300000 A-t/Wb` in parallel across an mmf of 600 A-t. Find the equivalent reluctance and total flux. `[B]`
+- **P7.3** Parallel magnetic paths: reluctances `ℛ1 = 200000` and `ℛ2 = 300000 A-t/Wb` in parallel across an mmf of 600 A-t. Find the equivalent reluctance and total flux. `[A]`
 - **P7.4** Coupled coils `L1 = 0.1 H`, `L2 = 0.05 H`, `M = 0.02 H` in series. Find the equivalent inductance for aiding and for opposing connection. `[A]`
 - **P7.5** Find the mmf dropped across a 1 mm air gap at flux density 0.8 T. `[A]`
 

@@ -524,11 +524,21 @@ def render_markdown(pdf: Book, md: str, code: str):
 
     lines = md.splitlines()
     i = 0
+    in_fence = False
     while i < len(lines):
         line = lines[i].rstrip()
         i += 1
         if line.startswith("```"):
             flush()
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            # Each fenced line renders on its own line/bar; never join
+            # fence contents into one buffered paragraph.
+            flush()
+            if line.strip():
+                buf.append(line.strip())
+                flush()
             continue
         im = IMG_RE.match(line.strip())
         if im:

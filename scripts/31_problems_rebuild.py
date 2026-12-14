@@ -498,9 +498,9 @@ set_answer('TMP11-P11.3', '10.0000° per step; 36.0000 steps/rev',
            "VR unipolar: `θs = 360°/(m·Nr)`.",
            "`θs = 360/(3×12) = 10°`; steps/rev `= 360/10 = 36`", "360/(3*12)")
 replace_problem(p, 'P11.5', "A generator delivers 500 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`", 'CH11 repl P11.5')
-set_answer('TMP11-P11.5', 'Ef = 1958.2578∠47.7386° V per phase',
+set_answer('TMP11-P11.5', 'Ef = 266.1836∠9.4008° V per phase',
            "`I = P/(3·V·pf)` at angle −36.8699°; `Ef = V + j·Ia·Xs`.",
-           "`I = 905.7971 A`; `Ef = 230 + j2×905.7971∠−36.8699° = 1316.9566 + j1449.2753 V`", "1958.2578")
+           "`I = 15000/(3×230×0.8) = 27.1739 A`; `Ef = 230 + j2×27.1739∠−36.8699° = 262.6087 + j43.4783 V`", "266.1836")
 add_problem(p, 'A', 'P11.901', "Limiting case: as δ → 90°, what happens to the synchronising stiffness dP/dδ, and what does that mean physically? `[A]`", 'CH11 add A1')
 set_answer('TMP11-P11.901', 'dP/dδ → 0 (Pmax·cos90° = 0): no restoring torque; the machine pulls out of synchronism beyond δ = 90°')
 add_problem(p, 'A', 'P11.902', "Under-excited alternator at fixed load: does it deliver or absorb reactive power? `[A]`", 'CH11 add A2')

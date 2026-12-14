@@ -98,7 +98,8 @@ Wave winding (A = 2) suits high-voltage low-current machines; lap winding (A = P
 Supply voltage drives current into armature conductors. Forces on conductors produce torque. Rotation induces back emf `E_b` opposing the supply. Armature circuit equation becomes:
 
 ```
-V = E_b + I_a R_a I_a = (V - E_b)/R_a
+V = E_b + I_a R_a
+I_a = (V - E_b)/R_a
 ```
 
 Power flow has three stages. Electrical input: `P_in = V I_a`. Armature copper loss: `P_cu = I_a^2 R_a`. Electromechanical power: `P_m = E_b I_a`. Shaft power subtracts iron, friction and windage losses. Torque follows from `P_m = T ω`.
@@ -158,7 +159,7 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 **Worked Example 9.6 — coupled electromechanical dynamic model.**
 
-**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.05 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3/9.7.21), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
+**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.05 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3 and 9.7.16), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
 
 **Solution:**
 
@@ -286,7 +287,7 @@ Torque: T = Pm/ω = 11000/157.0796 = 70.0282 N·m
 
 8. Use Eb·Ia (developed power) or shaft output power consistently.
 
-**Engineering check:** Appendix B L6 efficiency runs follow this exact chain. ✓
+**Engineering check:** Appendix B L10 efficiency runs follow this exact chain. ✓
 
 ### 9.7.8 Series Motor Character
 
@@ -367,7 +368,7 @@ The droop method of Worked Example 9.6 and the torque identity `T = Eb·Ia/ω` t
 | 45 | 221 | 157.0796 | 0.9609 | 9945 | 63.3118 | 1.4069 |
 | 60 | 218 | 154.9473 | 0.9478 | 13080 | 84.4158 | 1.4069 |
 
-Reading the ladder: torque is exactly proportional to armature current — `T = kΦ·Ia` with `kΦ = 1.4069 N·m/A` constant at every row — because the speed at each row is the sagging speed `ω(Ia) = ωNL·Eb(Ia)/V`, not a fixed 157.0796 rad/s. Dividing `Eb·Ia` by one constant speed would invent a shrinking `kΦ` that the physics does not contain: as current rises, back EMF falls, speed falls in the same proportion (159.9227 rad/s at 25 A down to 154.9484 rad/s at 60 A), and the two falls cancel in `T = Eb·Ia/ω`. Torque ratios therefore equal current ratios exactly (`42.2079/35.1732 = 1.20`, `63.3118/42.2079 = 1.50`, `84.4158/63.3118 = 1.3333`). One real second-order effect sits outside this table: armature reaction weakens the flux slightly at heavy load, which lowers `Eb` a little and lets the speed sit slightly above the pure `IaRa` droop line — a small correction, not the structure of the table.
+Reading the ladder: torque is exactly proportional to armature current — `T = kΦ·Ia` with `kΦ = 1.4069 N·m/A` constant at every row — because the speed at each row is the sagging speed `ω(Ia) = ωNL·Eb(Ia)/V`, not a fixed 157.0796 rad/s. Dividing `Eb·Ia` by one constant speed would invent a shrinking `kΦ` that the physics does not contain: as current rises, back EMF falls, speed falls in the same proportion (159.9227 rad/s at 25 A down to 154.9473 rad/s at 60 A), and the two falls cancel in `T = Eb·Ia/ω`. Torque ratios therefore equal current ratios exactly (`42.2079/35.1732 = 1.20`, `63.3118/42.2079 = 1.50`, `84.4158/63.3118 = 1.3333`). One real second-order effect sits outside this table: armature reaction weakens the flux slightly at heavy load, which lowers `Eb` a little and lets the speed sit slightly above the pure `IaRa` droop line — a small correction, not the structure of the table.
 
 Voltage balance audits every row in one line — `V = Eb + IaRa` — which is how the table was built: state flux constancy, compute `Eb` and the sagging `ω`, then power and torque in that order. Heating does not follow the same kindness: armature copper loss `Ia^2Ra` grows quadratically along the ladder — `125 W` at 25 A, `180 W` at 30 A, `405 W` at 45 A and `720 W` at 60 A — so efficiency peaks mid-ladder and thermal limits, not torque linearity, bound overloads in practice. Series motors bend the same table the other way: doubled current gave torque ratio 3.20 under saturation (Example 9.13), the family contrast in one comparison. Near-linear through origin: shunt; bending quadratic over: series; saturated flattening: series at work or compound compromise.
 
@@ -378,7 +379,7 @@ The copper-loss column climbs quadratically behind the torque column (`125 W` at
 
 ### 9.7.17 Commutator Maintenance Signals
 
-Healthy commutator: smooth, evenly coloured bars, no threading or burning. Threading (grooves) follows abrasive brush dust; burning follows overload or brushgear misalignment (Section 9.8 identification). Skimming/undercutting restores geometry in overhaul practice beyond BEE scope. Brush spring pressure sets contact drop stability — the 2 V brush allowance in Example 9.9 droop arithmetic assumes healthy gear.
+Healthy commutator: smooth, evenly coloured bars, no threading or burning. Threading (grooves) follows abrasive brush dust; burning follows overload or brushgear misalignment (Section 9.7.3 identification). Skimming/undercutting restores geometry in overhaul practice beyond BEE scope. Brush spring pressure sets contact drop stability — the 2 V brush allowance in Example 9.9 droop arithmetic assumes healthy gear.
 
 ### 9.7.18 Saturation Softens Series Torque
 
@@ -410,7 +411,7 @@ Measuring Eb directly is impossible on a running machine; back-calculation from 
 
 ### 9.7.21 Motor-Generator Symmetry
 
-The same voltage balance reads `V = Eb + IaRa` motoring and `Eg = V + IaRa` generating (brush drops aside). Sign discipline separates the modes. Reversibility lets one machine be tested in either direction — Hopkinson back-to-back testing (Section 9.6 efficiency methods) exploits exactly this symmetry. Examiners swap modes mid-question. Rewrite the balance with mode-appropriate sign before substituting numbers.
+The same voltage balance reads `V = Eb + IaRa` motoring and `Eg = V + IaRa` generating (brush drops aside). Sign discipline separates the modes. Reversibility lets one machine be tested in either direction — Hopkinson back-to-back testing (Section 9.7.11 efficiency methods) exploits exactly this symmetry. Examiners swap modes mid-question. Rewrite the balance with mode-appropriate sign before substituting numbers.
 
 ## 9.8 Chapter summary
 

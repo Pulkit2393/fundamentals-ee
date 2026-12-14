@@ -136,7 +136,8 @@ A complex number is written `a + jb`. Here `a` is the real part and `b` is the i
 Rectangular form lists the two parts directly: `a + jb`. Polar form lists a magnitude and an angle: `M∠θ`. The magnitude is `M = √(a^2 + b^2)`. The angle is `θ = tan^-1(b/a)`, with care about the quadrant. Conversion back to rectangular form uses:
 
 ```
-a = M cos θ b = M sin θ
+a = M cos θ
+b = M sin θ
 ```
 
 Euler's relation links the two forms in one line:
@@ -268,7 +269,8 @@ Many circuit steps produce two unknown quantities at once. The unknowns might be
 For equations `a1 x + b1 y = c1` and `a2 x + b2 y = c2`, define `D = a1 b2 - a2 b1`. If `D` is not zero, the solution is:
 
 ```
-x = (c1 b2 - c2 b1) / D y = (a1 c2 - a2 c1) / D
+x = (c1 b2 - c2 b1) / D
+y = (a1 c2 - a2 c1) / D
 ```
 
 If `D = 0`, the equations are either dependent or contradictory. Dependent equations describe the same line. Contradictory equations describe parallel lines that never meet. In circuits, `D = 0` usually signals a degenerate circuit model worth re-examining, not a number to force through the formula.
@@ -300,7 +302,9 @@ Differentiation measures how fast a quantity changes. The derivative of `f(t)` i
 Three derivative facts carry the whole book:
 
 ```
-d/dt [sin(ωt)] = ω cos(ωt) d/dt [cos(ωt)] = -ω sin(ωt) d/dt [e^(t/T)] = (1/T) e^(t/T)
+d/dt [sin(ωt)] = ω cos(ωt)
+d/dt [cos(ωt)] = -ω sin(ωt)
+d/dt [e^(t/T)] = (1/T) e^(t/T)
 ```
 
 The chain rule handles an inner function. If `y = g(u)` and `u` depends on `t`, then `dy/dt = (dg/du)(du/dt)`. In words: multiply the outer rate by the inner rate.
@@ -338,7 +342,9 @@ Integration undoes differentiation. The integral of `f(t)` is written `∫ f(t) 
 Useful integrals mirror the derivatives of Section 0.6:
 
 ```
-∫ sin(ωt) dt = -cos(ωt)/ω ∫ cos(ωt) dt = sin(ωt)/ω ∫ e^(-t/T) dt = -T e^(-t/T)
+∫ sin(ωt) dt = -cos(ωt)/ω
+∫ cos(ωt) dt = sin(ωt)/ω
+∫ e^(-t/T) dt = -T e^(-t/T)
 ```
 
 **Worked Example 0.12 — definite integral over an interval.**
@@ -532,11 +538,11 @@ Capacitor voltage decays as `e^(-t/T)`. Stored energy `(1/2)Cv^2` therefore deca
 
 **Engineering check:** That squared relationship returns in Chapter 3 discharge problems. ✓
 
-### 0.11.4 Decibels without tears
+### 0.11.3 Decibels without tears
 
 Amplitude ratios use `20 log10`. Power ratios use `10 log10`. Halving an amplitude is −6.0206 dB. Doubling a power is +3.0103 dB. Memorise 6 dB per halving/doubling of amplitude and 3 dB per doubling of power. Chapter 5 bandwidth readings use exactly these benchmarks.
 
-### 0.11.5 Source-free RL decay worked
+### 0.11.4 Source-free RL decay worked
 
 **Worked Example 0.18 — inductor current decay.**
 
@@ -552,11 +558,11 @@ Amplitude ratios use `20 log10`. Power ratios use `10 log10`. Halving an amplitu
 
 **Engineering check:** The method is Chapter 0, Section 0.8 with `x_final = 0`. ✓
 
-### 0.11.6 Pioneer spotlight: Steinmetz and the phasor
+### 0.11.5 Pioneer spotlight: Steinmetz and the phasor
 
 Charles Proteus Steinmetz (1865–1923) turned AC analysis into algebra. His insight was audacious in the 1890s. Treat a sine wave as a rotating arrow. Then multiplication by `jω` replaces differentiation. Generators, motors and transmission lines all became phasor diagrams. Modern simulation software still solves his equations, only faster. Every phasor diagram in Chapters 4 to 6 is his legacy.
 
-### 0.11.8 Common errors clinic
+### 0.11.6 Common errors clinic
 
 **Error 1: adding magnitudes instead of phasors.**
 Two voltages 138 V and 184 V in quadrature sum to 230 V, not 322 V. Vectors first, scalars second. Chapter 4 drills this.
@@ -573,7 +579,7 @@ Mega is 10<sup>6</sup>, milli is 10<sup>-3</sup>. `MW` and `mW` differ by 10<sup
 **Error 5: negative time constants.**
 `T = RC` or `L/R` with positive component values is positive. A negative exponent sign in the solution is correct. A negative time constant itself signals an algebra slip.
 
-### 0.11.9 Concept check (answers inline)
+### 0.11.7 Concept check (answers inline)
 
 **Q1.** Why does `j` appear in phasor algebra?
 *Answer:* `j` rotates by +90 degrees. Differentiation of a sine is a 90-degree shift, so `jω` performs it algebraically.
@@ -590,7 +596,7 @@ Mega is 10<sup>6</sup>, milli is 10<sup>-3</sup>. `MW` and `mW` differ by 10<sup
 **Q5.** Why check by substitution?
 *Answer:* It verifies the original equations directly, catching transcription and arithmetic slips that determinant routines hide.
 
-### 0.11.10 Complex-Number Drills
+### 0.11.8 Complex-Number Drills
 
 **Worked Drill 0.1 — multiply in rectangular, report in polar.**
 
@@ -635,7 +641,7 @@ Rule: add and subtract in rectangular. Multiply and divide in polar. Convert onl
 ## 0.13 Problems
 
 **Section A — conceptual.**
-- **P0.1** Convert $40\angle-70°$ to rectangular form. `[A]`
+- **P0.1** Convert `40∠-70°` to rectangular form. `[A]`
 - **P0.2** Write `(3 + j4)(0.12 - j0.16)` without brackets and state the result. `[A]`
 - **P0.3** A cosine has `cos θ = 0.5` and `sin θ = 0.866`. Find `θ` in degrees. `[A]`
 - **P0.4** Find (a) the rms value of a 50 V peak sine wave, (b) the peak value of a 230 V rms sine wave. `[A]`
@@ -647,8 +653,8 @@ Rule: add and subtract in rectangular. Multiply and divide in polar. Convert onl
 - **P0.8** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
 - **P0.9** Solve by Cramer's rule: `3x + 2y = 16`; `x + 4y = 14`. Find x and y. `[B]`
 - **P0.10** Solve `2x + y = 7` and `x + 3y = 11` by Cramer's rule. `[B]`
-- **P0.11** A quantity has dimensions `[M L^2 T^-3 I^-2]`. Name the electrical quantity and give its unit symbol. `[A]`
-- **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm<sup>2</sup> cross-section (`ρ = 1.72×10^-8 Ω·m`). State whether the result is milliohms or ohms. `[A]`
+- **P0.11** A quantity has dimensions `[M L^2 T^-3 I^-2]`. Name the electrical quantity and give its unit symbol. `[B]`
+- **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm<sup>2</sup> cross-section (`ρ = 1.72×10^-8 Ω·m`). State whether the result is milliohms or ohms. `[B]`
 - **P0.13** Convert `(5 + j12)` to polar form, then divide by `(3∠40°)`. Give magnitude and angle. `[B]`
 - **P0.14** Current `i(t) = 8e^(−50t) A` flows in L = 0.2 H. Find vL at t = 0. `[B]`
 - **P0.15** Solve by determinant: `2x − y = 5`; `x + 3y = 10`. Find x and y. `[B]`
