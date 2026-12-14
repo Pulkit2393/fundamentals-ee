@@ -446,3 +446,41 @@ audit10 reports 88,545 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1 run 5 — 9 findings (QA 6, QC 2, QD 1; QB clean), counter remains 0 (script58)
+
+Rotated readers QA CH03/CH06/CH09/CH12, QB CH00/CH07/CH10/App.A,
+QC CH01/CH04/CH08/App.B, QD CH02/CH05/CH11/App.C. All findings verified
+centrally before fixing:
+- CH12 Sec. 12.4.3: boxed TN-S line now explicitly labelled the lumped loop of
+  WE 12.6 (2.0 ohm external lump already contains the PE return); a split
+  TN-S loop puts the PE return in parallel with the electrode branch and
+  touch voltage across the PE portion. Lumped numbers unchanged (TN-S 92 A /
+  46 V; TT 19.3261 A / 2.4755 A recomputed). Sec. 12.4.1: WE 1.18 attribution
+  now attaches only to the 5% power limit; the 3% lighting limit stands as a
+  separate customary clause.
+- CH06 Sec. 6.7.2 now claims only the general Sec. 12.4.2 conductor rule
+  (rating above load, below damage), not neutral-specific sizing.
+- CH09 Sec. 9.7.12 points to App.B L10 precautions + machine care points (not
+  Sec. B.0); Ex. 9.17 cites Sec. 9.7.15 alone for kPhi = 1.4069 N*m/A
+  (63.3118/45 recomputed).
+- CH03 Sec. 3.1.1: separation of variables is this chapter's own integration
+  giving the Chapter 0 standard shape (CH00 has no separation integration).
+- CH04 Sec. 4.8.11 aligned with the Sec. 4.3 lock (explicit declaration of
+  peak amplitude suffices; Ex. 4.23 sum 11.1803<3.4349 deg recomputed).
+  Sec. 4.8.13: WE 5.3 completed the current before/after step only
+  (27.1739 -> 21.7391 A; squared ratio 0.6400).
+- CH11 Sec. 11.2.1: winding factor is a Chapter 11 extension of the Chapter 8
+  EMF equation (kw = 1 recovers the Ch. 8 form; CH08 has no kw).
+No worked-example answers change. script58 rerun made 0 further edits.
+
+Rebuilt after script58: PDF 232 pages, 13,045,627 bytes, SHA-256
+de56d5a655a0eed28316c34144d08cace2d9fea7566d79daec3b2e09d0f29baa; DOCX
+11,707,108 bytes, SHA-256 6f028c4767a538c8ee9aa6c65625f3910ed95be03bf924d65c21cbd834e8a9cd;
+MD 562,774 bytes, SHA-256 e0ef733e7bda180e1d7e2214ac38e014f9886c2e7b8bb886fbe1431655a43a3e.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,643 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

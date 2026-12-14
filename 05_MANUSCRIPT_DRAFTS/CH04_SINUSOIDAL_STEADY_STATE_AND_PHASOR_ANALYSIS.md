@@ -423,7 +423,7 @@ Chapter 5 builds resonance on exactly this scaling.
 ### 4.8.11 RMS phasors versus amplitude phasors `[Advanced Extension]`
 
 Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`.
-Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors throughout Chapters 4–8; amplitude (peak) phasors appear only inside an explicitly written waveform equation `v(t) = Re{V e^(jωt)}`, and the factor ½ in `P = ½VmIm·cosφ` must then be carried through every power step. Declaring the convention on the rough page costs one line and prevents the confusion.
+Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors throughout Chapters 4–8; amplitude (peak) phasors appear only where peak amplitude is explicitly declared (for example inside a written waveform equation `v(t) = Re{V e^(jωt)}` or a labelled amplitude addition), and the factor ½ in `P = ½VmIm·cosφ` must then be carried through every power step. Declaring the convention on the rough page costs one line and prevents the confusion.
 Section 0.4.1 generates the locked RMS phasor directly from a time function (peak divided by √2). To draw the waveform itself, multiply the RMS phasor by √2 to restate it in amplitude form inside `v(t) = Re{√2·V·e^(jωt)}`.
 Angle information is convention-independent. Magnitudes scale; phases do not.
 Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
@@ -444,7 +444,7 @@ Correction capacitors (Worked Example 5.3, Chapter 5 method) repay themselves th
 Over-correction is penalised symmetrically at leading pf in many tariffs, and light-load leading vars raise bus voltage. Automatic correction banks switch capacitor steps with load to track a target pf band.
 Detuning reactors in banks prevent harmonic resonance with supply inductance (Section 5.6.14).
 Domestic consumers historically ignore pf; only their energy (kWh) is billed, with modern smart meters adding demand and pf recording.
-Tariff arithmetic mirrors the same logic: compute current before and after correction, then losses. Worked Example 5.3 completed that chain.
+Tariff arithmetic mirrors the same logic: compute current before and after correction, then losses. Worked Example 5.3 completed the current before/after step; the loss step then follows from the squared current ratio.
 
 ### 4.8.14 Parallel branches phasor sum
 

@@ -236,7 +236,7 @@ Neutral current is their phasor sum:
 Magnitude: `3.4641 A`.
 Balanced currents would give zero neutral current.
 Unbalance of a few amperes per phase already drives neutral current.
-Neutral conductors are therefore sized and protected deliberately, as circuit conductors (Chapter 12, Sections 12.4.1–12.4.2).
+Neutral conductors are therefore sized and protected deliberately under the general circuit-conductor rule (Chapter 12, Section 12.4.2): protection rating above load current and below conductor damage current.
 
 ### 6.7.3 Pioneer spotlight: Westinghouse and Tesla
 

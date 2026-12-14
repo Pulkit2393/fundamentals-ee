@@ -24,7 +24,7 @@ Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation 
 
 ### 3.1.1 Charging from rest
 
-A source `Vs` charges capacitor `C` through resistor `R`. KVL gives `RC dv_C/dt + v_C = Vs`. Written as `dv_C/dt = (Vs − v_C)/(RC)`, separation of variables `dv_C/(Vs − v_C) = dt/(RC)` integrates to the exponential below — the Chapter 0 template is this integration, done once here in circuit dress. Time constant is `τ = RC`. With `v_C(0) = 0`:
+A source `Vs` charges capacitor `C` through resistor `R`. KVL gives `RC dv_C/dt + v_C = Vs`. Written as `dv_C/dt = (Vs − v_C)/(RC)`, separation of variables `dv_C/(Vs − v_C) = dt/(RC)` — this chapter's own integration — gives the Chapter 0 standard shape `x_final + (x(0+) − x_final)e^(−t/τ)`, specialised below. Time constant is `τ = RC`. With `v_C(0) = 0`:
 
 ```
 v_C(t) = Vs (1 - e^(-t/τ))

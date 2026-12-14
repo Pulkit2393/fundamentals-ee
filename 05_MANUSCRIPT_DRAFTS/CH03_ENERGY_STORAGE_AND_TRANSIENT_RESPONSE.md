@@ -34,7 +34,7 @@ This chapter applies the recipes to circuits.
 
 A source `Vs` charges capacitor `C` through resistor `R`.
 KVL gives `RC dv_C/dt + v_C = Vs`.
-Written as `dv_C/dt = (Vs − v_C)/(RC)`, separation of variables `dv_C/(Vs − v_C) = dt/(RC)` integrates to the exponential below — the Chapter 0 template is this integration, done once here in circuit dress.
+Written as `dv_C/dt = (Vs − v_C)/(RC)`, separation of variables `dv_C/(Vs − v_C) = dt/(RC)` — this chapter's own integration — gives the Chapter 0 standard shape `x_final + (x(0+) − x_final)e^(−t/τ)`, specialised below.
 Time constant is `τ = RC`.
 With `v_C(0) = 0`:
 

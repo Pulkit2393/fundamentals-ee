@@ -37,7 +37,9 @@ alternatively N = 120 f / P
 
 ### 11.2.1 Alternator essentials
 
-Most alternators rotate the field and keep armature stationary. DC field current comes through slip rings or a brushless exciter. Armature emf follows the Chapter 8 EMF equation per phase, including the winding factor for distributed or short-pitched windings: `Eph = 4.44·f·Φm·Nph·kw` with `kw = kp·kd`. Simplified calculations in this chapter take `kw = 1` (concentrated full-pitch idealisation) and say so where used. Terminal voltage sags under lagging load by armature reaction. Automatic voltage regulators adjust field current to hold voltage. Prime movers (steam, water, diesel) set speed and hence frequency.
+Most alternators rotate the field and keep armature stationary. DC field current comes through slip rings or a brushless exciter. Armature emf follows the Chapter 8 EMF equation per phase, extended here by the winding factor for distributed or short-pitched windings: `Eph = 4.44·f·Φm·Nph·kw` with `kw = kp·kd` (`kw = 1` recovers the Chapter 8 form).
+
+Simplified calculations in this chapter take `kw = 1` (concentrated full-pitch idealisation) and say so where used. Terminal voltage sags under lagging load by armature reaction. Automatic voltage regulators adjust field current to hold voltage. Prime movers (steam, water, diesel) set speed and hence frequency.
 
 ### 11.2.2 Synchronous motor essentials
 

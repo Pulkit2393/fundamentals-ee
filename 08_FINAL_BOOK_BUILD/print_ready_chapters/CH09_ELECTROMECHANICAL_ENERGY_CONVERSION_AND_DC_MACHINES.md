@@ -165,7 +165,7 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 **Worked Example 9.6 — coupled electromechanical dynamic model.**
 
-**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.002 H`, constant `kΦ = 1.4069 N·m/A` (Sections 9.3 and 9.7.15), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
+**Problem:** Shunt motor: `V = 230 V`, `Ra = 0.2 Ω`, `La = 0.002 H`, constant `kΦ = 1.4069 N·m/A` (Section 9.7.15), inertia `J = 0.5 kg·m^2`, friction coefficient `B = 0.02 N·m·s/rad`, constant load torque `TL = 50 N·m`. The coupled model is `va = La·dia/dt + Ra·ia + kΦ·ω` and `J·dω/dt + B·ω = kΦ·ia − TL`. Find the steady speed and armature current, and both time constants.
 
 **Solution:**
 
@@ -329,7 +329,7 @@ Modern practice pairs voltage control (below base speed, constant torque) with f
 
 ### 9.7.12 Starter steps and protection
 
-Starter steps bound current between a safe peak and a torque-sufficient floor. Timing relays or back-EMF contactors advance steps automatically. No-volt release drops the starter on supply failure, preventing surprise restart. Overload relays trip on sustained excess current. Field-discharge resistors guard inductive energy (Chapter 3) when field circuits open under control. Overspeed protection watches shunt motors against field failure (Section 9.7.3 clinic). Appendix B safety section repeats these at bench scale: verify field circuit integrity before energising any running shunt machine. Protection is control philosophy expressed in hardware.
+Starter steps bound current between a safe peak and a torque-sufficient floor. Timing relays or back-EMF contactors advance steps automatically. No-volt release drops the starter on supply failure, preventing surprise restart. Overload relays trip on sustained excess current. Field-discharge resistors guard inductive energy (Chapter 3) when field circuits open under control. Overspeed protection watches shunt motors against field failure (Section 9.7.3 clinic). Appendix B repeats this at bench scale in Experiment L10 precautions and the machine-experiments care points: verify field circuit integrity before energising any running shunt machine. Protection is control philosophy expressed in hardware.
 
 ### 9.7.13 Series motor speed-load shape
 
