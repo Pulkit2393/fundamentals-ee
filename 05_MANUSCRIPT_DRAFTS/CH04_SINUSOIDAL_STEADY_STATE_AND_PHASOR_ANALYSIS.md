@@ -518,7 +518,7 @@ Magnitude: √(11.1603² + 0.6699²) = 11.1803. Angle: atan(0.6699/11.1603) = 3.
 
 1. Branch current: `I = 230/318.3099 = 0.7226 A`, leading voltage by exactly 90°.
 
-2. Active power: zero (ideal capacitor). Reactive power: `230 × 0.7226 = 166.198 var` capacitive.
+2. Active power: zero (ideal capacitor). Reactive power: `230²/318.3099 = 166.19 var` capacitive.
 
 3. Real capacitors add ESR losses; datasheets state dissipation factor for exactly this reason.
 

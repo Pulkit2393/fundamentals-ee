@@ -516,3 +516,29 @@ audit10 reports 88,674 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
 satisfies the stopping rule.
+
+## Pass 1 run 7 — 2 uncertain findings, counter remains 0 (script60)
+
+Rotated readers QA CH00/CH04/CH08/CH12, QB CH01/CH05/CH09/App.A,
+QC CH02/CH06/CH10/App.B, QD CH03/CH07/CH11/App.C. QB/QD clean; QA/QC one
+uncertain finding each, both verified centrally:
+- CH04 Ex. 4.9 step 2: reactive power now computed directly as
+  230^2/318.3099 = 166.19 var (exact 166.190251 var; the printed 166.198 var
+  was the chained product of the rounded 0.7226 A). The 2-decimal form also
+  respects gate 16 (no trailing-zero decimals in worked blocks).
+- App.B L7 Parts: current/coil-voltage clauses now labelled main-set only,
+  with alternative B.5-set values stated (I = V/47, 0.2 A allows approx
+  9.4 V drive; approx 42 V across the coil at 10 V drive on the B.5 set vs
+  approx 63 V on the main set; both recomputed).
+script60 rerun made 0 further edits.
+
+Rebuilt after script60: PDF 232 pages, 13,046,033 bytes, SHA-256
+2ff0df0fd9fe5ea30b9ff90e3da841be12b9f06d1007bbda65b8fbaaa6c7ff21; DOCX
+11,707,281 bytes, SHA-256 7002e47b0f10b62586f263c01c408147f47382b5b23e81925110fb7c182cbe80;
+MD 563,140 bytes, SHA-256 42b4c0a1bf082594f7b5aeab5ea2cc1d4bb198e06db2ab6d8658c682695d421b.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,700 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

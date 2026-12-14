@@ -126,7 +126,7 @@ Compute `|Z|`, phase angle and pf (three-voltmeter check). Repeat with wattmeter
 **Aim.** Locate resonance by current maximum and find `Q` and bandwidth.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
 **Circuit.** Function generator → ammeter → series R-L-C loop; voltmeter across R (resonant voltage), across L alone for `V_L` and across C alone for `V_C` (magnification readings); sweep frequency through resonance.
-**Parts (bench values).** Generator 0.02–20 kHz sine (20 Hz–20 kHz); R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA with drive limited to ≤2 V rms at resonance (`I = V/10 ≤ 0.2 A`); for 10 V drive use a 0–1 A meter and expect ≈63 V across the coil.
+**Parts (bench values).** Generator 0.02–20 kHz sine (20 Hz–20 kHz); R = 10 Ω; L = 0.1 H; C = 25.33 µF film (f0 ≈ 100 Hz class, Q ≈ 6.3 — the Chapter 5 bench network; or the Worked Example B.5 bench set R = 47 Ω, L = 100 mH, C = 2.533 µF giving f0 = 316.2 Hz, Q = 4.23); ammeter 0–200 mA with drive limited to ≤2 V rms at resonance on the main set (`I = V/10 ≤ 0.2 A`; on the B.5 set `I = V/47`, so 0.2 A allows ≈9.4 V drive); for 10 V drive use a 0–1 A meter and expect ≈63 V across the coil on the main set (≈42 V on the B.5 set).
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
