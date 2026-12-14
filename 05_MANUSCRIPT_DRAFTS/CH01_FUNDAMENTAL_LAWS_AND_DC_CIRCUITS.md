@@ -551,7 +551,7 @@ I2 = (6×12 + 2×24)/44 = 120/44 = 2.7273 A
 ### Extended study: heating effects quantified
 
 Joule heating `P = I²R` sizes every conductor in this book.
-**Worked Example 1.16.**
+**Worked Example 1.16 — joint heating.**
 
 **Problem:** A joint of 0.5 Ω carrying 10 A. Find the power dissipated in the joint.
 

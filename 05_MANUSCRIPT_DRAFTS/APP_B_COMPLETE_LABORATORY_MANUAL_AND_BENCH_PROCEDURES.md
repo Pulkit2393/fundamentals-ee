@@ -331,7 +331,7 @@ Rotation direction is verified with a bump start before coupling loads.
 Loading steps follow starter discipline: current bounded, brush condition observed.
 Induction experiments (L11) add sequence verification before first run (Section 6.7.3): reversed rotation on coupled pumps damages seals.
 Transformer tests (L17) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher.
-Instrument transformers in use during machine labs obey the never-open CT rule (Section 12.16 extended study).
+Instrument transformers in use during machine labs obey the never-open CT rule (CT secondary-readings deep dive, Section 12.7).
 Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
 
 ### Extended study: meter loading demonstrated
@@ -362,7 +362,7 @@ Every machine experiment ends with controlled shutdown: load off, field reset, s
 
 Report results as value ± uncertainty with the basis named: meter class, tolerance stack, repeat scatter.
 Example phrasing: "4.79 V ± 0.05 V (class-1 meter, 10 V range, full-scale basis)".
-Full-scale accuracy basis (Section 12.13 extended study) converts class percent into absolute volts at the range in use, not at the reading.
+Full-scale accuracy basis (Section 12.7.9 error language) converts class percent into absolute volts at the range in use, not at the reading.
 Repeat readings scatter; their standard deviation estimates random uncertainty. Systematic terms dominate student benches usually.
 Significant figures follow from the uncertainty digit: round the value to match.
 Viva examiners probe whether stated uncertainties are decorous or decorative.
@@ -391,7 +391,7 @@ Honest uncertainty is a professional signature, not an admission of weakness.
 ### Extended study: L4 predictions with Chapter 2 numbers
 
 L4 (Thevenin/Norton) bench networks mirror the Chapter 2 source-transformation worked example: predicted `Vth = 4.8000 V`, `Rth = 2.4000 Ω`, `IN = 2.0000 A` at the chosen component values, before wiring anything.
-Measured Vth within meter-class tolerance (Section 12.13 extended study) validates both wiring and theory.
+Measured Vth within meter-class tolerance (Section 12.7.9 error language) validates both wiring and theory.
 Short-circuit current measurement substitutes a low-resistance ammeter path; burden of the meter enters Rth measurements — loading literacy again (Example B.2).
 Deviation hunts follow the checklist in Section B.2 extended study (pre-lab): continuity first, component second, theory last.
 Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
@@ -497,7 +497,7 @@ Reversed-lead events (negative reading) at pf below 0.5 are predicted phenomena,
 
 2. Relative residual: `0.01/2.04 × 100 = 0.4902%`.
 
-3. Report the residual with meter class context (Section 12.13 extended study full-scale accuracy): a class-1 bench meter explains residuals of this size without invoking new physics.
+3. Report the residual with meter class context (Section 12.7.9 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
 
 4. Zeroing meters before the residual run removes offset contributions (Section B.2 extended study zero error).
 
@@ -521,7 +521,7 @@ Component tolerances (lamp resistance varies with temperature) widen prediction 
 
 2. Bench reading: 3.98 V. Error: `(3.98 − 4)/4 × 100 = −0.50%`.
 
-3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.13 extended study full-scale basis), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
+3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.7.9 error language (full-scale basis)), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
 
 4. Report format: predicted, measured, signed error, dominant contributor named. "Agrees with theory" without numbers earns nothing.
 

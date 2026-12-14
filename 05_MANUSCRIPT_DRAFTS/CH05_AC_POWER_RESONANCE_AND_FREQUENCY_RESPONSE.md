@@ -285,7 +285,7 @@ Maximum average power from a reactive source needs complex conjugate load: `Z_L 
 
 ### 5.6.3 Reading Bode magnitudes `[Advanced Extension]`
 
-Worked Example 5.8 impedance values convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points.
+The impedance values of Worked Example 5.8 convert to decibels relative to 50 Hz (50 Ω): 25 Hz: `20 log10(50/36.0555) = +2.8400 dB` (lower impedance, higher current). 100 Hz: `20 log10(50/85.4400) = -4.6538 dB`. Each frequency doubling beyond cut-off in a simple RL/RC roll-off costs about `6.02 dB` — the `20 dB/decade` slope of a first-order roll-off expressed per octave. Sketch slopes before plotting points.
 Transfer-function view: with `H(jω) = **V**out/**V**in`, magnitude and phase versus log frequency (Figure 5.4) replace point-by-point phasor arithmetic. For the first-order RC low-pass `H(jω) = 1/(1 + jω/ωc)`: flat at 0 dB below `ωc`, falling at −20 dB/decade (6.02 dB per octave) above, phase 0° → −45° at `ωc` → −90°. For the second-order series RLC band-pass across R (Section 5.3 values): asymptotes rise at +20 dB/decade to the 0 dB peak at `ω0` and fall at −20 dB/decade beyond, phase swinging +90° → 0° → −90° through resonance. Sketch the asymptotes first; the exact curves round the corners.
  Slope reasoning comes first; points second.
 

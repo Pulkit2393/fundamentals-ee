@@ -567,7 +567,7 @@ Magnitude: |Eg| = √(302² + 96²) = 316.8912 V. Angle: atan(96/302) = 17.6345�
 
 3. Field system must sustain that emf at rated lagging load — excitation ceiling sizing starts here.
 
-**Engineering check:** Load angle δ here reads 17.6345° (Eg ahead of V), still on the stable sine slope (Section 11.9 extended study). ✓
+**Engineering check:** Load angle δ here reads 17.6345° (Eg ahead of V), still on the stable sine slope (Section 11.4.2 hunting and damping). ✓
 
 ### Extended study: pole-count speed table
 

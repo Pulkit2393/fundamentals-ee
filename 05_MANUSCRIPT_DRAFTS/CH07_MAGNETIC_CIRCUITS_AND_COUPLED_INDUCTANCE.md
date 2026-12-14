@@ -502,7 +502,7 @@ Measured inductance below prediction usually indicts leakage or gap miscounts be
 
 ### Extended study: permeance viewpoint `[Advanced Extension]`
 
-Permeance `℘ = 1/ℛ` parallels-add like conductance. Example 7.15 parallel pair: permeances `5.0000 µH`-class units (1/200000 = 5.0000×10⁻⁶ Wb/A-t) sum to `8.3333×10⁻⁶`, inverting to the 120000 equivalent.
+Permeance `℘ = 1/ℛ` parallels-add like conductance. The parallel-pair calculation: permeances `5.0000 µH`-class units (1/200000 = 5.0000×10⁻⁶ Wb/A-t) sum to `8.3333×10⁻⁶`, inverting to the 120000 equivalent.
 Picking whichever representation (ℛ for series, permeance for parallel) minimises algebra parallels Chapter 4 impedance/admittance discipline exactly.
 
 ### Extended study: saturation ceiling check
@@ -515,7 +515,7 @@ Picking whichever representation (ℛ for series, permeance for parallel) minimi
 
 1. `Flux density: B = Φ/A = 0.001/0.0005 = 2 T`.
 
-2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The linear inductance `L = 0.125 H` of Example 7.16 overstates incremental inductance here.
+2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The linear inductance `L = 0.125 H` from the series-reluctance calculation overstates incremental inductance here.
 
 3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Section 7.8 extended study saturation discipline.
 

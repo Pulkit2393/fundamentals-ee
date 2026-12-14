@@ -384,7 +384,7 @@ OC and SC tests in Appendix B are their programme reduced to bench practice.
 
 Approximate regulation at load fraction x, pf cos φ:
 `regulation ≈ x·(%R·cosφ ± %X·sinφ) %` with lagging positive.
-**Worked Example 8.8.**
+**Worked Example 8.8 — regulation from percent values.**
 
 **Problem:** Full load, pf 0.8 lagging, %R = 5, %X = 8.6603. Find the full-load voltage regulation at pf 0.8 lagging.
 
@@ -597,7 +597,7 @@ BEE scope: fluent conversion between the three statements (ohms, volts at test, 
 
 3. Distribution procurement therefore caps no-load loss by tender class; loss capitalisation prices each watt of standing loss over decades of service.
 
-**Engineering check:** Efficiency curves (Example 8.20 crest 91.1723% under load) must never hide this always-on term from energy accounting. ✓
+**Engineering check:** Efficiency curves (91.1723% crest efficiency under load) must never hide this always-on term from energy accounting. ✓
 
 ## 8.9 Chapter summary
 

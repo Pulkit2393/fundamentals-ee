@@ -527,8 +527,8 @@ Modern analysers sample all channels simultaneously and compute per-phase and to
 ### Extended study: connection conversion caution
 
 Converting delta measurements to star equivalents preserves line quantities only (Section 6.8 extended study). Branch currents after conversion are fictitious equivalents, never winding currents.
-Nameplate dual ratings (Section 6.13 extended study) exist because both connections are real operating modes with different branch stresses.
-Examiners penalise branch-current answers drawn from converted equivalents. Label equivalents as equivalents.
+Nameplate dual ratings (deep-dive connection-conversion caution) exist because both connections are real operating modes with different branch stresses.
+Branch-current answers drawn from converted equivalents are wrong. Label equivalents as equivalents.
 
 ## 6.8 Chapter summary
 

@@ -427,7 +427,7 @@ Energy: 120/1200 = 0.10 kWh
 Utilisation factor: fraction of lamp lumens reaching the working plane.
 Depreciation (maintenance) factor derates for dirt and lamp ageing.
 Number of lamps: `N = (E × A)/(Φ_lamp × UF × MF)`.
-**Worked Example 12.15 (method).**
+**Worked Example 12.15 — installed lumens from target lux.**
 
 **Problem:** Target 200 lux on 20 m²: lumens needed at plane `= 4000 lm`. Find the installed lumens allowing for UF and MF.
 
@@ -564,7 +564,7 @@ Appendix B L14 stages the comparison physically.
 
 3. Rating rule: shunt wattage class must exceed worst-case continuous `I²Rs` with margin; pulse overloads (faults) ride on thermal time constants.
 
-4. Manganin elements keep ratio stable as the shunt warms through its dissipation — temperature coefficient matching from Section 12.11 extended study.
+4. Manganin elements keep ratio stable as the shunt warms through its dissipation — temperature coefficient matching from Section 12.2.1 shunt practice.
 
 **Engineering check:** Panel meter accuracy budgets include shunt self-heating drift at sustained full scale. Derating charts exist; BEE scope is the I²R sizing sentence. ✓
 
@@ -601,7 +601,7 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 
 2. Geometry note: oblique bench points are also farther along the ray for fixed mounting height; luminaire photometric files encode both effects per direction.
 
-3. Task-area uniformity fails first at edges where cosine and distance compound — layout spacing rules (Section 12.15 extended study luminaire counts) exist to bound this falloff.
+3. Task-area uniformity fails first at edges where cosine and distance compound — layout spacing rules (Section 12.5 illumination note) exist to bound this falloff.
 
 **Engineering check:** Glare assessment additionally uses source luminance in view direction, a stricter quantity than task illuminance. ✓
 
@@ -609,7 +609,7 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 
 Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plus 10 percent contingency: Rs. 9900).
 Sanction levels split estimates by value; measurement books record executed quantities for billing.
-Running-cost estimates (Example 12.23 energy drills) complete the life-cycle picture.
+Running-cost estimates (energy-cost arithmetic) complete the life-cycle picture.
 The three-line format (quantity build-up, rate application, contingency statement) keeps the estimate auditable.
 
 ## 12.8 Chapter summary
