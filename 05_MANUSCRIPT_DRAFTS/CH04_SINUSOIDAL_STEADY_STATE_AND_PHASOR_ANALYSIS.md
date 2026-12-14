@@ -353,7 +353,7 @@ PMMC deflection follows average current. On AC it reads zero. Moving-iron deflec
 RMS value depends on waveform shape, not just peak.
 **Worked Example 4.20 — three shapes, one peak each.**
 
-**Problem:** Sine, square, and triangular waves all peak at 311 V. Find the RMS value of each. (For the 325 V peak of Worked Example 0.2, use 229.81 V.)
+**Problem:** Sine, square, and triangular waves all peak at 311 V. Find the RMS value of each. (Worked Example 0.2 peaks at 325.27 V for 230 V rms.)
 
 **Solution:**
 
@@ -424,7 +424,7 @@ Chapter 5 builds resonance on exactly this scaling.
 
 Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`.
 Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors throughout Chapters 4–8; amplitude (peak) phasors appear only inside an explicitly written waveform equation `v(t) = Re{V e^(jωt)}`, and the factor ½ in `P = ½VmIm·cosφ` must then be carried through every power step. Declaring the convention on the rough page costs one line and prevents the confusion.
-Chapter 0 (Section 0.4.1) generates amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude.
+Section 0.4.1 generates the locked RMS phasor directly from a time function (peak divided by √2). To draw the waveform itself, multiply the RMS phasor by √2 to restate it in amplitude form inside `v(t) = Re{√2·V·e^(jωt)}`.
 Angle information is convention-independent. Magnitudes scale; phases do not.
 Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
 
@@ -554,7 +554,7 @@ Sketch-first discipline closes this chapter's method: draw the phasor diagram wi
 
 ### 4.8.19 Switching onto AC: the transient term
 
-An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: switching at the voltage peak starts the steady-state current near its own peak in opposition, minimising the transient; switching at voltage zero maximises it.
+An RL circuit switched onto AC carries the steady-state phasor response plus a decaying homogeneous term that satisfies the initial condition — the same complete-response pattern as DC, with a sinusoidal particular solution. The switching instant decides how large the transient is: the decaying term starts by cancelling the steady-state current at the switching instant, so its initial size is `|Im·sin(ωt_switch − φ)|` — zero when switching at `ωt_switch = φ` (steady-state current itself zero) and largest at `ωt_switch = φ ± 90°`. Switching at the voltage zero in Worked Example 4.19 is near that worst case only because φ = 72.3432° is close to 90°.
 
 **Worked Example 4.19 — switched-AC RL transient.**
 

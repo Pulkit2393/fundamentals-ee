@@ -238,7 +238,7 @@ Synchronous speeds at 50 Hz by pole count: 2P → 3000 rpm; 4P → 1500; 6P → 
 
 ### 11.4.8 Load angle and power transfer `[Advanced Extension]`
 
-Power transferred across synchronous reactance (simplified): `P ∝ (V·Ef/Xs)·sin δ`. δ is the load angle between generated emf `Ef` and terminal voltage `V`. Generator convention (used in this chapter): `Ef` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Ef` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed.
+Power transferred across synchronous reactance (simplified): `P ∝ (V·Ef/Xs)·sin δ`. δ is the load angle between generated emf `Ef` and terminal voltage `V`. Generator convention (used in this chapter): `Ef` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Ef` lags `V` by `δ` (generator-convention angle `−δ`; rotor lagging the rotating field), so the same sine law reads negative output — power absorbed.
 
 Always state the mode before quoting a δ sign. Maximum at δ = 90°. Stability margin shrinks beyond it. Increasing mechanical input advances δ until synchronising torque balances. Pull-out torque is the δ = 90° ceiling. Rotor swings (hunting, Section 11.4.4) are oscillations in δ. Damper windings and governors damp those swings. Infinite-bus assumptions (fixed V, f) underlie BEE-level analysis. Real grids are stiff but not infinite; stability studies refine the picture.
 
@@ -541,7 +541,7 @@ Pull-in to synchronism after damper-cage run-up requires load angle capture with
 - **P11.6** Synchronous motor shaft power 3 kW at 1000 rpm. Find torque. `[B]`
 - **P11.7** A three-phase generator delivers 15 kW at 0.8 pf lagging, `Vph = 230∠0° V`, `Xs = 2 Ω/phase`. Find Ef magnitude and angle. `[B]`
 - **P11.8** Find frequency: 10 poles at 600 rpm. `[B]`
-- **P11.9** Alternator phase: `f = 50 Hz`, peak flux 0.01 Wb, 200 turns. Find generated emf per phase. `[B]`
+- **P11.9** Alternator phase: `f = 50 Hz`, peak flux 0.01 Wb, 200 turns, winding factor `kw = 1`. Find generated emf per phase. `[B]`
 - **P11.10** Find synchronous angular speed for a 2-pole, 50 Hz machine in rad/s. `[B]`
 - **P11.11** Bipolar hybrid stepper: 2 phases, Nr = 50. Find the step angle using the bipolar formula. `[B]`
 - **P11.12** Per phase: `V = 230∠0° V`, `Ef = 300∠30° V`, `Xs = 2 Ω`. Find total reactive power Q3φ. `[B]`

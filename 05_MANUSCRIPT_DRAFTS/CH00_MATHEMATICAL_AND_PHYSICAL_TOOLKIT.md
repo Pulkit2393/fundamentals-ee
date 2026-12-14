@@ -130,7 +130,7 @@ No calculation can rescue a dimensionally wrong formula.
 
 **Worked Example 0.4 — stored energy dimensions.**
 
-**Problem:** An inductor stores energy `w_L = (1/2) L i^2`. Find the dimensions of the stored-energy expressions.
+**Problem:** An inductor stores energy `w_L = (1/2) L i^2` (take `L = 0.5 H`, `i = 2 A` for the numeric check) and a capacitor stores `w_C = (1/2) C v^2` (take `C = 100 µF`, `v = 100 V`). Find the dimensions of the stored-energy expressions and their values at these points.
 
 **Solution:**
 
@@ -388,7 +388,7 @@ In words: multiply the outer rate by the inner rate.
 
 **Worked Example 0.11 — slope of a sine wave.**
 
-**Problem:** Let `v(t) = 5 sin(20t)` volts, with `t` in seconds. Find `dv/dt` as a function of time.
+**Problem:** Let `v(t) = 5 sin(20t)` volts, with `t` in seconds. Find `dv/dt` as a function of time and its value at `t = 0.1 s`.
 
 **Solution:**
 

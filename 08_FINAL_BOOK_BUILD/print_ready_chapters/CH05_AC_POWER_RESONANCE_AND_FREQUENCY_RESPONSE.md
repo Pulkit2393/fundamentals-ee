@@ -62,13 +62,13 @@ All phasors in this chapter are the locked cosine-reference RMS phasors of Secti
 
 **Engineering check:** Current at 230 V is `1500/230 = 6.5217 A`. ✓
 
-**Derivation (instantaneous and complex power).** Let `v(t) = Vm·sin(ωt)` and a lagging load draw `i(t) = Im·sin(ωt − φ)`. Multiplying:
+**Derivation (instantaneous and complex power).** Let `v(t) = Vm·cos(ωt)` and a lagging load draw `i(t) = Im·cos(ωt − φ)` (the locked cosine reference). Multiplying:
 
-`p(t) = v·i = (Vm·Im/2)·[cos φ − cos(2ωt − φ)]`
+`p(t) = v·i = (Vm·Im/2)·[cos φ + cos(2ωt − φ)]`
 
 Expand with `cos(2ωt − φ) = cos2ωt·cosφ + sin2ωt·sinφ` and name `P = Vrms·Irms·cosφ`, `Q = Vrms·Irms·sinφ`:
 
-`p(t) = P·(1 − cos 2ωt) − Q·sin 2ωt`
+`p(t) = P·(1 + cos 2ωt) + Q·sin 2ωt`
 
 The oscillation amplitude is `√(P^2 + Q^2) = |S|`, which is why Worked Example 5.7 extrema sit at `P ± |S|`. In phasors, average products pick the conjugate: `S = V·I* = P + jQ`, because `Re{V·I*} = Vrms·Irms·cosφ` while `Im{V·I*} = Vrms·Irms·sinφ` for lagging current — the conjugate is what turns the current angle negative in the product. This one convention (current conjugate, never both) is used book-wide.
 
@@ -224,7 +224,7 @@ Phasors assume one frequency. A distorted source needs one phasor solution per h
 
 ### 5.6.1 Instantaneous power pulsates `[Advanced Extension]`
 
-Average power hides violent oscillation. For `v = V_m sin(ωt)` and lagging current, instantaneous power swings between positive and negative values. Energy flows to the load, then partly back to the source. Reactive power is the amplitude of that shuttle.
+Average power hides violent oscillation. For `v = V_m cos(ωt)` and lagging current, instantaneous power swings between positive and negative values. Energy flows to the load, then partly back to the source. Reactive power is the amplitude of that shuttle.
 
 **Worked Example 5.7 — pulsation envelope.**
 
@@ -234,9 +234,9 @@ Average power hides violent oscillation. For `v = V_m sin(ωt)` and lagging curr
 
 1. From Worked Example 5.1: `P = 120 W`, `Q = 160 var`, so `|S| = √(120^2 + 160^2) = 200 VA` at angle `φs = tan^-1(160/120) = 53.1301°`.
 
-2. Instantaneous power regroups as `p(t) = P − |S|·cos(2ωt − φs)`: the oscillation amplitude is |S| itself (derived in Section 5.1.1). The average over a cycle is P.
+2. Instantaneous power regroups as `p(t) = P + |S|·cos(2ωt − φs)`: the oscillation amplitude is |S| itself (derived in Section 5.1.1). The average over a cycle is P.
 
-3. Peak: `p_max = P + |S| = 120 + 200 = 320.0 W`, when the cosine equals −1.
+3. Peak: `p_max = P + |S| = 120 + 200 = 320.0 W`, when the cosine equals +1.
 
 4. Minimum: `p_min = P − |S| = 120 − 200 = −80.0 W`. For part of each cycle the load returns energy to the source.
 
@@ -340,7 +340,7 @@ Chapter 3 ring frequency and Chapter 5 resonance frequency are the same `ω0`. Q
 
 **Worked Example 5.9 — dynamic resistance of a practical tank.**
 
-**Problem:** A coil `L = 0.1 H` with series loss `R = 10 Ω` parallels a lossless capacitor `C = 25.3303 µF` (the Worked Example 5.8 branch values regrouped). Resonance remains near `f0 = 100 Hz`. Find Rd, Q and the bandwidth of the tank.
+**Problem:** A coil `L = 0.1 H` with series loss `R = 10 Ω` parallels a lossless capacitor `C = 25.3303 µF` (the Worked Example 5.8 branch values regrouped), across a 10 V source. Resonance remains near `f0 = 100 Hz`. Find Rd, Q and the bandwidth of the tank.
 
 **Solution:**
 
@@ -350,7 +350,7 @@ Chapter 3 ring frequency and Chapter 5 resonance frequency are the same `ω0`. Q
 Rd = L/(R·C) = 0.1/(10 × 25.3303×10⁻⁶) = 394.7841 Ω
 ```
 
-2. Supply current at resonance is minimal: line current is just `V/Rd`.
+2. Supply current at resonance is minimal: line current is just `V/Rd`. Quality factor `Q = ω0L/R = 62.8319/10 = 6.2832`, so the bandwidth (ideal-frequency convention) is `Δf = f0/Q = 100/6.2832 = 15.9155 Hz`.
 
 3. The 10 V source fixes the tank voltage at 10 V: parallel elements share the line voltage. What magnifies is branch current: the circulating current is approximately `Q × I_line = 6.2832 × 25.33 mA = 159.2 mA` round the L–C loop, while the source supplies only the 25.33 mA loss component through Rd.
 
@@ -408,7 +408,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 **Solution:**
 
-1. Excited at 230 V: line current is minimal, `I = 230/394.7841 = 0.5826 A`.
+1. Excited at 230 V: line current is minimal, `I = 230/394.7841 = 0.5826 A` (ideal-frequency value; at exactly 100 Hz the tank impedance is `394.784 − j62.832 Ω`, `|Z| = 399.75 Ω`, giving `0.5754 A` — Worked Example 5.9 step 4).
 
 2. The same tank at 100 V excitation circulates branch current `100/62.8319 = 1.5915 A` through coil and capacitor while drawing only `100/394.7841 = 0.2533 A` from the source.
 
@@ -427,7 +427,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 **Solution:**
 
-1. Branch circulating current: `Ibranch = 230/62.8319 = 3.6606 A`.
+1. Branch circulating current (capacitor branch; the lossy coil branch carries `230/63.623 = 3.6151 A`): `Ibranch = 230/62.8319 = 3.6606 A`.
 
 2. Line current at anti-resonance: `230/394.7841 = 0.5826 A` (Worked Example 5.11).
 
@@ -526,7 +526,7 @@ Three bench routes: bandwidth ratio `Q = f0/Δf` (Worked Example 5.8); voltage m
 - **P5.15** A series resonant circuit has `Q = 5`. With 20 V rms at resonance, find inductor voltage magnitude. `[C]`
 - **P5.16** A parallel tank has `L = 0.2 H`, `C = 5 µF`. Find resonant frequency. Comment on the LC product versus P5.3. `[C]`
 - **P5.17** A 10 kW load at 230 V has pf 0.7071 lagging. Find supply current before correction and capacitor vars for unity correction. `[C]`
-- **P5.18** Derive from `p(t) = P(1 − cos2ωt) − Q sin2ωt` that the extrema are `P ± |S|`. `[C]`
+- **P5.18** Derive from `p(t) = P(1 + cos2ωt) + Q sin2ωt` that the extrema are `P ± |S|`. `[C]`
 - **P5.19** Design: choose C for a parallel tank with `L = 10 µH` resonant at 1 MHz. `[C]`
 
 Answers to all problems are in Appendix C.

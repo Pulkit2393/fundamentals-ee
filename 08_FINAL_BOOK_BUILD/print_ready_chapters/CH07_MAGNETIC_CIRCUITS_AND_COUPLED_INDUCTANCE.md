@@ -256,7 +256,7 @@ Permeance `℘ = 1/ℛ` parallels-add like conductance. The P7.3 parallel pair (
 
 ### 7.7.6 Leakage paths as parallel reluctances
 
-Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Sections 7.2 and 7.7.6 leakage management). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
+Unintended air paths between core limbs add parallel reluctances stealing flux from working sections (Section 7.2; see Section 7.7.10 on leakage inductance). Interleaving windings and tight joints raise working-path permeance share. Measured inductance below prediction usually indicts leakage or gap miscounts before material data.
 
 Leakage flux links only its own winding, behaving as series inductance in transformer models (Chapter 8 short-circuit tests measure it). Interleaving primary and secondary windings slices leakage paths thin, raising coupling k toward unity. E-core geometry, bobbin dimensions and winding placement are leakage engineering. Signal transformers want tight coupling; ballasts and neon supplies exploit deliberate leakage as current limiting. Welding transformers design leakage as the drooping characteristic itself. Every coupled-coil application chooses k on purpose. The coefficient stops being a measured nuisance and becomes a design variable.
 
@@ -410,9 +410,9 @@ Motors with surface magnets (Chapter 11 PMSM) live on this load line: air gap re
 
 ### 7.7.19 Gap fringing
 
-Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance. Reluctance falls slightly below the flush formula (Sections 7.2 and 7.7.19 note). For small gaps relative to pole dimensions the correction is a few percent.
+Flux bulges outward at gap edges (fringing), so effective gap area exceeds pole area by a perimeter-dependent allowance. Reluctance falls slightly below the flush formula (Section 7.2). For small gaps relative to pole dimensions the correction is a few percent. Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple formulas — finite-element analysis territory.
 
-Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple formulas — finite-element analysis territory. BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate). Measurement beats modelling at wide gaps — which is why gap dominance is confirmed against measured magnetising current (Chapter 8 open-circuit test) rather than trusted from geometry alone.
+BEE scope: name fringing as the correction direction (lower reluctance, higher L than flush estimate). Measurement beats modelling at wide gaps — which is why gap dominance is confirmed against measured magnetising current (Chapter 8 open-circuit test) rather than trusted from geometry alone.
 
 
 
@@ -428,7 +428,7 @@ Wide-gap, narrow-pole geometries fringe heavily and model poorly with simple for
 
 2. Electrical steel saturates near 1.8–2.0 T: this operating point sits at the knee. The core's linear inductance, computed explicitly as `L = N^2/ℛtot = 200^2/1.5915×10^6 = 0.0251 H` (gap reluctance `ℛgap = 10^-3/(4π×10^-7 × 5×10^-4) = 1.5915×10^6 A-t/Wb`, iron path neglected), overstates incremental inductance here.
 
-3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Sections 7.4 and 7.7.20 saturation discipline.
+3. Remedies: enlarge core area, widen gap share (reluctance repartition), or reduce NI. Each moves B or the operating reluctance per Section 7.4 saturation discipline.
 
 **Engineering check:** Always close magnetic designs with the B-versus-knee comparison. Inductance formulas without it are unfinished. ✓
 

@@ -204,9 +204,9 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 3. `ω = (230 − 7.1078)/1.40974 = 158.1084 rad/s` (1509.9 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
 
-4. Electrical time constant: `τe = La/Ra = 0.002/0.2 = 0.01 s`. Mechanical time constant: `τm = J/(B + kΦ²/Ra) = 0.5/(0.02 + 1.4069²/0.2) = 0.5/9.917 = 0.0504 s`. The electrical transient is five times faster than the mechanical one, so the decoupled `τm` formula is legitimate here (`τe` much less than `τm`).
+4. Electrical time constant: `τe = La/Ra = 0.002/0.2 = 0.01 s`. Mechanical time constant: `τm = J/(B + kΦ²/Ra) = 0.5/(0.02 + 1.4069²/0.2) = 0.5/9.917 = 0.0504 s`. The electrical transient is five times faster than the mechanical one (`τe = 0.01 s` against `τm = 0.0504 s`), so the decoupled `τm` formula gives the right order of magnitude — the Engineering check shows it is only rough.
 
-**Engineering check:** Back-emf audit: `kΦ·ω = 1.4069 × 158.1084 = 222.44 V` plus `Ia·Ra = 7.56 V` equals the 230 V supply. The true coupled eigenvalues of `(La·s + Ra)(J·s + B) + (kΦ)² = 0` are `s = −27.2465 /s` and `s = −72.7935 /s` (both real): the slow root sits near the decoupled mechanical rate `1/τm = 19.84 /s` and the fast root near the electrical rate `1/τe = 100 /s`, confirming time-scale separation. ✓
+**Engineering check:** Back-emf audit: `kΦ·ω = 1.4069 × 158.1084 = 222.44 V` plus `Ia·Ra = 7.56 V` equals the 230 V supply. The true coupled eigenvalues of `(La·s + Ra)(J·s + B) + (kΦ)² = 0` are `s = −27.2465 /s` and `s = −72.7935 /s` (both real): the slow root (−27.25 /s) lies within about 37% of the decoupled mechanical rate `1/τm = 19.84 /s` and the fast root (−72.79 /s) within about 27% of the electrical rate `1/τe = 100 /s`: the separation is real (roots a factor 2.7 apart) but approximate. ✓
 
 ## 9.4 Efficiency stages
 
@@ -238,7 +238,7 @@ Armature-voltage control is efficient and wide-range. Modern drives use it.
 
 **Worked Example 9.7 — field weakening.**
 
-**Problem:** Flux reduced by 20 percent at fixed armature voltage. Find the new speed at the reduced flux.
+**Problem:** Flux reduced by 20 percent at fixed armature voltage, starting from a 1000 rpm operating point. Find the new speed at the reduced flux.
 
 **Solution:**
 
@@ -534,7 +534,7 @@ Mode swaps mid-question are common. Rewrite the balance with mode-appropriate si
 
 **Section C — extension.**
 - **P9.15** Flux falls by 25 percent at fixed armature voltage. Find speed factor. `[C]`
-- **P9.16** Power developed is 950 W at 1000 rpm. Find torque. If the same shaft power is delivered at 900 rpm instead, find the new torque and comment on the control implication. `[C]`
+- **P9.16** Power developed is 950 W at 1000 rpm. Find torque. If the same developed power is delivered at 900 rpm instead, find the new torque and comment on the control implication. `[C]`
 - **P9.17** Speed is 1000 rpm. Flux falls 10 percent. Find new speed (resistance drop neglected). `[C]`
 - **P9.18** Derive `T = kΦ·Ia` from co-energy (`T = ∂W′m/∂θ|i`) for a slotted machine, and evaluate T for `kΦ = 1.3369`, `Ia = 40 A`. `[C]`
 - **P9.19** Design field control: shunt motor field at 230 V has Rf1 = 230 Ω (field current 1.0 A). Choose total field resistance for 1.10× no-load speed, assuming unsaturated flux proportional to field current, so speed (inversely proportional to flux) is inversely proportional to If. `[C]`

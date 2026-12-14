@@ -74,7 +74,7 @@ Parallel pair: measure total current and each branch current.
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
 **Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.4 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
-**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω (2 W); decade box with 0.1 Ω increments covering ≤1 Ω (the half-voltage point needs RL = Rth = 0.6667 Ω); ammeter 0–2 A for the slope points and a 0–10 A range for the half-voltage point (6 A); voltmeter 0–20 V.
+**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω, wirewound 50 W and 10 W (at the half-voltage point they dissipate 32 W and 4 W); decade box with 0.1 Ω increments covering 0.5–5 Ω, rated at least 25 W (the half-voltage point `RL = Rth = 0.6667 Ω` dissipates 24 W); ammeter 0–2 A for slope points with `RL > 3.33 Ω` and a 0–10 A range for the half-voltage and low-`RL` points (load current 6 A at `RL = 0.6667 Ω`); voltmeter 0–20 V.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
 Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`. Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
@@ -234,13 +234,13 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 
 **Aim.** Observe half/full-wave rectification, CE gain and inverting-amplifier gain.
 **Apparatus.** Low-voltage AC source, diodes, resistors, BJT, op-amp, DSO, multimeter.
-**Circuit.** Three bench sub-circuits on one board: (a) bridge rectifier 12 V AC → 1N4007 bridge → RC load; (b) CE stage 12 V divider-biased with bypassed emitter; (c) op-amp inverting stage ±12 V with RF/Rin = 10.
-**Parts (bench values).** Transformer 230/12 V; bridge 1N4007 ×4, load 220 Ω + 470 µF; BC547-class BJT, divider 47 kΩ/10 kΩ, RE 1 kΩ, RC 2.2 kΩ; 741-class op-amp, Rin 10 kΩ, RF 100 kΩ.
+**Circuit.** Three bench sub-circuits on one board: (a) bridge rectifier 12 V AC → 1N4007 bridge → 220 Ω resistive load (470 µF reservoir switched out for the average run, reconnected afterwards); (b) CE stage 12 V divider-biased with bypassed emitter; (c) op-amp inverting stage ±12 V with RF/Rin = 10.
+**Parts (bench values).** Transformer 230/12 V; bridge 1N4007 ×4, load 220 Ω + 470 µF reservoir (switched out for run (a)'s average reading); BC547-class BJT, divider 47 kΩ/10 kΩ, RE 1 kΩ, RC 2.2 kΩ; 741-class op-amp, Rin 10 kΩ, RF 100 kΩ.
 **Theory link.** Appendix A, Sections A.1 to A.3.
-**Procedure.** (a) Rectifier with resistive load: record average output.
+**Procedure.** (a) Rectifier with resistive load only (capacitor disconnected): record average output. Then reconnect the capacitor and record the peak-held output.
 (b) CE stage: set bias, measure input/output sine amplitudes. (c) Inverting op-amp: vary `R_f`, record gain.
 **Observations.** Waveform sketches/tables per sub-experiment — Predicted, Measured, % Error columns for each measured quantity.
-**Calculations.** Rectifier averages vs `V_m/π`, `2V_m/π`. Gains vs formulas.
+**Calculations.** Bridge (full-wave) resistive average vs `2V_m/π`; `V_m/π` is the half-wave figure, for comparison only. Gains vs formulas.
 **Precautions.** Observe diode polarity and op-amp supply rails. Limit input amplitude.
 **Viva.** Why does measured CE gain fall below `-g_m R_C` at large signals? (Clipping/saturation.)
 

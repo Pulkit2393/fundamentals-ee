@@ -483,7 +483,7 @@ Real sources sag under load: `V_terminal = E - I·r`. A 12 V battery of internal
 
 **Worked Example 1.16 — a 50 m copper run.**
 
-**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm<sup>2</sup>, resistivity `1.72×10^-8 Ω·m`. Find the one-way resistance of the run.
+**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm<sup>2</sup>, resistivity `1.72×10^-8 Ω·m`. Find the one-way resistance of the run, and the voltage drop and heating when it carries 16 A on a 230 V supply.
 
 **Solution:**
 

@@ -162,7 +162,7 @@ Dependent sources stay alive, so use a test source if deactivation is unclear.
 
 **Worked Example 3.5 — resistance seen by a capacitor.**
 
-**Problem:** From a capacitor's terminals, 2 kΩ and 3 kΩ both lead to killed sources. Find the resistance seen by the capacitor.
+**Problem:** From a capacitor's terminals, 2 kΩ and 3 kΩ both lead to killed sources. Find the resistance seen by the capacitor and the time constant with `C = 10 µF`.
 
 **Solution:**
 
@@ -503,7 +503,7 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 
 1. `Half-life: t½ = τ·ln 2 = 0.47 × 0.6931 = 0.3258 s`.
 
-2. After each half-life the remaining voltage halves: 100 → 50 → 25 → 12.5 percent steps every `0.3258 s` — the same curve read at powers of one-half instead of at whole time constants.
+2. After each half-life the remaining voltage halves: 100% → 50% → 25% → 12.5% of the initial voltage steps every `0.3258 s` — the same curve read at powers of one-half instead of at whole time constants.
 
 **Engineering check:** Charging landmarks are the complements: 63.2 / 86.5 / 95.0 / 99.3 percent reached at 1τ / 2τ / 3τ / 5τ, which is why oscilloscope traces are sanity-checked by eye against these percentages before anything is measured precisely. ✓
 

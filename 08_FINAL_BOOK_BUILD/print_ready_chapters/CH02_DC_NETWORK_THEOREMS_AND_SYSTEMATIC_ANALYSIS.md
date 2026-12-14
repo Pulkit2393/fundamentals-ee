@@ -342,7 +342,7 @@ Graph viewpoint (extension): branches and nodes form a graph. A tree spans all n
 
 ### 2.10.1 Thevenin with a dependent source `[Advanced Extension]`
 
-Dependent sources block plain deactivation. The ratio `Rth = Voc/Isc` is valid only while at least one independent source is alive in the circuit: with no independent source present, both `Voc` and `Isc` are zero and the ratio is `0/0` — indeterminate, not a resistance.
+Dependent sources block plain deactivation. The ratio `Rth = Voc/Isc` is valid only when `Isc ≠ 0`: with no independent source present both `Voc` and `Isc` are zero, and a balanced port can give `Voc = Isc = 0` even with live sources, so the ratio can be `0/0` — indeterminate, not a resistance.
 
 The general method is the external test source: deactivate every independent source (voltage sources shorted, current sources opened), leave the dependent sources active, apply a test voltage `vtest` at the load terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The worked test-source example in Section 2.6 applies this directly.
 

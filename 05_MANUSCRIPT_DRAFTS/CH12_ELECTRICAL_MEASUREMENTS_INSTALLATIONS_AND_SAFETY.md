@@ -41,7 +41,7 @@ The same instrument reads DC and AC correctly (rms).
 Scale is nonlinear, crowded at the low end.
 Moving-iron movements dominate switchboard AC measurement.
 
-**Derivation (moving-iron deflection torque).** Torque from co-energy (Chapter 7, Section 7.6.2): at fixed current, `Td = ∂W'm/∂θ = (1/2)·i²·dL/dθ`. No permanent magnet is involved, so the law follows `i²` for either polarity — true RMS response on AC and DC alike — at the price of a square-law scale (`θ ∝ i²` for shaped vanes) and the `dL/dθ` shaping that vanes provide.
+**Derivation (moving-iron deflection torque).** Torque from co-energy (Chapter 7, Section 7.6.2): at fixed current, `Td = ∂W'm/∂θ = (1/2)·i²·dL/dθ`. No permanent magnet is involved, so the law follows `i²` for either polarity — true RMS response on AC and DC alike — at the price of a square-law scale (`θ ∝ i²` when `dL/dθ` is constant; shaped vanes vary `dL/dθ` with deflection to approach `θ ∝ i`) and the `dL/dθ` shaping that vanes provide.
 
 ### 12.1.3 Resistance burden
 

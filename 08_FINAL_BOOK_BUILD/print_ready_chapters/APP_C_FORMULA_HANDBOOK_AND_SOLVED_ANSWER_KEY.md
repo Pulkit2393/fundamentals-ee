@@ -220,7 +220,9 @@ The book is engineered so that this checklist, followed honestly, substitutes fo
 
 ### Index of worked examples by chapter
 
-CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1–1.16 (16). CH02: Worked Examples 2.1–2.15 (15). CH03: Worked Examples 3.1–3.16 (16). CH04: Worked Examples 4.1–4.16 (16). CH05: Worked Examples 5.1–5.15 (15). CH06: Worked Examples 6.1–6.14 (14). CH07: Worked Examples 7.1–7.13 (13). CH08: Worked Examples 8.1–8.16 (16). CH09: Worked Examples 9.1–9.13 (13). CH10: Worked Examples 10.1–10.12 (12). CH11: Worked Examples 11.1–11.14 (14). CH12: Worked Examples 12.1–12.18 (18). Appendix A: Worked Examples A.1–A.20 (20). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13). Numbering is continuous within each file; use find-on-page in the PDF for any value.
+CH00: Worked Examples 0.1–0.18 (18). CH01: Worked Examples 1.1–1.9, 1.11, 1.12, 1.14, 1.16, 1.18, 1.20, 1.21 (16). CH02: Worked Examples 2.1–2.14, 2.12, 2.17–2.20 (15). CH03: Worked Examples 3.1–3.12, 3.11, 3.12, 3.14, 3.17–3.19, 3.21 (16). CH04: Worked Examples 4.1–4.15, 4.17–4.23 (16). CH05: Worked Examples 5.1–5.15 (15). CH06: Worked Examples 6.1–6.10, 6.13, 6.15–6.18 (14). CH07: Worked Examples 7.1–7.11, 7.10, 7.17–7.20 (13). CH08: Worked Examples 8.1–8.13, 8.15, 8.18, 8.20–8.22 (16).
+
+CH09: Worked Examples 9.1–9.10, 9.11, 9.14, 9.15, 9.17 (13). CH10: Worked Examples 10.1–10.8, 10.11–10.15 (12). CH11: Worked Examples 11.1–11.14 (14). CH12: Worked Examples 12.1–12.7, 12.10–12.15, 12.21, 12.22, 12.24, 12.26–12.28 (18). Appendix A: Worked Examples A.1–A.11, A.10, A.12, A.13, A.15–A.19, A.21–A.24 (20). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13). Labels are stable within each file; numbers retired with cut duplicate drills are simply absent. Use find-on-page in the PDF for any value.
 
 
 ## C.2 Answer key (all values computed in Python before writing)
@@ -332,9 +334,9 @@ Authorship note: every problem statement in Chapters 0-12 and Appendix A is newl
 - **P2.3**: I<sub>N</sub> = 6.0 A in parallel with 3 ohm
 - **P2.4**: ideal voltage source Vth; Isc = Vth/Rth → ∞ (bounded only by real source resistance)
 - **P2.5**: dependent sources are part of the network (linearity is preserved only with them present in each sub-problem)
-- **P2.6**: Vth = 8.0 V, Rth = 2.0 ohm
-1. Formula: Open-circuit (load removed): `Vth = 24 × 3/(6+3)`; Rth = parallel: `6‖3`.
-2. Substitution: `Vth = 8.0 V`, `Rth = 18/9 = 2.0 Ω`
+- **P2.6**: Vth = 24.0 V, Rth = 6.0 Ω
+1. Formula: Open-circuit (removable 3 Ω load removed): `Vth = 24 V` (no current in the 6 Ω feed, so no drop); `Rth = 6 Ω` (source shorted, load removed).
+2. Substitution: `Vth = 24.0 V`, `Rth = 6.0 Ω` (check: load current `24/(6+3) = 2.6667 A`)
 - **P2.7**: Vth = 4.5000 V, Rth = 1.5000 Ω
 1. Formula: Open circuit KCL at A gives Vth; test-source conductance sum gives Rth (source shorted).
 2. Substitution: `VA(1/6 + 1/4 + 0.25) = 18/6 = 3` gives `VA = 4.5 V`; `Rth = 1/(0.6667) = 1.5 Ω`

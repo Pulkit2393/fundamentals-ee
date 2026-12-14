@@ -487,7 +487,7 @@ Resistive sensor → divider (Section A.5.1 divider arithmetic) → buffer (gain
 
 5. Stage input resistance puts the bias divider `R1 ∥ R2 = 47 kΩ ∥ 10 kΩ = 8.2456 kΩ` in parallel with `Rin(base)`: bypassed `Rin(stage) = 8.2456 ∥ 2.50 = 1.9184 kΩ`; unbypassed `Rin(stage) = 8.2456 ∥ 49.50 = 7.0682 kΩ`. With a 10 kΩ source the delivered fraction is `1.9184/(10 + 1.9184) = 16.10 percent` bypassed and `7.0682/(10 + 7.0682) = 41.41 percent` unbypassed — even the unbypassed stage loses most of the signal, and the bypassed stage loses five-sixths of it.
 
-6. Design moral: bypass capacitors buy gain with input loading. Capacitor-input coupling networks (Section A.5.22 divider stiffness family) face the identical trade.
+6. Design moral: bypass capacitors buy gain with input loading. Divider stiffness (Section A.5.22) faces the identical trade in bias networks.
 
 **Engineering check:** Compute Rin(base) and Av together. Both formulas share the `(re' + RE)` term — spot it and the algebra halves. ✓
 

@@ -116,3 +116,35 @@ DOCX 11,702,972 B (ead2667c…af7), MD 553,187 B (9bf343a8…375);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (87,066 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 3 runs from zero after this commit.
+
+## Verification pass 1 attempt 3 — 35 findings, 30 confirmed and fixed (counter still 0)
+
+Fresh strided-rotation 4-reader workflow; every finding verified centrally
+(python3 recomputation + source reads) before fixing via
+`scripts/46_pass1_attempt3_fixes.py` (idempotent, rerun 0 edits): CH00 Ex.0.4/
+Ex.0.11 stem inputs added; CH01 Ex.1.18 stem gains 16 A/230 V; CH02 Voc/Isc
+criterion restated as Isc ≠ 0; CH03 Ex.3.5 stem C = 10 µF, Ex.3.12 percents
+labelled; CH04 §4.8.19 switching statement corrected (transient zero at
+ωt_switch = φ), Ex.4.20 325 V parenthetical corrected to 325.27 V/230 V,
+§4.8.11 Chapter 0 phasor output corrected (already RMS); CH05 §5.1.1 derivation
+converted to the locked cosine reference (`p(t) = P(1+cos2ωt) + Q sin2ωt`),
+Ex.5.7 regrouped form and peak condition, P5.18, Ex.5.11 stem 10 V + bandwidth
+15.9155 Hz stated, Ex.5.12 exact-100 Hz value 0.5754 A noted, Ex.5.10 branch
+qualifier; CH06 §6.3 pR sign to cosine form; CH07 three self-citations removed;
+CH09 Ex.9.7 stem base speed, P9.16 shaft→developed power, Ex.9.17 separation
+wording quantified (37%/27%, factor 2.7); CH10 §10.8.1 pull-up/crawl sentence
+added; CH11 §11.4.8 motor-convention sign, P11.9 stem kw = 1; CH12 §12.1.2
+shaped-vane square-law corrected; App.A Ex.A.17 step-6 pointer corrected;
+App.B L4 parts ratings (50 W/10 W arms, ≥25 W decade, RL > 3.33 Ω slope range),
+L13 capacitor switching clarified and half-wave figure scoped; App.C P2.6
+correct answer Vth = 24.0 V, Rth = 6.0 Ω (key previously kept the load
+connected), worked-example index rewritten with the true label sets for
+CH01/02/03/04/06/07/08/09/10/12/App.A. Overturned on inspection: CH10
+Figures 10.2/10.3 (placed by script13 in print) and example-number ordering
+(labels are stable IDs; gaps are retired duplicate numbers, now indexed
+truthfully rather than renumbered book-wide).
+Rebuild: 230 pp (badge 231→230), PDF 13,032,770 B (fb46dc93…825),
+DOCX 11,704,103 B (a8a1403a…d9a), MD 555,740 B (d6bf6987…726);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(87,505 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 4 runs from zero after this commit.

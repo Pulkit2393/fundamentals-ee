@@ -110,7 +110,7 @@ Solve one phase. Multiply power by three. Done.
 
 **Engineering check:** Total load is 30 kW. Line current equals phase current in star. ✓
 
-**Derivation (constant instantaneous power).** Each phase delivers `pR(t) = Vph·Iph·[cosφ − cos(2ωt − φ)]` pulsation at twice line frequency (the Section 5.1.1 form), phase-shifted 120° from its sisters. Adding the three (balanced, same φ):
+**Derivation (constant instantaneous power).** Each phase delivers `pR(t) = Vph·Iph·[cosφ + cos(2ωt − φ)]` pulsation at twice line frequency (the Section 5.1.1 form), phase-shifted 120° from its sisters. Adding the three (balanced, same φ):
 
 `p3φ(t) = 3·Vph·Iph·cosφ` — constant.
 

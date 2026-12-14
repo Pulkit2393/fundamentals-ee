@@ -569,7 +569,7 @@ The transformer equivalent circuit (Chapter 8) is this same source model, refine
 
 **Worked Example 1.18 — a 50 m copper run.**
 
-**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm², resistivity `1.72×10⁻⁸ Ω·m`. Find the one-way resistance of the run.
+**Problem:** Copper conductor, length 50 m, cross-section 2.5 mm², resistivity `1.72×10⁻⁸ Ω·m`. Find the one-way resistance of the run, and the voltage drop and heating when it carries 16 A on a 230 V supply.
 
 **Solution:**
 
