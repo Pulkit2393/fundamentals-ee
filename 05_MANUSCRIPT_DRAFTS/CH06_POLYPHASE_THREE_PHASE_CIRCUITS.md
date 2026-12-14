@@ -186,7 +186,7 @@ Neutral current then flows in four-wire star systems.
 Per-phase analysis still works phase by phase with neutral shift accounted.
 Delta unbalanced loads hide neutral issues but stress individual branches.
 This book solves balanced cases fully and flags unbalanced practice.
-Chapter 12 covers neutral sizing and load balancing habits.
+General circuit sizing and protection are treated in Chapter 12, Sections 12.4.1–12.4.2; neutral sizing for unbalance and load-balancing practice are beyond this chapter's balanced scope.
 Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks.
 
 **Millman's theorem (floating neutral).** For an unbalanced star load whose neutral is NOT wired to the source neutral, the load-star point N shifts by `VNn = (VA/ZA + VB/ZB + VC/ZC) / (1/ZA + 1/ZB + 1/ZC)` (admittance-weighted average of source phase voltages). Each load then sees `VA − VNn` etc., not the nominal phase voltage — the mechanism behind neutral-displacement overvoltage on one phase when another phase opens.
@@ -236,7 +236,7 @@ Neutral current is their phasor sum:
 Magnitude: `3.4641 A`.
 Balanced currents would give zero neutral current.
 Unbalance of a few amperes per phase already drives neutral current.
-Neutral conductors are therefore sized and protected deliberately (Chapter 12).
+Neutral conductors are therefore sized and protected deliberately, as circuit conductors (Chapter 12, Sections 12.4.1–12.4.2).
 
 ### 6.7.3 Pioneer spotlight: Westinghouse and Tesla
 

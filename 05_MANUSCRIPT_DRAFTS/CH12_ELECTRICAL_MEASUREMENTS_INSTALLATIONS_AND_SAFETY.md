@@ -573,7 +573,7 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 
 2. Geometry note: oblique bench points are also farther along the ray for fixed mounting height; luminaire photometric files encode both effects per direction.
 
-3. Task-area uniformity fails first at edges where cosine and distance compound — layout spacing rules (Section 12.5 illumination note) exist to bound this falloff.
+3. Task-area uniformity fails first at edges where cosine and distance compound — layout spacing rules (Section 12.7.11, Worked Example 12.15) exist to bound this falloff.
 
 **Engineering check:** Glare assessment additionally uses source luminance in view direction, a stricter quantity than task illuminance. ✓
 

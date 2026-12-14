@@ -360,7 +360,7 @@ worth re-examining, not a number to force through the formula.
 
 ### 0.5.2 Three unknowns
 
-With three or more unknowns, determinants stop paying: four 3×3 determinants mean dozens of multiplications, and rounding hides inside each. Gaussian elimination is the book's method beyond 2×2. Stack the equations, then eliminate one unknown at a time: subtract a multiple of the first equation from each later equation to push zeros under the diagonal, then a multiple of the second from the third. The result is triangular; back-substitution then reads the unknowns off from last to first. The operations are reversible, so the solution set never changes, and the row count tells you at a glance whether the system is singular, dependent, or inconsistent. Chapter 2 writes three-mesh circuits exactly this way (and Modified Nodal Analysis generalises the stacking to whole networks).
+With three or more unknowns, determinants stop paying: four 3×3 determinants mean dozens of multiplications, and rounding hides inside each. Gaussian elimination is the book's method beyond 2×2. Stack the equations, then eliminate one unknown at a time: subtract a multiple of the first equation from each later equation to push zeros under the diagonal, then a multiple of the second from the third. The result is triangular; back-substitution then reads the unknowns off from last to first. The operations are reversible, so the solution set never changes, and the row count tells you at a glance whether the system is singular, dependent, or inconsistent. Chapter 2 (Section 2.1.3) writes stacked nodal systems exactly this way, as `Gv = i`, and Modified Nodal Analysis generalises the stacking to whole networks.
 Set up the array correctly, eliminate systematically, and still check by substitution in the original equations.
 
 ## 0.6 Differentiation: measuring the rate of change
@@ -617,7 +617,7 @@ Memorise those two benchmarks and most decibel readings become estimates you can
 
 ### 0.11.1 Three unknowns by Gaussian elimination
 
-Chapter 2 mesh analysis with three meshes needs a 3×3 solve.
+Chapter 2 mesh analysis applied to three meshes needs a 3×3 solve (Chapter 2 works the two-mesh pattern; Worked Example 0.16 below works three unknowns).
 The pattern extends directly.
 Three unknowns: stack the equations and eliminate (Section 0.5.2), rather than expanding 3×3 determinants.
 

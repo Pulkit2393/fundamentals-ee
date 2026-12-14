@@ -64,7 +64,7 @@ A loaded induction motor must slip to work.
 
 **Worked Example 10.2 — slip and rotor frequency.**
 
-**Problem:** 50 Hz supply (4-pole): `n_s = 1500 rpm`, `n_r = 1440 rpm`. Find the slip and the rotor frequency.
+**Problem:** Full-load nameplate point on a 50 Hz supply (4-pole): `n_s = 1500 rpm`, `n_r = 1440 rpm`. Find the slip and the rotor frequency.
 
 **Solution:**
 

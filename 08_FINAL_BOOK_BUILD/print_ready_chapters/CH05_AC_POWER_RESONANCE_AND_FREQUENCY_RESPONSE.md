@@ -410,7 +410,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 **Solution:**
 
-1. Excited at 230 V: line current is minimal, `I = 230/394.7841 = 0.5826 A` (ideal-frequency value; at exactly 100 Hz the tank impedance is `394.784 − j62.832 Ω`, `|Z| = 399.75 Ω`, giving `0.5754 A` — Worked Example 5.9 step 4).
+1. Excited at 230 V: line current is minimal, `I = 230/394.7841 = 0.5826 A` (ideal-frequency value; at exactly 100 Hz the tank impedance is `394.784 − j62.832 Ω`, `|Z| = 399.75 Ω`, giving `0.5754 A`; the ideal-frequency approximation caveat is Worked Example 5.9 step 4).
 
 2. The same tank at 100 V excitation circulates capacitor-branch current `100/62.8319 = 1.5915 A` and coil-branch current `100/63.6227 = 1.5718 A` (the lossy coil impedance magnitude), while drawing only `100/394.7841 = 0.2533 A` (ideal-frequency line current; exactly at 100 Hz step 1 gives `100/399.75 = 0.2502 A`) from the source.
 
@@ -471,7 +471,7 @@ The unifying lesson: resonance is energy storage exchanging at high circulation.
 
 1. Halved current means `|Z(130 Hz)| = 2R` (resonant current is `V/R`). At 130 Hz: `XL = 81.6814 Ω`, `XC = 48.3322 Ω`, net `X = 33.3492 Ω`. The condition `R^2 + X^2 = (2R)^2` gives `X^2 = 3R^2`, so `Rmax = X/√3 = 19.2542 Ω`.
 
-2. Resulting `Q = ω0L/R = 62.8319/19.2542 = 3.2632`, fractional bandwidth `1/Q = 30.6%`. Any R above 19.2542 Ω fails the 130 Hz rejection; below it, selectivity improves at the price of insertion loss and component voltage stress (Worked Example 5.13's numbers).
+2. Resulting `Q = ω0L/R = 62.8319/19.2542 = 3.2632`, fractional bandwidth `1/Q = 30.6%`. Any R above 19.2542 Ω fails the 130 Hz rejection; below it, selectivity improves at the price of increased component voltage stress (Worked Example 5.13's numbers).
 
 3. Filter datasheets quote fractional bandwidth when centre frequencies vary across a product family; Q then reads off directly.
 

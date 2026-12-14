@@ -21,7 +21,7 @@ Transients from switching AC are handled by phasor-plus-transient thinking in Se
 
 A coil rotating at angular speed `ω` in a uniform field `B` links flux
 `λ(t) = λ_m cos(ωt)`.
-Faraday's law (Chapter 7) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`.
+Faraday's law (Chapter 8, Section 8.1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`.
 The induced emf is sinusoidal because flux linkage is cosinusoidal.
 Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`.
 Speed sets frequency: `f = ω/(2π)` hertz.
@@ -432,7 +432,7 @@ Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers repor
 
 Real supplies distort under nonlinear loads such as rectifiers, variable-speed drives and LED drivers. The distorted waveform decomposes into the fundamental (50 Hz) plus harmonics at integer multiples. Third, fifth and seventh harmonics dominate typical industrial distortion.
 Phasor analysis applies independently at each harmonic frequency because reactances scale with frequency (Section 4.8.10). Currents at harmonics heat conductors and transformers without delivering useful fundamental power.
-Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations (Chapter 6 context).
+Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations.
 Transformer derating for harmonic-rich loads (K-factor ratings) exists precisely because eddy losses scale with harmonic frequency squared (Section 7.7.2).
 Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.8.5).
 BEE scope is awareness: named harmonics, heating consequences, meter honesty. Fourier analysis is a later course owning the mathematics.

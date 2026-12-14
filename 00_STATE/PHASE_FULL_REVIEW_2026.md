@@ -374,3 +374,40 @@ audit10 reports 88,487 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter remains 0 of 2.
 Next: rerun pass 1; only a clean pass 1 followed by a clean pass 2 can
 satisfy the stopping rule.
+
+## Pass 1 run 3 — 10 findings, counter remains 0 (script56)
+
+Rotated readers QA CH00/CH04/CH08/CH12, QB CH01/CH05/CH09/App.A,
+QC CH02/CH06/CH10/App.B, QD CH03/CH07/CH11/App.C. QD clean; QA 5, QB 2 and
+QC 3 findings, all verified centrally:
+- CH00 Sec. 0.5.2 no longer credits Chapter 2 with three-mesh circuits; it now
+  cites Sec. 2.1.3 stacked nodal systems `Gv = i` and MNA. Sec. 0.11.1 states
+  Chapter 2 works the two-mesh pattern while Worked Example 0.16 works three unknowns.
+- CH04 Sec. 4.1 now points Faraday's winding law to Chapter 8, Section 8.1;
+  the derivative -d(lambda_m cos wt)/dt = omega lambda_m sin(wt) was recomputed.
+  The unsupported "(Chapter 6 context)" pointer was removed from Sec. 4.8.12.
+- CH12 Ex. 12.27 spacing rules now cite Sec. 12.7.11 / Worked Example 12.15,
+  where spacing-to-height guidance actually appears.
+- CH05 Ex. 5.12 step 1 now attaches WE 5.11 step 4 only to the ideal-frequency
+  approximation caveat. Exact 100 Hz impedance/current recomputed:
+  394.784-j62.832 ohm, |Z|=399.7528 ohm, 0.5754 A.
+- CH05 Ex. 5.14 step 2 no longer claims increased insertion loss when R falls:
+  in the stated fixed-voltage model, I/V rises from 0.0519 A/V at 19.2542 ohm
+  to 0.1000 A/V at 10 ohm. The supported price is component voltage stress.
+- CH06 Sec. 6.5 and Sec. 6.7.2 no longer claim Chapter 12 sizes neutrals for
+  unbalance or teaches load balancing; both now scope Chapter 12 Secs.
+  12.4.1-12.4.2 to general circuit sizing and protection. Neutral phasor sum
+  recomputed as 3.4641 A.
+- CH10 Ex. 10.2 stem now labels 1500/1440 rpm as the full-load nameplate point,
+  making the Sec. 10.8.5 citation exact. Slip recomputed as 4.0000%.
+No numerical answers changed. script56 rerun made 0 further edits.
+
+Rebuilt after script56: PDF 232 pages, 13,044,469 bytes, SHA-256
+172eaa9aa4fae5df1f5616f7a5950c8690d2a7cb9178b50b522931f4a43d5e69; DOCX
+11,706,859 bytes, SHA-256 824dc4b435c17832ba125ffb8da587edc6fae9a68ab77b948d17a9a0509c4c14;
+MD 562,099 bytes, SHA-256 c22db16a0ffd10fda73a245cc32308c984a7410992fa91e284d74827c802bb70.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,536 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; a clean pass 2 is required immediately after it.

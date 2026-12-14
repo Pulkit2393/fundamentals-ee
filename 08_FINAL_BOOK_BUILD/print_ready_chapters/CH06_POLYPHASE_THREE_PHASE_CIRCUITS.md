@@ -162,7 +162,7 @@ Labelling discipline: state which line each meter sits in and which phase is com
 
 ## 6.5 Unbalanced loads: awareness `[Advanced Extension]`
 
-Real feeders are never perfectly balanced. Neutral current then flows in four-wire star systems. Per-phase analysis still works phase by phase with neutral shift accounted. Delta unbalanced loads hide neutral issues but stress individual branches. This book solves balanced cases fully and flags unbalanced practice. Chapter 12 covers neutral sizing and load balancing habits. Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks.
+Real feeders are never perfectly balanced. Neutral current then flows in four-wire star systems. Per-phase analysis still works phase by phase with neutral shift accounted. Delta unbalanced loads hide neutral issues but stress individual branches. This book solves balanced cases fully and flags unbalanced practice. General circuit sizing and protection are treated in Chapter 12, Sections 12.4.1–12.4.2; neutral sizing for unbalance and load-balancing practice are beyond this chapter's balanced scope. Never apply `√3 V_L I_L` formulas to unbalanced loads without per-phase checks.
 
 **Millman's theorem (floating neutral).** For an unbalanced star load whose neutral is NOT wired to the source neutral, the load-star point N shifts by `VNn = (VA/ZA + VB/ZB + VC/ZC) / (1/ZA + 1/ZB + 1/ZC)` (admittance-weighted average of source phase voltages). Each load then sees `VA − VNn` etc., not the nominal phase voltage — the mechanism behind neutral-displacement overvoltage on one phase when another phase opens.
 
@@ -201,7 +201,7 @@ Per Section 6.6, equal loss then needs half the cross-section per conductor in t
 
 ### 6.7.2 Neutral current by phasor sum
 
-Star load, four-wire. Phase currents (rms phasors, R reference): `I_R = 12∠0° A`, `I_Y = 8∠-120° A`, `I_B = 10∠120° A`. Neutral current is their phasor sum: `12 + 8(-0.5 - j0.866) + 10(-0.5 + j0.866) = 3 + j1.7320 A`. Magnitude: `3.4641 A`. Balanced currents would give zero neutral current. Unbalance of a few amperes per phase already drives neutral current. Neutral conductors are therefore sized and protected deliberately (Chapter 12).
+Star load, four-wire. Phase currents (rms phasors, R reference): `I_R = 12∠0° A`, `I_Y = 8∠-120° A`, `I_B = 10∠120° A`. Neutral current is their phasor sum: `12 + 8(-0.5 - j0.866) + 10(-0.5 + j0.866) = 3 + j1.7320 A`. Magnitude: `3.4641 A`. Balanced currents would give zero neutral current. Unbalance of a few amperes per phase already drives neutral current. Neutral conductors are therefore sized and protected deliberately, as circuit conductors (Chapter 12, Sections 12.4.1–12.4.2).
 
 ### 6.7.3 Pioneer spotlight: Westinghouse and Tesla
 

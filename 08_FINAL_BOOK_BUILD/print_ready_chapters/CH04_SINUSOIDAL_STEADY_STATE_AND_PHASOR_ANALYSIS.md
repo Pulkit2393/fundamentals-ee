@@ -14,7 +14,7 @@ Direct current cannot use transformers at all. That single fact decided the stru
 
 ## 4.1 Producing a sinusoid
 
-A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 7) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 11 uses that pole idea for alternators.
+A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 8, Section 8.1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 11 uses that pole idea for alternators.
 
 ## 4.2 Peak, rms, average and factors
 
@@ -367,7 +367,7 @@ Declaring the convention on the rough page costs one line and prevents the confu
 
 Real supplies distort under nonlinear loads such as rectifiers, variable-speed drives and LED drivers. The distorted waveform decomposes into the fundamental (50 Hz) plus harmonics at integer multiples. Third, fifth and seventh harmonics dominate typical industrial distortion. Phasor analysis applies independently at each harmonic frequency because reactances scale with frequency (Section 4.8.10). Currents at harmonics heat conductors and transformers without delivering useful fundamental power.
 
-Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations (Chapter 6 context). Transformer derating for harmonic-rich loads (K-factor ratings) exists precisely because eddy losses scale with harmonic frequency squared (Section 7.7.2). Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.8.5). BEE scope is awareness: named harmonics, heating consequences, meter honesty. Fourier analysis is a later course owning the mathematics.
+Neutral conductors in three-phase systems carry triplen harmonics in phase from all three phases, so neutral current can exceed phase current in bad installations. Transformer derating for harmonic-rich loads (K-factor ratings) exists precisely because eddy losses scale with harmonic frequency squared (Section 7.7.2). Meters: true-RMS instruments read distorted waveforms honestly; average-responding meters misread (Section 4.8.5). BEE scope is awareness: named harmonics, heating consequences, meter honesty. Fourier analysis is a later course owning the mathematics.
 
 ### 4.8.13 Power factor penalties in tariffs
 
