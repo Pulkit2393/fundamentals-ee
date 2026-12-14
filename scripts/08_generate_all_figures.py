@@ -41,6 +41,9 @@ def save(fig, name: str):
     print("figure", name, flush=True)
 
 
+NAVY = "#0F172A"; COPPER = "#D97706"; CYAN = "#0EA5E9"
+
+
 def fig01_complex_plane():
     fig, ax = plt.subplots(figsize=(6, 5))
     ax.axhline(0, color="k", lw=1); ax.axvline(0, color="k", lw=1)
@@ -655,6 +658,408 @@ def fig29_thevenin_equivalent():
     save(fig, "fig29_thevenin_equivalent")
 
 
+def _inductor_h(ax, x0, x1, y, color=NAVY, n=3):
+    w = (x1 - x0) / n
+    th = np.linspace(np.pi, 0, 40)
+    for i in range(n):
+        cx = x0 + w * (i + 0.5)
+        ax.plot(cx + (w / 2) * np.cos(th), y + (w / 2) * np.sin(th), color=color, lw=1.8)
+
+
+def _inductor_v(ax, x, y0, y1, color=NAVY, n=3):
+    h = (y1 - y0) / n
+    tt = np.linspace(0, 1, 40)
+    for i in range(n):
+        cy = y0 + h * (i + 0.5)
+        ax.plot(x + (h / 2) * np.sin(np.pi * tt), cy - h / 2 + h * tt, color=color, lw=1.8)
+
+
+def fig30_ch2_running_circuit():
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
+    ax.axis("off"); ax.set_aspect("equal")
+    ax.set_xlim(-1.3, 5.5); ax.set_ylim(-1.0, 3.7)
+    # Node A top rail, ground bottom rail: three parallel branches
+    wire(ax, [(0, 3.1), (4.2, 3.1)], NAVY); wire(ax, [(0, 0.3), (4.2, 0.3)], NAVY)
+    for (nx, ny) in [(0, 3.1), (2.1, 3.1), (4.2, 3.1)]:
+        ax.plot([nx], [ny], "o", color=NAVY, ms=6, zorder=5)
+    ax.text(2.1, 3.38, "node A", fontsize=12, color=NAVY, ha="center", weight="bold")
+    # left branch: 12 V source (bottom) + 2 ohm (top)
+    source_v(ax, 0, 0.3, "12 V", vertical=True)
+    ax.text(-0.48, 0.75, "+", fontsize=13, color=CYAN, va="center")
+    wire(ax, [(0, 1.5), (0, 1.85)], NAVY)
+    resistor(ax, 0, 1.85, horizontal=False, label="2 Ω")
+    wire(ax, [(0, 3.05), (0, 3.1)], NAVY)
+    # middle branch: 4 ohm load A to ground
+    wire(ax, [(2.1, 0.3), (2.1, 0.95)], NAVY)
+    resistor(ax, 2.1, 0.95, horizontal=False, label="4 Ω load")
+    wire(ax, [(2.1, 2.15), (2.1, 3.1)], NAVY)
+    # right branch: 6 V source (bottom) + 1 ohm (top)
+    source_v(ax, 4.2, 0.3, "6 V", vertical=True)
+    ax.text(3.72, 0.75, "+", fontsize=13, color=CYAN, va="center")
+    wire(ax, [(4.2, 1.5), (4.2, 1.85)], NAVY)
+    resistor(ax, 4.2, 1.85, horizontal=False, label="1 Ω")
+    wire(ax, [(4.2, 3.05), (4.2, 3.1)], NAVY)
+    # ground symbol under middle of bottom rail
+    wire(ax, [(2.1, 0.3), (2.1, -0.12)], NAVY)
+    for wdt, yy in [(0.7, -0.12), (0.45, -0.26), (0.2, -0.40)]:
+        ax.plot([2.1 - wdt / 2, 2.1 + wdt / 2], [yy, yy], color=NAVY, lw=1.8)
+    ax.set_title("Running circuit of Section 2.1.2 (reused in Sections 2.1-2.4)", fontsize=11, color=NAVY)
+    save(fig, "fig30_ch2_running_circuit")
+
+
+def fig31_bode_curves():
+    f = np.logspace(1, 4, 800)
+    w = 2 * np.pi * f
+    # RC low-pass: fc = 1 kHz
+    wc = 2 * np.pi * 1000.0
+    Hrc = 1 / (1 + 1j * w / wc)
+    mag_rc = 20 * np.log10(np.abs(Hrc)); ph_rc = np.degrees(np.angle(Hrc))
+    asym_rc = np.where(f <= 1000.0, 0.0, -20 * np.log10(f / 1000.0))
+    # Series RLC band-pass across R (Chapter 5 values): f0 = 100 Hz, Q = 6.2832
+    R, L, C = 10.0, 0.1, 25.3303e-6
+    w0 = 1 / math.sqrt(L * C); f0 = w0 / (2 * math.pi); Q = math.sqrt(L / C) / R
+    Hrlc = R / (R + 1j * (w * L - 1 / (w * C)))
+    mag_rlc = 20 * np.log10(np.abs(Hrlc)); ph_rlc = np.degrees(np.angle(Hrlc))
+    asym_rlc = np.where(f <= f0, 20 * np.log10(f / f0), -20 * np.log10(f / f0))
+    print(f"Bode check: RC fc=1000 Hz mag@fc={20*math.log10(abs(1/(1+1j))):.4f} dB phase@fc=-45 | "
+          f"RLC f0={f0:.2f} Hz Q={Q:.4f} |H(f0)|dB={20*math.log10(abs(Hrlc[np.argmin(abs(f-f0))])):.3f}", flush=True)
+    fig, axes = plt.subplots(2, 2, figsize=(9, 6.2))
+    a = axes[0][0]
+    a.plot(f, mag_rc, color=COPPER, lw=2, label="exact")
+    a.plot(f, asym_rc, color=NAVY, lw=1.4, ls="--", label="asymptotic")
+    a.axvline(1000, color="gray", ls=":", lw=1); a.axhline(-3.0103, color="gray", ls=":", lw=1)
+    a.set_xscale("log"); a.set_title("RC low-pass magnitude", fontsize=11, color=NAVY)
+    a.set_ylabel("magnitude (dB)"); a.grid(alpha=0.3); a.legend(fontsize=9)
+    a.text(120, -2.0, "fc = 1 kHz, −3.01 dB", fontsize=10, color=NAVY)
+    a = axes[0][1]
+    a.plot(f, ph_rc, color=COPPER, lw=2)
+    a.axvline(1000, color="gray", ls=":", lw=1); a.axhline(-45, color="gray", ls=":", lw=1)
+    a.set_xscale("log"); a.set_title("RC low-pass phase", fontsize=11, color=NAVY)
+    a.set_ylabel("phase (degrees)"); a.grid(alpha=0.3)
+    a = axes[1][0]
+    a.plot(f, mag_rlc, color=COPPER, lw=2, label="exact")
+    a.plot(f, asym_rlc, color=NAVY, lw=1.4, ls="--", label="asymptotic")
+    a.axvline(f0, color="gray", ls=":", lw=1)
+    a.set_xscale("log"); a.set_title("Series RLC band-pass magnitude (across R)", fontsize=11, color=NAVY)
+    a.set_ylabel("magnitude (dB)"); a.set_xlabel("frequency (Hz)"); a.grid(alpha=0.3); a.legend(fontsize=9)
+    a.text(13, -11.0, f"f0 = {f0:.0f} Hz, Q = {Q:.2f}", fontsize=10, color=NAVY)
+    a = axes[1][1]
+    a.plot(f, ph_rlc, color=COPPER, lw=2)
+    a.axvline(f0, color="gray", ls=":", lw=1); a.axhline(0, color="gray", ls=":", lw=1)
+    a.set_xscale("log"); a.set_title("Series RLC band-pass phase", fontsize=11, color=NAVY)
+    a.set_ylabel("phase (degrees)"); a.set_xlabel("frequency (Hz)"); a.grid(alpha=0.3)
+    save(fig, "fig31_bode_curves")
+
+
+def fig32_transformer_equivalents():
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8))
+    for ax in (a1, a2):
+        ax.axis("off"); ax.set_aspect("equal")
+    # --- exact T equivalent (left)
+    a1.set_xlim(-0.6, 7.4); a1.set_ylim(-0.4, 3.7)
+    source_v(a1, 0.3, 0.5, "$V_1$", vertical=True)
+    wire(a1, [(0.3, 1.7), (0.3, 2.8)], NAVY); wire(a1, [(0.3, 2.8), (1.1, 2.8)], NAVY)
+    resistor(a1, 1.1, 2.8, label="")
+    a1.text(1.4, 2.40, "$R_1$", ha="center", fontsize=11, color=NAVY)
+    wire(a1, [(2.3, 2.8), (1.9, 2.8)], NAVY)
+    _inductor_h(a1, 1.9, 2.7, 2.8)
+    a1.text(2.3, 2.40, "$jX_1$", ha="center", fontsize=11, color=NAVY)
+    wire(a1, [(2.7, 2.8), (3.9, 2.8)], NAVY)
+    a1.plot([3.1], [2.8], "o", color=NAVY, ms=6, zorder=5)
+    # shunt branches Rc (x=2.95) and jXm (x=3.35) from the magnetising node
+    wire(a1, [(2.95, 2.8), (2.95, 2.35)], NAVY)
+    resistor(a1, 2.95, 1.25, horizontal=False, label="")
+    wire(a1, [(2.95, 0.5), (2.95, 1.25)], NAVY)
+    a1.text(2.62, 1.65, "$R_c$", ha="right", va="center", fontsize=11, color=NAVY)
+    wire(a1, [(3.45, 2.8), (3.45, 2.30)], NAVY)
+    _inductor_v(a1, 3.45, 1.15, 2.30)
+    wire(a1, [(3.45, 0.5), (3.45, 1.15)], NAVY)
+    a1.text(4.02, 1.72, "$jX_m$", ha="left", va="center", fontsize=11, color=NAVY)
+    # secondary series arm jX2' + R2'
+    _inductor_h(a1, 4.3, 5.1, 2.8)
+    a1.text(4.7, 2.40, "$jX'_2$", ha="center", fontsize=11, color=NAVY)
+    wire(a1, [(3.9, 2.8), (4.3, 2.8)], NAVY); wire(a1, [(5.1, 2.8), (5.4, 2.8)], NAVY)
+    resistor(a1, 5.4, 2.8, label="")
+    a1.text(5.7, 2.40, "$R'_2$", ha="center", fontsize=11, color=NAVY)
+    wire(a1, [(6.6, 2.8), (6.9, 2.8)], NAVY)
+    wire(a1, [(0.3, 0.5), (6.9, 0.5)], NAVY)
+    for (nx, ny) in [(6.9, 2.8), (6.9, 0.5)]:
+        a1.plot([nx], [ny], "o", color=NAVY, ms=6, zorder=5)
+    a1.text(7.05, 1.65, "to load\n(referred)", fontsize=10, color=NAVY, va="center")
+    a1.set_title("Exact T equivalent", fontsize=11, color=NAVY)
+    # --- cantilever equivalent (right)
+    a2.set_xlim(-0.6, 7.4); a2.set_ylim(-0.4, 3.7)
+    source_v(a2, 0.3, 0.5, "$V_1$", vertical=True)
+    wire(a2, [(0.3, 1.7), (0.3, 2.8)], NAVY); wire(a2, [(0.3, 2.8), (1.1, 2.8)], NAVY)
+    resistor(a2, 1.1, 2.8, label="")
+    a2.text(1.4, 2.40, "$R_{eq}$", ha="center", fontsize=11, color=NAVY)
+    wire(a2, [(2.3, 2.8), (1.9, 2.8)], NAVY)
+    _inductor_h(a2, 1.9, 2.7, 2.8)
+    a2.text(2.3, 2.40, "$X_{eq}$", ha="center", fontsize=11, color=NAVY)
+    wire(a2, [(2.7, 2.8), (4.6, 2.8)], NAVY)
+    a2.plot([4.45], [2.8], "o", color=NAVY, ms=6, zorder=5)
+    wire(a2, [(4.25, 2.8), (4.25, 2.35)], NAVY)
+    resistor(a2, 4.25, 1.25, horizontal=False, label="")
+    wire(a2, [(4.25, 0.5), (4.25, 1.25)], NAVY)
+    a2.text(3.92, 1.65, "$R_c$", ha="right", va="center", fontsize=11, color=NAVY)
+    wire(a2, [(4.75, 2.8), (4.75, 2.30)], NAVY)
+    _inductor_v(a2, 4.75, 1.15, 2.30)
+    wire(a2, [(4.75, 0.5), (4.75, 1.15)], NAVY)
+    a2.text(5.32, 1.72, "$jX_m$", ha="left", va="center", fontsize=11, color=NAVY)
+    wire(a2, [(4.6, 2.8), (6.9, 2.8)], NAVY)
+    wire(a2, [(0.3, 0.5), (6.9, 0.5)], NAVY)
+    for (nx, ny) in [(6.9, 2.8), (6.9, 0.5)]:
+        a2.plot([nx], [ny], "o", color=NAVY, ms=6, zorder=5)
+    a2.text(7.05, 1.65, "to load", fontsize=10, color=NAVY, va="center")
+    a2.set_title("Cantilever (approximate) equivalent", fontsize=11, color=NAVY)
+    save(fig, "fig32_transformer_equivalents")
+
+
+def fig33_transformer_phasor():
+    fig, ax = plt.subplots(figsize=(7.6, 4.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-1.2, 10.2); ax.set_ylim(-4.2, 3.4)
+    O = np.array([0.0, 0.0]); V2p = np.array([6.0, 0.0])
+    phi = math.radians(36.87)
+    idir = np.array([math.cos(-phi), math.sin(-phi)])
+    perp = np.array([-idir[1], idir[0]])
+    P1 = V2p + 0.9 * idir
+    P2 = P1 + 2.6 * perp
+    def arr(p, q, col, lw=2.2):
+        ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="->", color=col, lw=lw, shrinkA=0, shrinkB=0))
+    arr(O, V2p, NAVY, 2.6)
+    ax.plot([V2p[0], P1[0]], [V2p[1], P1[1]], color=COPPER, lw=2.0, solid_capstyle="round")
+    arr(P1, P2, COPPER, 2.0)
+    arr(O, P2, NAVY, 2.4)
+    arr(O, O + 4.6 * idir, CYAN, 2.0)
+    ax.text(3.0, 0.35, "$V_2$ (load voltage)", fontsize=11, color=NAVY)
+    ax.text(4.35, -2.35, "$I_2$ lagging by $\\phi$", fontsize=11, color=CYAN)
+    ax.text(6.15, -0.75, "$I_2 R_{eq}$", fontsize=11, color=COPPER)
+    ax.text(8.42, 1.05, "$jI_2 X_{eq}$", fontsize=11, color=COPPER)
+    ax.text(5.2, 2.05, "$E_2 = V_2 + I_2(R_{eq} + jX_{eq})$", fontsize=11, color=NAVY)
+    ax.text(1.15, -0.55, "$\\phi$", fontsize=12, color=NAVY)
+    ax.set_title("Loaded transformer phasor, lagging pf (illustrative drops)", fontsize=11, color=NAVY)
+    save(fig, "fig33_transformer_phasor")
+
+
+def _dc_armature_loop(ax, series_rf=False):
+    """Armature loop: Eb circle left, Ra top, terminals right. Returns nothing."""
+    wire(ax, [(0.4, 0.6), (0.4, 1.27)], NAVY); wire(ax, [(0.4, 2.13), (0.4, 2.8)], NAVY)
+    ax.add_patch(Circle((0.4, 1.7), 0.43, fill=False, ec=NAVY, lw=1.8))
+    ax.text(0.4, 1.7, "$E_b$", ha="center", va="center", fontsize=11, color=NAVY)
+    wire(ax, [(0.4, 2.8), (1.0, 2.8)], NAVY)
+    resistor(ax, 1.0, 2.8, label="$R_a$")
+    if series_rf:
+        wire(ax, [(2.2, 2.8), (2.4, 2.8)], NAVY)
+        resistor(ax, 2.4, 2.8, label="$R_f$")
+        wire(ax, [(3.6, 2.8), (3.7, 2.8)], NAVY)
+    else:
+        wire(ax, [(2.2, 2.8), (3.7, 2.8)], NAVY)
+    wire(ax, [(3.7, 2.8), (3.7, 0.6)], NAVY); wire(ax, [(0.4, 0.6), (3.7, 0.6)], NAVY)
+    ax.plot([3.7], [2.8], "o", color=NAVY, ms=6, zorder=5)
+    ax.plot([3.7], [0.6], "o", color=NAVY, ms=6, zorder=5)
+    ax.text(3.92, 2.8, "+", fontsize=12, color=CYAN, va="center")
+    ax.text(3.92, 0.6, "−", fontsize=12, color=CYAN, va="center")
+
+
+def fig34_dc_equivalents():
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
+    for ax in axes:
+        ax.axis("off"); ax.set_aspect("equal")
+        ax.set_xlim(-0.3, 6.4); ax.set_ylim(-0.2, 3.9)
+    # (a) separately excited: armature loop + independent field loop (right)
+    a = axes[0]
+    _dc_armature_loop(a)
+    wire(a, [(4.5, 0.9), (4.5, 1.5)], COPPER); wire(a, [(4.5, 2.3), (4.5, 2.9)], COPPER)
+    a.add_patch(Circle((4.5, 1.9), 0.4, fill=False, ec=COPPER, lw=1.8))
+    a.text(4.5, 1.9, "$V_f$", ha="center", va="center", fontsize=11, color=COPPER)
+    wire(a, [(4.5, 2.9), (4.85, 2.9)], COPPER)
+    resistor(a, 4.85, 2.9, label="$R_f$")
+    wire(a, [(6.05, 2.9), (6.2, 2.9)], COPPER)
+    wire(a, [(6.2, 2.9), (6.2, 0.9)], COPPER); wire(a, [(4.5, 0.9), (6.2, 0.9)], COPPER)
+    a.text(5.35, 0.16, "separate\nfield supply", ha="center", fontsize=10, color=COPPER)
+    a.set_title("Separately excited", fontsize=11, color=NAVY)
+    # (b) shunt: Rf across armature terminals
+    a = axes[1]
+    _dc_armature_loop(a)
+    wire(a, [(4.9, 2.8), (3.7, 2.8)], NAVY)
+    wire(a, [(4.9, 2.8), (4.9, 2.4)], NAVY)
+    resistor(a, 4.9, 1.2, horizontal=False, label="$R_f$")
+    wire(a, [(4.9, 0.6), (4.9, 1.2)], NAVY); wire(a, [(4.9, 0.6), (3.7, 0.6)], NAVY)
+    a.plot([4.9], [2.8], "o", color=NAVY, ms=6, zorder=5); a.plot([4.9], [0.6], "o", color=NAVY, ms=6, zorder=5)
+    a.set_title("Shunt (field across armature)", fontsize=11, color=NAVY)
+    # (c) series: Rf in series with armature
+    a = axes[2]
+    _dc_armature_loop(a, series_rf=True)
+    a.text(4.35, 1.7, "field in\nseries with\narmature", fontsize=10, color=COPPER, va="center")
+    a.set_title("Series", fontsize=11, color=NAVY)
+    save(fig, "fig34_dc_equivalents")
+
+
+def fig35_dc_torque_speed():
+    # Shunt (Chapter 9 values): V=230, Ra=0.2, kPhi=1.4069
+    V, Ra, k = 230.0, 0.2, 1.4069
+    w_sh = np.linspace(0, V / k, 200)          # 0 .. ideal no-load speed
+    T_sh = k * (V - k * w_sh) / Ra             # Ia = (V - Eb)/Ra, Eb = k*omega
+    # Series anchored at (omega=157.0796, Ia=40 A, V=230, Ra=0.3): Eb = c*Ia*omega, T = c*Ia^2
+    c = (230 - 40 * 0.3) / (40 * 157.0796)
+    wr = np.linspace(8, 185, 400)
+    Ia_s = V / (c * wr + 0.3); T_se = c * Ia_s ** 2
+    print(f"DC T-w check: series c={c:.6f}, T@157.0796={c*(V/(c*157.0796+0.3))**2:.4f} (anchor Ia=40 -> T={c*1600:.4f})", flush=True)
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    ax.plot(w_sh, T_sh, color=NAVY, lw=2.4, label="shunt: constant flux, slight droop")
+    ax.plot(wr, T_se, color=COPPER, lw=2.4, label="series: flux proportional to Ia (idealised)")
+    ax.plot([157.0796], [63.3118], "o", color=NAVY, ms=7)
+    ax.annotate("shunt rated point\n(157.08 rad/s, 63.31 N·m)", xy=(157.0796, 63.3118),
+                xytext=(118, 82), fontsize=10, color=NAVY,
+                arrowprops=dict(arrowstyle="->", color=NAVY))
+    ax.annotate("series torque rises steeply\nat low speed (starting)", xy=(86, 128),
+                xytext=(18, 108), fontsize=10, color=COPPER,
+                arrowprops=dict(arrowstyle="->", color=COPPER))
+    ax.set_xlim(0, 185); ax.set_ylim(0, 140)
+    ax.set_xlabel("angular speed ω (rad/s)"); ax.set_ylabel("torque T (N·m)")
+    ax.set_title("DC machine torque-speed characteristics compared", fontsize=11, color=NAVY)
+    ax.grid(alpha=0.3); ax.legend(fontsize=9, loc="lower left")
+    save(fig, "fig35_dc_torque_speed")
+
+
+def fig36_induction_steinmetz():
+    fig, ax = plt.subplots(figsize=(9.5, 3.8))
+    ax.axis("off"); ax.set_aspect("equal")
+    ax.set_xlim(-0.9, 8.6); ax.set_ylim(-0.3, 3.7)
+    wire(ax, [(0.3, 2.6), (0.9, 2.6)], NAVY); wire(ax, [(0.3, 0.5), (7.5, 0.5)], NAVY)
+    ax.plot([0.3], [2.6], "o", color=NAVY, ms=6, zorder=5); ax.plot([0.3], [0.5], "o", color=NAVY, ms=6, zorder=5)
+    ax.text(-0.75, 1.55, "per-phase\ninput", fontsize=10, color=NAVY, va="center")
+    resistor(ax, 0.9, 2.6, label="")
+    ax.text(1.2, 2.20, "$R_1$", ha="center", fontsize=11, color=NAVY)
+    wire(ax, [(2.1, 2.6), (2.3, 2.6)], NAVY)
+    _inductor_h(ax, 2.3, 3.1, 2.6)
+    ax.text(2.7, 2.20, "$jX_1$", ha="center", fontsize=11, color=NAVY)
+    wire(ax, [(3.1, 2.6), (4.3, 2.6)], NAVY)
+    # shunt Rc and jXm branches
+    wire(ax, [(3.35, 2.6), (3.35, 2.2)], NAVY)
+    resistor(ax, 3.35, 1.05, horizontal=False, label="")
+    wire(ax, [(3.35, 0.5), (3.35, 1.05)], NAVY)
+    ax.text(3.02, 1.55, "$R_c$", ha="right", va="center", fontsize=11, color=NAVY)
+    wire(ax, [(3.85, 2.6), (3.85, 2.1)], NAVY)
+    _inductor_v(ax, 3.85, 1.1, 2.1)
+    wire(ax, [(3.85, 0.5), (3.85, 1.1)], NAVY)
+    ax.text(4.28, 1.6, "$jX_m$", ha="left", va="center", fontsize=11, color=NAVY)
+    ax.plot([3.35], [2.6], "o", color=NAVY, ms=5, zorder=5); ax.plot([3.85], [2.6], "o", color=NAVY, ms=5, zorder=5)
+    ax.plot([3.35], [0.5], "o", color=NAVY, ms=5, zorder=5); ax.plot([3.85], [0.5], "o", color=NAVY, ms=5, zorder=5)
+    # rotor branch jX2' + R2'/s
+    _inductor_h(ax, 4.5, 5.3, 2.6)
+    ax.text(4.9, 2.20, "$jX'_2$", ha="center", fontsize=11, color=NAVY)
+    wire(ax, [(4.3, 2.6), (4.5, 2.6)], NAVY); wire(ax, [(5.3, 2.6), (5.5, 2.6)], NAVY)
+    resistor(ax, 5.5, 2.6, label="")
+    ax.text(5.8, 2.20, "$R'_2/s$", ha="center", fontsize=11, color=NAVY)
+    wire(ax, [(6.7, 2.6), (7.5, 2.6)], NAVY)
+    ax.plot([7.5], [2.6], "o", color=NAVY, ms=6, zorder=5); ax.plot([7.5], [0.5], "o", color=NAVY, ms=6, zorder=5)
+    ax.text(7.65, 1.55, "referred\nrotor", fontsize=10, color=NAVY, va="center")
+    ax.set_title("Per-phase Steinmetz equivalent circuit (stator-referred)", fontsize=11, color=NAVY)
+    save(fig, "fig36_induction_steinmetz")
+
+
+def fig37_induction_torque_speed():
+    ws = 157.0796
+    Vth, Rth, Xth, R2, X2 = 200.0, 0.5, 1.2, 0.4, 1.0
+    s = np.logspace(-3, 0, 600)
+    T = 3 * Vth**2 * (R2 / s) / (ws * ((Rth + R2 / s) ** 2 + (Xth + X2) ** 2))
+    wr = ws * (1 - s)
+    sm = R2 / math.sqrt(Rth**2 + (Xth + X2) ** 2)
+    Tstart = 3 * Vth**2 * R2 / (ws * ((Rth + R2) ** 2 + (Xth + X2) ** 2))
+    Tmax = 3 * Vth**2 / (2 * ws * (Rth + math.sqrt(Rth**2 + (Xth + X2) ** 2)))
+    srat = 0.03
+    Trat = 3 * Vth**2 * (R2 / srat) / (ws * ((Rth + R2 / srat) ** 2 + (Xth + X2) ** 2))
+    print(f"Induction T-s check: sm={sm:.4f} Tstart(1)={Tstart:.4f} Tmax={Tmax:.4f} T(s=0.03)={Trat:.4f}", flush=True)
+    fig, ax = plt.subplots(figsize=(7.8, 4.8))
+    ax.plot(wr, T, color=COPPER, lw=2.4)
+    ax.plot([0], [Tstart], "o", color=NAVY, ms=7)
+    ax.plot([ws * (1 - sm)], [Tmax], "o", color=NAVY, ms=7)
+    ax.axvline(ws, color=NAVY, ls="--", lw=1.4)
+    ax.axvspan(ws * (1 - 0.05), ws * (1 - 0.02), color=CYAN, alpha=0.15)
+    ax.text(1.5, Tstart * 1.06, f"starting torque T(1) = {Tstart:.1f} N·m (s = 1)", fontsize=10, color=NAVY)
+    ax.text(ws * (1 - sm) - 38, Tmax * 1.04, f"breakdown Tmax = {Tmax:.1f} N·m\nat s = sm = {sm:.3f}", fontsize=10, color=NAVY)
+    ax.text(ws - 34, Tmax * 0.52, "rated region\n(s ≈ 0.02–0.05)", fontsize=10, color=CYAN)
+    ax.text(ws + 1.5, Tmax * 0.30, "synchronous\nspeed (s = 0)", fontsize=10, color=NAVY)
+    ax.set_xlim(-4, 168); ax.set_ylim(0, Tmax * 1.22)
+    ax.set_xlabel("rotor speed ωr (rad/s)"); ax.set_ylabel("torque T (N·m)")
+    ax.set_title("Induction motor torque-speed curve (Thevenin-reduced Steinmetz)", fontsize=11, color=NAVY)
+    ax.grid(alpha=0.3)
+    save(fig, "fig37_induction_torque_speed")
+
+
+def fig38_sync_equivalent():
+    fig, ax = plt.subplots(figsize=(7.4, 3.8))
+    ax.axis("off"); ax.set_aspect("equal")
+    ax.set_xlim(-0.8, 5.4); ax.set_ylim(-0.3, 3.8)
+    wire(ax, [(0.5, 0.5), (0.5, 1.22)], NAVY); wire(ax, [(0.5, 2.18), (0.5, 2.8)], NAVY)
+    ax.add_patch(Circle((0.5, 1.7), 0.48, fill=False, ec=NAVY, lw=1.8))
+    ax.text(0.5, 1.7, "$E_f$", ha="center", va="center", fontsize=12, color=NAVY)
+    wire(ax, [(0.5, 2.8), (1.3, 2.8)], NAVY)
+    _inductor_h(ax, 1.3, 2.5, 2.8)
+    ax.text(1.9, 3.18, "$jX_s$", ha="center", fontsize=12, color=NAVY)
+    wire(ax, [(2.5, 2.8), (4.4, 2.8)], NAVY); wire(ax, [(0.5, 0.5), (4.4, 0.5)], NAVY)
+    _arrow(ax, (2.8, 2.8), (3.6, 2.8)); ax.text(3.2, 3.12, "$I_a$", ha="center", fontsize=12, color=COPPER)
+    ax.plot([4.4], [2.8], "o", color=NAVY, ms=6, zorder=5); ax.plot([4.4], [0.5], "o", color=NAVY, ms=6, zorder=5)
+    ax.annotate("", xy=(4.05, 2.8), xytext=(4.05, 0.5), arrowprops=dict(arrowstyle="->", color=CYAN, lw=2))
+    ax.text(4.55, 1.65, "$V$ (terminal)", fontsize=11, color=CYAN, va="center")
+    ax.text(0.5, -0.15, "per-phase, generator convention; $R_a$ neglected in the skeleton", ha="center", fontsize=10, color=NAVY)
+    ax.set_title("Round-rotor synchronous equivalent circuit", fontsize=11, color=NAVY)
+    save(fig, "fig38_sync_equivalent")
+
+
+def fig39_sync_phasors():
+    import cmath as _cm
+    V = 230 + 0j; Xs = 5.0; Ia_mag = 20.0
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.2))
+    sc = 1 / 32.0
+    for ax, sgn, ttl in [(axes[0], -1, "Over-excited (lagging Ia)"), (axes[1], +1, "Under-excited (leading Ia)")]:
+        ax.set_aspect("equal"); ax.axis("off")
+        Ia = Ia_mag * _cm.exp(1j * sgn * math.radians(36.8699)) if sgn > 0 else Ia_mag * _cm.exp(-1j * math.radians(36.8699))
+        drop = 1j * Xs * Ia
+        Ef = V + drop
+        def P(z): return (z.real * sc, z.imag * sc)
+        O = (0, 0); Vp = P(V); Dp = P(drop); Ep = P(Ef); Ip = (Ia.real * sc * 4.2, Ia.imag * sc * 4.2)
+        ax.annotate("", xy=Vp, xytext=O, arrowprops=dict(arrowstyle="->", color=NAVY, lw=2.4))
+        ax.annotate("", xy=Ep, xytext=O, arrowprops=dict(arrowstyle="->", color=COPPER, lw=2.4))
+        ax.annotate("", xy=(Vp[0] + Dp[0], Vp[1] + Dp[1]), xytext=Vp, arrowprops=dict(arrowstyle="->", color=COPPER, lw=1.8))
+        wire(ax, [(Vp[0] + Dp[0], Vp[1] + Dp[1]), Ep], color=COPPER)
+        ax.annotate("", xy=Ip, xytext=O, arrowprops=dict(arrowstyle="->", color=CYAN, lw=2.2))
+        ax.text(Vp[0] / 2, 0.30, "$V$", fontsize=12, color=NAVY, ha="center")
+        ax.text(Ep[0] / 2, Ep[1] + 0.35, f"$E_f$ = {abs(Ef):.1f} V", fontsize=11, color=COPPER, ha="center")
+        ax.text(Vp[0] + Dp[0] / 2 + 0.15, Vp[1] + Dp[1] / 2, "$jI_aX_s$", fontsize=11, color=COPPER)
+        ax.text(Ip[0] / 2, Ip[1] - 0.55, "$I_a$", fontsize=12, color=CYAN, ha="center")
+        nota = "vars delivered" if sgn < 0 else "vars absorbed"
+        ax.text(0.1, -4.6, f"|Ef| = {abs(Ef):.1f} V vs V = 230 V — {nota}", fontsize=10, color=NAVY)
+        ax.set_xlim(-1.5, 11.5); ax.set_ylim(-5.2, 5.2)
+        ax.set_title(ttl, fontsize=11, color=NAVY)
+        print(f"sync phasor sgn={sgn}: Ef={Ef:.2f} |Ef|={abs(Ef):.2f}", flush=True)
+    save(fig, "fig39_sync_phasors")
+
+
+def fig40_power_angle():
+    Pmax = 3 * 12100.7094
+    d = np.linspace(0, 180, 400)
+    P = Pmax * np.sin(np.radians(d))
+    fig, ax = plt.subplots(figsize=(7.8, 4.6))
+    ax.axvspan(0, 90, color=CYAN, alpha=0.08)
+    ax.plot(d, P, color=NAVY, lw=2.4)
+    ax.axhline(Pmax, color=COPPER, ls="--", lw=1.4)
+    ax.axvline(90, color=COPPER, ls="--", lw=1.4)
+    ax.plot([30], [Pmax * 0.5], "o", color=NAVY, ms=7)
+    ax.plot([90], [Pmax], "o", color=COPPER, ms=7)
+    ax.text(31, Pmax * 0.53, "operating point δ = 30°\nP = Pmax/2 ≈ 18.2 kW", fontsize=10, color=NAVY)
+    ax.text(93, Pmax * 0.88, "pull-out at δ = 90°\nPmax ≈ 36.3 kW", fontsize=10, color=COPPER)
+    ax.text(8, Pmax * 0.10, "stable region", fontsize=10, color=CYAN)
+    ax.text(122, Pmax * 0.42, "unstable region", fontsize=10, color=COPPER)
+    ax.set_xlim(0, 180); ax.set_ylim(0, Pmax * 1.12)
+    ax.set_xlabel("load angle δ (degrees)"); ax.set_ylabel("power P (W)")
+    ax.set_title("Power-angle curve  P(δ) = (3EfV/Xs)·sinδ  (3-phase, Ex. 11.9 values)", fontsize=11, color=NAVY)
+    ax.grid(alpha=0.3)
+    save(fig, "fig40_power_angle")
+
+
 # ---------------- icons (original simple SVG badges) ----------------
 ICONS = {
     "icon_bolt": '<path d="M55 8 L28 58 L48 58 L40 92 L78 40 L58 40 Z" fill="#f4b400"/>',
@@ -680,7 +1085,7 @@ def fig22_dividers():
         ax.axis("off"); ax.set_aspect("equal")
     # --- voltage divider (left): source, R1 top, R2 right branch
     a1.set_xlim(-1.35, 4.6); a1.set_ylim(-0.6, 3.6)
-    wire(a1, [(0, 2.6), (0, 3.1)], NAVY); wire(a1, [(0, 0.9), (0, 0.2)], NAVY)
+    wire(a1, [(0, 2.75), (0, 3.1)], NAVY); wire(a1, [(0, 2.55), (0, 0.2)], NAVY)
     a1.plot([-0.3, 0.3], [2.75, 2.75], color=NAVY, lw=2.4)
     a1.plot([-0.18, 0.18], [2.55, 2.55], color=NAVY, lw=1.4)
     a1.text(-1.30, 2.15, "$V_s$ 120 V", fontsize=11, color=NAVY)
@@ -934,6 +1339,10 @@ def main():
     fig22_dividers(); fig23_kcl_kvl(); fig24_pmmc_vs_mi(); fig25_wheatstone()
     fig26_earthing_trip(); fig27_bridge_rectifier()
     fig28_series_rlc_underdamped(); fig29_thevenin_equivalent()
+    fig30_ch2_running_circuit(); fig31_bode_curves(); fig32_transformer_equivalents()
+    fig33_transformer_phasor(); fig34_dc_equivalents(); fig35_dc_torque_speed()
+    fig36_induction_steinmetz(); fig37_induction_torque_speed(); fig38_sync_equivalent()
+    fig39_sync_phasors(); fig40_power_angle()
     write_icons()
     print("DONE figures + icons ->", FIG, ICO)
 
