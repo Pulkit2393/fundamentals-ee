@@ -12,7 +12,7 @@ Generation, transmission and use of sinusoidal AC interlock. Sinusoidal signals 
 
 ## 4.1 Producing a sinusoid
 
-A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 9 uses that pole idea for alternators.
+A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 11 uses that pole idea for alternators.
 
 ## 4.2 Peak, rms, average and factors
 
@@ -227,9 +227,9 @@ Total current is the phasor sum of branch currents. Magnitudes alone never add u
 
 4. Rationalise: `(−12 + j8)(2 − j7)/53 = (−24 + 56 + j(84 + 16))/53 = (32 + j100)/53 = 0.6038 + j1.8868 Ω`.
 
-5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.717)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4416∠17.3549° A`.
+5. Load current: `I = Vth/(Zth + ZL) = (121.5094 + j34.717)/(4.6038 − j0.1132) = 26.1922 + j8.1851 = 27.4413∠17.354° A`.
 
-6. Load power: `P = |I|^2 × 4 = 753.02 × 4 = 3012.1 W` (using |I| = 27.4416 A).
+6. Load power: `P = |I|^2 × 4 = 753.02 × 4 = 3012.1 W` (using |I| = 27.4413 A).
 
 **Engineering check:** Power-balance audit: source current `Is = (230 − VA)/(2 + j3)` with load voltage `VA = I×(4 − j2) = 121.139 − j19.644 V` gives `Is = 21.281 − j22.1 A`; generated `P = 230 × 21.281 = 4894.7 W` equals losses `|Is|^2×2 + 3012.1 = 1882.6 + 3012.1 = 4894.7 W`. ✓
 
@@ -359,7 +359,7 @@ Reactances scale with frequency: `XL` proportional to f; `XC` inversely proporti
 
 Two phasor conventions coexist: amplitude phasors use peak values (natural for differential equations and Laplace work), RMS phasors use effective values (natural for power engineering). Power formulas differ by the factor ½ between conventions: amplitude form `P = ½VmIm·cosφ`; RMS form `P = Vrms·Irms·cosφ`. Mixing conventions mid-calculation is a reliable error generator. This book defaults to RMS phasors throughout Chapters 4–8; amplitude (peak) phasors appear only inside an explicitly written waveform equation `v(t) = Re{V e^(jωt)}`, and the factor ½ in `P = ½VmIm·cosφ` must then be carried through every power step.
 
-Declaring the convention on the rough page costs one line and prevents the confusion. Chapter 0 drills (Worked Drill 0.1 pattern) generate amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude. Angle information is convention-independent. Magnitudes scale; phases do not. Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
+Declaring the convention on the rough page costs one line and prevents the confusion. Chapter 0 (Section 0.4.1) generates amplitude phasors from time functions. Divide by √2 to restate in RMS, or multiply RMS phasors by √2 to restate in amplitude. Angle information is convention-independent. Magnitudes scale; phases do not. Laboratory oscilloscopes display amplitude (peak-to-peak); power analysers report RMS. Translating between bench reading and calculation is a daily professional act.
 
 ### 4.8.12 Harmonics awareness
 

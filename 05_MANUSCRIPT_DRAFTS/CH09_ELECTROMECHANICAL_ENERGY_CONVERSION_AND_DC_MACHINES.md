@@ -200,9 +200,9 @@ Show the cancellation explicitly: substituting numbers first hides the ΦZN/60 s
 
 1. Steady state (derivatives zero): `230 = 0.2·Ia + 1.4069·ω` and `1.4069·Ia = 50 + 0.02·ω`.
 
-2. From the mechanical equation: `Ia = (50 + 0.02·ω)/1.4069`. Substitute into the electrical equation: `230 = 0.1421·(50 + 0.02·ω) + 1.4069·ω = 7.1065 + 1.4097·ω`.
+2. From the mechanical equation: `Ia = (50 + 0.02·ω)/1.4069`. Substitute into the electrical equation: `230 = 0.14216·(50 + 0.02·ω) + 1.4069·ω = 7.1078 + 1.4097·ω`.
 
-3. `ω = (230 − 7.1065)/1.4097 = 158.1084 rad/s` (1509.9 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
+3. `ω = (230 − 7.1078)/1.40974 = 158.1084 rad/s` (1509.9 rpm). Then `Ia = (50 + 0.02 × 158.1084)/1.4069 = 37.7867 A`.
 
 4. Electrical time constant: `τe = La/Ra = 0.002/0.2 = 0.01 s`. Mechanical time constant: `τm = J/(B + kΦ²/Ra) = 0.5/(0.02 + 1.4069²/0.2) = 0.5/9.917 = 0.0504 s`. The electrical transient is five times faster than the mechanical one, so the decoupled `τm` formula is legitimate here (`τe` much less than `τm`).
 
@@ -218,7 +218,7 @@ Iron and mechanical losses are near-constant at fixed speed and flux.
 
 **Worked Example 9.6 — motor efficiency.**
 
-**Problem:** Electrical input 2500 W. Find the motor efficiency.
+**Problem:** Electrical input 2500 W, armature copper loss 150 W, iron plus mechanical loss 100 W. Find the motor efficiency.
 
 **Solution:**
 
@@ -265,7 +265,7 @@ Appendix-style depth here would exceed first-year syllabus needs.
 
 **Worked Example 9.8 — terminal droop.**
 
-**Problem:** Generated emf 250 V (flux and speed fixed). Load 100 A. Find the terminal voltage under load.
+**Problem:** Generated emf 250 V (flux and speed fixed), armature resistance 0.1 Ω, brush drop 2 V, load 100 A. Find the terminal voltage under load.
 
 **Solution:**
 

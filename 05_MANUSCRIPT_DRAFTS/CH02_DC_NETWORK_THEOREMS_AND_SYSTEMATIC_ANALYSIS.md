@@ -262,7 +262,7 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 
 6. Maximum-power matching matters in small-signal electronics.
 
-**Engineering check:** Appendix A returns to that case. ✓
+**Engineering check:** §2.10.3 contrasts match with efficient operation. ✓
 
 ## 2.6 Dependent sources `[Advanced Extension]`
 

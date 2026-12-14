@@ -343,7 +343,7 @@ Fault current must return through earth path to trip protection. High earth resi
 
 **Worked Example 12.12 — revolutions to kilowatts.**
 
-**Problem:** Meter constant: 1200 revolutions per kWh. Find the average power over the 60 s observation.
+**Problem:** Meter constant: 1200 revolutions per kWh. The disc makes 120 revolutions in the 60 s observation. Find the average power.
 
 **Solution:**
 
@@ -423,7 +423,7 @@ Depreciation (maintenance) factor derates for dirt and lamp ageing.
 Number of lamps: `N = (E × A)/(Φ_lamp × UF × MF)`.
 **Worked Example 12.15 — installed lumens from target lux.**
 
-**Problem:** Target 200 lux on 20 m²: lumens needed at plane `= 4000 lm`. Find the installed lumens allowing for UF and MF.
+**Problem:** Target 200 lux on 20 m²: lumens needed at plane `= 4000 lm`. With UF 0.6 and MF 0.8, find the installed lumens allowing for UF and MF.
 
 **Solution:**
 
@@ -542,9 +542,9 @@ BEE scope: test purpose, trend habit, life law.
 **Engineering check:** Ratio errors grow with burden and with current multiples beyond metering accuracy band — protection cores exist for the high multiples. ✓
 
 
-### 12.7.19 Two-minute energy count worked
+### 12.7.19 Ninety-second energy count worked
 
-**Worked Example 12.26 — two minutes of revolutions.**
+**Worked Example 12.26 — ninety seconds of revolutions.**
 
 **Problem:** Meter constant 1800 rev/kWh. Observation: 150 revolutions in 90 s. Find the energy consumed and the average power.
 

@@ -243,7 +243,7 @@ The formula reverses freely: given rpm and frequency, solve poles. `P = 120f/N` 
 
 **Worked Example 11.6 — fixed 5 kW shaft load, varying excitation.**
 
-**Problem:** Terminal voltage held at 230 V. Output power 5000 W. Find the armature current at unity, 0.8 lagging and 0.8 leading pf.
+**Problem:** Terminal voltage held at 230 V (single-phase equivalent, losses neglected; 5000 W electrical input). Find the armature current at unity, 0.8 lagging and 0.8 leading pf.
 
 **Solution:**
 

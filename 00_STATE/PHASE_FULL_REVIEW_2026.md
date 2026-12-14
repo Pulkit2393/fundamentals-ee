@@ -93,3 +93,26 @@ L6 variac ≤30 V; L7 generator from 20 Hz; L9 wattmeters 0–20 A), L4 form cit
 Xm = 234.7428 Ω and P8.16 substitution −0.7118% corrected.
 Rebuild: 231 pp, PDF 13,027,462 B (6fca50c7…c3bf9a7); gates 28/33/39/14/15/16/
 audit10 all pass (86,897 words). Pass 1 re-runs from zero after this commit.
+
+## Verification pass 1 attempt 2 — 24 findings, all fixed (counter still 0)
+
+Fresh rotated 4-reader workflow; findings verified centrally before fixing
+(two CH05 findings overturned on inspection: Ex.5.4 step 7 and Ex.5.11 step 5
+already state the values). Fixed via `scripts/45_pass1_retry_fixes.py`
+(idempotent, rerun 0 edits): CH01 wiring claim → stated rule; CH02 false
+Appendix A citation → §2.10.3; CH03 series-aiding `Leq = L1+L2+2M` (coupled),
+bench rows relabelled illustrative; CH04 alternator chapter 9→11, Ex.4.18 polar
+`27.4413∠17.354°`, phasor-generation cite → §0.4.1; CH05 Ex.5.5 Rd step 3 added,
+Ex.5.6 stem frequencies stated; CH07 Ex.7.1 H step added (`H = 1000 A/m`);
+CH08 Ex.8.4/Ex.8.20 readings moved into stems; CH09 coupled-chain constant
+7.1078 / coef 1.40974, Ex.9.6 losses and Ex.9.8 Ra/brush drop and Ex.9.11 Point B
+into stems; CH11 Ex.11.6 single-phase equivalent stated; CH12 Ex.12.12
+revolutions and Ex.12.15 UF/MF into stems, "two minutes" → ninety seconds
+(§12.7.19 heading + Ex.12.26); App.A Ex.A.17 divider/source into stem; App.B L2
+reversed-branch currents (0.68 in / 0.28 reversed / 0.40 out), L17 unjoined-pair
+wording, semilog cites → §3.6.12; App.C Eph→Ef handbook line.
+Rebuild: 231 pp (badge already 231), PDF 13,029,425 B (daff164a…c9),
+DOCX 11,702,972 B (ead2667c…af7), MD 553,187 B (9bf343a8…375);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(87,066 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 3 runs from zero after this commit.

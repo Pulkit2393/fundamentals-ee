@@ -80,7 +80,7 @@ Use this appendix to check method and units, not to replace attempts.
 - `f=PN/120`, `N=120f/P`.
 - Stepper step angle: VR/unipolar `360/(m Nr)`; bipolar hybrid `360/(2 m Nr)`.
 - Synchronous phasor: `Ef = V + j Ia Xs` (generator convention).
-- Power-angle: `P3ph = (3 Vph Eph/Xs) sin δ`; stiffness `dP/dδ = Pmax cos δ`.
+- Power-angle: `P3ph = (3 Vph Ef/Xs) sin δ`; stiffness `dP/dδ = Pmax cos δ`.
 
 ### Chapter 12 — Measurements and safety
 - Shunt `Rsh=Im Rm/(I-Im)`. Multiplier `Rmult=V/Im-Rm`.

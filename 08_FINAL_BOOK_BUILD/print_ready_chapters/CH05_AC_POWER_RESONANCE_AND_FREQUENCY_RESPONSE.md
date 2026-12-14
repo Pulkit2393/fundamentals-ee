@@ -190,6 +190,8 @@ At resonance, line current is minimal (losses only). Branch currents circulate a
 Q_p = 1000/100 = 10
 ```
 
+3. Dynamic resistance at resonance: `Rd = Rp = 1000 Ω` (the parallel loss resistor across the tank).
+
 **Engineering check:** Circulating current is roughly ten times the supply current at resonance. ✓
 
 ## 5.5 Frequency response `[Advanced Extension]`
@@ -198,7 +200,7 @@ Impedance varies with frequency because `X_L` rises and `X_C` falls. Plotting ma
 
 **Worked Example 5.6 — impedance versus frequency.**
 
-**Problem:** Series RL: `R = 30 Ω`, `L` giving `X_L = 40 Ω` at 50 Hz. Find |Z| and the current as the frequency varies.
+**Problem:** Series RL: `R = 30 Ω`, `L` giving `X_L = 40 Ω` at 50 Hz. Find |Z| at 25 Hz, 50 Hz and 100 Hz.
 
 **Solution:**
 

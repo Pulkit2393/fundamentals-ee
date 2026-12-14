@@ -520,7 +520,7 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 **Worked Example A.17 — base input resistance, bypassed versus not.**
 
-**Problem:** CE stage: β = 100, `re' = 25 Ω`, RC = 2.2 kΩ. Find the input resistance at the base in both cases (emitter bypassed and unbypassed, RE = 470 Ω) and the gains.
+**Problem:** CE stage: β = 100, `re' = 25 Ω`, RC = 2.2 kΩ. Bias divider R1 = 47 kΩ, R2 = 10 kΩ; source resistance 10 kΩ. Find the input resistance at the base in both cases (emitter bypassed and unbypassed, RE = 470 Ω) and the gains.
 
 **Solution:**
 

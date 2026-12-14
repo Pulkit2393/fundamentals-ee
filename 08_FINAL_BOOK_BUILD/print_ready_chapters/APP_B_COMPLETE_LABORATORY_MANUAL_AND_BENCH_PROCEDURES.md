@@ -45,7 +45,7 @@ Set five supply voltages with the rheostat. Record `V` and `I` each time. Plot `
 
 **Aim.** Verify Kirchhoff's current and voltage laws on a two-mesh board.
 **Apparatus.** Two DC supplies, resistors, two ammeters, one voltmeter.
-**Circuit.** Node A joins both supplies (via their series resistors), a load resistor to ground, and both ammeter branches; voltmeter across the load. Currents: supply branches in, load branch out.
+**Circuit.** Node A joins both supplies (via their series resistors), a load resistor to ground, and both ammeter branches; voltmeter across the load. Currents at these bench values: 12 V branch in (0.68 A), 6 V branch reversed into its supply (0.28 A, because VA = 8.80 V > 6 V), load branch out (0.40 A) — KCL with one current reversed is the lesson.
 **Parts (bench values).** Supplies 6 V and 12 V via 10 Ω and 4.7 Ω series arms; load 22 Ω; ammeters 0–1 A; voltmeter 0–15 V.
 **Theory link.** Chapter 1, Section 1.4; mesh method Section 1.5.
 **Procedure.** Wire the board with marked nodes and loops.
@@ -299,7 +299,7 @@ Wire one-way switching. Rewire for two-way control of one lamp from two points. 
 **Parts (bench values).** Transformer 1 kVA 230/110 V class; variac isolated; DC supply 6 V pulse with push-switch; centre-zero galvanometer 0–50 µA class or LED polarity kit.
 **Theory link.** Chapter 8, Sections 8.1 to 8.2.
 **Procedure.** Ratio: energise primary at reduced voltage; measure both voltages; `a = V1/V2`.
-Polarity (AC method): join one primary terminal to one secondary terminal; apply small AC; compare voltage across the joined pair sum/difference to identify dotted terminals.
+Polarity (AC method): join one primary terminal to one secondary terminal; apply small AC; compare voltage across the unjoined pair sum/difference to identify dotted terminals.
 **Observations.** Tables: applied voltage, both winding voltages, joined-pair voltages.
 **Calculations.** `a` from voltages. Polarity conclusion with terminal sketch.
 **Precautions.** Reduced voltage only. Treat both windings as live. Discharge after tests.

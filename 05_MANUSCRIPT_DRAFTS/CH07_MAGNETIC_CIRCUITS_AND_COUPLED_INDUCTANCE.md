@@ -73,7 +73,9 @@ Chapter 8 transformers minimise leakage by coupling windings on one core.
 
 3. `Without a gap, Φ = 400/318309.8862 = 1.2566×10^-3 Wb`.
 
-**Engineering check:** `B = 1.2566 T`. ✓
+4. Field intensity: `H = Ni/l = 400/0.4 = 1000 A/m`.
+
+**Engineering check:** `B = μH = 1.2566 T` (also `Φ/A`). ✓
 
 ### 7.2.1 Reluctance grounded in field laws
 

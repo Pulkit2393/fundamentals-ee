@@ -120,7 +120,7 @@ At large `t` it acts like a short circuit (its winding resistance aside).
 
 ### 3.2.2 Combining inductors and capacitors
 
-Inductors combine like resistors when they share current (series) or voltage (parallel): series inductors aiding (fluxes add) give `Leq = L1 + L2`, and aiding flux sign flips for opposing connection (`Leq = L1 + L2 − 2M` with mutual term M, Chapter 7). Parallel inductors give `1/Leq = 1/L1 + 1/L2` (uncoupled). Capacitors combine in the dual way: parallel shares voltage, so `Ceq = C1 + C2`; series shares charge, so `1/Ceq = 1/C1 + 1/C2`. The pairing is worth memorising as a table: inductors in series add like resistors in series; capacitors in series combine reciprocally like resistors in parallel — because the shared variable, not the element, decides.
+Inductors combine like resistors when they share current (series) or voltage (parallel): series inductors aiding give `Leq = L1 + L2 + 2M` when coupled (`L1 + L2` if uncoupled), opposing `Leq = L1 + L2 − 2M` (mutual term M, Chapter 7). Parallel inductors give `1/Leq = 1/L1 + 1/L2` (uncoupled). Capacitors combine in the dual way: parallel shares voltage, so `Ceq = C1 + C2`; series shares charge, so `1/Ceq = 1/C1 + 1/C2`. The pairing is worth memorising as a table: inductors in series add like resistors in series; capacitors in series combine reciprocally like resistors in parallel — because the shared variable, not the element, decides.
 
 ## 3.3 Non-zero initial energy and complete response
 
@@ -492,8 +492,8 @@ One exponential, read at fixed fractions of the time constant, replaces a family
 |---|---|---|---|---|
 | Voltage or current remaining (percent) | 36.79 | 13.53 | 4.98 | 0.67 |
 | Stored energy remaining (percent) | 13.53 | 1.83 | 0.25 | 0.0045 |
-| Bench capacitor voltage from 100 V (τ = 0.47 s) | 36.7879 V | 13.5335 V | 4.9787 V | 0.6738 V |
-| Bench inductor current from 10 A (τ = 0.05 s) | 3.6788 A | 1.3534 A | 0.4979 A | 0.0674 A |
+| Illustrative capacitor voltage from 100 V (τ = 0.47 s; App. B L5 bench supply is 10 V) | 36.7879 V | 13.5335 V | 4.9787 V | 0.6738 V |
+| Illustrative inductor current from 10 A (τ = 0.05 s; Worked Example 3.14 values, not an App. B bench) | 3.6788 A | 1.3534 A | 0.4979 A | 0.0674 A |
 
 **Worked Example 3.12 — half-life and landmarks on the bench RC.**
 

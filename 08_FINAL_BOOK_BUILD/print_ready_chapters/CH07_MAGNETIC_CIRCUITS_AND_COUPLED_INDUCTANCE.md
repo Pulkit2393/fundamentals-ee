@@ -55,7 +55,9 @@ Series paths add reluctances. Parallel paths add permeances. Exactly like resist
 
 3. `Without a gap, Φ = 400/318309.8862 = 1.2566×10^-3 Wb`.
 
-**Engineering check:** `B = 1.2566 T`. ✓
+4. Field intensity: `H = Ni/l = 400/0.4 = 1000 A/m`.
+
+**Engineering check:** `B = μH = 1.2566 T` (also `Φ/A`). ✓
 
 ![Figure 7.1: B-H curve and air gap](../../06_BOOK_ASSETS/figures/fig10_bh_curve_and_gap.png)
 

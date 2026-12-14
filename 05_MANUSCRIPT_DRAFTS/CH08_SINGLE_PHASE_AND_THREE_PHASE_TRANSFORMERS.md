@@ -156,7 +156,7 @@ X_m (LV) = 230/0.9376 = 245.3179 Ω; referred HV: 24531.7876 Ω
 
 **Worked Example 8.4 — short-circuit test (HV side).**
 
-**Problem:** Short the LV side. Raise HV voltage until rated HV current flows. Find the equivalent resistance and reactance from the short-circuit test, and the full-load copper loss.
+**Problem:** Short the LV side. Raise HV voltage until rated HV current flows. Readings at rated current: `V_sc = 115 V`, `P_sc = 120 W`. Find the equivalent resistance and reactance from the short-circuit test, and the full-load copper loss.
 
 **Solution:**
 
@@ -371,7 +371,7 @@ Energising a transformer can saturate the core transiently. Magnetising inrush p
 
 **Worked Example 8.20 — separations from nameplate tests.**
 
-**Problem:** Unit: 4000 VA, 400/400 V isolation (a = 1 for arithmetic clarity; referral identical). Find %R and %X from the nameplate tests.
+**Problem:** Unit: 4000 VA, 400/400 V isolation (a = 1 for arithmetic clarity; referral identical). OC test at 400 V: `I0 = 1.50 A`, `P0 = 120 W`. SC test at rated 10 A: `Vsc = 40 V`, `Psc = 200 W`. Find %R and %X from the nameplate tests.
 
 **Solution:**
 
