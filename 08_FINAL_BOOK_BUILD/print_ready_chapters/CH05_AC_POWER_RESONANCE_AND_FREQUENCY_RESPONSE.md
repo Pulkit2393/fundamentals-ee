@@ -224,7 +224,7 @@ Phasors assume one frequency. A distorted source needs one phasor solution per h
 
 ### 5.6.1 Instantaneous power pulsates `[Advanced Extension]`
 
-Average power hides violent oscillation. For `v = V_m cos(ωt)` and lagging current, instantaneous power swings between positive and negative values. Energy flows to the load, then partly back to the source. Reactive power is the amplitude of that shuttle.
+Average power hides violent oscillation. For `v = V_m cos(ωt)` and lagging current, instantaneous power swings between positive and negative values. Energy flows to the load, then partly back to the source. The shuttle amplitude is `|S| = √(P^2+Q^2)` (Worked Example 5.7); Q is the amplitude of its quadrature component alone.
 
 **Worked Example 5.7 — pulsation envelope.**
 

@@ -349,7 +349,7 @@ Starter steps bound current between a safe peak and a torque-sufficient floor. T
 
 5. Saturation softens both ratios at heavy currents; armature resistance trims Eb further.
 
-6. Unload the machine toward zero current and flux vanishes with it — speed races toward destruction (Section 9.7.3 clinic). Series motors are never run unloaded or belt-broken.
+6. Unload the machine toward zero current and flux vanishes with it — speed races toward destruction (Section 9.7.7). Series motors are never run unloaded or belt-broken.
 
 **Engineering check:** State the two proportionalities (`T ∝ Ia^2` unsaturated; `N ∝ Eb/Φ`) before numbers. ✓
 

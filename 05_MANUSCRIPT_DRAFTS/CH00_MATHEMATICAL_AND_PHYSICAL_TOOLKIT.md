@@ -142,7 +142,7 @@ No calculation can rescue a dimensionally wrong formula.
 
 4. For `L = 0.5 H` and `i = 2 A`, energy is `(1/2)(0.5)(2^2) = 1.0 J`.
 
-5. A capacitor stores `w_C = (1/2) C v^2`.
+5. A capacitor stores `w_C = (1/2) C v^2`; capacitance has units farad = coulomb per volt, so `C v^2` has units (C/V) × V² = C·V = J, matching the inductor chain.
 
 ```
 For C = 100 µF and v = 100 V, energy is (1/2)(100 × 10^-6)(100^2) = 0.5 J

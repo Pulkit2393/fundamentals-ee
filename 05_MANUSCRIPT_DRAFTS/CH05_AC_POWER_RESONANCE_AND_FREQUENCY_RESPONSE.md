@@ -262,7 +262,7 @@ Chapter 12 uses that rule for meter readings on distorted waves.
 Average power hides violent oscillation.
 For `v = V_m cos(ωt)` and lagging current, instantaneous power swings between positive and negative values.
 Energy flows to the load, then partly back to the source.
-Reactive power is the amplitude of that shuttle.
+The shuttle amplitude is `|S| = √(P²+Q²)` (Worked Example 5.7); Q is the amplitude of its quadrature component alone.
 
 **Worked Example 5.7 — pulsation envelope.**
 

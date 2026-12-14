@@ -115,7 +115,7 @@ As amplifier (CE configuration), small base variations modulate collector curren
 
 **Worked Example A.6 — CE voltage gain.**
 
-**Problem:** Bias current `I_C = 1 mA`, collector resistor `R_C = 2200 Ω`. Find the transconductance gm and the voltage gain.
+**Problem:** Bias current `I_C = 1 mA`, collector resistor `R_C = 2200 Ω`, emitter fully bypassed. Find the transconductance gm and the voltage gain.
 
 **Solution:**
 
@@ -401,7 +401,7 @@ Resistive sensor → divider (Section A.5.1 divider arithmetic) → buffer (gain
 
 **Worked Example A.13 — honest DC level.**
 
-**Problem:** Bridge example above (half-wave versus bridge) on 230 V rms: ideal average `207.0728 V` (no-load, no filter). Find the loaded DC output level allowing for diode drops.
+**Problem:** Bridge example above (half-wave versus bridge) on 230 V rms: ideal average `207.0728 V` (no-load, no filter). Find the loaded DC output level allowing for diode drops (silicon, 0.7 V each).
 
 **Solution:**
 
@@ -438,7 +438,7 @@ Resistive sensor → divider (Section A.5.1 divider arithmetic) → buffer (gain
 
 **Worked Example A.15 — honest rectified average.**
 
-**Problem:** Supply peak `Vm = 325.2691 V` (230 V rms). Find the honest rectified average allowing for diode drops.
+**Problem:** Supply peak `Vm = 325.2691 V` (230 V rms). Find the honest rectified average allowing for diode drops (silicon diode drop `VD = 0.7 V`).
 
 **Solution:**
 

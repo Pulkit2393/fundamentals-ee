@@ -23,7 +23,7 @@ Paper theory assumes ideal meters and perfect contacts; the bench never provides
 Each experiment below follows one template:
 Aim, Apparatus, Theory link, Procedure, Observations, Calculations, Precautions, Viva questions.
 Record raw readings first. Calculate afterwards. Never adjust a reading to fit theory.
-Report discipline: every observation table carries Predicted and Measured columns side by side with a % Error column, and the aim is stated in one sentence before wiring.
+Report discipline: observation tables carry Predicted and Measured columns side by side where predictions are made, with % Error added in Calculations; raw-reading tables (timed samples, sweep points) record measured values first. The aim is stated in one sentence before wiring.
 
 ## B.1 Experiment L1 — Ohm's law and resistivity
 
@@ -488,7 +488,7 @@ Quality factor: Q = ω0L/R = (2π × 316.2296 × 0.1)/47 = 4.2275
 
 ### Extended study: report prediction columns
 
-Every observation table in Appendix B carries predicted and measured columns side by side (Section B.0 report discipline).
+Observation tables in Appendix B carry predicted and measured columns side by side wherever predictions are made (Section B.0 report discipline).
 Discrepancy analysis names the dominant error family: loading (Example B.2), tolerance, class accuracy, or wiring.
 Rewiring between prediction and measurement invalidates the comparison; photograph final wiring (Section B.0 guidance) before energising.
 Viva defence rehearses from the two columns: theory predicted, bench confirmed within named uncertainty.

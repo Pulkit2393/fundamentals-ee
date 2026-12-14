@@ -26,7 +26,7 @@ Kirchhoff's laws (Chapter 1) plus these two laws give one differential equation
 per independent storage element.
 Chapter 0, Sections 0.8 and 0.9, taught how to solve those equations.
 This chapter applies the recipes to circuits.
-**Zero-input / zero-state view, and how it regroups.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). For a first-order circuit settling to `x_final` they are, explicitly: `ZIR = x(0+)·e^(−t/T)` and `ZSR = x_final·(1 − e^(−t/T))`. Their sum regroups into the forced-plus-natural form used all chapter: `x(t) = x_final + (x(0+) − x_final)·e^(−t/T)` — the exponential's amplitude is `(x(0+) − x_final)`, not `x(0+)` alone, which is the single most common slip in this chapter. Superposition (Chapter 2) licenses the split; second-order circuits below are read the same way, with the regrouping done by matching initial conditions on each part.
+**Zero-input / zero-state view, and how it regroups.** Every complete response splits as `x(t) = ZIR + ZSR`: the zero-input response (initial stored energy alone, independent sources dead) plus the zero-state response (source drive acting from rest). For a first-order circuit settling to `x_final` they are, explicitly: `ZIR = x(0+)·e^(−t/τ)` and `ZSR = x_final·(1 − e^(−t/τ))`. Their sum regroups into the forced-plus-natural form used all chapter: `x(t) = x_final + (x(0+) − x_final)·e^(−t/τ)` — the exponential's amplitude is `(x(0+) − x_final)`, not `x(0+)` alone, which is the single most common slip in this chapter. Superposition (Chapter 2) licenses the split; second-order circuits below are read the same way, with the regrouping done by matching initial conditions on each part.
 
 ## 3.1 RC circuits: charging and discharging
 
@@ -35,12 +35,12 @@ This chapter applies the recipes to circuits.
 A source `Vs` charges capacitor `C` through resistor `R`.
 KVL gives `RC dv_C/dt + v_C = Vs`.
 Written as `dv_C/dt = (Vs − v_C)/(RC)`, separation of variables `dv_C/(Vs − v_C) = dt/(RC)` integrates to the exponential below — the Chapter 0 template is this integration, done once here in circuit dress.
-Time constant is `T = RC`.
+Time constant is `τ = RC`.
 With `v_C(0) = 0`:
 
 ```
-v_C(t) = Vs (1 - e^(-t/T))
-i_C(t) = (Vs/R) e^(-t/T)
+v_C(t) = Vs (1 - e^(-t/τ))
+i_C(t) = (Vs/R) e^(-t/τ)
 ```
 
 At `t = 0` the capacitor acts like a short circuit.
@@ -55,7 +55,7 @@ Voltage rises to `Vs`.
 
 **Solution:**
 
-1. Time constant: `T = 2000 × 100×10^-6 = 0.2 s`.
+1. Time constant: `τ = 2000 × 100×10^-6 = 0.2 s`.
 
 2. Initial charging current: `10/2000 = 0.005 A = 5 mA`.
 
@@ -68,8 +68,8 @@ Voltage rises to `Vs`.
 With the source disconnected, the capacitor empties through `R`:
 
 ```
-v_C(t) = V0 e^(-t/T)
-T = RC
+v_C(t) = V0 e^(-t/τ)
+τ = RC
 ```
 
 **Worked Example 3.2 — RC discharge.**
@@ -78,11 +78,11 @@ T = RC
 
 **Solution:**
 
-1. `T = 1000 × 47×10^-6 = 0.047 s`.
+1. `τ = 1000 × 47×10^-6 = 0.047 s`.
 
 2. After one time constant: `v_C = 12 e^-1 = 4.4146 V`.
 
-**Engineering check:** Each additional `T` multiplies the remainder by `e^-1 ≈ 0.3679`. ✓
+**Engineering check:** Each additional `τ` multiplies the remainder by `e^-1 ≈ 0.3679`. ✓
 
 ## 3.2 RL circuits
 
@@ -91,11 +91,11 @@ T = RC
 A source `Vs` drives inductor `L` through resistor `R`.
 KVL gives `L di_L/dt + R i_L = Vs`.
 Written as `di_L/dt = (Vs − R·i_L)/L`, separation of variables `di_L/(Vs − R·i_L) = dt/L` integrates (left side `−(1/R)·ln(Vs − R·i_L)`) to `i_L(t) = (Vs/R)(1 − e^(−Rt/L))` with `i_L(0) = 0` — the dual of the RC integration in Section 3.1.1.
-Time constant is `T = L/R`.
+Time constant is `τ = L/R`.
 With `i_L(0) = 0`:
 
 ```
-i_L(t) = (Vs/R) (1 - e^(-t/T))
+i_L(t) = (Vs/R) (1 - e^(-t/τ))
 ```
 
 Dual behaviour to the RC case appears.
@@ -108,7 +108,7 @@ At large `t` it acts like a short circuit (its winding resistance aside).
 
 **Solution:**
 
-1. Time constant: `T = 0.5/5 = 0.1 s`.
+1. Time constant: `τ = 0.5/5 = 0.1 s`.
 
 2. Final current: `20/5 = 4 A`.
 
@@ -129,13 +129,13 @@ Continuity fixes the starting value.
 The standard shape (Chapter 0, Section 0.8) then needs only the final value.
 
 ```
-x(t) = x_final + (x(0+) - x_final) e^(-t/T)
+x(t) = x_final + (x(0+) - x_final) e^(-t/τ)
 ```
 
 Continuity says `v_C(0+) = v_C(0-)` and `i_L(0+) = i_L(0-)`.
 Find `x(0-)` from the pre-switch steady circuit.
 Find `x_final` from the post-switch steady circuit.
-Find `T` from the resistance seen by the storage element after switching.
+Find `τ` from the resistance seen by the storage element after switching.
 
 **Worked Example 3.4 — charging from a part-charged state.**
 
@@ -143,7 +143,7 @@ Find `T` from the resistance seen by the storage element after switching.
 
 **Solution:**
 
-1. Time constant: `T = 1000 × 10×10^-6 = 0.01 s`.
+1. Time constant: `τ = 1000 × 10×10^-6 = 0.01 s`.
 
 ```
 Response: v_C(t) = 15 + (5 - 15) e^(-t/0.01) = 15 - 10 e^(-100t) V
@@ -155,7 +155,7 @@ Response: v_C(t) = 15 + (5 - 15) e^(-t/0.01) = 15 - 10 e^(-100t) V
 
 ### 3.3.1 Time constant from the terminals `[Advanced Extension]`
 
-The resistance in `T = RC` or `T = L/R` is the Thevenin resistance
+The resistance in `τ = RC` or `τ = L/R` is the Thevenin resistance
 seen by the storage element (Chapter 2).
 Kill independent sources, then measure resistance from the element's terminals.
 Dependent sources stay alive, so use a test source if deactivation is unclear.
@@ -169,7 +169,7 @@ Dependent sources stay alive, so use a test source if deactivation is unclear.
 1. Seen resistance: `2000 ∥ 3000 = 1200 Ω`.
 
 ```
-With C = 10 µF: T = 1200 × 10×10^-6 = 0.012 s
+With C = 10 µF: τ = 1200 × 10×10^-6 = 0.012 s
 ```
 
 **Engineering check:** The parallel combination, not the larger resistor, sets the speed. ✓
@@ -333,7 +333,7 @@ Substitution into the circuit equation is the final check, as in Section 3.2.
 
 **Solution:**
 
-1. Time constant: `T = 0.5/10 = 0.05 s`.
+1. Time constant: `τ = 0.5/10 = 0.05 s`.
 
 2. Current: `i(t) = 3 e^(-t/0.05)` A.
 
@@ -355,7 +355,7 @@ Substitution into the circuit equation is the final check, as in Section 3.2.
 
 **Solution:**
 
-1. `T = 1000 × 47×10^-6 = 0.047 s`.
+1. `τ = 1000 × 47×10^-6 = 0.047 s`.
 
 2. `Response: v_C(t) = 20 + (-5 - 20) e^(-t/0.047) = 20 - 25 e^(-t/0.047) V`.
 
@@ -409,7 +409,7 @@ The Laplace transform turns differential equations into algebra. Replace `d/dt` 
 ### 3.6.7 Concept check
 
 **Q1.** Why is capacitor current maximal at charging start? **Answer:** Voltage across R is maximal (capacitor at zero volts).
-**Q2.** What sets discharge speed in RC? **Answer:** `T = RC` with R seen by the capacitor.
+**Q2.** What sets discharge speed in RC? **Answer:** `τ = RC` with R seen by the capacitor.
 **Q3.** Overdamped, critical, underdamped in order of `α` vs `ω0`? **Answer:** `α>ω0`, `α=ω0`, `α<ω0`.
 **Q4.** Final value after infinite time with DC source? **Answer:** Steady-state circuit value (capacitor open, inductor short).
 
@@ -530,8 +530,8 @@ Pulsed-power engineers budget shot energy at these landmarks: a discharge bank d
 ## 3.7 Chapter summary
 
 - `v_C` and `i_L` are continuous. Stored energy cannot jump.
-- RC: `T = RC`. RL: `T = L/R`. Resistance is the Thevenin resistance at the element.
-- Complete response: `x(t) = x_final + (x(0+) - x_final) e^(-t/T)`.
+- RC: `τ = RC`. RL: `τ = L/R`. Resistance is the Thevenin resistance at the element.
+- Complete response: `x(t) = x_final + (x(0+) - x_final) e^(-t/τ)`.
 - Series RLC: `α = R/(2L)`, `ω0 = 1/√(LC)`. Parallel RLC: `α = 1/(2RC)`.
 - `α > ω0` overdamped, `α = ω0` critical, `α < ω0` underdamped with `ωd = √(ω0²-α²)`.
 

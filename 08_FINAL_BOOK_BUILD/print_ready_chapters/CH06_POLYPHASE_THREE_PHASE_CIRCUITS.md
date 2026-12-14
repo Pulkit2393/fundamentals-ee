@@ -444,7 +444,7 @@ Two-wattmeter sums total power correctly on any three-wire load, balanced or not
 
 4. Reactive twin: `Qph = Vph^2·X/|Z|^2`, total likewise ×3.
 
-**Engineering check:** Total: `3 × 2296.34 = 6889 W` (6889.0022 with unrounded intermediates). ✓ Matches the Worked Example 6.7 line-formula result scaled to 415 V. ✓
+**Engineering check:** Total: `3 × 2296.34 = 6889 W` (exactly 6889 W with unrounded intermediates). ✓ Matches the Worked Example 6.7 line-formula result scaled to 415 V. ✓
 
 **Worked Example 6.14 — feeding a delta load through line impedance.** Every balanced example so far assumed `Zline = 0`; real feeders do not oblige, and the delta load then forces a `Δ→Y` conversion before the per-phase circuit exists.
 
@@ -458,7 +458,7 @@ Two-wattmeter sums total power correctly on any three-wire load, balanced or not
 
 3. Load phase voltage: `Vph,load = I·|ZY| = 12.7075 × 16.6667 = 211.7915 V` — the line impedance has already dropped about 19 V per phase before the load sees anything.
 
-4. Power to the load: `P = 3 × I^2 × 10 = 3 × 161.4806 × 10 = 4844.4071 W`. Line loss (`3 × I^2 × 0.5 = 242.2 W`) is spent delivering it: end-to-end efficiency `4844.4/(4844.4 + 242.2) = 95.24%`.
+4. Power to the load: `P = 3 × I^2 × 10 = 3 × 161.4802 × 10 = 4844.4071 W`. Line loss (`3 × I^2 × 0.5 = 242.2 W`) is spent delivering it: end-to-end efficiency `4844.4/(4844.4 + 242.2) = 95.24%`.
 
 **Engineering check:** With `Zline = 0` the load would take `3 × (230.9401^2 × 10/277.7778) = 5760 W`; the feeder impedance both starves the load voltage and taxes the transfer — exactly why delta loads are never analysed from the source terminals alone. ✓
 

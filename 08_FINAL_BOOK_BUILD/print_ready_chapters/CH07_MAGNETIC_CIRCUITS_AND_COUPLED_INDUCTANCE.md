@@ -131,6 +131,8 @@ L = N² μ A / l
 
 5. Double current, quadruple energy.
 
+6. Linear-model values: at 1.5 A, `B = μ0μrNi/l = 3.02 T` — past the Section 7.4 knee (1.5–2 T), so a real core saturates and stores less; the numbers above hold for the stated linear `μr = 800` model only.
+
 **Engineering check:** Saturation breaks the formula first: `μr` falls as `B` climbs. ✓
 
 ## 7.6 Coupled coils `[Advanced Extension]`
@@ -342,7 +344,7 @@ High-μ enclosures shunt stray flux around sensitive circuits. Shielding effecti
 
 ### 7.7.13 Force between conductors
 
-Two parallel conductors 0.1 m apart carrying 100 A each in the same direction attract with: `F/L = μ0·I1·I2/(2πd) = (4π×10^-7 × 10^4)/(2π × 0.1) = 0.0200 N/m`. At short-circuit currents of 10 kA the same spacing feels 200 N/m. Busbar bracing is sized for that transient, not steady load. Motor torque is conductor force integrated around the rotor. Chapter 9 converts it into `T = Φ·Ia` proportionality. Same physics, three costumes: busbar force, relay attraction, shaft torque. Recognising the family resemblance accelerates every machines chapter.
+Two parallel conductors 0.1 m apart carrying 100 A each in the same direction attract with: `F/L = μ0·I1·I2/(2πd) = (4π×10^-7 × 10^4)/(2π × 0.1) = 0.0200 N/m`. At short-circuit currents of 10 kA the same spacing feels 200 N/m. Busbar bracing is sized for that transient, not steady load. Motor torque is conductor force integrated around the rotor. Chapter 9 converts it into `T = kΦ·Ia` proportionality. Same physics, three costumes: busbar force, relay attraction, shaft torque. Recognising the family resemblance accelerates every machines chapter.
 
 ### 7.7.14 Saturation check worked
 

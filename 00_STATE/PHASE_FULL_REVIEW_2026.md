@@ -286,3 +286,28 @@ DOCX 11,705,903 B (7dc71984…30a00), MD 559,890 B (84ad7cbc…e1a);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (88,186 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 10 runs from zero after this commit.
+
+## Verification pass 1 attempt 10 — 14 findings, all fixed (counter still 0)
+
+Fresh rotated readers; verified centrally, fixed via
+`scripts/53_pass1_attempt10_fixes.py` (idempotent, rerun 0 edits): App.A
+Ex.A.5 stem gains "emitter fully bypassed", Ex.A.12/Ex.A.15 stems gain their
+0.7 V silicon drop; CH03 time-constant `T` unified to `τ` chapter-wide
+(20 sites incl. fence and §3.0 unicode-exponent forms, completing the CH00
+lock); CH06 Ex.6.16 parenthetical corrected (exactly 6889 W unrounded),
+Ex.6.18 displayed I² corrected to 161.4802 (exact-fraction chain, final
+4844.4071 W stands); CH00 Ex.0.4 capacitor dimension chain added
+(`(C/V)·V² = C·V = J`); CH05 §5.6.1 shuttle amplitude corrected to
+`|S| = √(P²+Q²)`; CH11 Ex.11.9 now evaluates the asked given-angle power
+(1840.0 W at δ = 8.7462°); CH12 §12.7.21 "crest factor" → "peak (crest)
+factor", §12.4.1 lighting limit presented as this chapter's customary companion; CH10 §10.8.5/§10.8.12 L11 claims scoped to what L11 and its
+extended-study care points actually contain (protection factors repointed to
+§10.5/Chapter 12); CH07 §7.7.13 `T = Φ·Ia` → `T = kΦ·Ia`, Ex.7.3 linear-model
+caveat added (B = 3.02 T at 1.5 A is past the §7.4 knee); CH09 Ex.9.11 step-6
+pointer §9.7.3 → §9.7.7; App.B B.0/extended-study table claims scoped to
+where predictions are actually made.
+Rebuild: 231 pp (badge unchanged), PDF 13,042,282 B (b9bfb032…43943),
+DOCX 11,706,413 B (9a33f6fd…df46cd), MD 560,895 B (b4cc93bd…ec6);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(88,355 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 11 runs from zero after this commit.

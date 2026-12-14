@@ -355,7 +355,7 @@ Mismatched voltage causes circulating reactive surges. Wrong sequence parallels 
 
 **Solution:**
 
-1. `Power transferred: P = (V·Ef/Xs)·sinδ = (230 × 263.0589/5)·sinδ = 12100.7094·sinδ W`.
+1. `Power transferred: P = (V·Ef/Xs)·sinδ = (230 × 263.0589/5)·sinδ = 12100.7094·sinδ W`. At the given load angle δ = 8.7462° (Worked Example 11.4): `P = 12100.7094 × sin(8.7462°) = 1840.0 W` (check: `V·I·pf = 230 × 10 × 0.8 = 1840 W`).
 
 2. δ = 20°: `P = 4138.6864 W`.
 
