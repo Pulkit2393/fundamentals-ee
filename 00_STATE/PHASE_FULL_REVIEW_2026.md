@@ -411,3 +411,38 @@ docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
 audit10 reports 88,536 words with 0 warnings and 0 failures. LibreOffice
 headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
 Next: rerun pass 1 from zero; a clean pass 2 is required immediately after it.
+
+## Pass 1 run 4 — 9 findings (QA only), counter remains 0 (script57)
+
+Rotated readers QA CH00/CH05/CH10/App.B, QB CH01/CH06/CH11/App.C,
+QC CH02/CH07/CH12/App.A, QD CH03/CH04/CH08/CH09. QB/QC/QD clean; QA reported
+9 findings, all verified centrally:
+- App.B no longer credits Appendix C with bench predicted landmarks (3 sites:
+  report-writing study, pre-lab checklist, WE B.5 check); predictions now cite
+  chapter theory/worked examples and WE B.5-B.6. Landmarks recomputed:
+  f0=316.2296 Hz, Q=4.2275, BW=74.803 Hz, roots 281.0323/355.8351 Hz.
+- App.B uncertainty example corrected: class-1 on 10 V full scale is
+  +/-0.10 V (CH12 Sec. 12.7.9), not +/-0.05 V.
+- Photograph-wiring citation moved from Sec. B.0 to Extended study: writing
+  the laboratory report. Semilog citations moved from CH03 Sec. 3.6.12
+  (landmarks only, no semilog method) to WE B.4; slope -1/0.47 = -2.1277 s^-1
+  recomputed. CT never-open citation moved to Sec. 12.7.3 clinic.
+- CH00 Ex. 0.4 limiting cases separated: i=0 kills only w_L; w_C = 0.5 J at
+  C=100 uF, v=100 V even when i=0. Sec. 0.11.1 now cites CH01 Sec. 1.5.1 for
+  the basic two-mesh pattern.
+- CH05 Sec. 5.5.1 per-harmonic citation moved from Chapter 12 to Chapter 4
+  Secs. 4.8.12/4.8.5. CH10 Sec. 10.6 dropped the Sec. 10.1 pointer for the
+  F/2 split (identity cos* cos = (1/2)[cos sum + cos diff] verified; Sec. 10.1
+  derives the 3-phase wave only).
+No worked-example answers change. script57 rerun made 0 further edits.
+
+Rebuilt after script57: PDF 232 pages, 13,044,480 bytes, SHA-256
+f1be1f0eae50ef9fb0589be4a04eadf2f8c2b2f425431c26bf2108c3d55f90a1; DOCX
+11,706,915 bytes, SHA-256 a33d475666333588474992db82646ddeaf8e092da46997c969bbe2e5490bc571;
+MD 562,162 bytes, SHA-256 1cd99e673dd4b132ad9d844da78ebfc53405b37d455bd7c8ca9bd7d8a4f2e760.
+Copies are byte-identical in the build folder, bundle root, and
+docs/downloads. Page badge remains 232 Pages. Gates 28/33/39/14/15/16 exit 0;
+audit10 reports 88,545 words with 0 warnings and 0 failures. LibreOffice
+headless DOCX conversion succeeded. Clean-pass counter: 0 of 2 consecutive.
+Next: rerun pass 1 from zero; only a clean pass 1 followed by a clean pass 2
+satisfies the stopping rule.

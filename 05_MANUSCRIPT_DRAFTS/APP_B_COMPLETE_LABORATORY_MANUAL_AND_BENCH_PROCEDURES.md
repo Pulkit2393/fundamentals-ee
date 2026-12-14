@@ -282,7 +282,7 @@ Tabulate before calculating; calculate before graphing.
 Calibration records (meter class, range) belong in the apparatus list.
 Photograph bench wiring before energising; the photograph defends the procedure later.
 Sign-off viva questions sample any line of the report. Own every number.
-Appendix C answer keys provide the predicted values for bench comparison.
+Worked examples in this appendix provide the predicted values for bench comparison.
 
 ### Extended study: error analysis at the bench
 
@@ -328,7 +328,7 @@ Poorly labelled graphs are the commonest report defect in laboratory work.
 ### Extended study: pre-lab preparation checklist
 
 1. Write the aim in one sentence.
-2. Predict values with Appendix C before touching components.
+2. Predict values from the chapter theory and worked examples before touching components.
 3. List apparatus with ranges and ratings.
 4. Sketch the circuit with component values pre-filled.
 5. Note hazards specific to this experiment (rotating shaft, inductive kick, 230 V rails).
@@ -365,7 +365,7 @@ Rotation direction is verified with a bump start before coupling loads.
 Loading steps follow starter discipline: current bounded, brush condition observed.
 Induction experiments (L11) add sequence verification before first run (Section 6.7.11): reversed rotation on coupled pumps damages seals.
 Transformer tests (L8) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher.
-Instrument transformers in use during machine labs obey the never-open CT rule (CT secondary-readings deep dive, Section 12.7).
+Instrument transformers in use during machine labs obey the never-open CT rule (Section 12.7.3 clinic).
 Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
 
 ### Extended study: meter loading demonstrated
@@ -395,7 +395,7 @@ Every machine experiment ends with controlled shutdown: load off, field reset, s
 ### Extended study: uncertainty statements
 
 Report results as value ± uncertainty with the basis named: meter class, tolerance stack, repeat scatter.
-Example phrasing: "4.79 V ± 0.05 V (class-1 meter, 10 V range, full-scale basis)".
+Example phrasing: "4.79 V ± 0.10 V (class-1 meter, 10 V range, full-scale basis)".
 Full-scale accuracy basis (Section 12.7.9 error language) converts class percent into absolute volts at the range in use, not at the reading.
 Repeat readings scatter; their standard deviation estimates random uncertainty. Systematic terms dominate student benches usually.
 Significant figures follow from the uncertainty digit: round the value to match.
@@ -435,13 +435,13 @@ Record source internal resistance where the bench supply contributes it; Theveni
 With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spacing method; semilog version in Worked Example B.4).
 Students mark successive halving points (100→50→25→12.5 percent of initial) on the trace; equal spacing confirms exponential purity.
 Unequal spacing exposes amplifier slew limits or probe loading before any theory is blamed.
-Semilog straightness (Section 3.6.12 discharge landmarks) is the report-grade version of the same check.
+Semilog straightness (Worked Example B.4) is the report-grade version of the same check.
 
 ### Extended study: semilog slope reading
 
 **Worked Example B.4 — slope gives tau.**
 
-**Problem:** Discharge trace plotted as ln(v) versus t is straight with measured slope `−2.1277 s⁻¹` (Section 3.6.12 discharge landmarks; bench network R = 10 kΩ, C = 47 µF). Find τ from the semilog slope.
+**Problem:** Discharge trace plotted as ln(v) versus t is straight with measured slope `−2.1277 s⁻¹` (bench network R = 10 kΩ, C = 47 µF). Find τ from the semilog slope.
 
 **Solution:**
 
@@ -484,13 +484,13 @@ Quality factor: Q = ω0L/R = (2π × 316.2296 × 0.1)/47 = 4.2275
 
 5. Component tolerance (±10 percent capacitors common) shifts f0 by ±5 percent — prediction bands, not points, are honest bench expectations.
 
-**Engineering check:** Appendix C answer keys carry these predicted landmarks for the report's prediction column. ✓
+**Engineering check:** Worked Examples B.5-B.6 carry these predicted landmarks for the report's prediction column. ✓
 
 ### Extended study: report prediction columns
 
 Observation tables in Appendix B carry predicted and measured columns side by side wherever predictions are made (Section B.0 report discipline).
 Discrepancy analysis names the dominant error family: loading (Example B.2), tolerance, class accuracy, or wiring.
-Rewiring between prediction and measurement invalidates the comparison; photograph final wiring (Section B.0 guidance) before energising.
+Rewiring between prediction and measurement invalidates the comparison; photograph final wiring (Extended study: writing the laboratory report) before energising.
 Viva defence rehearses from the two columns: theory predicted, bench confirmed within named uncertainty.
 
 ### Extended study: L7 half-power readings

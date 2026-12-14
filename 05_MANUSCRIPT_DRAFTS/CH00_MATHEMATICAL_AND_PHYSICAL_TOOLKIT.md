@@ -148,7 +148,7 @@ No calculation can rescue a dimensionally wrong formula.
 For C = 100 µF and v = 100 V, energy is (1/2)(100 × 10^-6)(100^2) = 0.5 J
 ```
 
-**Engineering check:** Limiting case: at i = 0 both stored energies vanish, and the unit chain henry·A² = (V·s/A)·A² = J confirms no hidden dimensionless factor ✓.
+**Engineering check:** Limiting cases: at i = 0 the inductor energy vanishes, and at v = 0 the capacitor energy vanishes; the unit chain henry·A² = (V·s/A)·A² = J confirms no hidden dimensionless factor ✓.
 
 ## 0.3 Complex numbers: two numbers in one symbol
 
@@ -617,7 +617,7 @@ Memorise those two benchmarks and most decibel readings become estimates you can
 
 ### 0.11.1 Three unknowns by Gaussian elimination
 
-Chapter 2 mesh analysis applied to three meshes needs a 3×3 solve (Chapter 2 works the two-mesh pattern; Worked Example 0.16 below works three unknowns).
+Mesh analysis applied to three meshes needs a 3×3 solve (Chapter 1, Section 1.5.1 works the basic two-mesh pattern; Worked Example 0.16 below works three unknowns).
 The pattern extends directly.
 Three unknowns: stack the equations and eliminate (Section 0.5.2), rather than expanding 3×3 determinants.
 

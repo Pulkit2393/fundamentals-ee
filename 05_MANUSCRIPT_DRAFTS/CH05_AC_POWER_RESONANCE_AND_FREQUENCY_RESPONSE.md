@@ -253,7 +253,7 @@ Phasors assume one frequency.
 A distorted source needs one phasor solution per harmonic.
 Add the time-domain results afterwards.
 Power adds per harmonic: total `P` is the sum of harmonic powers.
-Chapter 12 uses that rule for meter readings on distorted waves.
+Chapter 4 (Sections 4.8.12 and 4.8.5) treats that per-harmonic analysis and its meter consequences.
 
 ## 5.6 Deep dives
 
