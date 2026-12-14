@@ -148,3 +148,29 @@ DOCX 11,704,103 B (a8a1403a…d9a), MD 555,740 B (d6bf6987…726);
 byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
 (87,505 words); DOCX converts cleanly via LibreOffice headless.
 Pass 1 attempt 4 runs from zero after this commit.
+
+## Verification pass 1 attempt 4 — 14 findings, all fixed (counter still 0)
+
+Fresh contiguous-rotation readers (labels noted as stable IDs, print figures
+checked before calling references dangling). Verified centrally and fixed via
+`scripts/47_pass1_attempt4_fixes.py` (idempotent, rerun 0 edits): CH00
+time-constant `T` → `τ` throughout (temperature/dimension `T` kept, §0.8.1
+disambiguated); CH02 Ex.2.10 Appendix A pointer → generic chain §A.5.19,
+Tellegen pointer corrected (Chapter 4 independent), Ex.2.8 "transfer
+impedance" → transfer admittance 0.096774 S; CH03 Ex.3.6/Ex.3.18 sign labels
+corrected to the passive reference direction; CH04 Faraday pointer Chapter
+1→7 (§1.6 defers it), §4.8.15 locus axes made consistent (R horizontal,
+X vertical); CH05 §5.6.11 ring ωd vs resonance ω0 distinguished, §5.6.7 Q3
+wording scoped; CH06 Ex.6.15 stem now carries the 28 A/415 V inputs behind
+17107.5 W; CH08 notation collision resolved book-wide in CH08+App.C: R%/X%
+exclusively percent resistance/reactance, %Reg for regulation (value 4.5518%
+unchanged); CH11 §11.3.2 + summary: VR formula restricted to VR machines,
+hybrid (unipolar or bipolar) takes 360/(2·m·Nr); CH12 Ex.12.21 multiplier
+wording → per-range totals (added 50 V section 80000 Ω noted); App.A Ex.A.18
+ripple made convention-consistent (drop-corrected Vrms 108.7412 V, ripple
+0.4904 vs 0.4867 at 230 V same basis; verified by waveform integration).
+Rebuild: 230 pp (badge unchanged), PDF 13,034,243 B (1d2b32cd…528),
+DOCX 11,704,473 B (ecffd35f…b56), MD 556,563 B (6308ff36…5c);
+byte-identical build↔bundle; gates 28/33/39/14/15/16/audit10 all exit 0
+(87,634 words); DOCX converts cleanly via LibreOffice headless.
+Pass 1 attempt 5 runs from zero after this commit.

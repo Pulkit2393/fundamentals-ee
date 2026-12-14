@@ -155,22 +155,22 @@ Regulation compares no-load and full-load secondary voltage at fixed primary vol
 Approximate formula at load power factor `cos φ`:
 
 ```
-%R ≈ R% cos φ ± X% sin φ      (+ lagging, − leading)
+%Reg ≈ R% cos φ ± X% sin φ      (+ lagging, − leading)
 ```
 
 **Worked Example 8.5 — regulation at 0.8 pf.**
 
-**Problem:** Unit of Examples 8.3–8.4 at full load, pf 0.8 lagging. Find %R, %X and the full-load regulation at pf 0.8 lagging.
+**Problem:** Unit of Examples 8.3–8.4 at full load, pf 0.8 lagging. Find R%, X% and the full-load regulation %Reg at pf 0.8 lagging.
 
 **Solution:**
 
-1. `%R ≈ R%·cosφ + X%·sinφ = 2.40 × 0.8 + 4.3863 × 0.6 = 4.5518%` (lagging: plus sign).
+1. `%Reg ≈ R%·cosφ + X%·sinφ = 2.40 × 0.8 + 4.3863 × 0.6 = 4.5518%` (lagging: plus sign).
 
 2. Secondary voltage falls about 4.55 percent from no-load to full load.
 
 **Engineering check:** Leading loads can give negative regulation (voltage rise). ✓
 
-### Core Derivation — approximate voltage regulation %R ≈ R%cosφ ± X%sinφ
+### Core Derivation — approximate voltage regulation %Reg ≈ R%cosφ ± X%sinφ
 
 Regulation is the no-load-to-full-load voltage rise. The approximate formula drops only second-order terms, and the derivation shows exactly which terms and why the sign flips for leading loads.
 
@@ -180,7 +180,7 @@ Regulation is the no-load-to-full-load voltage rise. The approximate formula dro
 
 3. Resolving the drop along the voltage axis: `V2_0 − V2 ≈ I2·R2·cosφ + I2·X2·sinφ` for lagging power factor. For leading power factor the reactive term changes sign: `I2·R2·cosφ − I2·X2·sinφ`.
 
-4. Divide by the full-load secondary voltage `V2` and multiply by 100, defining `R% = I_rated·R2/V2,rated × 100` and `X% = I_rated·X2/V2,rated × 100` on the rated (full-load) base of Section 8.5: `%R ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. The rated base is the full-load voltage by definition — it is not the no-load voltage `V2_0`, which is higher by roughly the regulation itself. Replacing `V2_0` by `V2` in the denominator of step 3 changes the result only at second order (the same order already discarded), so the full-load base costs nothing and matches the definition used throughout this chapter.
+4. Divide by the full-load secondary voltage `V2` and multiply by 100, defining `R% = I_rated·R2/V2,rated × 100` and `X% = I_rated·X2/V2,rated × 100` on the rated (full-load) base of Section 8.5: `%Reg ≈ R%·cosφ ± X%·sinφ`, plus for lagging, minus for leading. The rated base is the full-load voltage by definition — it is not the no-load voltage `V2_0`, which is higher by roughly the regulation itself. Replacing `V2_0` by `V2` in the denominator of step 3 changes the result only at second order (the same order already discarded), so the full-load base costs nothing and matches the definition used throughout this chapter.
 
 The ± sign carries the physics. State that the approximation neglects the quadrature drop's second-order effect on magnitude, exact by phasor geometry when needed.
 
@@ -321,7 +321,7 @@ Energising a transformer can saturate the core transiently. Magnetising inrush p
 
 **Worked Example 8.9 — separations from nameplate tests.**
 
-**Problem:** Unit: 4000 VA, 400/400 V isolation (a = 1 for arithmetic clarity; referral identical). OC test at 400 V: `I0 = 1.50 A`, `P0 = 120 W`. SC test at rated 10 A: `Vsc = 40 V`, `Psc = 200 W`. Find %R and %X from the nameplate tests.
+**Problem:** Unit: 4000 VA, 400/400 V isolation (a = 1 for arithmetic clarity; referral identical). OC test at 400 V: `I0 = 1.50 A`, `P0 = 120 W`. SC test at rated 10 A: `Vsc = 40 V`, `Psc = 200 W`. Find R% and X% from the nameplate tests.
 
 **Solution:**
 
@@ -347,14 +347,14 @@ Energising a transformer can saturate the core transiently. Magnetising inrush p
 
 ### 8.8.9 Regulation from percent values
 
-Approximate regulation at load fraction x, pf cos φ: `regulation ≈ x·(%R·cosφ ± %X·sinφ) %` with lagging positive.
+Approximate regulation at load fraction x, pf cos φ: `regulation ≈ x·(R%·cosφ ± X%·sinφ) %` with lagging positive.
 **Worked Example 8.10 — regulation from percent values.**
 
-**Problem:** Full load, pf 0.8 lagging, %R = 5, %X = 8.6603. Find the full-load voltage regulation at pf 0.8 lagging.
+**Problem:** Full load, pf 0.8 lagging, R% = 5, X% = 8.6603. Find the full-load voltage regulation at pf 0.8 lagging.
 
 **Solution:**
 
-1. Full load, pf 0.8 lagging, %R = 5, %X = 8.6603: `regulation ≈ 5×0.8 + 8.6603×0.6 = 4 + 5.1962 = 9.1962%`.
+1. Full load, pf 0.8 lagging, R% = 5, X% = 8.6603: `regulation ≈ 5×0.8 + 8.6603×0.6 = 4 + 5.1962 = 9.1962%`.
 
 2. Terminal voltage falls about 9.2 percent from no-load to full-load at that pf.
 
@@ -552,9 +552,9 @@ Distribution-level voltage complaints often trace to a stuck tap position rather
 **Section C — extension.**
 - **P8.14** For P8.9 losses, find load fraction for maximum efficiency. `[C]`
 - **P8.15** For P8.9 at pf 0.9, find maximum efficiency. `[C]`
-- **P8.16** A transformer has `%R = 2.40%` and `%X = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[C]`
+- **P8.16** A transformer has `R% = 2.40%` and `X% = 4.3863%`. Find the approximate full-load voltage regulation at 0.8 lagging and at 0.8 leading power factor. `[C]`
 - **P8.17** Find autotransformer winding VA for a 5000 VA, 230/200 V unit. `[C]`
-- **P8.18** Derive that regulation is maximum (largest voltage drop) when `tanφ = %X/%R` (lagging pf), and explain why a low-`%R` transformer shows maximum voltage drop at lagging pf but negative regulation (voltage rise) at leading pf. `[C]`
+- **P8.18** Derive that regulation is maximum (largest voltage drop) when `tanφ = X%/R%` (lagging pf), and explain why a low-`R%` transformer shows maximum voltage drop at lagging pf but negative regulation (voltage rise) at leading pf. `[C]`
 - **P8.19** Design: choose primary turns for a 2300/230 V, 50 Hz transformer with Φmax = 0.004 Wb. `[C]`
 
 Answers to all problems are in Appendix C.

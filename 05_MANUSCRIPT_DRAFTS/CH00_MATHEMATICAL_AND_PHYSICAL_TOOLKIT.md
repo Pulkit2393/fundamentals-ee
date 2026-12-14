@@ -379,7 +379,7 @@ Three derivative facts carry the whole book:
 ```
 d/dt [sin(ωt)] = ω cos(ωt)
 d/dt [cos(ωt)] = -ω sin(ωt)
-d/dt [e^(t/T)] = (1/T) e^(t/T)
+d/dt [e^(t/τ)] = (1/τ) e^(t/τ)
 ```
 
 The chain rule handles an inner function.
@@ -431,7 +431,7 @@ Useful integrals mirror the derivatives of Section 0.6:
 ```
 ∫ sin(ωt) dt = -cos(ωt)/ω
 ∫ cos(ωt) dt = sin(ωt)/ω
-∫ e^(-t/T) dt = -T e^(-t/T)
+∫ e^(-t/τ) dt = -τ e^(-t/τ)
 ```
 
 **Worked Example 0.12 — definite integral over an interval.**
@@ -492,7 +492,7 @@ T (dx/dt) + x = x_final
 ```
 
 Here `x` is the current or voltage of interest.
-`T` is the time constant, measured in seconds.
+`τ` is the time constant, measured in seconds (not the temperature symbol `T` of Section 0.1.1).
 `x_final` is the value `x` approaches as time grows large.
 This single shape covers every first-order circuit in Chapter 3.
 
@@ -501,7 +501,7 @@ This single shape covers every first-order circuit in Chapter 3.
 With initial value `x(0) = x0`, the solution is:
 
 ```
-x(t) = x_final + (x0 - x_final) e^(-t/T)
+x(t) = x_final + (x0 - x_final) e^(-t/τ)
 ```
 
 Read it as three facts.
@@ -533,7 +533,7 @@ Then L di/dt + R i = V e^(-Rt/L) + V(1 - e^(-Rt/L)) = V
 
 4. Computer algebra confirmed this residual is identically zero.
 
-**Engineering check:** Time constant here is `T = L/R`. ✓
+**Engineering check:** Time constant here is `τ = L/R`. ✓
 
 ### 0.8.3 Recipes used in Chapter 3
 
@@ -599,7 +599,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 
 ### 0.10.1 The e-folding idea
 
-Raising `e` to a power `−t/T` shrinks by the factor `e` whenever `t` grows by `T`.
+Raising `e` to a power `−t/τ` shrinks by the factor `e` whenever `t` grows by `τ`.
 That shrinking step is called one time constant.
 After five time constants the remainder is below one percent.
 Engineers therefore say a transient is "over" after about `5T`.
@@ -639,8 +639,8 @@ Three unknowns: stack the equations and eliminate (Section 0.5.2), rather than e
 
 ### 0.11.2 Energy decays twice as fast as voltage
 
-Capacitor voltage decays as `e^(-t/T)`.
-Stored energy `(1/2)Cv²` therefore decays as `e^(-2t/T)`.
+Capacitor voltage decays as `e^(-t/τ)`.
+Stored energy `(1/2)Cv²` therefore decays as `e^(-2t/τ)`.
 Energy halves faster than voltage falls.
 
 **Worked Example 0.17 — capacitor energy decay.**
@@ -676,7 +676,7 @@ Chapter 5 bandwidth readings use exactly these benchmarks.
 
 **Solution:**
 
-1. Time constant: `T = L/R = 0.02 s`.
+1. Time constant: `τ = L/R = 0.02 s`.
 
 2. Current: `i(t) = 2 e^(-t/0.02)` A.
 
@@ -715,7 +715,7 @@ Write the prefix, then verify by magnitude.
 Multiply by the conjugate over its magnitude squared.
 
 **Error 5: negative time constants.**
-`T = RC` or `L/R` with positive component values is positive.
+`τ = RC` or `L/R` with positive component values is positive.
 A negative exponent sign in the solution is correct.
 A negative time constant itself signals an algebra slip.
 
@@ -777,7 +777,7 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 - A phasor freezes a sinusoid into magnitude and angle. Differentiation multiplies by `jω`.
 - Two unknowns: Cramer's rule by determinants. Three or more: Gaussian elimination (Section 0.5.2). Always check by substitution.
 - `∫ i dt` is charge. `∫ p dt` is energy.
-- First-order response: `x(t) = x_final + (x0 - x_final) e^(-t/T)`.
+- First-order response: `x(t) = x_final + (x0 - x_final) e^(-t/τ)`.
 
 ## 0.13 Problems
 

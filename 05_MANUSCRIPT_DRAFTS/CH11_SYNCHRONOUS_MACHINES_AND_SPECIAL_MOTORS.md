@@ -105,16 +105,16 @@ Brush wear limits life. Solid core laminations keep eddy loss sane on AC.
 ### 11.3.2 Stepper motor
 
 A stepper moves one precise angle per pulse.
-Variable-reluctance (VR) and unipolar drives energise one polarity sequence at a time:
+Variable-reluctance (VR) steppers energise one phase polarity sequence at a time:
 
 ```
-VR / unipolar: step angle = 360° / (m × Nr)
+VR: step angle = 360° / (m × Nr)
 ```
 
-Bipolar hybrid drives energise each phase in both polarities in turn, doubling the steps per electrical cycle:
+Hybrid steppers (unipolar or bipolar drive) energise each phase in both polarities in turn, doubling the steps per electrical cycle:
 
 ```
-Hybrid (bipolar): step angle = 360° / (2 × m × Nr)
+Hybrid (unipolar or bipolar): step angle = 360° / (2 × m × Nr)
 ```
 
 Here `m` is the phase count and `Nr` the rotor tooth count. The standard 2-phase 50-tooth hybrid steps `360/(2×2×50) = 1.8°`; a 5-phase 50-tooth hybrid steps `360/(2×5×50) = 0.72°`.
@@ -620,7 +620,7 @@ Nameplate pull-in torque figures guard application selection for compressor duti
 - `f = PN/120`. Synchronous speed depends only on frequency and poles.
 - Alternator: rotating field, stationary armature, AVR holds voltage.
 - Synchronous motor: locked speed, V-curves for power-factor control.
-- Stepper step angle: VR/unipolar `360°/(m·Nr)`; bipolar hybrid `360°/(2·m·Nr)`.
+- Stepper step angle: VR `360°/(m·Nr)`; hybrid (unipolar or bipolar) `360°/(2·m·Nr)`.
 
 ## 11.6 Problems
 

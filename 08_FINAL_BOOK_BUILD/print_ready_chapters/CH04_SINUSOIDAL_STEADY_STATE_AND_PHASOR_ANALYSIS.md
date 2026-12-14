@@ -12,7 +12,7 @@ Generation, transmission and use of sinusoidal AC interlock. Sinusoidal signals 
 
 ## 4.1 Producing a sinusoid
 
-A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 1) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 11 uses that pole idea for alternators.
+A coil rotating at angular speed `ω` in a uniform field `B` links flux `λ(t) = λ_m cos(ωt)`. Faraday's law (Chapter 7) then induces `e(t) = -dλ/dt = ω λ_m sin(ωt)`. The induced emf is sinusoidal because flux linkage is cosinusoidal. Peak emf is `E_m = ω λ_m = ω N B A` for `N` turns of area `A`. Speed sets frequency: `f = ω/(2π)` hertz. Two pole pairs double the electrical frequency for the same shaft speed. Chapter 11 uses that pole idea for alternators.
 
 ## 4.2 Peak, rms, average and factors
 
@@ -404,7 +404,9 @@ Magnitude: |I| = √(1.3609² + 1.3496²) = 1.9167 A. Angle: atan(−1.3496/1.36
 
 ### 4.8.15 Locus and phasor-addition drills
 
-Plotting impedance as frequency sweeps draws a locus: resistance verticals, reactance horizontals. Series RC loci drop vertically as frequency rises; series RL loci climb. Resonance (Chapter 5) is the locus crossing the real axis. Phasor diagrams rotate along the locus. Smith charts (later courses) fold this locus onto a circle for transmission lines. Bench LCR meters report the moving point numerically. Graphical locus reading prevents algebraic slips: if the computed angle sign contradicts the locus quadrant, stop and find the error. Locus sketching is rarely required, but the picture disciplines every phasor answer.
+Plotting impedance as frequency sweeps draws a locus: resistance horizontal, reactance vertical. Series RL loci climb as frequency rises; series RC loci rise toward the resistance axis (their negative reactance shrinks in magnitude). Resonance (Chapter 5) is the locus crossing the real axis. Phasor diagrams rotate along the locus.
+
+Smith charts (later courses) fold this locus onto a circle for transmission lines. Bench LCR meters report the moving point numerically. Graphical locus reading prevents algebraic slips: if the computed angle sign contradicts the locus quadrant, stop and find the error. Locus sketching is rarely required, but the picture disciplines every phasor answer.
 
 
 **Worked Example 4.14 — add two phasors honestly.**

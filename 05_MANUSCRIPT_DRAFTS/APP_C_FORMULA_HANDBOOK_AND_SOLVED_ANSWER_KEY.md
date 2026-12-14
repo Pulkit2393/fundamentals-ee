@@ -123,7 +123,7 @@ Copper, 10 Ω at 20°C, α = 0.00393/°C, at 75°C:
 `N = 200`, `A = 5×10⁻⁴ m²`, `g = 1 mm`: `L = N²μ0A/g = 0.0251 H` (0.0251327 H unrounded).
 
 **QC8 — transformer regulation (Chapter 8).**
-%R = 5.0000, %X = 8.6603, pf 0.8 lagging:
+R% = 5.0000, X% = 8.6603, pf 0.8 lagging:
 `regulation ≈ 5(0.8) + 8.6603(0.6) = 9.1962%`.
 
 **QC9 — DC machine torque (Chapter 9).**
@@ -672,14 +672,14 @@ Note: voltage gains differ (0.8000 forward, 0.3077 reverse); reciprocity equates
 1. Formula: At the optimum x from P8.14, output `= x·4500 W`; losses `= 90 + x²·110 = 180 W` (equal at the optimum).
 2. Substitution: `ηmax = 4070.36/(4070.36 + 180) = 95.7651%`
 - **P8.16**: lagging 4.5518%; leading -0.7118%
-1. Formula: `reg ≈ %R·cosφ + %X·sinφ` (lagging, +) / `%R·cosφ − %X·sinφ` (leading)`.
+1. Formula: `reg ≈ R%·cosφ + X%·sinφ` (lagging, +) / `R%·cosφ − X%·sinφ` (leading)`.
 2. Substitution: lagging `2.40×0.8 + 4.3863×0.6 = 4.5518%`; leading `1.92 − 2.6318 = −0.7118%`
 - **P8.17**: 652.1739 VA winding
 1. Formula: Autotransformer winding handles the fraction `(V1−V2)/V1` of throughput VA.
 2. Substitution: `5000 × 30/230 = 652.1739 VA` winding
 
-- **P8.18**: maximum regulation (largest drop) at lagging pf with `tanφ = %X/%R = 1.8276` (%R = 2.40, %X = 4.3863, φ = 61.3144°). At leading pf the `%X·sinφ` term subtracts instead of adding, so a low-%R unit rises in voltage (negative regulation) on leading loads.
-1. Formula: Differentiate `%R·cosφ + %X·sinφ` with respect to φ: derivative zero at `tanφ = %X/%R`.
+- **P8.18**: maximum regulation (largest drop) at lagging pf with `tanφ = X%/R% = 1.8276` (R% = 2.40, X% = 4.3863, φ = 61.3144°). At leading pf the `X%·sinφ` term subtracts instead of adding, so a low-R% unit rises in voltage (negative regulation) on leading loads.
+1. Formula: Differentiate `R%·cosφ + X%·sinφ` with respect to φ: derivative zero at `tanφ = X%/R%`.
 2. Substitution: `tanφ* = 4.3863/2.40 = 1.8276`; `φ* = 61.3144°`
 - **P8.19**: N1 = 2590.0900 turns (use 2590); N2 = 259.0090 turns (use 259)
 1. Formula: `E = 4.44·f·Φm·N` per winding at rated rms voltage.

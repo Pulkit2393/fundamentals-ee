@@ -416,7 +416,7 @@ Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any s
 
 1. Full-scale movement voltage: `Vg = 0.0005 × 100 = 0.05 V`.
 
-2. Multiplier resistors in series, one per range:
+2. Total multiplier resistance for each range (in a tapped cumulative string the added 50 V section is 80000 Ω):
 
 ```
 R(10 V) = (10/0.0005) − 100 = 19900 Ω

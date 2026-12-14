@@ -308,7 +308,7 @@ Three derivative facts carry the whole book:
 ```
 d/dt [sin(ωt)] = ω cos(ωt)
 d/dt [cos(ωt)] = -ω sin(ωt)
-d/dt [e^(t/T)] = (1/T) e^(t/T)
+d/dt [e^(t/τ)] = (1/τ) e^(t/τ)
 ```
 
 The chain rule handles an inner function. If `y = g(u)` and `u` depends on `t`, then `dy/dt = (dg/du)(du/dt)`. In words: multiply the outer rate by the inner rate.
@@ -348,7 +348,7 @@ Useful integrals mirror the derivatives of Section 0.6:
 ```
 ∫ sin(ωt) dt = -cos(ωt)/ω
 ∫ cos(ωt) dt = sin(ωt)/ω
-∫ e^(-t/T) dt = -T e^(-t/T)
+∫ e^(-t/τ) dt = -τ e^(-t/τ)
 ```
 
 **Worked Example 0.12 — definite integral over an interval.**
@@ -407,14 +407,14 @@ A circuit with one inductor or one capacitor changes exponentially. Its governin
 T (dx/dt) + x = x_final
 ```
 
-Here `x` is the current or voltage of interest. `T` is the time constant, measured in seconds. `x_final` is the value `x` approaches as time grows large. This single shape covers every first-order circuit in Chapter 3.
+Here `x` is the current or voltage of interest. `τ` is the time constant, measured in seconds (not the temperature symbol `T` of Section 0.1.1). `x_final` is the value `x` approaches as time grows large. This single shape covers every first-order circuit in Chapter 3.
 
 ### 0.8.2 The standard solution shape
 
 With initial value `x(0) = x0`, the solution is:
 
 ```
-x(t) = x_final + (x0 - x_final) e^(-t/T)
+x(t) = x_final + (x0 - x_final) e^(-t/τ)
 ```
 
 Read it as three facts. The term `x_final` is where the quantity is heading. The bracket is the starting gap from that destination. The exponential shrinks the gap smoothly to zero. After one time constant, the gap is `e^-1 = 0.3679` of its start. So the quantity has covered `1 - 0.3679 = 0.6321`, about 63 percent, of the journey.
@@ -441,7 +441,7 @@ Then L di/dt + R i = V e^(-Rt/L) + V(1 - e^(-Rt/L)) = V
 
 4. Computer algebra confirmed this residual is identically zero.
 
-**Engineering check:** Time constant here is `T = L/R`. ✓
+**Engineering check:** Time constant here is `τ = L/R`. ✓
 
 ### 0.8.3 Recipes used in Chapter 3
 
@@ -492,7 +492,7 @@ And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
 
 ### 0.10.1 The e-folding idea
 
-Raising `e` to a power `−t/T` shrinks by the factor `e` whenever `t` grows by `T`. That shrinking step is called one time constant. After five time constants the remainder is below one percent. Engineers therefore say a transient is "over" after about `5T`. Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
+Raising `e` to a power `−t/τ` shrinks by the factor `e` whenever `t` grows by `τ`. That shrinking step is called one time constant. After five time constants the remainder is below one percent. Engineers therefore say a transient is "over" after about `5T`. Chapter 5 uses the decibel, which is a compressed logarithm for ratios:
 
 ```
 ratio in decibels = 20 log10 (amplitude ratio)
@@ -524,7 +524,7 @@ Chapter 2 mesh analysis with three meshes needs a 3×3 solve. The pattern extend
 
 ### 0.11.2 Energy decays twice as fast as voltage
 
-Capacitor voltage decays as `e^(-t/T)`. Stored energy `(1/2)Cv^2` therefore decays as `e^(-2t/T)`. Energy halves faster than voltage falls.
+Capacitor voltage decays as `e^(-t/τ)`. Stored energy `(1/2)Cv^2` therefore decays as `e^(-2t/τ)`. Energy halves faster than voltage falls.
 
 **Worked Example 0.17 — capacitor energy decay.**
 
@@ -554,7 +554,7 @@ Amplitude ratios use `20 log10`. Power ratios use `10 log10`. Halving an amplitu
 
 **Solution:**
 
-1. Time constant: `T = L/R = 0.02 s`.
+1. Time constant: `τ = L/R = 0.02 s`.
 
 2. Current: `i(t) = 2 e^(-t/0.02)` A.
 
@@ -581,7 +581,7 @@ Mega is 10<sup>6</sup>, milli is 10<sup>-3</sup>. `MW` and `mW` differ by 10<sup
 `1/(3+j4)` is `(3-j4)/25`, not `1/3 - j/4`. Multiply by the conjugate over its magnitude squared.
 
 **Error 5: negative time constants.**
-`T = RC` or `L/R` with positive component values is positive. A negative exponent sign in the solution is correct. A negative time constant itself signals an algebra slip.
+`τ = RC` or `L/R` with positive component values is positive. A negative exponent sign in the solution is correct. A negative time constant itself signals an algebra slip.
 
 ### 0.11.7 Concept check (answers inline)
 
@@ -640,7 +640,7 @@ Rule: add and subtract in rectangular. Multiply and divide in polar. Convert onl
 - A phasor freezes a sinusoid into magnitude and angle. Differentiation multiplies by `jω`.
 - Two unknowns: Cramer's rule by determinants. Three or more: Gaussian elimination (Section 0.5.2). Always check by substitution.
 - `∫ i dt` is charge. `∫ p dt` is energy.
-- First-order response: `x(t) = x_final + (x0 - x_final) e^(-t/T)`.
+- First-order response: `x(t) = x_final + (x0 - x_final) e^(-t/τ)`.
 
 ## 0.13 Problems
 

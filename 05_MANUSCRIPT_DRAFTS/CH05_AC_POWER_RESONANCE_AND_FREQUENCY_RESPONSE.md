@@ -321,7 +321,7 @@ Cascaded tuned sections interact through loading unless buffered. Chebyshev filt
 
 **Q1.** Unity pf load: `Q` equals? **Answer:** Zero.
 **Q2.** Series resonance current is limited by? **Answer:** Resistance only.
-**Q3.** Parallel resonance line current is? **Answer:** Minimum (loss component only, ideal tank).
+**Q3.** Parallel resonance line current is? **Answer:** Minimum (loss component only; zero for a lossless ideal tank).
 **Q4.** Doubling power ratio in dB? **Answer:** +3.01 dB.
 
 ### 5.6.8 Series Resonance Quantified
@@ -370,7 +370,7 @@ Critical coupling occurs near the point where the response just flattens to a si
 
 ### 5.6.11 Damping and transient resonance link
 
-Chapter 3 ring frequency and Chapter 5 resonance frequency are the same `ω0`. Q measures both ringing persistence and steady-state sharpness. Switching a capacitor bank onto an inductive supply rings at network resonance. Capacitor-bank switching transients damage contacts for this reason. Detuning reactors move resonance away from harmonic frequencies. One parameter set (L, C, R) thus governs transients, resonance and filtering alike. Master `ω0 = 1/√(LC)` and `Q = ω0L/R`; the rest is commentary.
+Chapter 3 ring frequency `ωd = √(ω0² − α²)` and Chapter 5 resonance frequency `ω0 = 1/√(LC)` differ by the damping term — equal only as `α → 0` (Worked Example 3.6: `ω0 = 316.2278 rad/s` but `ωd = 300 rad/s`). Q measures both ringing persistence and steady-state sharpness. Switching a capacitor bank onto an inductive supply rings at network resonance. Capacitor-bank switching transients damage contacts for this reason. Detuning reactors move resonance away from harmonic frequencies. One parameter set (L, C, R) thus governs transients, resonance and filtering alike. Master `ω0 = 1/√(LC)` and `Q = ω0L/R`; the rest is commentary.
 
 ### 5.6.12 Parallel Resonance Quantified
 

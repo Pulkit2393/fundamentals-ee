@@ -359,14 +359,14 @@ Response at port 2 to excitation at port 1 mirrors the reverse experiment.
 
 8. Short-circuit current: `Isc,r = 2.3226/2 = 1.1613 A`.
 
-9. Equal 12 V drives give equal short-circuit currents (1.1613 A both ways), so the transfer impedance is identical in the two directions, exactly as reciprocity requires.
+9. Equal 12 V drives give equal short-circuit currents (1.1613 A both ways), so the transfer admittance `Isc/12 = 0.096774 S` is identical in the two directions, exactly as reciprocity requires (`y12 = y21`, equivalent here to `z12 = z21`).
 
 **Engineering check:** The shared 3 Ω arm is the only coupling path between the ports, which is why the two directions must agree. ✓
 
 
 **Tellegen's theorem.** In any circuit, sum over branches of `v_k i_k` = 0 with consistent reference directions.
 It is power balance generalised to every branch.
-Chapter 4 recovers ordinary power balance from it.
+Chapter 4 presents ordinary power balance directly from the phasor product, without invoking the theorem.
 
 ## 2.9 Choosing a method `[Advanced Extension]`
 
@@ -499,7 +499,7 @@ If it does not, an arithmetic slip exists. Find it before moving on.
 
 3. Unbalance a single arm by 1 percent and deflection reappears proportionally near balance, giving the bridge its measuring sensitivity. AC bridges extend the idea with reactances and phase balance conditions in impedance bridges such as Maxwell and Hay bridges.
 
-4. Wheatstone bridges with strain gauges (Appendix A sensors) convert micro-resistance changes into measurable unbalance voltages.
+4. Wheatstone bridges with strain gauges convert micro-resistance changes into measurable unbalance voltages (the generic resistive-sensor signal chain is Appendix A, Section A.5.19).
 
 5. Star-delta conversion (Section 2.7) reduces bridge networks with no null arm into solvable ladders.
 

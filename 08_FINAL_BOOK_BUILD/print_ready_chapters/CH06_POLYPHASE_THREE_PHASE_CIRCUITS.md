@@ -402,7 +402,7 @@ Zero-sequence currents need a neutral/earth return; their presence or absence di
 
 **Worked Example 6.12 — readings for the motor example.**
 
-**Problem:** Balanced load absorbs `P = 17.11 kW` at pf 0.85 (415 V, delta-connected motor load). Find both wattmeter readings for this load.
+**Problem:** Balanced load on 415 V draws 28 A at pf 0.85 (delta-connected motor load); absorbed power is 17.1075 kW. Find both wattmeter readings for this load.
 
 **Solution:**
 

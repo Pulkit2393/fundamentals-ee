@@ -546,9 +546,9 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 **Solution:**
 
-1. `Vdc = 2Vm/π − 1.4 = 2×155.5635/π − 1.4 = 97.6348 V`. Ripple factor: `√(Vrms² − Vdc²)/Vdc = √(12100 − 9532.55)/97.6348 = 50.67/97.6348 = 0.519`.
+1. `Vdc = 2Vm/π − 1.4 = 2×155.5635/π − 1.4 = 97.6348 V`. Ripple factor (drop-corrected RMS `Vrms = 108.7412 V` for the clipped waveform): `√(Vrms² − Vdc²)/Vdc = √(108.7412² − 97.6348²)/97.6348 = 47.88/97.6348 = 0.4904`.
 
-2. Half-wave counterpart: 1.2114. For ideal diodes the ripple factor is voltage-scale-free; the fixed 1.4 V of diode drops is what coarsens the ratio at the lower voltage here (0.519 against 0.4834 at 230 V).
+2. Half-wave counterpart: 1.2114. For ideal diodes the ripple factor is voltage-scale-free; the fixed 1.4 V of diode drops is what coarsens the ratio at the lower voltage here (0.4904 against 0.4867 at 230 V on the same drop-inclusive basis).
 
 3. Capacitor filtering (Example A.10 ripple pp = 2.1277 V at 100 mA/470 µF) then divides ripple by orders of magnitude.
 

@@ -228,7 +228,7 @@ With i(0) = 0, write i(t) = A e^(-100t) sin(300t)
 At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 ```
 
-3. The negative sign means current flows opposite to the assumed discharge direction.
+3. The negative sign means current flows opposite to the passive reference direction in the KVL above (into the capacitor's positive plate) — physically, the capacitor is discharging.
 
 **Engineering check:** Energy sloshes between `L` and `C` while `R` removes it. ✓
 
@@ -264,7 +264,7 @@ At t = 5 ms: i = -0.3333 × e^-0.5 × sin(1.5) = -0.2017 A
 
 3. Slope at zero: `di/dt(0+) = −vC(0)/L = −10/0.1 = −100 A/s = A2`, so `i(t) = −100·t·e^(−316.2278t) A`.
 
-4. Peak magnitude at `t = 1/α = 3.1623 ms`: `|i| = 100 × 0.0031623 × e^(−1) = 0.1163 A`, negative sign meaning current flows opposite to the assumed passive discharge direction.
+4. Peak magnitude at `t = 1/α = 3.1623 ms`: `|i| = 100 × 0.0031623 × e^(−1) = 0.1163 A`, negative sign meaning current flows opposite to the passive reference direction — physically, discharge.
 
 **Engineering check:** Critical damping reaches zero fastest without overshoot — the `t·e^(−αt)` shape rises once (in magnitude) and decays, never crossing zero. ✓
 
