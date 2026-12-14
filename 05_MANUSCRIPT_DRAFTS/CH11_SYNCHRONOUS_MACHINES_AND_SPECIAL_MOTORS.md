@@ -45,7 +45,7 @@ Grid machines therefore run at discrete speeds: 3000, 1500, 1000, 750 rpm and be
 
 Most alternators rotate the field and keep armature stationary.
 DC field current comes through slip rings or a brushless exciter.
-Armature emf follows the Chapter 8 EMF equation per phase.
+Armature emf follows the Chapter 8 EMF equation per phase, including the winding factor for distributed or short-pitched windings: `Eph = 4.44·f·Φm·Nph·kw` with `kw = kp·kd`. Simplified calculations in this chapter take `kw = 1` (concentrated full-pitch idealisation) and say so where used.
 Terminal voltage sags under lagging load by armature reaction.
 Automatic voltage regulators adjust field current to hold voltage.
 Prime movers (steam, water, diesel) set speed and hence frequency.
@@ -87,25 +87,34 @@ Brush wear limits life. Solid core laminations keep eddy loss sane on AC.
 ### 11.3.2 Stepper motor
 
 A stepper moves one precise angle per pulse.
-Step angle for a hybrid design is:
+Variable-reluctance (VR) and unipolar drives energise one polarity sequence at a time:
 
 ```
-step angle = 360° / (rotor teeth × phases)
+VR / unipolar: step angle = 360° / (m × Nr)
 ```
+
+Bipolar hybrid drives energise each phase in both polarities in turn, doubling the steps per electrical cycle:
+
+```
+Hybrid (bipolar): step angle = 360° / (2 × m × Nr)
+```
+
+Here `m` is the phase count and `Nr` the rotor tooth count. The standard 2-phase 50-tooth hybrid steps `360/(2×2×50) = 1.8°`; a 5-phase 50-tooth hybrid steps `360/(2×5×50) = 0.72°`.
 
 **Worked Example 11.3 — step angle.**
 
-**Problem:** Rotor teeth 24, phases 3. Find the step angle.
+**Problem:** Hybrid stepper: 24 rotor teeth, 3 phases, bipolar drive. Find the full-step angle and the steps per revolution.
 
 **Solution:**
 
-1. Step angle: `360/(24 × 3) = 5°`.
+1. Hybrid (bipolar) step angle: `360/(2 × 3 × 24) = 2.5°`.
 
-2. Steps per revolution: `360/5 = 72`.
+2. Steps per revolution: `360/2.5 = 144` (2 × 3 × 24 step events per revolution).
 
 3. Open-loop pulse counting gives position without encoder feedback.
 
 **Engineering check:** Missed steps go undetected without feedback. That is the trade-off. ✓
+
 
 ### 11.3.3 Reluctance and brushless motors
 
@@ -234,7 +243,7 @@ Chapter 11 is that principle with governors attached.
 ### Extended study: load angle and power transfer `[Advanced Extension]`
 
 Power transferred across synchronous reactance (simplified): `P ∝ (V·E/Xs)·sin δ`.
-δ (load angle) is rotor lag behind the rotating field.
+δ is the load angle between generated emf `Eg` and terminal voltage `V`. Generator convention (used in this chapter): `Eg` leads `V` by `+δ`, and output power follows `P ∝ sinδ`. Motor convention: `Eg` lags `V` by `−δ` (rotor lagging the rotating field), the same sine law reads negative output — power absorbed. Always state the mode before quoting a δ sign.
 Maximum at δ = 90°. Stability margin shrinks beyond it.
 Increasing mechanical input advances δ until synchronising torque balances.
 Pull-out torque is the δ = 90° ceiling.
@@ -457,19 +466,20 @@ Exciter response speed is why synchronous condensers react faster than switched 
 
 **Worked Example 11.11 — volts behind the reactance.**
 
-**Problem:** Machine of Example 11.4: `Xs = 5 Ω` (illustrative), armature current 20 A. Find the reactance drop IXs and the generated emf Eg.
+**Problem:** Machine of Example 11.4: `Xs = 5 Ω` (illustrative), armature current 20 A at 0.8 pf lagging, terminal voltage 230 V. Find the reactance drop phasor and the generated emf `Eg`.
 
 **Solution:**
 
 1. Reactance drop magnitude: `IXs = 20 × 5 = 100 V`.
 
-2. Vectorially that drop rotates 90° ahead of current (jXs), which is why generated emf (263.0589 V) exceeded terminal voltage (230 V) under lagging load in Example 11.4.
+2. Current phasor at 0.8 pf lagging: `I = 20∠−36.8699° = 16 − j12 A`. The drop `jXs·I` sits 90° ahead of the current: `j5 × (16 − j12) = 60 + j80 V` (magnitude `√(60² + 80²) = 100 V`).
 
-3. Field excitation must supply terminal voltage plus this rotating-headroom drop. Undersized excitation saturates the AVR ceiling during faults.
+3. Generated emf (generator convention): `Eg = V + jXs·I = 230 + 60 + j80 = 290 + j80 V`, so `|Eg| = 300.83 V` at `tan⁻¹(80/290) = 15.42°` ahead of terminal voltage — load angle δ = 15.42°.
 
-4. Short-circuit ratio concepts in machines courses normalise Xs against field curves.
+4. At twice Example 11.4's current the emf headroom roughly doubles: field excitation must supply terminal voltage plus this rotating-headroom drop, or the regulator ceiling limits lagging loads.
 
-**Engineering check:** BEE scope: drop arithmetic plus the phasor rotation statement. ✓
+**Engineering check:** The 90°-ahead rule turns 20 A at 0.8 lagging into a 100 V drop at 53.13°, lifting Eg to 300.83 V. ✓
+
 
 ### Extended study: nowhere-slip discipline
 
@@ -687,7 +697,7 @@ Reading operating points off the V-curves deserves the same discipline: fix the 
 **Section A — conceptual.**
 - **P11.1** Find generated frequency: 4 poles at 1500 rpm. `[A]`
 - **P11.2** Find synchronous speed: 8 poles at 50 Hz. `[A]`
-- **P11.3** A stepper has 12 rotor teeth and 2 phases. Find step angle. `[A]`
+- **P11.3** A variable-reluctance stepper has 12 rotor teeth and 2 phases (unipolar drive). Find the step angle and steps per revolution. `[A]`
 
 **Section B — standard.**
 - **P11.4** Synchronous motor shaft power 3 kW at 1000 rpm. Find torque. `[B]`
@@ -699,7 +709,7 @@ Reading operating points off the V-curves deserves the same discipline: fix the 
 **Section C — extension.**
 - **P11.7** Find synchronous speed: 6 poles at 60 Hz. `[C]`
 - **P11.8** Torque is 20 N·m at 1000 rpm. Find mechanical power in kW. `[C]`
-- **P11.9** A stepper has 50 rotor teeth and 5 phases. Find step angle. `[C]`
+- **P11.9** A bipolar hybrid stepper has 50 rotor teeth and 5 phases. Find the full-step angle. `[C]`
 - **P11.10** For P11.9, find steps per revolution. `[C]`
 
 Answers to all problems are in Appendix C.

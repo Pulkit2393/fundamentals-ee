@@ -10,6 +10,7 @@ Paper theory assumes ideal meters and perfect contacts; the bench never provides
 
 - Isolate the circuit before changing any connection.
 - Earth all exposed metalwork. Check earth continuity first.
+- Oscilloscope earth-ground clip: the DSO probe ground is bonded to mains earth. Clip it only to the circuit earth / 0 V rail — clipping it to a live node short-circuits the supply through the safety earth and risks shock.
 - Meter leads: voltage leads across, current leads in series. Never reverse them.
 - Keep one hand away from the live board while adjusting.
 - Fuses and MCBs must match the experiment supply rating.
@@ -22,6 +23,7 @@ Paper theory assumes ideal meters and perfect contacts; the bench never provides
 Each experiment below follows one template:
 Aim, Apparatus, Theory link, Procedure, Observations, Calculations, Precautions, Viva questions.
 Record raw readings first. Calculate afterwards. Never adjust a reading to fit theory.
+Report discipline: every observation table carries Predicted and Measured columns side by side with a % Error column, and the aim is stated in one sentence before wiring.
 
 ## B.1 Experiment L1 — Ohm's law and resistivity
 
@@ -44,7 +46,7 @@ Plot `V` against `I`. Slope is resistance.
 **Procedure.** Wire the board with marked nodes and loops.
 Measure every branch current. Sum currents at each node.
 Walk each mesh with the voltmeter. Sum rises and drops.
-**Observations.** Tables: node currents in/out; loop rises vs drops.
+**Observations.** Tables: node currents in/out; loop rises vs drops — Predicted, Measured, % Error columns for each quantity.
 **Calculations.** Residuals should be near zero (meter tolerance).
 **Precautions.** Observe meter polarity. Note any reversed-current branch explicitly.
 **Viva.** Which law follows from charge conservation? Which from energy?
@@ -56,7 +58,7 @@ Walk each mesh with the voltmeter. Sum rises and drops.
 **Theory link.** Chapter 1, Section 1.3.
 **Procedure.** Series pair: measure total voltage and each resistor voltage.
 Parallel pair: measure total current and each branch current.
-**Observations.** Tables for both configurations.
+**Observations.** Tables for both configurations — Predicted, Measured, % Error columns (loaded and unloaded divider).
 **Calculations.** Compare measured ratios with `R2/(R1+R2)` and inverse-current ratios.
 **Precautions.** Use the same supply current for the parallel pair total.
 **Viva.** Why does the smaller parallel resistor take more current?
@@ -64,26 +66,26 @@ Parallel pair: measure total current and each branch current.
 ## B.4 Experiment L4 — Thevenin and Norton equivalents
 
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
-**Apparatus.** DC supplies, resistors, voltmeter, ammeter, shorting link.
+**Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
-Short the terminals through the ammeter. Measure `I_sc`.
-Compute `R_th = V_th/I_sc`. Reconnect varied loads and compare currents.
+Connect a variable load. Adjust it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`.
+Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
 **Observations.** Table: load R | measured I | predicted I from equivalent.
 **Calculations.** Percent error per load. Discuss source-resistance effects.
-**Precautions.** Short-circuit only through the ammeter. Never short a voltage source.
+**Precautions.** Never short the terminals — fault currents damage supplies and meters. The half-voltage and slope methods need no short at all.
 **Viva.** When does deactivation fail to give `R_th`? (Dependent sources present.)
 
 ## B.5 Experiment L5 — RC charging transient
 
 **Aim.** Observe capacitor charging and estimate the time constant.
-**Apparatus.** DC supply, switch, resistor, capacitor, CRO or data logger, stopwatch.
+**Apparatus.** DC supply, switch, resistor, capacitor, DSO or data logger, stopwatch.
 **Theory link.** Chapter 3, Section 3.1.
 **Procedure.** Charge from zero. Record voltage at timed instants.
 Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Observations.** Table: `t (ms) | v_C (V)`.
 **Calculations.** Experimental `T` from the 63.2 percent crossing. Compare with `RC`.
-**Precautions.** Discharge the capacitor before rewiring. Use CRO ground correctly.
+**Precautions.** Discharge the capacitor before rewiring. DSO ground clip to the 0 V rail only (Section B.0 warning): the clip is mains-earthed.
 **Viva.** Why does current start maximum? What limits charging speed?
 
 ## B.6 Experiment L6 — AC series circuit and power factor
@@ -94,7 +96,7 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Procedure.** Measure supply voltage, element voltages and current.
 Compute `|Z|`, phase angle and pf (three-voltmeter check).
 Repeat with wattmeter direct power reading.
-**Observations.** Tables: `V, V_R, V_X, I` and wattmeter reading.
+**Observations.** Tables: `V, V_R, V_X, I` and wattmeter reading — Predicted, Measured, % Error columns.
 **Calculations.** `pf = P/(VI)`. Compare with `R/|Z|`.
 **Precautions.** Isolated supply only. Mind capacitor stored charge.
 **Viva.** Why do element voltages sum vectorially, not arithmetically?
@@ -105,7 +107,7 @@ Repeat with wattmeter direct power reading.
 **Apparatus.** Variable-frequency AC source, R, L, C, ammeter, voltmeters.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
-Plot current against frequency. Read peak (`f0`) and half-current points.
+Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
 **Observations.** Table: `f | I | V_L | V_C`.
 **Calculations.** `Q = f0/BW`. Voltage magnification `V_L/V` at resonance.
 **Precautions.** Limit resonant voltage rise. Watch component ratings.
@@ -118,7 +120,7 @@ Plot current against frequency. Read peak (`f0`) and half-current points.
 **Theory link.** Chapter 8, Sections 8.3 to 8.6.
 **Procedure.** OC test at rated voltage on the LV side: record `V0, I0, P0`.
 SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`.
-**Observations.** Test tables with instrument ranges noted.
+**Observations.** Test tables with instrument ranges noted — Predicted, Measured, % Error columns.
 **Calculations.** `R_c, X_m` from OC; `R_eq, X_eq` from SC; regulation and efficiency.
 **Precautions.** SC voltage is small: keep hands clear, short link rated for full current.
 **Viva.** Why test OC at rated voltage but SC at rated current?
@@ -174,12 +176,12 @@ Compare DOL and star starting currents with a clamp meter.
 ## B.13 Experiment L13 — Bridge devices: rectifier, CE amplifier, op-amp `[Combined BEEE Bridge]`
 
 **Aim.** Observe half/full-wave rectification, CE gain and inverting-amplifier gain.
-**Apparatus.** Low-voltage AC source, diodes, resistors, BJT, op-amp, CRO, multimeter.
+**Apparatus.** Low-voltage AC source, diodes, resistors, BJT, op-amp, DSO, multimeter.
 **Theory link.** Appendix A, Sections A.1 to A.3.
 **Procedure.** (a) Rectifier with resistive load: record average output.
 (b) CE stage: set bias, measure input/output sine amplitudes.
 (c) Inverting op-amp: vary `R_f`, record gain.
-**Observations.** Waveform sketches/tables per sub-experiment.
+**Observations.** Waveform sketches/tables per sub-experiment — Predicted, Measured, % Error columns for each measured quantity.
 **Calculations.** Rectifier averages vs `V_m/π`, `2V_m/π`. Gains vs formulas.
 **Precautions.** Observe diode polarity and op-amp supply rails. Limit input amplitude.
 **Viva.** Why does measured CE gain fall below `-g_m R_C` at large signals? (Clipping/saturation.)
@@ -199,16 +201,16 @@ Measure a known current/voltage with and without the extended meter in circuit.
 ## B.15 Experiment L15 — Instruments familiarisation and component testing
 
 **Aim.** Identify and correctly use laboratory instruments; test R, L and C samples.
-**Apparatus.** Digital multimeter, function generator, CRO, regulated DC supply, decade box samples.
+**Apparatus.** Digital multimeter, function generator, DSO, regulated DC supply, decade box samples.
 **Theory link.** Chapter 12, Sections 12.1 to 12.2.
 **Procedure.** (a) Multimeter: measure DC/AC volts, current, resistance; continuity and diode modes.
-(b) Function generator: set frequency/amplitude; verify on CRO.
-(c) CRO: measure peak voltage, period, frequency (`f = 1/T`).
+(b) Function generator: set frequency/amplitude; verify on DSO.
+(c) DSO: measure peak voltage, period, frequency (`f = 1/T`).
 (d) Test unknown R (colour/resistance mode), L (inductance mode), C (capacitance mode).
-**Observations.** Tables per instrument with range and reading.
+**Observations.** Tables per instrument with range and reading — Predicted, Measured, % Error columns where a reference value exists.
 **Calculations.** Percent deviation of measured R, L, C from marked values.
-**Precautions.** Never connect ohmmeter to a live circuit. CRO earth lead to mains earth only with isolation understood.
-**Viva.** Why must resistance be measured with power off? What does CRO time/division knob set?
+**Precautions.** Never connect ohmmeter to a live circuit. DSO earth lead to mains earth only with isolation understood.
+**Viva.** Why must resistance be measured with power off? What does DSO time/division knob set?
 
 ## B.16 Experiment L16 — Domestic wiring, boards, switching and earthing
 
@@ -324,7 +326,7 @@ Photograph settings; memory edits itself unkindly by viva time.
 
 ### Extended study: machine experiments care points
 
-L6s DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.5).
+L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.5).
 Rotation direction is verified with a bump start before coupling loads.
 Loading steps follow starter discipline: current bounded, brush condition observed.
 Induction experiments (L11) add sequence verification before first run (Section 6.7.3): reversed rotation on coupled pumps damages seals.
@@ -388,7 +390,7 @@ Honest uncertainty is a professional signature, not an admission of weakness.
 
 ### Extended study: L4 predictions with Chapter 2 numbers
 
-L4 (Thevenin/Norton) bench networks mirror Example 2.5: predicted `Vth = 4.8000 V`, `Rth = 2.4000 Ω`, `IN = 2.0000 A` at the chosen component values, before wiring anything.
+L4 (Thevenin/Norton) bench networks mirror the Chapter 2 source-transformation worked example: predicted `Vth = 4.8000 V`, `Rth = 2.4000 Ω`, `IN = 2.0000 A` at the chosen component values, before wiring anything.
 Measured Vth within meter-class tolerance (Section 12.13 extended study) validates both wiring and theory.
 Short-circuit current measurement substitutes a low-resistance ammeter path; burden of the meter enters Rth measurements — loading literacy again (Example B.2).
 Deviation hunts follow the checklist in Section B.2 extended study (pre-lab): continuity first, component second, theory last.
@@ -452,9 +454,9 @@ Quality factor: Q = ω0L/R = (2π × 316.2296 × 0.1)/47 = 4.2275
 
 ### Extended study: report prediction columns
 
-Every observation table in Appendix B carries predicted and measured columns side by side (Section B.1 extended study report discipline).
+Every observation table in Appendix B carries predicted and measured columns side by side (Section B.0 report discipline).
 Discrepancy analysis names the dominant error family: loading (Example B.2), tolerance, class accuracy, or wiring.
-Rewiring between prediction and measurement invalidates the comparison; photograph final wiring (Section B.1 guidance) before energising.
+Rewiring between prediction and measurement invalidates the comparison; photograph final wiring (Section B.0 guidance) before energising.
 Viva defence rehearses from the two columns: theory predicted, bench confirmed within named uncertainty.
 
 ### Extended study: L7 half-power readings
@@ -503,7 +505,7 @@ Reversed-lead events (negative reading) at pf below 0.5 are predicted phenomena,
 
 ### Extended study: L9 prediction table
 
-Prediction columns per Section B.8 extended study: lamp-only (pf ≈ 1: equal wattmeters), lamp-plus-inductor (difference law, Example 6.15 scaled to bench), reversed-lead checks.
+Prediction columns per the report discipline of Section B.0: lamp-only (pf ≈ 1: equal wattmeters), lamp-plus-inductor (difference law, Chapter 6 two-wattmeter example scaled to bench), reversed-lead checks.
 Signed readings logged with connection notes preserve viva defensibility.
 Component tolerances (lamp resistance varies with temperature) widen prediction bands — stated in the report, not hidden.
 
@@ -527,7 +529,7 @@ Component tolerances (lamp resistance varies with temperature) widen prediction 
 
 ### Extended study: viva opening moves
 
-Expect the first question on aim-in-one-sentence (Section B.1 extended study report discipline). Rehearse it.
+Expect the first question on aim-in-one-sentence (Section B.0 report discipline). Rehearse it.
 Second: "what happens if R doubles?" — answer with the formula consequence, then the bench consequence.
 Third: safety rule specific to this bench (Section B.0). Rotating, high-voltage and inductive-kick benches each own one.
 Close every answer with a number or a stated uncertainty. Numbers end arguments; adjectives do not.

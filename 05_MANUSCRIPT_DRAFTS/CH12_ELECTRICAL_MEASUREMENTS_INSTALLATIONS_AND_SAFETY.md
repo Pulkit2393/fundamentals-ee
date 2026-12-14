@@ -134,6 +134,29 @@ Energy (kWh) = revolutions / K
 
 **Engineering check:** Utilities read the same constant disc count on every domestic meter. ✓
 
+### 12.3.3 Wheatstone bridge for resistance measurement
+
+Four arms form two dividers across a supply; a detector bridges their midpoints.
+Balance (zero detector current) occurs when the divider ratios match:
+
+```
+R1/R2 = R3/Rx   so   Rx = R2·R3/R1
+```
+
+At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector (Figure 12.2).
+
+**Worked Example 12.5 — bridge balance.**
+
+**Problem:** Bridge arms `R1 = 100 Ω`, `R2 = 200 Ω`, `R3 = 47 Ω`, unknown `Rx` in the fourth arm. Find `Rx` at balance.
+
+**Solution:**
+
+1. Balance condition: `100/200 = 47/Rx`.
+
+2. `Rx = 200 × 47/100 = 94 Ω`.
+
+**Engineering check:** Ratios, not absolute voltages, set the null — a sagging supply moves both dividers together and leaves balance untouched. ✓
+
 ## 12.4 Domestic installations and protection
 
 ### 12.4.1 Wiring anatomy
@@ -168,25 +191,32 @@ That two-sided rule sizes every protective device.
 ### 12.4.3 Earthing and touch voltage
 
 Earthing connects exposed metalwork to the general mass of earth.
-During an insulation fault, fault current flows through the earth path.
-Touch voltage is the portion appearing across a person touching the equipment.
-Lower earth resistance lowers touch voltage proportionally.
+During an insulation fault (a live conductor touching the metalwork) the fault loop runs source → line conductor → fault → earth path → back. A person touching the equipment bridges the same two points as the earth electrode, so body resistance `Rbody` stands in PARALLEL with earth-electrode resistance `RE` — not in series with it:
+
+```
+Ifault = Vph / [Rsource + Rline + Rn + (RE ∥ Rbody)]
+Vtouch = Ifault × (RE ∥ Rbody) ≈ Ifault × RE   (Rbody >> RE)
+Ibody = Vtouch / Rbody
+```
+
+Low `RE` protects twice: it raises fault current so the breaker or RCD trips fast, and it keeps the touch voltage down to the `Ifault × RE` share. A high-resistance earth is doubly dangerous — touch voltage stays high while fault current may stay too small to trip an overcurrent device — which is why residual-current devices (Section 12.4.4) accompany earthing.
 
 **Worked Example 12.6 — touch voltage versus earth resistance.**
 
-**Problem:** Supply 230 V. Body resistance taken as 1000 Ω (dry skin, textbook value). Find the touch voltage as a function of earth resistance.
+**Problem:** Supply 230 V (phase to earth). Fault-loop resistance outside the body/earth parallel pair (source + line + neutral) totals 2.0 Ω. Body resistance 1000 Ω (dry skin). Find fault current, touch voltage and body current for RE = 10 Ω and for RE = 100 Ω.
 
 **Solution:**
 
-1. Fault current is `230/(1000 + R_earth)`.
+1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.9010 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9091 Ω`.
 
-2. With `R_earth = 10 Ω`: current `0.227723 A`, touch voltage `2.277228 V`.
+2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.9010) = 19.3261 A`; `Vtouch = 19.3261 × 9.9010 = 191.3478 V`; `Ibody = 191.3478/1000 = 191.35 mA`.
 
-3. With `R_earth = 100 Ω`: current `0.209091 A`, touch voltage `20.909091 V`.
+3. RE = 100 Ω: `Ifault = 230/(2.0 + 90.9091) = 2.4755 A`; `Vtouch = 2.4755 × 90.9091 = 225.0489 V`; `Ibody = 225.05 mA`.
 
-4. Ninefold touch voltage from a tenfold earth resistance.
+4. The tenfold earth resistance barely changes touch voltage (fault current collapses in compensation) — but 2.48 A never trips a 32 A overcurrent device, so 225 V persists indefinitely. At 10 Ω the 19.3 A fault trips a 30 mA RCD in tens of milliseconds, cutting exposure time.
 
-**Engineering check:** Earthing is therefore a maintained installation, not a one-time work. ✓
+**Engineering check:** Body current follows touch voltage over body resistance (191 mA vs 225 mA here): survival depends on trip speed, and low RE guarantees a trippable fault current. ✓
+
 
 ### 12.4.4 Residual-current protection awareness
 
@@ -291,27 +321,26 @@ Section 12.2 deflection principles descend from his instruments.
 
 **Worked Example 12.11 — shunt sizing.**
 
-**Problem:** Movement: resistance `Rm = 100 Ω`, full-scale current `Ig = 1 A` (illustrative values). Find the multiplying factor and the shunt resistance for a 10 A range.
+**Problem:** Movement: resistance `Rm = 50 Ω`, full-scale current `Ig = 1 mA` (50 mV full-scale PMMC movement). Find the multiplying factor, the shunt resistance for a 10 A range, and the shunt dissipation at full scale.
 
 **Solution:**
 
-1. Target: measure 10 A full-scale. Multiplying factor `n = 10/1 = 10`.
+1. Target: measure 10 A full-scale. Multiplying factor `n = 10/0.001 = 10000`.
 
 ```
-Shunt: Rs = Rm/(n − 1) = 100/9 = 11.1111 Ω
+Shunt: Rs = Rm/(n − 1) = 50/9999 = 0.0050005 Ω (5.0005 mΩ)
 ```
 
-2. At 10 A line current the meter branch still takes exactly 1 A by current division.
+2. At 10 A line current the movement branch takes exactly 1 mA (50 mV across the parallel pair); the shunt carries `10 − 0.001 = 9.999 A`.
 
-3. Real pointer movements are millivolt devices (tens of ohms, milliamps); the shunt formula is identical at any scale.
+3. Shunt dissipation at full scale: `P = 9.999² × 0.0050005 = 0.50 W`. Real pointer movements are millivolt devices (tens of ohms, milliamps), so a half-watt-class shunt with margin suffices; a hypothetical 1 A movement would demand a 900 W shunt, which is why such movements do not exist.
 
-4. Shunt power rating must absorb `I_shunt²·Rs` continuously.
+4. Temperature coefficient matching (manganin shunts) preserves ratio with heating.
 
-5. Temperature coefficient matching (manganin shunts) preserves ratio with heating.
-
-6. Voltmeter multipliers obey the dual: series resistor adds range at microampere cost.
+5. Voltmeter multipliers obey the dual: series resistor adds range at microampere cost.
 
 **Engineering check:** Chapter 12 burden errors (Section 12.7.5) are these calculations read backwards. ✓
+
 
 ### Extended study: energy meter constant use
 
@@ -636,7 +665,7 @@ Appendix B L14 stages the comparison physically.
 
 2. Panel ammeter scaled 0–1000 A primary reads via that 3 A secondary — dial multiplication by ratio is the operator's constant task.
 
-3. Burden budget (Example 12.22: 0.40 Ω at 5 A, 10 VA) rescales at 3 A operating current: permissible loop `10/9 = 1.1111 Ω` at that point, easing lead routing.
+3. Burden budget: 10 VA at 5 A rated secondary allows a total secondary loop impedance of only `10/5² = 0.40 Ω` (CT winding + leads + relay burden). At 3 A operating current the same 0.40 Ω loop absorbs just `3² × 0.40 = 3.6 VA`, inside rating — but the permissible loop impedance does not rise: accuracy class is guaranteed only within the rated burden at rated duty, so leads must keep the loop at or below 0.40 Ω however the load varies.
 
 **Engineering check:** Ratio errors grow with burden and with current multiples beyond metering accuracy band — protection cores exist for the high multiples. ✓
 
@@ -644,19 +673,20 @@ Appendix B L14 stages the comparison physically.
 
 **Worked Example 12.25 — watts in the Example 12.11 shunt.**
 
-**Problem:** Shunt `Rs = 11.1111 Ω` carries `10 − 1 = 9 A` at full scale (Example 12.11 current division). Find the shunt dissipation at full scale.
+**Problem:** Shunt `Rs = 0.0050005 Ω` carries `10 − 0.001 = 9.999 A` at full scale (Example 12.11 shunt). Find the shunt dissipation at full scale.
 
 **Solution:**
 
-1. Shunt dissipation: `P = 9² × 11.1111 = 900 W` class at continuous full scale for the illustrative movement values.
+1. Shunt dissipation: `P = 9.999² × 0.0050005 = 0.50 W` continuous at full scale for the 50 mV movement.
 
-2. Real millivolt shunts (0.1 Ω class) dissipate proportionally less voltage burden but identical division physics.
+2. Millivolt shunts (50 mV class) dissipate proportionally less burden power but identical division physics: burden voltage at full scale is just the movement's 50 mV.
 
 3. Rating rule: shunt wattage class must exceed worst-case continuous `I²Rs` with margin; pulse overloads (faults) ride on thermal time constants.
 
 4. Manganin elements keep ratio stable as the shunt warms through its dissipation — temperature coefficient matching from Section 12.11 extended study.
 
 **Engineering check:** Panel meter accuracy budgets include shunt self-heating drift at sustained full scale. Derating charts exist; BEE scope is the I²R sizing sentence. ✓
+
 
 ### Extended study: disc-counting drill variant
 
@@ -696,7 +726,7 @@ Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
 
 ### Extended study: estimating format recap
 
-Estimate = quantities × schedule rates + contingency (Example 12.20: 20 points × Rs. 450 + 10 percent = Rs. 9900).
+Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plus 10 percent contingency: Rs. 9900).
 Sanction levels split estimates by value; measurement books record executed quantities for billing.
 Running-cost estimates (Example 12.23 energy drills) complete the life-cycle picture.
 Examiners reward the three-line format: quantity build-up, rate application, contingency statement.
@@ -724,9 +754,9 @@ Examiners reward the three-line format: quantity build-up, rate application, con
 - **P12.9** Meter constant 1000 rev/kWh. A 2 kW load runs 1.5 hours. Find disc revolutions. `[B]`
 
 **Section C — extension.**
-- **P12.6** Supply 230 V, body 1000 Ω, earth 20 Ω. Find touch voltage. `[C]`
+- **P12.6** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω. Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
 - **P12.7** A 2300 W load at 230 V: find load current and justify a 16 A fuse choice over 10 A. `[C]`
-- **P12.10** Wet body resistance 500 Ω, earth 10 Ω, supply 230 V. Find fault current through the body path and touch voltage. `[C]`
+- **P12.10** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω. Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
 - **P12.12** Two-wattmeter sum check: `V_L = 400 V`, `I_L = 5 A`, pf 0.8 balanced. Find total power. `[C]`
 
 Answers to all problems are in Appendix C.

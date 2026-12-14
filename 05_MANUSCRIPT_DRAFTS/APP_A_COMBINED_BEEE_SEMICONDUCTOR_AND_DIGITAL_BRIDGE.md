@@ -1,6 +1,6 @@
 # Appendix A — Combined BEEE Bridge: Semiconductors, Analog and Digital Electronics
 
-`[Combined BEEE Bridge]` — for combined Basic Electrical and Electronics syllabi (e.g. CSVTU BEEE Units IV-V; AICTE Basic Electronics companion course). Standalone-BEE readers may skip this appendix without losing coherence.
+`[Combined BEEE Bridge]` — for combined Basic Electrical and Electronics syllabi (the electronics units of a combined BEEE syllabus). Standalone-BEE readers may skip this appendix without losing coherence.
 
 ### Why This Bridge Matters
 
@@ -8,7 +8,7 @@ Passive circuits and machines explain how power flows, but they cannot decide, a
 
 ## A.0 Why a bridge appendix
 
-CSVTU teaches BEEE: three electrical units, then diode and transistor units.
+Combined BEEE courses teach three electrical units first, then diode and transistor units.
 AICTE pairs Basic Electrical Engineering with Basic Electronics companions.
 State BEEE syllabi follow the same pattern.
 This appendix teaches the electronics half to the same self-contained standard.
@@ -36,7 +36,7 @@ Silicon forward drop at working currents is about 0.7 V.
 
 **Engineering check:** The 0.7 V correction matters at low voltages. ✓
 
-### A.1.2 LED and seven-segment display (CSVTU Unit-IV)
+### A.1.2 LED and seven-segment display
 
 Light-emitting diodes emit when forward current recombines carriers.
 Red LEDs drop about 2 V. Series resistance sets current.
@@ -74,7 +74,7 @@ Full-wave keeps both half-cycles. Average is `2V_m/π`.
 
 ## A.2 Bipolar junction transistor `[Combined BEEE Bridge]`
 
-### A.2.1 Structure and biasing (CSVTU Unit-V)
+### A.2.1 Structure and biasing
 
 An NPN transistor stacks N-P-N regions.
 Emitter injects carriers. Base controls flow. Collector collects.
@@ -447,7 +447,7 @@ Bridge scope: vocabulary plus universality proof sketch by example (NOT from NAN
 
 1. `Corner frequency: fc = 1/(2πRC) = 1/(2π × 10000 × 0.1×10⁻⁶) = 159.1549 Hz`.
 
-2. Below fc the circuit genuinely integrates; above fc it rolls off as a low-pass with −20 dB/decade.
+2. The ideal integrator `H(jω) = −1/(jωRC)` integrates at every frequency: its magnitude falls at −20 dB/decade everywhere, crossing unity gain at fc. With a bleed resistor `Rf` across C (step 3) the practical circuit behaves oppositely at low frequency: below the pole `fp = 1/(2πRfC)` it is a flat inverting amplifier of gain `−Rf/R`, and it integrates only above fp.
 
 3. Practical integrators add a bleed resistor across C to bound DC gain, preventing saturation from input offsets.
 
@@ -471,7 +471,7 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 **Worked Example A.12 — honest DC level.**
 
-**Problem:** Bridge of Example A.6 on 230 V rms: ideal average `207.0728 V` (no-load, no filter). Find the loaded DC output level allowing for diode drops.
+**Problem:** Bridge example above (half-wave versus bridge) on 230 V rms: ideal average `207.0728 V` (no-load, no filter). Find the loaded DC output level allowing for diode drops.
 
 **Solution:**
 
@@ -489,7 +489,7 @@ Bridge students will design these chains; pure-BEE students recognise the archit
 
 ### Extended study: diode reverse ratings `[Combined BEEE Bridge]`
 
-**Worked Example A.13 — peak inverse voltage in the Example A.6 bridge.**
+**Worked Example A.13 — peak inverse voltage in the bridge example.**
 
 **Problem:** Supply peak `Vm = 325.2691 V` (230 V rms). Find the peak inverse voltage rating needed per diode.
 
@@ -550,9 +550,9 @@ Bridge scope: sign, magnitude order, one compensation idea.
 
 **Solution:**
 
-1. Ideal half-wave average (Example A.6): `Vm/π = 103.5364 V`.
+1. Ideal half-wave average: `Vm/π = 103.5364 V`.
 
-2. Subtract one silicon diode drop (0.70 V) from the peak before averaging: `Vdc ≈ (325.2691 − 0.70)/π = 103.3136 V`.
+2. Subtract the diode-drop contribution from the ideal average: a constant drop `VD` applied over the conducting half-cycle lowers the average by `VD/2`, so `Vdc ≈ Vm/π − VD/2 = 103.5364 − 0.35 = 103.1864 V` (VD = 0.70 V silicon).
 
 3. Bridge full-wave counterpart: `(2Vm/π) − 1.4 = 207.0728 − 1.40 = 205.6728 V` (Example A.12 drops bookkeeping).
 
@@ -592,7 +592,7 @@ Bridge scope: sign, magnitude order, one compensation idea.
 
 3. Same degeneration resistor that collapsed gain twenty-fold (Example A.14: −88 → −4.4444) raises input resistance twenty-fold. Gain-bandwidth-stability trades are one resistor deep.
 
-4. Source loading consequence: a 10 kΩ source driving the bypassed stage loses signal by divider action (`2.5/(10 + 2.5) = 20 percent` delivered); the unbypassed stage takes nearly all of it.
+4. Stage input resistance puts the bias divider `R1 ∥ R2 = 47 kΩ ∥ 10 kΩ = 8.2456 kΩ` in parallel with `Rin(base)`: bypassed `Rin(stage) = 8.2456 ∥ 2.50 = 1.9184 kΩ`; unbypassed `Rin(stage) = 8.2456 ∥ 49.50 = 7.0682 kΩ`. With a 10 kΩ source the delivered fraction is `1.9184/(10 + 1.9184) = 16.10 percent` bypassed and `7.0682/(10 + 7.0682) = 41.41 percent` unbypassed — even the unbypassed stage loses most of the signal, and the bypassed stage loses five-sixths of it.
 
 5. Design moral: bypass capacitors buy gain with input loading. Capacitor-input coupling networks (Section A.5.1 divider stiffness family) face the identical trade.
 
@@ -602,13 +602,13 @@ Bridge scope: sign, magnitude order, one compensation idea.
 
 **Worked Example A.18 — ripple quality numbers.**
 
-**Problem:** Bridge output (no filter) on 230 V rms: Vdc = 207.0728 V, Vrms = 230 V (Example A.6). Find the ripple factor of the unfiltered bridge output.
+**Problem:** Bridge output (no filter) on 230 V rms: Vdc = 207.0728 V, Vrms = 230 V (bridge example above). Find the ripple factor of the unfiltered bridge output.
 
 **Solution:**
 
 1. `Ripple factor: √(Vrms² − Vdc²)/Vdc = √(52900 − 42879.11)/207.0728 = 100.105/207.0728 = 0.4834`.
 
-2. Half-wave counterpart: 1.2114 (Example A.6). Full-wave ripple is 2.5× cleaner before any filtering.
+2. Half-wave counterpart: 1.2114. Full-wave ripple is 2.5× cleaner before any filtering.
 
 3. Capacitor filtering (Example A.10 ripple pp = 2.1277 V at 100 mA/470 µF) then divides ripple by orders of magnitude.
 
@@ -651,7 +651,7 @@ Bridge scope: configuration recognition and the subtraction formula.
 
 ### Extended study: rescaled inverting amplifier `[Combined BEEE Bridge]`
 
-**Worked Example A.20 — same gain, bigger resistors.**
+**Worked Example A.20 — same gain, smaller resistors.**
 
 **Problem:** Inverting stage rebuilt with `Rin = 2.2 kΩ`, `RF = 22 kΩ` (Example A.8 ratios ×0.469 scaled values). Find the gain and compare it with Example A.8.
 
@@ -663,7 +663,7 @@ Bridge scope: configuration recognition and the subtraction formula.
 
 3. Input current at Vin = 1 V: `I = 1/2200 = 0.4545 mA` versus 0.2128 mA in Example A.8 values.
 
-4. Output swing audit: Vin peak 1.50 V demands −15 V output — beyond ±12 V class rails; the stage clips at the rail (Section A.19 extended study clipping awareness).
+4. Output swing audit: Vin peak 1.50 V demands −15 V output — beyond ±12 V class rails; the stage clips at the rail (see the clipping-awareness extended study in the deep dives).
 
 **Engineering check:** Resistor scaling trades source loading against noise and bias-current offsets. Ratios set gain; absolute values set loading. Examinations test both sentences separately. ✓
 
@@ -677,7 +677,7 @@ Buffer input resistance reaches op-amp input class (megohms), ending the loading
 
 **Worked Example A.21 — unity gain, decisively.**
 
-**Problem:** Voltage follower (Section A.20 extended study buffer): input `Vin = 3.30 V` DC. Find the output voltage.
+**Problem:** Voltage follower (extended-study buffer below): input `Vin = 3.30 V` DC. Find the output voltage.
 
 **Solution:**
 

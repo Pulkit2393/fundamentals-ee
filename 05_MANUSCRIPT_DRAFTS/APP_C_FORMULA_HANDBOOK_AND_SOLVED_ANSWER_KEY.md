@@ -12,7 +12,7 @@ Use this appendix to check method and units, not to replace attempts.
 ## C.1 Formula handbook by chapter
 
 ### Chapter 0 — Toolkit
-- Complex: `M=sqrt(a^2+b^2)`, `a=M cos t`, `b=M sin t`, `M angle t = M(cos t + j sin t)`.
+- Complex: `M=sqrt(a^2+b^2)`, `a=M cos θ`, `b=M sin θ`, `M∠θ = M(cos θ + j sin θ)`.
 - Cramer (2x2): `D=a1 b2-a2 b1`, `x=(c1 b2-c2 b1)/D`, `y=(a1 c2-a2 c1)/D`.
 - First order: `x(t)=x_final+(x0-x_final) e^(-t/T)`. Charge `q=int i dt`; energy `w=int p dt`.
 - Second order: `alpha` vs `omega0`; `omega_d=sqrt(omega0^2-alpha^2)` when underdamped.
@@ -78,7 +78,9 @@ Use this appendix to check method and units, not to replace attempts.
 
 ### Chapter 11 — Synchronous and special
 - `f=PN/120`, `N=120f/P`.
-- Stepper step angle `360/(rotor teeth x phases)`.
+- Stepper step angle: VR/unipolar `360/(m Nr)`; bipolar hybrid `360/(2 m Nr)`.
+- Synchronous phasor: `Eg = V + j Ia Xs` (generator convention).
+- Power-angle: `P3ph = (3 Vph Eph/Xs) sin δ`; stiffness `dP/dδ = Pmax cos δ`.
 
 ### Chapter 12 — Measurements and safety
 - Shunt `Rsh=Im Rm/(I-Im)`. Multiplier `Rmult=V/Im-Rm`.
@@ -601,7 +603,7 @@ Values below come from the chapter calculation scripts (sympy/cmath verified).
 
 - **P7.1**: H = 2000 A/m, B = 3.0159 T (linear model; real core saturates well below this)
 - **P7.2**: 198943.6789 A-t/Wb
-- **P7.3**: Phi = 0.003e-3 Wb approx (3.0159 mWb), B = 0.754 T
+- **P7.3**: Phi = 3.0159 × 10⁻³ Wb (3.0159 mWb), B = 0.7540 T
 1. Formula: Reluctance of P7.2 core `ℛ = l/(μ0·μr·A)`; flux `Φ = F/ℛ`; `B = Φ/A`.
 2. Substitution: `ℛ` from P7.2; `Φ = 600/ℛ = 3.0159×10^-3 Wb`; `B = 0.754 T`
 - **P7.4**: 0.6032 H
