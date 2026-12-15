@@ -83,11 +83,11 @@ fm = f"""# {TITLE}
 
 ## {SUBTITLE}
 
-Interactive QR Edition • First Edition
+Interactive QR Edition • First Edition — 2026
 
 **Pulkit Tiwari**
 
-Copyright © 2027 Pulkit Tiwari. All rights reserved.
+Copyright © 2026 Pulkit Tiwari. All rights reserved.
 
 Licence — book content. The textbook text, figures and QR-linked learning materials in this book are published under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence (CC BY-NC-ND 4.0). You may share (copy and redistribute) the material in any medium or format under the same licence, with attribution to Pulkit Tiwari, a link to the licence, and an indication if changes were made. You may not use the material for commercial purposes or circulate modified versions.
 

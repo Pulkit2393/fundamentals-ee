@@ -2,11 +2,11 @@
 
 ## First-Principles Theory, Electromechanical Systems & Interactive Circuit Labs
 
-Interactive QR Edition • First Edition
+Interactive QR Edition • First Edition — 2026
 
 **Pulkit Tiwari**
 
-Copyright © 2027 Pulkit Tiwari. All rights reserved.
+Copyright © 2026 Pulkit Tiwari. All rights reserved.
 
 Licence — book content. The textbook text, figures and QR-linked learning materials in this book are published under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence (CC BY-NC-ND 4.0). You may share (copy and redistribute) the material in any medium or format under the same licence, with attribution to Pulkit Tiwari, a link to the licence, and an indication if changes were made. You may not use the material for commercial purposes or circulate modified versions.
 
@@ -9313,8 +9313,7 @@ The book is engineered so that this checklist, followed honestly, substitutes fo
 ### Index of worked examples by chapter
 
 CH00: Worked Examples 0.1–0.14 (14). CH01: Worked Examples 1.1–1.15 (15). CH02: Worked Examples 2.1–2.13 (13). CH03: Worked Examples 3.1–3.15 (15). CH04: Worked Examples 4.1–4.15 (15). CH05: Worked Examples 5.1–5.13 (13). CH06: Worked Examples 6.1–6.11 (11). CH07: Worked Examples 7.1–7.11 (11). CH08: Worked Examples 8.1–8.12 (12). CH09: Worked Examples 9.1–9.12 (12). CH10: Worked Examples 10.1–10.9 (9). CH11: Worked Examples 11.1–11.10 (10). CH12: Worked Examples 12.1–12.13 (13). Appendix A: Worked Examples A.1–A.17 (17). Appendix B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13).
-
-CH11: Worked Examples CH11.1–CH11.10 (10). CH12: Worked Examples CH12.1–CH12.13 (13). A: Worked Examples A.1–A.17 (17). B: Worked Examples B.1–B.9 (9). Appendix C: QC1–QC13 (13). Chapters 1–6 are numbered strictly sequentially in this edition; later chapters keep stable draft labels with gaps where drills were cut. Use find-on-page in the PDF for any value.
+Chapters 1–6 are numbered strictly sequentially in this edition; later chapters keep stable draft labels with gaps where drills were cut. Use find-on-page in the PDF for any value.
 
 
 ## C.2 Answer key (all values computed in Python before writing)

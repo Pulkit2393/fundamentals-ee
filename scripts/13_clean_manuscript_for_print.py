@@ -121,7 +121,7 @@ CAPTIONS = {
     "fig29_thevenin_equivalent": "Thevenin equivalent circuit (Vth in series with Rth)",
 }
 DEF_RE = re.compile(r"^(\s*(?:#{1,6}\s*)?(?:\*\*)?)(Worked Example)\s+(\d+|[AB])\.(\d+)")
-REF_RE = re.compile(r"\b(Examples?)\s+(\d+|[AB])\.(\d+)(?:\s*(?:-|–|—)\s*(?:(\d+|[AB])\.)?(\d+))?")
+REF_RE = re.compile(r"\b(Examples?)\s+(?:CH(\d{2})\.(\d+)|(\d+|[AB])\.(\d+))(?:\s*(?:-|–|—)\s*(?:(?:CH(\d{2})|(\d+|[AB]))\.)?(\d+))?")
 PARENT_RE = re.compile(r"^##\s+(\d+|[AB])\.(\d+)")
 EXT_RE = re.compile(r"^###\s+Extended study:\s*(.*)$")
 CHILD_RE = re.compile(r"^###\s+(\d+|[AB])\.(\d+)\.(\d+)")
@@ -251,7 +251,14 @@ def remap_refs(line: str, maps) -> str:
         return entry.get(f"{prefix}.{num}")
 
     def repl(m):
-        word, p1, n1, p2raw, n2 = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+        # Groups: 1 word, 2 CH-prefix-1, 3 num-1 (CH form), 4 prefix-1,
+        # 5 num-1, 6 CH-prefix-2, 7 prefix-2, 8 num-2. CHxx forms (used in
+        # the Appendix C index) normalise to the canonical numeric prefix.
+        word = m.group(1)
+        p1 = str(int(m.group(2))) if m.group(2) else m.group(4)
+        n1 = m.group(3) or m.group(5)
+        p2raw = (str(int(m.group(6))) if m.group(6) else m.group(7))
+        n2 = m.group(8)
         new1 = lab(p1, n1)
         if new1 is None:
             return m.group(0)
@@ -266,7 +273,8 @@ def remap_refs(line: str, maps) -> str:
                 if new2 is not None:
                     out += f"–{new2}"
                 else:
-                    out += m.group(0)[len(f"{word} {p1}.{n1}"): ]
+                    head_end = (m.end(3) if m.group(2) else m.end(5)) - m.start()
+                    out += m.group(0)[head_end:]
         return out
 
     return REF_RE.sub(repl, line)
@@ -276,8 +284,11 @@ def split_long_paragraphs(lines):
     out, splits = [], 0
 
     def special(s):
+        # The Appendix C worked-example index is one structured line: never
+        # join it with the following paragraph or split it mid-list.
         return (not s.strip() or s.lstrip().startswith(("#", "|", "-", "*", ">", "```"))
-                or re.match(r"^\s*\d+\.\s", s))
+                or re.match(r"^\s*\d+\.\s", s)
+                or re.match(r"^CH\d\d: Worked Examples", s))
 
     i = 0
     in_fence = False

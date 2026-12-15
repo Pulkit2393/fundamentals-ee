@@ -746,14 +746,17 @@ def qr_strip(pdf: Book, code: str, entries: list[dict]):
 
 
 def copyright_page(pdf: Book, portal_base: str):
+    # Front-matter verso: no running header or folio on this page.
     pdf.openers.add(pdf.page_no() + 1)
+    pdf.suppress_pages.add(pdf.page_no() + 1)
     pdf.add_page()
     pdf.current_label = "Front Matter"
     heading(pdf, "Copyright & Open-Access Information", 2)
     lines = [
         ("Fundamentals of Electrical Engineering: First-Principles Theory, Electromechanical "
-         "Systems & Interactive Circuit Labs — Interactive QR Edition • First Edition.", True),
-        ("Copyright © 2027 Pulkit Tiwari. All rights reserved.", False),
+         "Systems & Interactive Circuit Labs — Interactive QR Edition • First Edition — 2026.", True),
+        ("Author: Pulkit Tiwari.", False),
+        ("Copyright © 2026 Pulkit Tiwari. All rights reserved.", False),
         ("Licence — book content. The textbook text, figures and QR-linked learning materials in "
          "this edition are licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives "
          "4.0 International licence (CC BY-NC-ND 4.0). You may share (copy and redistribute) the material "
@@ -767,7 +770,6 @@ def copyright_page(pdf: Book, portal_base: str):
         ("ISBN (Government of India): to be assigned on formal registration. "
          "No ISBN is claimed for this pre-release interactive build.", False),
         ("Copyright registration (DPIIT, Government of India): to be filed. Registration pending.", False),
-        ("First published 2027.", False),
         ("Companion portal: " + portal_base + " — chapter QR codes open the linked simulator "
          "or quiz for the printed page.", False),
         ("Coverage statement. Syllabus scope traces to verified source documents harvested for this edition "

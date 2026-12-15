@@ -152,3 +152,35 @@ and bundle downloads are byte-identical (SHA-256 verified). All **27**
 `?qr=` shortcodes from `qr_config.json` present in `docs/index.html`/`docs/`
 with QR PNGs in `06_BOOK_ASSETS/qrcodes/`; scratch file `verify_live_qrs.py`
 absent (stale `.pyc` removed).
+
+## Publication polish & pipeline lock
+
+1. **Script 13 Appendix C corruption fixed at root cause**
+   (`scripts/13_clean_manuscript_for_print.py`). Three compounding defects:
+   the drafts index used `CH00.1`-style labels that the reference remapper
+   could not match (chapter definitions use canonical `0.1` labels); the
+   >95-word paragraph splitter cut the 108-word index-plus-closing block
+   mid-list; and the committed print file still carried a duplicated tail
+   paragraph from an older splitter. Fixes: drafts index normalised to
+   canonical labels with verified counts (14/15/13/15/15/13/11/11/12/12/9/10/13/17/9);
+   `REF_RE` now accepts optional `CHxx` prefixes on both range ends and
+   normalises them; the index line is exempt from join/split. A full
+   drafts→print rerun now changes only the Appendix C index (duplicated tail
+   removed) and is idempotent — second rerun produces zero new diff. No
+   hand-syncing remains anywhere in the pipeline.
+2. **Front matter** (`scripts/11_compile_textbook_pdf.py`): the copyright
+   verso immediately after the cover now carries the edition line
+   `First Edition — 2026`, explicit `Author: Pulkit Tiwari.`, `© 2026`, and the
+   companion portal URL (complete-Markdown front matter in
+   `scripts/35_build_complete_md.py` matched; DOCX copyright page derives
+   from the PDF page, so all formats agree). Running header and folio are
+   suppressed on cover and copyright pages. Margins audited symmetric on
+   every content page: left inset 51.0 pt and right gap 51.0 pt (18 mm each
+   side, full-bleed covers excepted).
+3. **Convergence:** clean rebuild (`13 → 11 → 22 → 35`) + download sync,
+   then `verify_master_release.py` **twice consecutively** — each run
+   0 errors, 0 warnings, exit 0 (`RELEASE_CLEAN_RUN_1.log`,
+   `RELEASE_CLEAN_RUN_2.log`, byte-identical). PDF **246 pp**,
+   14,265,687 bytes; DOCX 12,788,598 bytes; build/`docs/downloads/`/bundle
+   downloads byte-identical (SHA-256 verified). Page 23 and the Appendix C
+   index page (p.226) re-rendered and inspected clean.
