@@ -3,9 +3,11 @@
 
 Typography (2026 stack, OFL fonts in assets/fonts/static/, instantiated from the
 variable fonts in assets/fonts/): Inter (headings/callouts/captions/tables),
-Source Serif 4 (body), STIX Two Math (math glyphs + equation bars), JetBrains Mono
-(QR shortcodes/URLs). Glyphs missing from the text fonts (angle, script-R, ...) are
-switched to STIX inline.
+Source Serif 4 (body), STIX Two Math (math glyphs + equation bars), DejaVu Sans Mono
+(QR shortcodes/URLs, fenced schematics). Glyphs missing from the text fonts
+(angle, script-R, ...) are switched to STIX inline; inside fenced monospace
+lines the switch is per-character with runs positioned by character index so
+monospace columns stay aligned.
 
 Input: 08_FINAL_BOOK_BUILD/print_ready_chapters/ (falls back to 05_MANUSCRIPT_DRAFTS/).
 Pagination: p1 full-bleed front cover, p2 copyright verso, p3 author/roadmap/legend/
@@ -44,8 +46,8 @@ FONT_FILES = {
     ("serif", "I"): "SourceSerif4-Italic.ttf", ("serif", "BI"): "SourceSerif4-BoldItalic.ttf",
     ("math", ""): "STIXTwoMath-Regular.ttf", ("math", "B"): "STIXTwoMath-Regular.ttf",
     ("math", "I"): "STIXTwoMath-Regular.ttf", ("math", "BI"): "STIXTwoMath-Regular.ttf",
-    ("mono", ""): "JetBrainsMono-Regular.ttf", ("mono", "B"): "JetBrainsMono-Bold.ttf",
-    ("mono", "I"): "JetBrainsMono-Regular.ttf", ("mono", "BI"): "JetBrainsMono-Bold.ttf",
+    ("mono", ""): "DejaVuSansMono.ttf", ("mono", "B"): "DejaVuSansMono-Bold.ttf",
+    ("mono", "I"): "DejaVuSansMono-Oblique.ttf", ("mono", "BI"): "DejaVuSansMono-BoldOblique.ttf",
 }
 
 
@@ -59,6 +61,8 @@ def _load_cmap(fname: str) -> set:
 
 INTER_CMAP = _load_cmap("Inter-Regular.ttf")
 SERIF_CMAP = _load_cmap("SourceSerif4-Regular.ttf")
+MONO_CMAP = _load_cmap("DejaVuSansMono.ttf")
+MATH_CMAP = _load_cmap("STIXTwoMath-Regular.ttf")
 
 NAVY = (15, 23, 42)
 GOLD = (217, 119, 6)
@@ -536,11 +540,40 @@ def render_markdown(pdf: Book, md: str, code: str):
             # Fenced ASCII schematics render line-by-line in monospace with
             # content preserved (leading spaces intact) so nodes/polarities
             # stay aligned; never join into a proportional paragraph.
+            # Glyphs missing from the monospace face (parallel, script-R,
+            # ...) fall back per-character to STIX Two Math; every run is
+            # placed at character_index * mono_advance so columns after a
+            # fallback glyph keep their monospace alignment.
             flush()
-            pdf.set_font("mono", "", 8.5)
+            line_txt = line.rstrip()
+            if pdf.get_y() + 4.2 > pdf.page_break_trigger and pdf.get_y() > pdf.t_margin + 5:
+                pdf.add_page()
+            y0 = pdf.get_y()
             pdf.set_text_color(*INK)
-            pdf.set_x(pdf.l_margin)
-            pdf.cell(0, 4.2, line.rstrip(), new_x="LMARGIN", new_y="NEXT")
+            old_cm = pdf.c_margin
+            pdf.c_margin = 0
+            if not line_txt:
+                pdf.set_x(pdf.l_margin)
+                pdf.cell(0, 4.2, "", new_x="LMARGIN", new_y="NEXT")
+                pdf.c_margin = old_cm
+                continue
+            for _ch in line_txt:
+                if ord(_ch) > 127 and ord(_ch) not in MONO_CMAP and ord(_ch) not in MATH_CMAP:
+                    print(f"WARNING fence glyph U+{ord(_ch):04X} {_ch!r} missing from mono and STIX fallbacks")
+            pdf.set_font("mono", "", 8.5)
+            char_w = pdf.get_string_width("M")
+            idx = 0
+            while idx < len(line_txt):
+                is_math = ord(line_txt[idx]) > 127 and ord(line_txt[idx]) not in MONO_CMAP
+                j = idx + 1
+                while j < len(line_txt) and (ord(line_txt[j]) > 127 and ord(line_txt[j]) not in MONO_CMAP) == is_math:
+                    j += 1
+                pdf.set_font("math" if is_math else "mono", "", 8.5)
+                pdf.set_xy(pdf.l_margin + idx * char_w, y0)
+                pdf.cell((j - idx) * char_w, 4.2, line_txt[idx:j], new_x="RIGHT", new_y="TOP")
+                idx = j
+            pdf.c_margin = old_cm
+            pdf.set_xy(pdf.l_margin, y0 + 4.2)
             continue
         im = IMG_RE.match(line.strip())
         if im:
@@ -580,7 +613,7 @@ def render_markdown(pdf: Book, md: str, code: str):
             continue
         if re.match(r"^\s*[-*]\s+", line):
             flush()
-            content = "- " + re.sub(r"^\s*[-*]\s+", "", line)
+            content = "• " + re.sub(r"^\s*[-*]\s+", "", line)
             if callout is not None:
                 callout_para(pdf, content, callout[0], callout[1])
             else:

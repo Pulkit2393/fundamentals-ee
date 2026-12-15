@@ -880,22 +880,22 @@ Power is the rate of energy transfer. It is measured in watts, symbol W. Energy 
 Every circuit in this book is built from six ideal elements. Picture each element by its `v-i` graph: voltage `v` vertical, current `i` horizontal, current arrow entering the `+` terminal (passive sign convention).
 
 ```
-ideal resistor          ideal voltage source      ideal current source
-v ^     / slope=R    v ^  | v=Vs (any i)
-  |     /                 |Vs |                      |
-  |    /                  +---+--                 +---+--+
-  +-------> i             i = Is (any v): horizontal line
-                          +-------> i             +-------> i
+Ideal resistor          Ideal voltage source    Ideal current source
+v ^       / slope=R     v ^                     v ^        | i=Is
+  |      /                |--------- v=Vs         |        |
+  |     /                 |                       |        |
+  |    /                  |                       |        |
+  +----> i                +----> i                +--------+--> i
 ```
 
 - **Resistor:** `v = iR`, a straight line through the origin. It absorbs power.
-- **Ideal voltage source:** `v = Vs` no matter what current flows. The graph is a vertical line. It can absorb a negative power (deliver) when current leaves its `+` terminal.
-- **Ideal current source:** `i = Is` no matter what voltage appears across it. The graph is a horizontal line.
+- **Ideal voltage source:** `v = Vs` no matter what current flows. The graph is a horizontal line at height `v = Vs` (parallel to the horizontal `i`-axis, just like a short circuit `v = 0`). It can absorb a negative power (deliver) when current leaves its `+` terminal.
+- **Ideal current source:** `i = Is` no matter what voltage appears across it. The graph is a vertical line at `i = Is` (parallel to the vertical `v`-axis, just like an open circuit `i = 0`).
 - **Open circuit:** `i = 0` at any `v` (infinite resistance; the vertical axis itself).
 - **Short circuit:** `v = 0` at any `i` (zero resistance; the horizontal axis itself).
 - **Dependent source:** like an independent source, but its value is set by another voltage or current in the circuit, e.g. `v = mu x v_control`. Its graph is the same shape, but the line moves when the controlling quantity moves.
 
-Read any `v-i` picture with one question: *what stays constant as the other quantity is free to change?* Constant voltage means a vertical source line; constant current means a horizontal source line. This one picture prevents most beginner sign errors, because the passive sign convention is already drawn into every graph.
+Read any `v-i` picture with one question: *what stays constant as the other quantity is free to change?* Constant voltage means a **horizontal** source line; constant current means a **vertical** source line. This one picture prevents most beginner sign errors, because the passive sign convention is already drawn into every graph.
 
 **Worked Example 1.1 — resistor power.**
 
@@ -1526,7 +1526,7 @@ In a linear circuit, the response to several sources equals the sum of responses
 
 Superposition needs linearity. Resistors, inductors and capacitors are linear elements here. Diodes and saturated cores are not. Appendix A handles device nonlinearity separately.
 
-**Structural proof (superposition).** Write every nodal equation of the circuit as one matrix equation `A·x = b`, where `x` collects the node voltages. Two facts do all the work. (1) The matrix `A` is built only from passive elements and dependent sources — resistors, and the coefficients that dependent sources contribute — because KCL at a node always has the form "(conductances)·(voltages)" for every branch that is not an independent source. (2) The right-hand side `b` is built only from the independent sources: each independent voltage source contributes its `V/R` terms, each independent current source its current. The sources enter `b` additively, so with several independent sources `b = b1 + b2 +...`, one contribution per source. The solution is `x = A^-1·b = A^-1·(b1 + b2 +...) = A^-1b1 + A^-1b2 +...`. Each term `A^-1bk` is exactly the solution with only source `k` active and the others deactivated (a shorted voltage source contributes nothing to `b`; an opened current source likewise). That is the whole proof, and it explains the method's rules in plain words: *independent sources take turns acting alone because they are the only things in `b`; dependent sources stay in every sub-circuit forever because they live inside `A`, never in `b`.* Note the subtlety the matrix makes obvious: an independent voltage source `v = Vs` is not itself a linear element (its graph is a vertical line that does not pass through the origin) — superposition works anyway, because the source only shifts the right-hand side of a linear system.
+**Structural proof (superposition).** Write every nodal equation of the circuit as one matrix equation `A·x = b`, where `x` collects the node voltages. Two facts do all the work. (1) The matrix `A` is built only from passive elements and dependent sources — resistors, and the coefficients that dependent sources contribute — because KCL at a node always has the form "(conductances)·(voltages)" for every branch that is not an independent source. (2) The right-hand side `b` is built only from the independent sources: each independent voltage source contributes its `V/R` terms, each independent current source its current. The sources enter `b` additively, so with several independent sources `b = b1 + b2 +...`, one contribution per source. The solution is `x = A^-1·b = A^-1·(b1 + b2 +...) = A^-1b1 + A^-1b2 +...`. Each term `A^-1bk` is exactly the solution with only source `k` active and the others deactivated (a shorted voltage source contributes nothing to `b`; an opened current source likewise). That is the whole proof, and it explains the method's rules in plain words: *independent sources take turns acting alone because they are the only things in `b`; dependent sources stay in every sub-circuit forever because they live inside `A`, never in `b`.* Note the subtlety the matrix makes obvious: an independent voltage source `v = Vs` is not itself a linear element (its graph is a horizontal line that does not pass through the origin) — superposition works anyway, because the source only shifts the right-hand side of a linear system.
 
 ### 2.1.2 Worked circuit used three times
 

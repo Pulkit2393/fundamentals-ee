@@ -180,6 +180,101 @@ for c, n in glyph_found.items():
         fail(f"glyph {c!r} never rendered in PDF text")
 ok(f"PDF pages audited: {NPAGES}")
 
+# ---- True embedded-font glyph coverage gate (.notdef tofu boxes) ----
+# page.get_text() + ToUnicode can report a character whose glyph the
+# embedded subset actually draws as .notdef, so text checks alone pass
+# tofu. For every embedded font: extract the real subset TTF, read its
+# cmap with fontTools, and verify every ToUnicode CID maps through
+# CIDToGIDMap to exactly that cmap glyph (present, not .notdef, with
+# ink). Then walk every span on every page and require the span's font
+# family to contain a real glyph for each non-whitespace character.
+from fontTools.ttLib import TTFont as _TTFont
+_font_cmap, _font_ink, _font_order, _font_firstpage = {}, {}, {}, {}
+for _pno, _page in enumerate(doc, 1):
+    for _f in _page.get_fonts(full=True):
+        _xref = _f[0]
+        _font_firstpage.setdefault(_xref, _pno)
+        if _xref in _font_cmap:
+            continue
+        try:
+            _tf = _TTFont(io.BytesIO(doc.extract_font(_xref)[3]), lazy=False)
+            _font_cmap[_xref] = dict(_tf.getBestCmap() or {})
+            _font_order[_xref] = list(_tf.getGlyphOrder())
+            _glyf = _tf["glyf"]
+            _font_ink[_xref] = {n for n in _font_order[_xref]
+                                if n in _glyf and getattr(_glyf[n], "numberOfContours", 0) != 0}
+        except Exception as _e:
+            fail(f"GLYPH GATE font xref {_xref}: extract/cmap failed {_e}")
+            _font_cmap[_xref], _font_order[_xref], _font_ink[_xref] = {}, [], set()
+
+def _font_bad_cids(xref):
+    """(cid, unicode) pairs whose drawn glyph disagrees with the subset cmap."""
+    obj = doc.xref_object(xref)
+    dm = re.search(r"/DescendantFonts\s*\[\s*(\d+) 0 R", obj)
+    tm = re.search(r"/ToUnicode\s+(\d+) 0 R", obj)
+    if not dm or not tm:
+        return []
+    gm = re.search(r"/CIDToGIDMap\s+(\d+) 0 R", doc.xref_object(int(dm.group(1))))
+    if not gm:
+        return []
+    raw = doc.xref_stream(int(gm.group(1))) or b""
+    gidmap = [int.from_bytes(raw[i:i + 2], "big") for i in range(0, len(raw) - 1, 2)]
+    tu = (doc.xref_stream(int(tm.group(1))) or b"").decode("latin1")
+    cid2uni = {}
+    for block in re.findall(r"beginbfchar(.*?)endbfchar", tu, re.S):
+        for a, b in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", block):
+            cid2uni[int(a, 16)] = int(b[:4], 16)
+    for block in re.findall(r"beginbfrange(.*?)endbfrange", tu, re.S):
+        for a, b, c in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", block):
+            lo, hi, uni = int(a, 16), int(b, 16), int(c[:4], 16)
+            for cid in range(lo, hi + 1):
+                cid2uni[cid] = uni + (cid - lo)
+        for a, b, arr in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]*)\]", block):
+            lo = int(a, 16)
+            for k, u in enumerate(re.findall(r"<([0-9A-Fa-f]+)>", arr)):
+                cid2uni[lo + k] = int(u[:4], 16)
+    cmap, order, ink = _font_cmap.get(xref, {}), _font_order.get(xref, []), _font_ink.get(xref, set())
+    bad = []
+    for cid, uni in sorted(cid2uni.items()):
+        if cid == 0 or chr(uni).isspace():
+            continue
+        expect = cmap.get(uni)
+        gid = gidmap[cid] if cid < len(gidmap) else None
+        drawn = order[gid] if gid is not None and gid < len(order) else None
+        if expect is None or expect == ".notdef" or expect not in ink or drawn != expect:
+            bad.append((cid, uni, expect, drawn))
+    return bad
+
+for _xref in sorted(_font_cmap):
+    _base = re.search(r"/BaseFont\s*/(\S+)", doc.xref_object(_xref))
+    _bname = _base.group(1) if _base else str(_xref)
+    for _cid, _uni, _expect, _drawn in _font_bad_cids(_xref):
+        fail(f"GLYPH GATE font {_bname} (first p{_font_firstpage.get(_xref, '?')}) "
+             f"CID {_cid} U+{_uni:04X} {chr(_uni)!r}: cmap={_expect!r} drawn={_drawn!r}")
+_seen_glyph_fails = set()
+for _pno, _page in enumerate(doc, 1):
+    _cand = {}
+    for _f in _page.get_fonts(full=True):
+        _cand.setdefault(_f[3].split("+")[-1], []).append(_f[0])
+    for _blk in _page.get_text("dict")["blocks"]:
+        for _ln in _blk.get("lines", []):
+            for _sp in _ln.get("spans", []):
+                _xrefs = _cand.get(_sp["font"], [])
+                for _ch in _sp["text"]:
+                    if _ch.isspace():
+                        continue
+                    _cp = ord(_ch)
+                    _ok_glyph = any((_font_cmap.get(_x, {}).get(_cp) not in (None, ".notdef")
+                                     and _font_cmap.get(_x, {}).get(_cp) in _font_ink.get(_x, set()))
+                                    for _x in _xrefs)
+                    if not _ok_glyph:
+                        _key = (_pno, _sp["font"], _cp)
+                        if _key not in _seen_glyph_fails:
+                            _seen_glyph_fails.add(_key)
+                            fail(f"GLYPH GATE p{_pno} font={_sp['font']} U+{_cp:04X} {_ch!r} "
+                                 f"snippet={_sp['text'][:80]!r}")
+ok(f"glyph coverage gate: {len(_font_cmap)} embedded fonts verified (cmap + CIDToGIDMap + every span)")
+
 # TOC bookmarks vs actual heading pages
 toc = doc.get_toc()
 for lvl, title, pg in toc:

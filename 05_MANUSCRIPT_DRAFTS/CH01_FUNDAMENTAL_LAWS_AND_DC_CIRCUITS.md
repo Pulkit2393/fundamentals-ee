@@ -72,22 +72,22 @@ Every circuit in this book is built from six ideal elements.
 Picture each element by its `v-i` graph: voltage `v` vertical, current `i` horizontal, current arrow entering the `+` terminal (passive sign convention).
 
 ```
-ideal resistor          ideal voltage source      ideal current source
-v ^     / slope=R    v ^  | v=Vs (any i)
-  |     /                 |Vs |                      |
-  |    /                  +---+--                 +---+--+
-  +-------> i             i = Is (any v): horizontal line
-                          +-------> i             +-------> i
+Ideal resistor          Ideal voltage source    Ideal current source
+v ^       / slope=R     v ^                     v ^        | i=Is
+  |      /                |--------- v=Vs         |        |
+  |     /                 |                       |        |
+  |    /                  |                       |        |
+  +----> i                +----> i                +--------+--> i
 ```
 
 - **Resistor:** `v = iR`, a straight line through the origin. It absorbs power.
-- **Ideal voltage source:** `v = Vs` no matter what current flows. The graph is a vertical line. It can absorb a negative power (deliver) when current leaves its `+` terminal.
-- **Ideal current source:** `i = Is` no matter what voltage appears across it. The graph is a horizontal line.
+- **Ideal voltage source:** `v = Vs` no matter what current flows. The graph is a horizontal line at height `v = Vs` (parallel to the horizontal `i`-axis, just like a short circuit `v = 0`). It can absorb a negative power (deliver) when current leaves its `+` terminal.
+- **Ideal current source:** `i = Is` no matter what voltage appears across it. The graph is a vertical line at `i = Is` (parallel to the vertical `v`-axis, just like an open circuit `i = 0`).
 - **Open circuit:** `i = 0` at any `v` (infinite resistance; the vertical axis itself).
 - **Short circuit:** `v = 0` at any `i` (zero resistance; the horizontal axis itself).
 - **Dependent source:** like an independent source, but its value is set by another voltage or current in the circuit, e.g. `v = mu x v_control`. Its graph is the same shape, but the line moves when the controlling quantity moves.
 
-Read any `v-i` picture with one question: *what stays constant as the other quantity is free to change?* Constant voltage means a vertical source line; constant current means a horizontal source line. This one picture prevents most beginner sign errors, because the passive sign convention is already drawn into every graph.
+Read any `v-i` picture with one question: *what stays constant as the other quantity is free to change?* Constant voltage means a **horizontal** source line; constant current means a **vertical** source line. This one picture prevents most beginner sign errors, because the passive sign convention is already drawn into every graph.
 
 **Worked Example 1.1 — resistor power.**
 

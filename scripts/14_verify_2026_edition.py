@@ -45,7 +45,7 @@ for p in doc:
         font_names.add(f[3])
 print("embedded fonts:", sorted(font_names))
 joined = " ".join(font_names)
-for want in ("Inter", "SourceSerif4", "STIXTwoMath", "JetBrainsMono"):
+for want in ("Inter", "SourceSerif4", "STIXTwoMath", "DejaVuSansMono"):
     check(want in joined, f"font embedded: {want}")
 check("Arial" not in joined, "no Arial fallback font")
 

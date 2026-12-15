@@ -88,3 +88,67 @@ Anchor change (transparent, Phase D.1):
 - Figure PNGs audited: **58**; QR codes decoded and URL-verified: **28**
 - PDF 14.2 MB, DOCX 12.8 MB (both under the 100 MB hosting limit; bundle copies
   synced to `09_GITHUB_PUBLISH_BUNDLE/` and `09_GITHUB_PUBLISH_BUNDLE/docs/downloads/`)
+
+## Hotfix pass — Page 23 physics swap, mangled §1.1.4 diagram, monospace tofu risk
+
+Visual inspection of Page 23 found three defects that `get_text()` checks
+cannot see. All fixed at root cause; no check weakened (one font-stack anchor
+retargeted, item 5).
+
+1. **Swapped v–i physics (§1.1.4 + one Ch. 2 instance).** With voltage `v`
+   vertical and current `i` horizontal, an ideal voltage source (`v = Vs`) is
+   a **horizontal** line and an ideal current source (`i = Is`) is a
+   **vertical** line. The bullets, closing recap, and ASCII labels had them
+   reversed; the Ch. 2 superposition proof repeated the swap ("vertical line
+   that does not pass through the origin" for `v = Vs`). All five sites now
+   read correctly ("Constant voltage means a **horizontal** source line;
+   constant current means a **vertical** source line."). Book-wide
+   horizontal/vertical sweep (CH00–CH12, APP_A–APP_C) found no other instance.
+   The 3-panel ASCII diagram was redrawn (≤72 cols, aligned columns verified):
+   resistor diagonal `slope=R`, voltage-source horizontal at `v=Vs`,
+   current-source vertical at `i=Is`, each with `v ^` / `+----> i` axes.
+   Edits applied identically to `05_MANUSCRIPT_DRAFTS/` and
+   `print_ready_chapters/` (builder source). `scripts/13` was deliberately
+   **not** re-run: it is not idempotent on APP_C (re-running mangles the
+   worked-example index); hand-sync keeps the diff to the five corrected sites.
+2. **Literal `-` bullets** rendered as hyphen paragraphs. Builder bullet
+   prefix is now `•` (all chapters).
+3. **Monospace missing-glyph (tofu) risk, book-wide.** Fenced schematics used
+   JetBrains Mono (61/78 book glyphs) relying on fpdf2's implicit fallback.
+   Builder now embeds **DejaVu Sans Mono** (70/78; Menlo best face 69/78,
+   Courier New 53/78 — DejaVu maximum; `assets/fonts/static/DejaVuSansMono*.ttf`
+   + `LICENSE_DEJAVU.txt`) and splits fenced lines **per-character**: glyphs
+   absent from the mono cmap go to STIX Two Math (78/78), each run positioned
+   at `character_index × mono_advance` so columns stay aligned. Builder warns
+   if any fence glyph is missing from both faces (0 occurrences).
+4. **Verifier glyph gate** (`verify_release_pdf_docx.py`): every embedded font
+   is extracted (`extract_font` + `fontTools` cmap); every ToUnicode CID must
+   map through CIDToGIDMap to that cmap glyph (present, non-`.notdef`, with
+   ink); every span on every page must find a real glyph for each
+   non-whitespace character in its font family. Failures report page, font,
+   codepoint, and snippet. The gate passes the pre-hotfix PDF with 0 false
+   positives (its maps were internally consistent — the hotfix removes the
+   implicit-fallback fragility rather than repairing broken maps) and the
+   rebuilt PDF with 0 failures.
+5. **Anchor change (transparent):** `scripts/14_verify_2026_edition.py`
+   embedded-font expectation `JetBrainsMono` → `DejaVuSansMono`, because the
+   prescribed font switch replaces the mono face. Substantive gates
+   (no-Arial, glyph presence, bundle parity) unchanged.
+
+Convergence: first hotfix master run failed the 2026 stage (stale font anchor
++ unsynced bundle PDF) and reset the streak; after the anchor retarget and
+download sync, **two consecutive clean rebuild + `verify_master_release.py`
+runs** (`RELEASE_CLEAN_RUN_1.log`, `RELEASE_CLEAN_RUN_2.log`) each finished
+**0 errors, 0 warnings, exit 0** (all six stages PASS).
+
+Visual evidence (PNG renders inspected after rebuild): Page 23 (§1.1.4
+diagram + bullets + Worked Example 1.1 `[4 Ω]`), p.41 (Ch. 2, `∥ Ω`), p.70
+(Ch. 4, `∠ ∥ Ω`), p.104 (Ch. 7, `ℛ ℘ μ`), p.148 (Ch. 10 ASCII schematic, `∥`),
+p.194 (App. A, `∥ Ω β ×`) — zero tofu boxes, monospace columns aligned.
+
+Release state after hotfix: PDF **246 pp**, 14,263,183 bytes; DOCX
+12,788,627 bytes; complete Markdown regenerated. Build, `docs/downloads/`,
+and bundle downloads are byte-identical (SHA-256 verified). All **27**
+`?qr=` shortcodes from `qr_config.json` present in `docs/index.html`/`docs/`
+with QR PNGs in `06_BOOK_ASSETS/qrcodes/`; scratch file `verify_live_qrs.py`
+absent (stale `.pyc` removed).
