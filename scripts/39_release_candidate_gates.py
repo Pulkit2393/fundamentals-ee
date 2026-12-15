@@ -118,7 +118,7 @@ check(p1118.count('90774.3072') >= 2 and '90782.8' not in tpc,
 check(all(seg_of(f'PA.{n}').count('1. Formula:') == 1
           and seg_of(f'PA.{n}').count('2. Substitution:') == 1
           for n in (11, 12, 13, 14)), 'RC2e PA.11-PA.14 have Formula+Substitution')
-check('79.6875' in seg_of('PA.12') and '-2.0000' in seg_of('PA.13')
+check('79.6875' in seg_of('PA.12') and '-2 V' in seg_of('PA.13')
       and '103.1864' in seg_of('PA.14'), 'RC2f PA.12/13/14 SymPy values present')
 check('C1·cos' in seg_of('P3.16') and 'C1 = 0' in seg_of('P3.16'),
       'RC2g P3.16 sine coefficient naming unambiguous')

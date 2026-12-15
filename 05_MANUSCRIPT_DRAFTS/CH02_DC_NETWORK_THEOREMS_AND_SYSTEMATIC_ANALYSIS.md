@@ -34,7 +34,7 @@ Resistors, inductors and capacitors are linear elements here.
 Diodes and saturated cores are not.
 Appendix A handles device nonlinearity separately.
 
-**Structural proof (superposition).** Linearity means two things: scaling (response to `k·x` is `k` times response to `x`) and adding (response to `x1 + x2` is the sum of responses). Every resistor, source and dependent source in a linear network obeys both, and KCL/KVL are linear equations, so the node-voltage vector of the full circuit is the sum of the node-voltage vectors with each independent source acting alone. Deactivating the other independent sources (shorting voltage sources, opening current sources) is exactly "acting alone" for those elements. Superposition is therefore not a trick: it is linearity read as a solving strategy.
+**Structural proof (superposition).** Write every nodal equation of the circuit as one matrix equation `A·x = b`, where `x` collects the node voltages. Two facts do all the work. (1) The matrix `A` is built only from passive elements and dependent sources — resistors, and the coefficients that dependent sources contribute — because KCL at a node always has the form "(conductances)·(voltages)" for every branch that is not an independent source. (2) The right-hand side `b` is built only from the independent sources: each independent voltage source contributes its `V/R` terms, each independent current source its current. The sources enter `b` additively, so with several independent sources `b = b1 + b2 + ...`, one contribution per source. The solution is `x = A⁻¹·b = A⁻¹·(b1 + b2 + ...) = A⁻¹b1 + A⁻¹b2 + ...`. Each term `A⁻¹bk` is exactly the solution with only source `k` active and the others deactivated (a shorted voltage source contributes nothing to `b`; an opened current source likewise). That is the whole proof, and it explains the method's rules in plain words: *independent sources take turns acting alone because they are the only things in `b`; dependent sources stay in every sub-circuit forever because they live inside `A`, never in `b`.* Note the subtlety the matrix makes obvious: an independent voltage source `v = Vs` is not itself a linear element (its graph is a vertical line that does not pass through the origin) — superposition works anyway, because the source only shifts the right-hand side of a linear system.
 
 ### 2.1.2 Worked circuit used three times
 
@@ -53,6 +53,16 @@ Load current is `VA/4 = 1.7143 A` downward.
 **Worked Example 2.1 — superposition.**
 
 **Problem:** Node A joins a 12 V source through 2 Ω and a 6 V source through 1 Ω, with a 4 Ω load from A to ground. Find VA by superposition.
+
+```
+node A to ground [4 Ω load]; A fed by 12 V (+) via [2 Ω] and by 6 V (+)
+via [1 Ω]
+superposition: (a) 12 V alone (6 V shorted), (b) 6 V alone (12 V
+shorted)
+```
+
+Plan: solve each single-source sub-circuit, add node voltages.
+
 
 **Solution:**
 
@@ -78,14 +88,59 @@ Sum: VA = 3.4286 + 3.4286 = 6.8571 V
 
 ### 2.1.3 Matrix formulation: nodal equations as Gv = i
 
-Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections. Cramer's rule (Chapter 0) solves such systems determinant by determinant — exact but blind; Gaussian elimination solves the same system by operations that scale to large networks. For larger systems the same matrix is solved by Gaussian elimination (Chapter 0, Section 0.5.2); Modified Nodal Analysis extends it with source currents as extra unknowns where a voltage source meets a node directly. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
+Nodal analysis writes one KCL equation per node. Stacked, they form a linear system `Gv = i`: `G` is the conductance matrix (self-conductances on the diagonal, negative mutual conductances off it, for resistive networks), `v` the node-voltage vector, and `i` the vector of independent current-source injections. Gaussian elimination (Chapter 0, Section 0.5.2) solves the system by row operations that scale to large networks; Cramer's rule (Chapter 0, Section 0.5.1) is retained there for 2×2 systems only and is not used on matrices of this size. Modified Nodal Analysis extends it with source currents as extra unknowns where a voltage source meets a node directly. The theorem content is identical: the matrix form is nodal analysis with the bookkeeping made explicit, and `det(G) = 0` would signal a singular network (redundant nodes or inconsistent sources).
+
+**Common trap:** superposing powers of the sub-circuits — only voltages/currents superpose. (See also the Common Errors Clinic, Section 2.10.)
+
+**Worked Example 2.2 — a conductance matrix built entry by entry, with a dependent source.**
+
+**Problem:** Nodes A, B, C (ground is reference). A 12 V source reaches A through 2 Ω; A–B 3 Ω; B–C 4 Ω; B–ground 6 Ω; C–ground 5 Ω; A–ground 4 Ω. A dependent current source injects `0.05·VA` (amperes per volt) from ground into B. Write `Gv = i` and solve by Gaussian elimination.
+
+```
+nodes A, B, C above ground rail; C is reference-defined node network:
+12 V (+)—[2 Ω]—A; A—B [3 Ω]; B—C [4 Ω]; B—gnd [6 Ω]; C—gnd [5 Ω]; A—gnd
+[4 Ω]
+dependent source: injects 0.05·VA from ground into node B
+```
+
+Plan: build G row by row — self-conductances on diagonal, −mutual off it.
+
+
+**Solution:**
+
+1. KCL at A (currents leaving positive): `(VA−12)/2 + VA/4 + (VA−VB)/3 = 0`, i.e. `1.0833VA − 0.3333VB = 6`.
+2. KCL at B with the dependent injection entering: `(VB−VA)/3 + VB/6 + (VB−VC)/4 − 0.05VA = 0`, i.e. `−0.3833VA + 0.7500VB − 0.2500VC = 0`.
+3. KCL at C: `−0.2500VB + 0.4500VC = 0`.
+4. Stacked:
+
+```
+[ 1.0833  −0.3333   0     ] [VA]   [6]
+[−0.3833   0.7500  −0.2500] [VB] = [0]
+[ 0       −0.2500   0.4500] [VC]   [0]
+```
+
+Note `G12 = −0.3333 ≠ G21 = −0.3833`: the dependent source sits in row B only, so G loses the symmetry that passive reciprocal networks enjoy (G equals its transpose). Symmetry is a property to check, never an assumption.
+5. Eliminate: from row 3, `VC = (0.25/0.45)VB = 0.5556VB`. Row 2 becomes `−0.3833VA + 0.6111VB = 0`, so `VB = 0.6273VA`. Row 1: `(1.0833 − 0.3333×0.6273)VA = 0.8742VA = 6`.
+6. `VA = 6.86 V`, `VB = 4.31 V`, `VC = 2.39 V`.
+
+**Engineering check:** Row audit: `1.0833(6.8631) − 0.3333(4.3050) = 6.000` ✓; `−0.3833(6.8631) + 0.7500(4.3050) − 0.2500(2.3917) = 0.000` ✓; `−0.2500(4.3050) + 0.4500(2.3917) = 0.000` ✓.
 
 
 ### 2.1.4 Supernode and supermesh analysis
 
-**Worked Example 2.17 — supernode analysis.**
+**Common trap:** letting the dependent source break matrix symmetry without noticing the asymmetric entry. (See also the Common Errors Clinic, Section 2.10.)
+
+**Worked Example 2.3 — supernode analysis.**
 
 **Problem:** Node A connects to a 12 V source through 2 Ω and to ground through 8 Ω. Node B connects to ground through 6 Ω. A 4 V source connects directly between A and B (positive terminal at A). Find `VA` and `VB`.
+
+```
+node A fed by 12 V via [2 Ω], A-to-ground [8 Ω]; node B-to-ground [6 Ω]
+4 V source connects A (+) to B directly — A and B form one supernode
+```
+
+Plan: supernode KCL around A+B together; the 4 V fixes VA − VB = 4.
+
 
 **Solution:**
 
@@ -99,9 +154,20 @@ Nodal analysis writes one KCL equation per node. Stacked, they form a linear sys
 
 **Engineering check:** Node currents: `(8.4211 − 12)/2 = −1.7895 A` (actually entering A from the 12 V branch), `8.4211/8 = 1.0526 A` leaving via 8 Ω, `4.4211/6 = 0.7368 A` leaving via 6 Ω; leaving total `1.7895 A` equals entering. ✓
 
-**Worked Example 2.18 — supermesh analysis.**
+**Common trap:** writing two KCL equations for a supernode instead of one combined equation plus VA−VB = 4. (See also the Common Errors Clinic, Section 2.10.)
+
+**Worked Example 2.4 — supermesh analysis.**
 
 **Problem:** Two meshes share a middle branch containing a 2 A current source directed downward. Mesh 1 (left) contains a 12 V source in its left arm, positive terminal at the top (a rise for clockwise mesh-1 travel), and a 2 Ω resistor in its top arm. Mesh 2 (right) contains a 4 Ω load in its right arm. Both mesh currents are clockwise. Find both mesh currents and the voltage across the current source.
+
+```
+two meshes share middle branch with 2 A source pointing DOWN
+mesh1 clockwise left: 12 V rise; mesh2 right: supermesh around the
+shared current source
+```
+
+Plan: supermesh KVL around the outside of the two meshes.
+
 
 **Solution:**
 
@@ -115,6 +181,7 @@ Nodal analysis writes one KCL equation per node. Stacked, they form a linear sys
 
 **Engineering check:** Outer-boundary audit: drops `2 × 3.3333 + 4 × 1.3333 = 6.6667 + 5.3333 = 12 V` balance the source. ✓
 
+**Common trap:** treating the shared current source as two independent mesh currents. (See also the Common Errors Clinic, Section 2.10.)
 
 ## 2.2 Thevenin equivalent
 
@@ -140,9 +207,18 @@ Step two: find open-circuit voltage by nodal or mesh analysis.
 Step three: find `Rth` by deactivation, or by the external test-source method (`Rth = vtest/itest`, independent sources deactivated, dependent sources active) when dependent sources block deactivation. (`V_oc/I_sc` works only when `Isc ≠ 0`.)
 Step four: reconnect the load to `Vth` in series with `Rth` and solve one loop.
 
-**Worked Example 2.2 — Thevenin equivalent of the Section 2.1 circuit.**
+**Worked Example 2.5 — Thevenin equivalent of the Section 2.1 circuit.**
 
 **Problem:** Remove the 4 Ω load. Find the Thevenin equivalent (Vth and Rth) at the load terminals.
+
+```
+running circuit of 2.1 with [4 Ω load] REMOVED: terminals A–ground open
+Vth = open-circuit VA; Rth by deactivating independents (no dependent
+sources here)
+```
+
+Plan: Voc first, then resistance seen from the open terminals.
+
 
 **Solution:**
 
@@ -170,6 +246,8 @@ Load current: I = Vth/(Rth + 4) = 8/4.6667 = 1.7143 A
 
 **Engineering check:** One division replaced a fresh nodal solution. ✓
 
+**Common trap:** computing Rth with the load still attached. (See also the Common Errors Clinic, Section 2.10.)
+
 ## 2.3 Norton equivalent
 
 ### 2.3.1 Statement
@@ -177,7 +255,7 @@ Load current: I = Vth/(Rth + 4) = 8/4.6667 = 1.7143 A
 The same network also behaves like:
 
 ```
-one current source IN in parallel with one resistance RN
+one current source IN, in parallel with one resistance RN
 ```
 
 `RN = Rth` always.
@@ -187,13 +265,22 @@ Choose the form matching the load connection.
 Series loads favour Thevenin.
 Parallel loads favour Norton.
 
-**Worked Example 2.3 — Norton equivalent.**
+**Worked Example 2.6 — Norton equivalent.**
 
-**Problem:** From Worked Example 2.2, find the Norton equivalent of the same network.
+**Problem:** From Worked Example 2.5, find the Norton equivalent of the same network.
+
+```
+same terminals as 2.5: Norton = current source IN from A to ground ∥ RN
+= Rth
+IN = Vth/Rth (short-circuit current)
+```
+
+Plan: convert the Thevenin pair just found.
+
 
 **Solution:**
 
-1. From Worked Example 2.2: `IN = 8/0.6667 = 12 A`, `RN = 0.6667 Ω`.
+1. From Worked Example 2.5: `IN = 8/0.6667 = 12 A`, `RN = 0.6667 Ω`.
 
 2. Current divider into the 4 Ω load:
 
@@ -205,6 +292,8 @@ I = 12 × 0.6667/(0.6667 + 4) = 1.7143 A
 
 **Engineering check:** Three independent routes agreeing is strong verification. ✓
 
+**Common trap:** reversing Norton arrow direction (IN flows from A to ground through the parallel RN). (See also the Common Errors Clinic, Section 2.10.)
+
 ## 2.4 Source transformation
 
 A voltage source `V` in series with `R` equals a current source `V/R` in parallel with `R`.
@@ -213,9 +302,18 @@ Transformation lets you move sources across a circuit to simplify it.
 Direction matters.
 The current source arrow points toward the positive terminal of the original voltage source.
 
-**Worked Example 2.4 — transformation.**
+**Worked Example 2.7 — transformation.**
 
 **Problem:** 12 V in series with 2 Ω. Find the equivalent current source.
+
+```
+source transformation: [12 V source (+) in series 2 Ω] ≡ [current source
+6 A into top node ∥ 2 Ω]
+terminal behaviour identical; internal power differs
+```
+
+Plan: IN = V/R, parallel resistor unchanged.
+
 
 **Solution:**
 
@@ -226,6 +324,8 @@ The current source arrow points toward the positive terminal of the original vol
 3. Terminal voltage and load current are identical.
 
 **Engineering check:** Only the internal drawing differs. ✓
+
+**Common trap:** equating internal dissipation of source-transformed equivalents (terminal-only equivalence). (See also the Common Errors Clinic, Section 2.10.)
 
 ## 2.5 Maximum power transfer
 
@@ -240,9 +340,18 @@ Maximum load power is:
 P_max = Vth² / (4 Rth)
 ```
 
-**Worked Example 2.5 — maximum power.**
+**Worked Example 2.8 — maximum power.**
 
 **Problem:** For the running circuit: `Vth = 8 V`, `Rth = 0.6667 Ω`. Find the load resistance for maximum power transfer and the maximum power.
+
+```
+Thevenin source Vth = 8 V, Rth = 0.667 Ω driving variable load RL to
+ground
+PL(RL) peaks where RL = Rth (efficiency then 50%)
+```
+
+Plan: match condition directly; power from the divider.
+
 
 **Solution:**
 
@@ -264,6 +373,8 @@ Maximum power: P_max = 64 / (4 × 0.6667) = 24 W
 
 **Engineering check:** §2.10.3 contrasts match with efficient operation. ✓
 
+**Common trap:** choosing RL = Rth for maximum *efficiency* — that condition gives 50% efficiency (max power). (See also the Common Errors Clinic, Section 2.10.)
+
 ## 2.6 Dependent sources `[Advanced Extension]`
 
 A dependent (controlled) source value is set by another voltage or current.
@@ -272,37 +383,65 @@ Dependent sources stay active during superposition and Thevenin deactivation.
 KCL or KVL writes itself once the controlling variable is expressed in node voltages.
 No new law is needed.
 
-**Worked Example 2.19 — Thevenin resistance by test source (dependent sources only).**
+### 2.6.1 Thevenin with a dependent source `[Advanced Extension]`
 
-**Problem:** A one-port contains an 8 Ω resistor between terminals A–B in parallel with a dependent current source directed from B to A with value `0.1·VAB` (VAB is the terminal voltage). There are no independent sources. Find `Rth` at the terminals.
+Dependent sources block plain deactivation.
+The ratio `Rth = Voc/Isc` is valid only when `Isc ≠ 0`: with no independent source present both `Voc` and `Isc` are zero, and a balanced port can give `Voc = Isc = 0` even with live sources, so the ratio can be `0/0` — indeterminate, not a resistance. The general method is the external test source: deactivate every independent source (voltage sources shorted, current sources opened), leave the dependent sources active, apply a test voltage `vtest` at the load terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The two worked examples immediately below apply this directly: first with an independent source present (cross-checked against direct nodal analysis), then with none at all, where `Voc/Isc` is `0/0` and only the test source survives.
+
+**Worked Example 2.9 — dependent-source Thevenin.**
+
+**Problem:** Node `A` receives 12 V through 3 Ω. A dependent current source draws `0.2 VA` from `A` to ground. Load is 6 Ω from `A` to ground. Find Vth and Rth at node A with the dependent source present.
+
+```
+node A fed by 12 V via [3 Ω]; dependent source draws 0.2·VA from A to
+ground
+load terminals A–ground; 6 Ω load shown dashed for the final step
+```
+
+Plan: open-circuit VA for Vth; test source (12 V killed) for Rth.
+
 
 **Solution:**
 
-1. Open-circuit test: with no excitation, `VAB = 0`, so the dependent source is also zero: `Voc = 0`. Short-circuit test likewise gives `Isc = 0`. The ratio `Voc/Isc` is `0/0` — undefined, which is exactly why this method is needed.
+1. Open circuit (load removed): `(V-12)/3 + 0.2V = 0` gives `Vth = 7.50 V`.
 
-2. Test-source method: deactivate independent sources (there are none to deactivate), apply `vtest` at A–B, and measure the drawn current `itest`. KCL at A: `itest` supplies the resistor current `vtest/8` minus the upward dependent source `0.1·vtest`: `itest = vtest/8 − 0.1·vtest = 0.025·vtest`.
+2. Short circuit: `VA = 0`, dependent source is zero, short current is `12/3 = 4 A`.
 
-3. `Rth = vtest/itest = 1/0.025 = 40 Ω`.
+```
+Rth = 7.5/4 = 1.875 Ω
+```
 
-**Engineering check:** The dependent source acts as a negative conductance of `−0.1 S` in parallel with the 8 Ω (`0.125 S`): net `0.025 S` is the reciprocal of 40 Ω. ✓
+3. Load current: `7.5/(1.875 + 6) = 0.9524 A`. Node voltage: `0.9524 × 6 = 5.7143 V`.
 
-**Worked Example 2.6 — dependent current source.**
+**Engineering check:** *Direct check:* KCL `(5.7143-12)/3 + 5.7143/6 + 0.2(5.7143) = -2.0952 + 0.9524 + 1.1429 = 0.0001` (rounding) ✓
 
-**Problem:** Node `A` receives 12 V through 3 Ω. A 6 Ω resistor goes from `A` to ground. A dependent current source draws `0.25 × VA` amperes from `A` to ground. Find `VA`.
+**Common trap:** killing the dependent source when finding Rth — only independents are deactivated. (See also the Common Errors Clinic, Section 2.10.)
+
+**Worked Example 2.10 — Thevenin resistance with no independent source at all.**
+
+**Problem:** A port consists of a 10 Ω resistor from node A to ground, in parallel with a dependent current source directed from ground into A, value `0.2·VA`. There is no independent source anywhere. Find `Vth` and `Rth` at the port.
+
+```
+        A o----+
+        |      |
+       10Ω   ↑ 0.2·VA (into A)
+        |      |
+  gnd --+------+--
+```
+
+**Plan:** With no independent source, `Voc = 0` and `Isc = 0`, so `Voc/Isc` is `0/0` — useless. Apply a test voltage and measure the current it draws.
 
 **Solution:**
 
-1. KCL at `A` (currents leaving):
+1. `Vth = Voc = 0` (no independent source can lift the port; the zero state is a solution, and linearity makes it the only one).
+2. Test source: apply `vtest` at A, kill nothing (there is nothing independent to kill), leave dependent source alive. KCL at A: currents leaving A sum to the injected `itest`: `vtest/10 = itest + 0.2·vtest`.
+3. So `itest = vtest·(0.1 - 0.2) = -0.1·vtest`, and `Rth = vtest/itest = -10 Ω`.
+4. *Cross-check by direct BVP:* connect a load `RL` drawing `VA/RL`. KCL: `VA/RL + VA/10 = 0.2·VA` → `VA(0.2 - 0.1 - 1/RL) = 0` → nonzero `VA` exists only if `RL = 10 Ω` exactly — the port behaves as a `0 V` source in series with `-10 Ω`, which presents exactly that singular load. ✓
 
-```
-(VA - 12)/3 + VA/6 + 0.25 VA = 0
-```
+**Engineering check:** the negative sign is physical, not a mistake: the dependent source pushes current *into* any external test source, so the port delivers power like an amplifier output in its active region (or an oscillator tank at threshold). A negative `Rth` means the linear model is an active device — handle load stability with care.
 
-2. Multiply by 12: `4VA - 48 + 2VA + 3VA = 0`, so `9 VA = 48`.
+**Common trap:** deactivating the dependent source "to find Rth" gives `+10 Ω` — the resistance of a different, passive circuit that does not exist here.
 
-3. `VA = 5.3333 V`. Dependent source current: `0.25 × 5.3333 = 1.3333 A`.
-
-**Engineering check:** Entering current `(12 - 5.3333)/3 = 2.2222 A`. Leaving: `5.3333/6 + 1.3333 = 0.8889 + 1.3333 = 2.2222 A` ✓.
 ## 2.7 Delta-star transformation
 
 Three-terminal resistor groups appear as delta (Δ) or star (Y).
@@ -310,9 +449,17 @@ Balanced groups convert by simple factors.
 Delta to star: divide each delta resistor by 3.
 Star to delta: multiply each star resistor by 3.
 
-**Worked Example 2.7 — conversion both ways.**
+**Worked Example 2.11 — conversion both ways.**
 
 **Problem:** A delta with three 30 Ω resistors. Find the equivalent balanced star.
+
+```
+delta: three [30 Ω] branches A–B, B–C, C–A (triangle)
+→ star: three arms from centre N to A, B, C
+```
+
+Plan: balanced Δ→Y divides each branch by 3.
+
 
 **Solution:**
 
@@ -328,6 +475,8 @@ Star to delta: multiply each star resistor by 3.
 
 **Engineering check:** Balanced limit `Z/3` per arm ✓ against step 2 (10 Ω star ↔ 30 Ω delta); the unbalanced corner-product form is verified by terminal resistances agreeing in both conversion directions. ✓
 
+**Common trap:** dividing star→delta by 3 (it multiplies); direction of conversion matters. (See also the Common Errors Clinic, Section 2.10.)
+
 ## 2.8 Reciprocity, substitution and Tellegen: statements
 
 **Substitution theorem.** Any branch can be replaced by a source of equal voltage (or current) without changing other branches.
@@ -337,9 +486,19 @@ It justifies replacing a load by its Thevenin source.
 transfer impedance is equal in both directions: `z12 = z21`.
 Response at port 2 to excitation at port 1 mirrors the reverse experiment.
 
-**Worked Example 2.8 — reciprocity check.**
+**Worked Example 2.12 — reciprocity check.**
 
 **Problem:** T-network: series arm 2 Ω at port 1, shunt 3 Ω, series arm 5 Ω at port 2. Find the short-circuit current in each direction and verify reciprocity.
+
+```
+T-network: port1 (+)—[2 Ω]—node M—[5 Ω]—port2 (+); M-to-bottom-rail [3
+Ω]
+reciprocity test: drive one port with 12 V, short the other, compare Isc
+both ways
+```
+
+Plan: solve each directional short-circuit test; currents must match.
+
 
 **Solution:**
 
@@ -359,14 +518,14 @@ Response at port 2 to excitation at port 1 mirrors the reverse experiment.
 
 8. Short-circuit current: `Isc,r = 2.3226/2 = 1.1613 A`.
 
-9. Equal 12 V drives give equal short-circuit currents (1.1613 A both ways), so the transfer admittance `Isc/12 = 0.096774 S` is identical in the two directions, exactly as reciprocity requires (`y12 = y21`, equivalent here to `z12 = z21`).
+9. Equal 12 V drives give equal short-circuit currents (1.1613 A both ways), so the transfer admittance `Isc/12 = 0.0968 S` is identical in the two directions, exactly as reciprocity requires. Naming matters: this short-circuit experiment measures the transfer admittance `y21`, so the equality proved here is `y12 = y21`. The open-circuit statement `z12 = z21` is the same reciprocity in the inverted parameter set, equivalent only when both sets exist — i.e. when the Y matrix is invertible (non-zero determinant) so that `Z = Y⁻¹` can be formed at all.
 
 **Engineering check:** The shared 3 Ω arm is the only coupling path between the ports, which is why the two directions must agree. ✓
 
 
-**Tellegen's theorem.** In any circuit, sum over branches of `v_k i_k` = 0 with consistent reference directions.
-It is power balance generalised to every branch.
-Chapter 4 presents ordinary power balance directly from the phasor product, without invoking the theorem.
+**Tellegen's theorem (the topological form).** Take any graph. Take *any* set of branch voltages `{v_k}` that satisfies KVL on that graph, and *any* set of branch currents `{i_k}` that satisfies KCL on the *same* graph. Then `Σ v_k·i_k = 0` — identically, whatever elements sit in the branches, and even if the voltages come from one circuit at time `t1` and the currents from a completely different circuit at time `t2`. Only the two laws, never the element laws, are used. **Corollary (power conservation):** set `t1 = t2` on the real circuit, so every `v_k·i_k` is a genuine branch absorbed power, and the theorem becomes ordinary instantaneous power balance: total absorbed power is zero at every instant. Three-line audit that catches sign errors faster than any other check: (1) list every branch absorbed power with passive signs; (2) sum them; (3) if the sum is not zero, a sign is wrong somewhere — find it before doing anything else. Section 2.9.1 audits the Section 2.1 circuit this way numerically.
+
+**Common trap:** comparing short-circuit currents from different test voltages without normalising. (See also the Common Errors Clinic, Section 2.10.)
 
 ## 2.9 Choosing a method `[Advanced Extension]`
 
@@ -379,82 +538,45 @@ Chapter 4 presents ordinary power balance directly from the phasor product, with
 | Dependent sources present | Nodal or mesh, then test-source `Rth = vtest/itest` if Thevenin needed |
 | Balanced three-terminal group | Delta-star conversion |
 
-Graph viewpoint (extension): branches and nodes form a graph.
-A tree spans all nodes with the fewest branches.
-Tie-set (fundamental loop) matrices write every KVL equation at once.
-Cut-set matrices write every KCL equation at once.
-Computer circuit simulators solve exactly those matrix equations.
-Hand analysis in this book is the same mathematics, done transparently.
+Graph viewpoint (extension, named only): branches and nodes form a graph, and every KVL/KCL equation of this chapter is a row of a tie-set (fundamental-loop) or cut-set matrix built from that graph. Simulator software assembles and factorises exactly those matrices; the hand methods above are their small transparent cases. Matrix construction from graphs belongs to advanced network theory and is not worked here.
 
-## 2.10 Deep dives
 
-### 2.10.1 Thevenin with a dependent source `[Advanced Extension]`
-
-Dependent sources block plain deactivation.
-The ratio `Rth = Voc/Isc` is valid only when `Isc ≠ 0`: with no independent source present both `Voc` and `Isc` are zero, and a balanced port can give `Voc = Isc = 0` even with live sources, so the ratio can be `0/0` — indeterminate, not a resistance. The general method is the external test source: deactivate every independent source (voltage sources shorted, current sources opened), leave the dependent sources active, apply a test voltage `vtest` at the load terminals, measure the drawn current `itest`, and read `Rth = vtest/itest`. The worked test-source example in Section 2.6 applies this directly.
-
-**Worked Example 2.9 — dependent-source Thevenin.**
-
-**Problem:** Node `A` receives 12 V through 3 Ω. A dependent current source draws `0.2 VA` from `A` to ground. Load is 6 Ω from `A` to ground. Find Vth and Rth at node A with the dependent source present.
-
-**Solution:**
-
-1. Open circuit (load removed): `(V-12)/3 + 0.2V = 0` gives `Vth = 7.50 V`.
-
-2. Short circuit: `VA = 0`, dependent source is zero, short current is `12/3 = 4 A`.
-
-```
-Rth = 7.5/4 = 1.875 Ω
-```
-
-3. Load current: `7.5/(1.875 + 6) = 0.9524 A`. Node voltage: `0.9524 × 6 = 5.7143 V`.
-
-**Engineering check:** *Direct check:* KCL `(5.7143-12)/3 + 5.7143/6 + 0.2(5.7143) = -2.0952 + 0.9524 + 1.1429 = 0.0001` (rounding) ✓
-
-### 2.10.2 Tellegen balance numerically
+### 2.9.1 Tellegen balance numerically
 
 Section 2.1 circuit power audit (values from Worked Example 2.1):
-12 V source delivers `12 × 2.5714 = 30.8571 W`.
-Absorbed: 2 Ω resistor 13.2245 W, 4 Ω load 11.7551 W, 1 Ω resistor 0.7347 W, 6 V source absorbs 5.1429 W (node voltage `VA = 6.8571 V` exceeds the 6 V emf, reversing the branch current into its positive terminal).
-Total absorbed: `13.2245 + 11.7551 + 0.7347 + 5.1429 = 30.8572 W` (rounding).
+12 V source delivers `12 × 2.5714 = 30.9 W`.
+Absorbed: 2 Ω resistor 13.2 W, 4 Ω load 11.8 W, 1 Ω resistor 0.7347 W, 6 V source absorbs 5.1429 W (node voltage `VA = 6.8571 V` exceeds the 6 V emf, reversing the branch current into its positive terminal).
+Total absorbed: `13.2 + 11.8 + 0.7347 + 5.1429 = 30.9 W` (rounding).
 Generation equals absorption. Tellegen's theorem is bookkeeping with teeth.
 Use it to catch sign errors before they become design errors.
 
-### 2.10.3 Maximum-power curve shape
+### 2.9.2 Maximum-power curve shape
 
 For `Vth = 20 V`, `Rth = 8 Ω`:
 `RL = 4 Ω` gives `P = 400×4/12² = 11.1111 W`.
-`RL = 8 Ω` gives `12.5000 W` (peak).
+`RL = 8 Ω` gives `12.5 W` (peak).
 `RL = 16 Ω` gives `11.1111 W`.
 The curve is symmetric on a log-resistance axis.
 Half-maximum loads sit well away from match.
 Efficiency at match is 50 percent. Away from match, efficiency rises toward 100 percent for large loads while delivered power falls.
 Choose operating points by purpose: signal matching or power efficiency.
 
-### 2.10.4 Pioneer spotlight: Kirchhoff
+### 2.9.3 Pioneer spotlight: Kirchhoff
 
 Gustav Kirchhoff (1824–1887) stated the junction and loop laws in 1845 as a student.
 He was twenty-one.
-Both laws are conservation statements: charge and energy.
+KCL is charge conservation at a node. KVL is not energy conservation: it is the conservative-field statement `∮E·dl ≈ 0` round a lumped loop (Section 1.4.2), and power balance follows only when both laws hold together.
 Every simulator, including the companion sims in this book, solves his equations millions of times per second.
 The rules have needed no correction since.
 
-### 2.10.5 Common errors clinic
-
-- **Deactivating dependent sources.** They stay. Always.
-- **Superposing power.** Currents and voltages superpose; squares do not.
-- **Thevenin resistance by deactivation with dependent sources.** Use the external test source (`Rth = vtest/itest`); `V_oc/I_sc` works only when `Isc ≠ 0`.
-- **Maximum power everywhere.** Power systems optimise efficiency and regulation instead.
-- **Delta-star on unbalanced groups with ÷3.** Balanced shortcut only. Unbalanced needs full formulas.
-
-### 2.10.6 Concept check
+### 2.9.4 Concept check
 
 **Q1.** Norton resistance versus Thevenin resistance? **Answer:** Always equal.
 **Q2.** Source transformation changes terminal behaviour? **Answer:** No. Identical externally.
 **Q3.** Reciprocity requires which elements? **Answer:** Linear bilateral elements (R, L, C); dependent sources break it.
 **Q4.** Fastest method for repeated load trials? **Answer:** Thevenin equivalent.
 
-### 2.10.7 Problem-solving strategy
+### 2.9.5 Problem-solving strategy
 
 1. Count nodes and meshes before calculating anything.
 2. Choose the theorem the question wording hints at.
@@ -465,72 +587,56 @@ Power balance is the classic trap and the student's best audit.
 Total generated power must equal total absorbed power, to rounding.
 If it does not, an arithmetic slip exists. Find it before moving on.
 
-### 2.10.8 Norton equivalent worked
+### 2.9.6 Two-port networks `[Advanced Extension]`
 
-**Worked Example 2.20 — current-source form.**
+A two-port (quadripole) describes any network by its port voltages and currents without opening the box: `V1, I1` at the input pair, `V2, I2` at the output pair (both currents defined *entering* the top terminal of their port). Four parameter sets characterise it; choose by which pair of variables is easiest to impose in the lab:
 
-**Problem:** 12 V source behind 6 Ω, terminal pair across a 4 Ω resistor to ground. Thevenin values are `Vth = 4.80 V`, `Rth = 2.40 Ω`. Find the Norton equivalent at the terminals.
+| Set | Equations | Measure by | Does not exist when |
+|---|---|---|---|
+| Z (impedance) | `V1 = Z11·I1 + Z12·I2`, `V2 = Z21·I1 + Z22·I2` | open-circuit tests (`I2 = 0`, then `I1 = 0`) | the two port currents cannot be chosen independently (single series element: always `I1 = −I2`) |
+| Y (admittance) | `I1 = Y11·V1 + Y12·V2`, `I2 = Y21·V1 + Y22·V2` | short-circuit tests | the two port voltages cannot be chosen independently (single shunt element forces `V1 = V2`) |
+| h (hybrid) | `V1 = h11·I1 + h12·V2`, `I2 = h21·I1 + h22·V2` | input shorted, output open | one test is impractical (impedance too high/low) |
+| ABCD (chain) | `V1 = A·V2 − B·I2`, `I1 = C·V2 − D·I2` | cascading sections | rarely; preferred for cascaded stages |
 
-**Solution:**
+The existence column is the insight beginners miss: a single series resistor `R` between the ports has **no Z matrix** (you cannot impose `I1` and `I2` independently, since KCL forces `I2 = −I1`), but it has Y (`Y11 = Y22 = 1/R`, `Y12 = Y21 = −1/R`) and ABCD. A single shunt resistor has the mirror problem: **no Y matrix**, but Z and ABCD exist. Always ask which tests the network physically allows before choosing parameters. Reciprocity (linear bilateral elements) appears as `Z12 = Z21` and `Y12 = Y21` simultaneously whenever both sets exist.
 
-1. Norton current is the short-circuit current at the terminals: `IN = Vth/Rth = 4.80/2.40 = 2 A`.
+**Worked Example 2.13 — Z and Y of a T-network, terminated.**
 
-2. Norton resistance equals Thevenin resistance: `RN = 2.40 Ω`.
+**Problem:** T-network: 2 Ω series arm at port 1, 3 Ω shunt arm, 5 Ω series arm at port 2. (a) Find Z parameters. (b) Invert to Y and verify reciprocity in both sets. (c) Terminate port 2 in 6 Ω, drive port 1 with 24 V. Find loaded input impedance, input current, output voltage and gain.
 
-3. Verify by direct reasoning: shorting the terminals puts 6 Ω across the 12 V source through the short. The short-circuit current flows through the 6 Ω resistor only, since the 4 Ω is bypassed: `Isc = 12/6 = 2 A`. Agreement confirms the conversion.
+```
+ port1 o--+--2Ω--+---+--5Ω--+--o port2
+          |      |   |       |
+         [+]    3Ω  [V]     6Ω load (part c)
+          |      |   |       |
+ port1 o--+------+---+-------+--o port2
+```
 
-4. Attach any load RL: Norton form computes load current by current division between RN and RL, which is often faster than the Thevenin voltage loop. Choose the form that makes the asked quantity a single division.
-
-5. Source transformation is reversible and chainable: Thevenin → Norton → Thevenin conversions can walk a source across a network, simplifying as it travels. That walking technique solves ladder networks elegantly.
-
-**Engineering check:** Either equivalent is acceptable provided terminal behaviour matches. State which form you present and keep its resistance attached. ✓
-
-### 2.10.9 The balanced bridge
-
-**Worked Example 2.10 — null detection.**
-
-**Problem:** Bridge arms: R1 = 10 Ω, R2 = 20 Ω on one divider; R3 = 5 Ω and unknown Rx on the other. Find Rx at balance.
-
-**Solution:**
-
-1. Balance condition `R1/R2 = R3/Rx`, i.e. `10/20 = 5/Rx`, giving `Rx = 10 Ω`.
-
-2. At balance the detector branch carries no current, so neither its resistance nor the supply voltage enters the result. That independence is why null methods anchor precision measurement: the galvanometer only needs sensitivity, not calibration.
-
-3. Unbalance a single arm by 1 percent and deflection reappears proportionally near balance, giving the bridge its measuring sensitivity. AC bridges extend the idea with reactances and phase balance conditions in impedance bridges such as Maxwell and Hay bridges.
-
-4. Wheatstone bridges with strain gauges convert micro-resistance changes into measurable unbalance voltages (the generic resistive-sensor signal chain is Appendix A, Section A.5.19).
-
-5. Star-delta conversion (Section 2.7) reduces bridge networks with no null arm into solvable ladders.
-
-6. Guard the distinction: conversion solves any bridge; balance condition solves only the null case. Confusing the two is the standard error here.
-
-**Engineering check:** Power balance verification (Section 2.8; Section 2.10.2) closes every network solution: generated equals absorbed, to rounding. ✓
-### 2.10.10 Two-port networks `[Advanced Extension]`
-
-A two-port (quadripole) describes any network by its port voltages and currents without opening the box: `V1, I1` at the input pair, `V2, I2` at the output pair. Four parameter sets characterise it, chosen by which variables are independent.
-
-Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`. Measure Z11 and Z21 with the output open-circuited (I2 = 0); measure Z22 and Z12 with the input open-circuited (I1 = 0).
-
-**Worked Example 2.12 — open-circuit tests.**
-
-**Problem:** Network measures `Z11 = 40 Ω`, `Z21 = 20 Ω` with output open. Drive `I1 = 0.5 A`. Find `V1`, `V2`, and test reciprocity.
+**Plan:** Open-circuit tests give Z directly from the topology; invert the 2×2 for Y; terminate with the standard input-impedance formula, then verify by direct circuit currents.
 
 **Solution:**
 
-1. Input voltage: `V1 = Z11·I1 = 40 × 0.5 = 20 V`.
+1. Output open (`I2 = 0`): all of `I1` flows in the 2 Ω and 3 Ω arms, so `V1 = (2 + 3)·I1` → `Z11 = 5 Ω`. The shunt voltage is `V2 = 3·I1` → `Z21 = 3 Ω`.
+2. Input open (`I1 = 0`): symmetrically `Z22 = 3 + 5 = 8 Ω`, `Z12 = 3 Ω`. Reciprocity: `Z12 = Z21 = 3 Ω` ✓.
+3. `det(Z) = 5×8 − 3×3 = 31`. `Y = Z⁻¹ = (1/31)·[[8, −3], [−3, 5]]`: `Y11 = 0.258 S`, `Y12 = Y21 = −0.0968 S`, `Y22 = 0.161 S`. Reciprocity in Y: `Y12 = Y21` ✓ (the same physical symmetry, inverted).
+4. Terminated (`RL = 6 Ω`): `Zin = Z11 − Z12²/(Z22 + RL) = 5 − 9/14 = 4.36 Ω`. Input current `I1 = 24/4.357 = 5.51 A`.
+5. Shunt-node voltage: `24 − 2×5.508 = 12.98 V`. Output loop current (5 Ω + 6 Ω): `12.98/11 = 1.18 A`, so `V2 = 1.180×6 = 7.08 V`. Loaded gain `V2/V1 = 7.08/24 = 0.295`, versus the open-circuit gain `Z21/Z11 = 3/5 = 0.6`: the load drags the gain down by more than half.
 
-2. Transferred voltage: `V2 = Z21·I1 = 20 × 0.5 = 10 V`.
+**Engineering check:** power in: `24 × 5.508 = 132.2 W`. Absorbed: `2×5.508² + 3×(12.98/3)² + 5×1.180² + 6×1.180² = 60.7 + 56.2 + 6.97 + 8.36 = 132.2 W` ✓.
 
-3. Reciprocity condition for passive bilateral networks: `Z12 = Z21`. A second test with the input open yields Z12 directly; equality confirms a reciprocal network.
+**Common trap:** quoting `Z21/Z11 = 0.6` as "the gain" without naming the termination. A two-port gain is meaningless until the load is stated.
 
-4. Admittance (Y) parameters invert the relation (currents from voltages, short-circuit tests). Hybrid (h) and transmission (ABCD) parameters serve transistor and line modelling respectively.
+**Common trap:** quoting Z21/Z11 = 0.6 as the loaded gain — gain is meaningless without the termination. (See also the Common Errors Clinic, Section 2.10.)
 
-5. Cascading ports multiplies ABCD matrices — composition becomes matrix multiplication, the deep reason the formalism exists.
+## 2.10 Common errors clinic
 
-6. Terminating a port in a load reduces the four parameters to a one-port driving-point impedance by substitution. Every earlier chapter's input impedance is a two-port collapsed this way.
+- **Deactivating dependent sources.** They stay. Always.
+- **Superposing power.** Currents and voltages superpose; squares do not.
+- **Thevenin resistance by deactivation with dependent sources.** Use the external test source (`Rth = vtest/itest`); `V_oc/I_sc` works only when `Isc ≠ 0`.
+- **Maximum power everywhere.** Power systems optimise efficiency and regulation instead.
+- **Delta-star on unbalanced groups with ÷3.** Balanced shortcut only. Unbalanced needs full formulas.
 
-**Engineering check:** BEE scope: Z-parameters, open-circuit measurement, reciprocity test. Full parameter conversion algebra belongs to network-theory courses. ✓
+
 ## 2.11 Chapter summary
 
 - Superposition sums responses to independent sources acting alone. Power never superposes.
@@ -543,6 +649,8 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 ## 2.12 Problems
 
 **Section A — conceptual.**
+### Tier A — Foundation and physical intuition `[A]`
+
 - **P2.1** A 20 V source feeds a 10 Ω load through 5 Ω. Find load current and load voltage. `[A]`
 - **P2.2** Find the current when 10 V feeds 4 Ω and 6 Ω in series. `[A]`
 - **P2.3** Transform an 18 V source in series with 3 Ω into Norton form. State `IN` and the parallel resistance. `[A]`
@@ -551,6 +659,8 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 
 **Section B — standard.**
 - **P2.6** A 24 V source feeds a node through 6 Ω. The node has a removable 3 Ω resistor to ground. Find the Thevenin equivalent seen by that resistor. `[B]`
+### Tier B — Standard university mastery `[B]`
+
 - **P2.7** Find the Thevenin equivalent at terminals A–B: a 18 V source feeds A through 6 Ω; a 4 Ω resistor connects A to B; a dependent current source `0.25·VA` (VA = terminal voltage) flows from A to B. Find Vth and Rth. `[B]`
 - **P2.8** A 30 V source feeds a node through 3 Ω; the node has 6 Ω to ground. Find the node voltage. `[B]`
 - **P2.9** Using single-source analysis, find the node voltage where 9 V feeds through 2 Ω a node with 4 Ω to ground. `[B]`
@@ -562,10 +672,14 @@ Impedance (Z) parameters: `V1 = Z11·I1 + Z12·I2` and `V2 = Z21·I1 + Z22·I2`.
 **Section C — extension.**
 - **P2.14** A network has `Vth = 12 V` and `Rth = 8 Ω`. Find the maximum load power and the optimal load. `[C]`
 - **P2.15** Node `A` receives 15 V through 5 Ω, has 10 Ω to ground, and a dependent current source drawing `VA/8` amperes to ground. Find `VA`. `[C]`
+### Tier C — MIT-grade depth, derivations and design `[C]`
+
 - **P2.16** Nodes A and B: A connects to ground through 5 Ω; B through 5 Ω; a 10 V source connects directly between A (positive) and B; a 12 V source feeds A through 3 Ω. Find VA and VB (supernode). `[C]`
 - **P2.17** A one-port has a 10 Ω resistor in parallel with a dependent current source `0.2·V` directed upward (V = port voltage), opposing a test source. No independent sources. Find Rth by the test-source method and comment on Voc/Isc. `[C]`
 - **P2.18** Derive the maximum-power condition RL = Rth for a DC Thevenin source by differentiating `PL = Vth²·RL/(Rth + RL)²` with respect to RL. `[C]`
 - **P2.19** Design: a source has Vth = 20 V, Rth = 2 Ω. Choose RL for at least 90% delivery efficiency; find RL and the delivered power at that choice. `[C]`
 - **P2.20** Two meshes share 3 Ω. Mesh 1: 10 V source (rise aiding clockwise travel), own 2 Ω, clockwise i1. Mesh 2: own 1 Ω and a dependent voltage source `2·i1` opposing clockwise mesh-2 travel, clockwise i2. Find i1 and i2. `[C]`
 
+- **P2.21** Terminals at node A: 10 V reaches A through 4 Ω; a dependent current source draws `0.2·VA` from A to ground. Find Vth and Rth (test-source method), and the current in a 5 Ω load. `[C]`
+- **P2.22** T two-port (series 1 Ω, shunt 2 Ω, series 2 Ω) terminated in 4 Ω, driven at port 1 by 12 V. Find loaded input impedance, voltage gain V2/V1, V2 and I1. `[C]`
 Answers to all problems are in Appendix C.

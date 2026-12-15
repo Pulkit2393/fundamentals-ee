@@ -1,0 +1,37 @@
+{
+  "word_counts": {
+    "CH00": 5311,
+    "CH01": 4982,
+    "CH02": 5229,
+    "CH03": 5107,
+    "CH04": 5287,
+    "CH05": 5285,
+    "CH06": 5082,
+    "CH07": 4997,
+    "CH08": 4954,
+    "CH09": 5296,
+    "CH10": 5292,
+    "CH11": 5036,
+    "CH12": 5371,
+    "APP_A": 5376,
+    "APP_B": 6564,
+    "APP_C": 9765
+  },
+  "total_words": 88934,
+  "figures_mapped": 20,
+  "qr_codes": 27,
+  "sims": 14,
+  "quizzes": 13,
+  "audio_scripts": 26,
+  "math_spot_checks": 13,
+  "coverage_units": 163,
+  "coverage_keyword_gaps": 0,
+  "coverage_unmapped": 0,
+  "originality_overlaps": 0,
+  "warnings": [],
+  "notes": [
+    "coverage units=163 keyword-gaps=0 unmapped(mapping artifact)=0",
+    "pdf_pages=232 portal_base=https://pulkit2393.github.io/fundamentals-ee"
+  ],
+  "failures": []
+}

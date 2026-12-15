@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-12-15T04:36:26+00:00",
+  "host": "https://pulkit2393.github.io/fundamentals-ee",
+  "codes": [
+    {
+      "shortcode": "BEE00-TOOLKIT",
+      "title": "Ch0 Toolkit quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE00-TOOLKIT",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch00.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE00-TOOLKIT.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE00-TOOLKIT.svg",
+      "printed_in": "CH00"
+    },
+    {
+      "shortcode": "BEE00-COMPLEX",
+      "title": "Complex-number adder sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE00-COMPLEX",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_complex_adder.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE00-COMPLEX.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE00-COMPLEX.svg",
+      "printed_in": "CH00"
+    },
+    {
+      "shortcode": "BEE01-DCCIRCUIT",
+      "title": "Ch1 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE01-DCCIRCUIT",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch01.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE01-DCCIRCUIT.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE01-DCCIRCUIT.svg",
+      "printed_in": "CH01"
+    },
+    {
+      "shortcode": "BEE01-MESH",
+      "title": "Two-mesh solver sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE01-MESH",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_mesh_solver.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE01-MESH.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE01-MESH.svg",
+      "printed_in": "CH01"
+    },
+    {
+      "shortcode": "BEE02-THEOREM",
+      "title": "Ch2 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE02-THEOREM",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch02.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE02-THEOREM.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE02-THEOREM.svg",
+      "printed_in": "CH02"
+    },
+    {
+      "shortcode": "BEE02-THEVENIN",
+      "title": "Thevenin explorer sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE02-THEVENIN",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_thevenin.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE02-THEVENIN.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE02-THEVENIN.svg",
+      "printed_in": "CH02"
+    },
+    {
+      "shortcode": "BEE03-TRANSIENT",
+      "title": "Ch3 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE03-TRANSIENT",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch03.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE03-TRANSIENT.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE03-TRANSIENT.svg",
+      "printed_in": "CH03"
+    },
+    {
+      "shortcode": "BEE03-RC",
+      "title": "RC/RL transient sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE03-RC",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_rc_transient.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE03-RC.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE03-RC.svg",
+      "printed_in": "CH03"
+    },
+    {
+      "shortcode": "BEE04-PHASOR",
+      "title": "Phasor adder sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE04-PHASOR",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_phasor_adder.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE04-PHASOR.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE04-PHASOR.svg",
+      "printed_in": "CH04"
+    },
+    {
+      "shortcode": "BEE04-ACQUIZ",
+      "title": "Ch4 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE04-ACQUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch04.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE04-ACQUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE04-ACQUIZ.svg",
+      "printed_in": "CH04"
+    },
+    {
+      "shortcode": "BEE05-RESONANCE",
+      "title": "Resonance sweep sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE05-RESONANCE",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_resonance.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE05-RESONANCE.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE05-RESONANCE.svg",
+      "printed_in": "CH05"
+    },
+    {
+      "shortcode": "BEE05-PFCORRECT",
+      "title": "Power-factor correction sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE05-PFCORRECT",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_pf_correction.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE05-PFCORRECT.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE05-PFCORRECT.svg",
+      "printed_in": "CH05"
+    },
+    {
+      "shortcode": "BEE05-POWERQUIZ",
+      "title": "Ch5 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE05-POWERQUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch05.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE05-POWERQUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE05-POWERQUIZ.svg",
+      "printed_in": "CH05"
+    },
+    {
+      "shortcode": "BEE06-THREEPHASE",
+      "title": "Three-phase waves sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE06-THREEPHASE",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_threephase.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE06-THREEPHASE.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE06-THREEPHASE.svg",
+      "printed_in": "CH06"
+    },
+    {
+      "shortcode": "BEE06-QUIZ",
+      "title": "Ch6 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE06-QUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch06.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE06-QUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE06-QUIZ.svg",
+      "printed_in": "CH06"
+    },
+    {
+      "shortcode": "BEE07-BHCURVE",
+      "title": "B-H saturation sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE07-BHCURVE",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_bh_saturation.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE07-BHCURVE.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE07-BHCURVE.svg",
+      "printed_in": "CH07"
+    },
+    {
+      "shortcode": "BEE07-QUIZ",
+      "title": "Ch7 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE07-QUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch07.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE07-QUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE07-QUIZ.svg",
+      "printed_in": "CH07"
+    },
+    {
+      "shortcode": "BEE08-TRANSFORMER",
+      "title": "Transformer ratio sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE08-TRANSFORMER",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_transformer.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE08-TRANSFORMER.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE08-TRANSFORMER.svg",
+      "printed_in": "CH08"
+    },
+    {
+      "shortcode": "BEE08-QUIZ",
+      "title": "Ch8 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE08-QUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch08.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE08-QUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE08-QUIZ.svg",
+      "printed_in": "CH08"
+    },
+    {
+      "shortcode": "BEE09-DCMOTOR",
+      "title": "DC motor torque sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE09-DCMOTOR",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_dc_motor.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE09-DCMOTOR.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE09-DCMOTOR.svg",
+      "printed_in": "CH09"
+    },
+    {
+      "shortcode": "BEE09-QUIZ",
+      "title": "Ch9 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE09-QUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch09.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE09-QUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE09-QUIZ.svg",
+      "printed_in": "CH09"
+    },
+    {
+      "shortcode": "BEE10-SLIP",
+      "title": "Induction slip sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE10-SLIP",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_induction_slip.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE10-SLIP.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE10-SLIP.svg",
+      "printed_in": "CH10"
+    },
+    {
+      "shortcode": "BEE10-QUIZ",
+      "title": "Ch10 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE10-QUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch10.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE10-QUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE10-QUIZ.svg",
+      "printed_in": "CH10"
+    },
+    {
+      "shortcode": "BEE11-SYNC",
+      "title": "Ch11 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE11-SYNC",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch11.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE11-SYNC.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE11-SYNC.svg",
+      "printed_in": "CH11"
+    },
+    {
+      "shortcode": "BEE12-TWOWATT",
+      "title": "Two-wattmeter sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE12-TWOWATT",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_two_wattmeter.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE12-TWOWATT.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE12-TWOWATT.svg",
+      "printed_in": "CH12"
+    },
+    {
+      "shortcode": "BEE12-QUIZ",
+      "title": "Ch12 quiz",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE12-QUIZ",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/quizzes/quiz_ch12.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE12-QUIZ.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE12-QUIZ.svg",
+      "printed_in": "CH12"
+    },
+    {
+      "shortcode": "BEE0A-DIODE",
+      "title": "Diode and op-amp bridge sim",
+      "url": "https://pulkit2393.github.io/fundamentals-ee/?qr=BEE0A-DIODE",
+      "target_file": "07_DIGITAL_COMPANION_PORTAL/sims/sim_diode_opamp.html",
+      "qr_png": "06_BOOK_ASSETS/qrcodes/BEE0A-DIODE.png",
+      "qr_svg": "06_BOOK_ASSETS/qrcodes/BEE0A-DIODE.svg",
+      "printed_in": "APP_A"
+    }
+  ],
+  "pdf": "08_FINAL_BOOK_BUILD/Fundamentals_of_Electrical_Engineering.pdf",
+  "pdf_pages": 246,
+  "note": "QR payloads encode PORTAL_BASE_URL from 09_GITHUB_PUBLISH_BUNDLE/qr_config.json (default GitHub Pages URL); regenerate with update_qr_and_rebuild.py after any change."
+}

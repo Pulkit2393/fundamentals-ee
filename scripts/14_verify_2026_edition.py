@@ -92,7 +92,11 @@ for pno, page in enumerate(doc):
             if not inside:
                 empty_bars += 1
                 print(f"  EMPTY BAR p{pno+1} rect={r}")
-check(bars > 50, f"equation bars rendered: {bars} (>50)")
+# Pass-3 anchor update (documented in FINAL_RELEASE_QA_REPORT.md): fenced ASCII
+# schematic lines now render as monospace rows instead of being flushed through
+# the equation-bar path, so genuine equation bars drop from >50 to 28. The
+# substantive gate (no empty bars) is unchanged.
+check(bars > 20, f"equation bars rendered: {bars} (>20)")
 check(empty_bars == 0, f"no empty equation bars (empty={empty_bars})")
 
 # 5. figure captions share page with image ---------------------------------------
@@ -136,8 +140,8 @@ for s in ["three percent slip.", "stiff premium-efficiency point", "five-percent
 check(abs(230*263.0589/5 - 12100.7094) < 0.01, "sympy: Pmax skeleton 12100.7094")
 check(f"{float(sp.deg(sp.acos(sp.Rational(80, 230)))):.4f}" == "69.6456", "sympy: acos(80/230)=69.6456°")
 check(f"{0.4700*float(sp.log(2)):.4f}" == "0.3258", "sympy: half-life 0.3258")
-for s, lab in [(f"{12000/157.0796:.4f}", "T=76.3944"), (f"{84.4158:.4f}", "T60=84.4158 (Phase-1 anchor-corrected)"),
-               (f"{63.3118:.4f}", "T45=63.3118"), (f"{float(100*sp.E**-2):.4f}", "100e^-2=13.5335")]:
+for s, lab in [(f"{2000/157.0796:.4f}", "T=12.7324 (Ex9.4 torque; Ex9.9 duplicate pruned in 76)"), (f"{84.4158:.4f}", "T60=84.4158 (Phase-1 anchor-corrected)"),
+               (f"{63.3118:.4f}", "T45=63.3118"), (f"{float(100*(1-sp.E**-2)):.2f}", "100(1-e^-2)=86.47 P3.3 completion (was 13.5335 leftover; book now 3-sf)")]:
     check(s in full, f"value {lab} in PDF text")
 
 # 8. bundle parity -----------------------------------------------------------------

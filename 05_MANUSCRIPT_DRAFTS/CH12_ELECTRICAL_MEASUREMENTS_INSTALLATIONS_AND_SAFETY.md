@@ -14,6 +14,7 @@ A perfect voltmeter would draw zero current.
 Real instruments approximate those ideals by design.
 This chapter explains the two classic mechanisms, range extension,
 power and energy metering, then domestic installation practice.
+Chapter map: the core thread runs instruments and range extension (moving-coil/moving-iron, shunts, multipliers), power and energy metering with resistance bridges, domestic installations and protection (wiring anatomy, fuses/MCBs, earthing and touch voltage, residual-current protection), the core measurement deep dives (Ayrton shunt, accuracy class, CT burden, insulation testing, safe isolation) and modern digital instrumentation — all examinable core. The university syllabus annex then follows contiguously at the end (illumination, power-sources survey, estimating format, tariffs): tagged `[University / BEEE Syllabus Annex]`, fully examinable where syllabi require it, and safe to skip without breaking the core thread.
 Bench procedures are staged in Appendix B (L12, L14–L16).
 
 ## 12.1 Moving-coil and moving-iron instruments
@@ -67,6 +68,14 @@ R_sh = I_m R_m / (I - I_m)
 
 **Problem:** Movement: `I_m = 1 mA`, `R_m = 50 Ω`. Desired range: 10 A. Find the shunt resistance for a 10 A range.
 
+```
+movement 1mA/50Ω (50 mV FSD) shunted for 10 A range
+shunt Rs across movement: Rs = Im·Rm/(I−Im)
+```
+
+Plan: shunt carries almost all current; millivolt drop shared.
+
+
 **Solution:**
 
 1. `R_sh = 0.001 × 50/(10 - 0.001) = 0.0050005 Ω` (= 50/9999 Ω).
@@ -83,9 +92,19 @@ A high resistance in series limits movement current at full voltage.
 R_mult = V/I_m - R_m
 ```
 
+**Common trap:** shunt formula uses (I − Im) in the denominator (movement takes its own share). (See also the Common Errors Clinic, Section 12.10.)
+
 **Worked Example 12.2 — multiplier design.**
 
 **Problem:** Movement: `I_m = 1 mA`, `R_m = 50 Ω`. Desired range: 250 V. Find the multiplier resistance for a 250 V range.
+
+```
+movement 1mA/50Ω multiplied for 250 V range in series
+multiplier Rm' = V/Im − Rm
+```
+
+Plan: series resistor drops the excess voltage at FSD current.
+
 
 **Solution:**
 
@@ -94,6 +113,8 @@ R_mult = V/I_m - R_m
 2. Total voltmeter resistance is 250 kΩ.
 
 **Engineering check:** At 250 V it draws `250/250000 = 1 mA`, exactly full scale. ✓
+
+**Common trap:** multiplier must subtract Rm — net series addition is V/Im − Rm. (See also the Common Errors Clinic, Section 12.10.)
 
 ## 12.3 Wattmeter and energy meter
 
@@ -109,6 +130,14 @@ Chapter 6 two-wattmeter theory uses single-phase readings as building blocks.
 **Worked Example 12.3 — single-phase wattmeter.**
 
 **Problem:** `V = 230 V`, `I = 20 A`, pf 0.8. Find the wattmeter reading.
+
+```
+wattmeter on 230 V × 20 A load, pf 0.8
+reading = V·I·cosφ (pressure coil across supply, current coil in line)
+```
+
+Plan: wattmeter reads average power, not VA.
+
 
 **Solution:**
 
@@ -126,9 +155,19 @@ Revolutions count energy through a meter constant `K` (rev/kWh):
 Energy (kWh) = revolutions / K
 ```
 
+**Common trap:** wattmeter reads VIcosφ; VA alone (2300) is not the reading. (See also the Common Errors Clinic, Section 12.10.)
+
 **Worked Example 12.4 — disc revolutions.**
 
 **Problem:** Meter constant `K = 1200 rev/kWh`. Disc makes 60 revolutions. Find the energy consumed.
+
+```
+energy meter K=1200 rev/kWh, disc 60 rev
+energy = rev/K kWh
+```
+
+Plan: revolutions divided by meter constant.
+
 
 **Solution:**
 
@@ -150,9 +189,19 @@ so Rx = R2·R3/R1
 
 At balance the supply voltage and detector resistance drop out of the result, which is why null bridges measure resistance precisely with an uncalibrated detector.
 
+**Common trap:** meter constant is rev/kWh — revolutions divided gives kWh directly. (See also the Common Errors Clinic, Section 12.10.)
+
 **Worked Example 12.5 — bridge balance.**
 
 **Problem:** Bridge arms `R1 = 100 Ω`, `R2 = 200 Ω`, `R3 = 47 Ω`, unknown `Rx` in the fourth arm. Find `Rx` at balance.
+
+```
+Wheatstone diamond: R1=100, R2=200, R3=47, Rx unknown (fourth arm)
+balance (detector zero): R1/R2 = R3/Rx (ratio arms)
+```
+
+Plan: at balance the bridge ratio gives Rx directly.
+
 
 **Solution:**
 
@@ -161,6 +210,8 @@ At balance the supply voltage and detector resistance drop out of the result, wh
 2. `Rx = 200 × 47/100 = 94 Ω`.
 
 **Engineering check:** Ratios, not absolute voltages, set the null — a sagging supply moves both dividers together and leaves balance untouched. ✓
+
+**Common trap:** bridge balance ratio: R1/R2 = R3/Rx with arms as drawn (label before algebra). (See also the Common Errors Clinic, Section 12.10.)
 
 ## 12.4 Domestic installations and protection
 
@@ -171,7 +222,8 @@ A main switch, energy meter, RCCB and branch MCBs/fuses follow.
 Ring or radial circuits feed socket outlets and lighting points.
 Conductor colours identify phase, neutral and earth.
 Circuit sizing follows load current with safety margin.
-Voltage drop limits conductor length for a given size. A commonly applied design limit is 5 percent of nominal voltage for power circuits, as used in Worked Example 1.18. The companion customary limit for lighting circuits is 3 percent.
+Voltage drop limits conductor length for a given size. Customary building practice allows about 3% drop on lighting circuits and about 5% on power circuits.
+The Chapter 1 feeder design (Problem P1.19) deliberately imposes a tighter 1% limit with margin to spare — do not quote its 1% as the customary allowance, nor the customary limits as its design spec.
 
 ### 12.4.2 Fuses and MCBs
 
@@ -181,9 +233,17 @@ Rating must exceed normal load current.
 Rating must stay below conductor damage current.
 That two-sided rule sizes every protective device.
 
-**Worked Example 12.28 — fuse choice.**
+**Worked Example 12.6 — fuse choice.**
 
 **Problem:** A 2000 W heater on 230 V. Find the running current drawn.
+
+```
+2000 W heater on 230 V supply
+running current I = P/V (resistive, pf≈1)
+```
+
+Plan: current from power; fuse/MCB sized above it.
+
 
 **Solution:**
 
@@ -195,33 +255,49 @@ That two-sided rule sizes every protective device.
 
 ### 12.4.3 Earthing and touch voltage
 
-Earthing connects exposed metalwork to the general mass of earth.
-During an insulation fault (a live conductor touching the metalwork) the fault loop runs source → line conductor → fault → earth path → back. A person touching the equipment bridges the same two points as the earth electrode, so body resistance `Rbody` stands in PARALLEL with earth-electrode resistance `RE` — not in series with it:
+Earthing connects exposed metalwork to the general mass of earth. Two fault loops must be drawn separately, because `RE` (the installation earth electrode) sits in different places in each:
 
 ```
-Ifault (TN-S) = Vph / [Rsource + Rline + (Rn ∥ (RB + (RE ∥ Rbody)))]
-Ifault (TT) = Vph / [Rsource + Rline + RB + (RE ∥ Rbody)]
-Vtouch (TT) = Ifault × (RE ∥ Rbody) ≈ Ifault × RE   (Rbody >> RE)
-Vtouch (TN-S) = Ifault × (PE portion inside the installation)
-Ibody = Vtouch / Rbody
+TN-S loop: source → line conductor (Rline) → fault → PE conductor (RPE)
+           → source neutral earth (RB at the transformer).
+           The TT earth path (RE) is a parallel leakage path, outside
+           the main fault loop.
+           Ifault = Vph/(Rsource + Rline + RPE)
+           (neutral-earthing resistance included in Rsource)
+           Vtouch = Ifault × RPE,inside  (PE drop, fault to earth bar)
+TT loop:   source → line conductor (Rline) → fault → installation
+           electrode RE → earth → source electrode RB → source.
+           Ifault = Vph/(Rsource + Rline + RB + (RE ∥ Rbody))
+           Vtouch = Ifault × (RE ∥ Rbody) ≈ Ifault × RE   (Rbody ≫ RE)
+Ibody = Vtouch/Rbody   (both systems; in TT the body stands in parallel
+                        with RE, in TN-S across the PE-inside drop)
 ```
 
-Here `Rn` is the TN-S protective-earth return resistance and `RB` the source transformer's earth resistance in the TT loop (the TT fault returns through earth, electrode to electrode, never through a neutral conductor).
-In TT, low `RE` protects twice: it raises fault current so the breaker or RCD trips fast, and it keeps the touch voltage down to the `Ifault × RE` share. A high-resistance earth is doubly dangerous — touch voltage stays high while fault current may stay too small to trip an overcurrent device — which is why residual-current devices (Section 12.4.4) accompany earthing. **TN-S versus TT.** In a TN-S system the fault returns through a low-impedance protective-earth conductor (`Rext = 2.0 Ω` taken as the already-combined loop equivalent `Rsource + Rline + (Rn ∥ (RB + (RE ∥ Rbody)))`, with local electrode `RE = 0.5 Ω`): `Ifault = 230/2.0 = 115 A`, which trips a 16 A Type-B MCB magnetically in under 0.1 s, and the touch voltage is only the drop across the PE portion inside the installation. In a TT earth-electrode system (`RE = 10 Ω` or `100 Ω`) the return path is the electrode itself: `Ifault` falls to `19.3 A` or `2.48 A` — neither trips a 32 A MCB — while `Vtouch` remains `191 V` to `225 V`, lethal and persistent. That contrast is why a TT electrode must be paired with a 30 mA RCD, which senses the imbalance directly and clears the fault in milliseconds. The quoted TT currents already include the source transformer's earth resistance `RB` inside the 2.0 Ω external-loop lump of Worked Example 12.6 (source + line + `RB`), so no further lowering applies beyond them; a larger `RB` would throw more of the 230 V drop outside the protected installation — one more reason the RCD, not the MCB, carries TT protection duty.
+In TN-S the return is a metallic PE conductor of low resistance: fault current is large, protection trips magnetically in well under a cycle, and touch voltage is only the PE-portion drop for that brief interval. In TT the return is the earth itself, electrode to electrode: `RE` dominates the loop, fault current collapses, and the full `Ifault × RE` drop stands on the metalwork until something trips. Low `RE` in TT protects twice — it raises fault current toward trippable values and lowers the touch-voltage share — but against a 32 A overcurrent device even `RE = 10 Ω` leaves 19.3 A flowing indefinitely (Example 12.6), which is why TT installations pair the electrode with a 30 mA RCD (Section 12.4.4) that senses imbalance directly. **Worked contrast:** TN-S loop equivalent 2.0 Ω (source + line + PE): `Ifault = 230/2.0 = 115 A`, tripping a 16 A Type-B MCB magnetically in under 0.1 s. TT with `RE = 10 Ω` or `100 Ω`: `Ifault = 19.3 A` or `2.48 A` (Example 12.6, body current included), neither tripping a 32 A MCB, with `Vtouch` 191–225 V persisting — lethal until the RCD clears it in milliseconds. Same numeral `2.0 Ω`, different physical content in the two systems: in TN-S it is a metallic loop; in TT it is source + line + `RB` outside the electrode pair. Never carry the symbol across systems.
 
-**Worked Example 12.6 — touch voltage versus earth resistance.**
+**Common trap:** fuse rating above running current with margin, below conductor damage — both bounds. (See also the Common Errors Clinic, Section 12.10.)
 
-**Problem:** Supply 230 V (phase to earth). Fault-loop resistance outside the body/earth parallel pair totals 2.0 Ω (in TT: source + line + source-transformer earth `RB`; the TN-S contrast in step 4 instead takes 2.0 Ω as the already-combined TN-S loop equivalent of Section 12.4.3). Body resistance 1000 Ω (dry skin). Find fault current, touch voltage and body current for RE = 10 Ω and for RE = 100 Ω.
+**Worked Example 12.7 — touch voltage versus earth resistance.**
+
+**Problem:** Supply 230 V (phase to earth). Fault-loop resistance outside the body/earth parallel pair totals 2.0 Ω (in TT: source + line + source-transformer earth `RB`, all outside the `RE ∥ Rbody` pair; the TN-S contrast in step 4 instead takes 2.0 Ω as the metallic TN-S loop of Section 12.4.3 — same numeral, different content). Body resistance 1000 Ω (dry skin). Find fault current, touch voltage and body current for RE = 10 Ω and for RE = 100 Ω.
+
+```
+TT fault loop: source -> line -> fault -> RE∥Rbody -> source earth RB
+touch voltage = Ifault × (RE∥Rbody) — body sees only its share
+```
+
+Plan: current divider at the earth pair sets touch voltage.
+
 
 **Solution:**
 
-1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.901 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9091 Ω`.
+1. Parallel pair: at RE = 10 Ω, `RE ∥ Rbody = 10×1000/1010 = 9.901 Ω`; at RE = 100 Ω, `100×1000/1100 = 90.9 Ω`.
 
-2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.901) = 19.3261 A`; `Vtouch = 19.3261 × 9.901 = 191.3478 V`; `Ibody = 191.3478/1000 = 191.35 mA`.
+2. RE = 10 Ω: `Ifault = 230/(2.0 + 9.901) = 19.3 A`; `Vtouch = 19.3 × 9.901 = 191 V`; `Ibody = 191/1000 = 191.35 mA`.
 
-3. RE = 100 Ω: `Ifault = 230/(2.0 + 90.9091) = 2.4755 A`; `Vtouch = 2.4755 × 90.9091 = 225.0489 V`; `Ibody = 225.05 mA`.
+3. RE = 100 Ω: `Ifault = 230/(2.0 + 90.9) = 2.4755 A`; `Vtouch = 2.4755 × 90.9 = 225.0489 V`; `Ibody = 225.05 mA`.
 
-4. The tenfold earth resistance barely changes touch voltage (fault current collapses in compensation) — but neither 2.48 A nor 19.3 A trips a 32 A overcurrent device, so 191–225 V touch voltage persists indefinitely without an RCD. Both TT fault currents trip a 30 mA RCD in tens of milliseconds, cutting exposure time to a survivable minimum. Contrast a TN-S system (2.0 Ω as the already-combined loop equivalent above, with `RE = 0.5 Ω`): `Ifault = 230/2.0 = 115 A` trips a 16 A Type-B MCB magnetically in under 0.1 s, with touch voltage only the PE-portion drop; only the TT cases above (19.3 A and 2.48 A, neither tripping a 32 A MCB) depend on the RCD.
+4. The tenfold earth resistance barely changes touch voltage (fault current collapses in compensation) — but neither 2.48 A nor 19.3 A trips a 32 A overcurrent device, so 191–225 V touch voltage persists indefinitely without an RCD. Both TT fault currents trip a 30 mA RCD in tens of milliseconds, cutting exposure time to a survivable minimum. Contrast a TN-S system (2.0 Ω as the metallic loop equivalent — source + line + PE, Section 12.4.3): `Ifault = 230/2.0 = 115 A` trips a 16 A Type-B MCB magnetically in under 0.1 s, with touch voltage only the PE-portion drop for that brief interval; only the TT cases above (19.3 A and 2.48 A, neither tripping a 32 A MCB) depend on the RCD.
 
 **Engineering check:** Body current follows touch voltage over body resistance (191 mA vs 225 mA here): survival depends on trip speed, and low RE guarantees a trippable fault current. ✓
 
@@ -234,7 +310,136 @@ It complements, never replaces, earthing and overcurrent protection.
 Wet skin drops `Rbody` sharply, so the same fault touch voltage drives an even higher `Ibody = Vtouch/Rbody` when wet, and rapid 30 mA RCD disconnection becomes essential.
 Chapter problems quantify both cases.
 
-## 12.5 Illumination note
+**Common trap:** touch voltage is the body-share of fault voltage (parallel pair), not the full loop drop. (See also the Common Errors Clinic, Section 12.10.)
+
+## 12.5 Core deep dives
+
+
+
+### 12.5.1 Earthing resistance awareness
+
+Fault current must return through earth path to trip protection. High earth resistance limits fault current and prolongs danger. Combined earth plus neutral systems manage return paths deliberately. Electrode geometry, soil resistivity and moisture dominate resistance. Measurement by fall-of-potential belongs to installation practice. BEE scope: know why electrode maintenance matters.
+
+
+
+### 12.5.2 Concept check
+
+**Q1.** PMMC responds to? **Answer:** Average (DC) current.
+**Q2.** Moving-iron responds to? **Answer:** RMS (AC or DC).
+**Q3.** CT ratio example 800/5 means? **Answer:** 800 A primary gives 5 A secondary.
+**Q4.** Illuminance unit? **Answer:** Lux (lm/m²).
+
+
+### 12.5.3 Meter extension worked
+
+**Worked Example 12.8 — Ayrton multi-range shunt (compact drill).**
+
+**Problem:** `Rm = 50 Ω`, `Ig = 1 mA`. Two-range Ayrton shunt 10 A / 100 A: sections and worst dissipations.
+
+```
+Ayrton ring: Rm=50Ω, Ig=1mA, ranges 10A/100A via tapped shunt sections
+each range: parallel combo across movement = Ig·Rm/(range−Ig)
+```
+
+Plan: ring sections from successive parallel combinations.
+
+
+**Answer:** `r1 + r2 = 0.0050005 Ω`, `r1 = 0.00050005 Ω`, `r2 = 0.0045 Ω`. Worst: r1 `5.0004 W` on 100 A range (10 W class); r2 `0.45 W` on 10 A range.
+
+**Engineering check:** Each range sends exactly 1 part in 10⁴ (10 A) / 10⁵ (100 A) to the movement.
+### 12.5.4 Safe isolation sequence
+
+Isolation, locking, proving dead, earthing applied, permit signed: the five-step sequence precedes hands-on work on presumed-live systems.
+Prove-dead testers are tested before and after use against a known live source (test-before-test principle).
+Insulated tools and rated gloves match voltage class; household gloves do not improvise onto 11 kV switchgear.
+Residual-current devices are test-button checked on schedule, not assumed.
+Incident investigations repeatedly find skipped proving steps, not exotic physics failures.
+Appendix B §B.0 safety rules are this audit culture at bench scale.
+Carry the habit: every energisation in this book was preceded by a verification sentence. Imitate it professionally.
+
+
+
+### 12.5.5 Insulation resistance testing
+
+Megohmmeters test insulation resistance at elevated voltage (500 V class instruments), reading leakage through creepage and bulk paths.
+Insulation resistance falls with humidity, contamination and ageing; trending matters more than single readings.
+Cables under thermal ageing halve life per 8–10°C (Section 8.7.11 law, same chemistry).
+Earth-fault loops (Worked Example 12.7) fail safely only while insulation coordination holds.
+BEE scope: test purpose, trend habit, life law.
+
+
+
+### 12.5.6 CT burden budget worked
+
+**Common trap:** Ayrton ring: each range uses its tapped section pair — do not reuse the 10 A shunt for 100 A. (See also the Common Errors Clinic, Section 12.10.)
+
+**Worked Example 12.9 — burden budget (compact drill).**
+
+**Problem:** CT secondary rated 5 A, burden class 10 VA. Permissible secondary loop impedance.
+
+```
+CT 5 A secondary, 10 VA burden class
+permissible loop Z = VA/I²
+```
+
+Plan: burden VA at rated secondary current caps loop impedance.
+
+
+**Answer:** `Zloop = 10/5² = 0.40 Ω` covering meter + both lead runs + joints; long thin leads are the usual culprit.
+
+**Engineering check:** Never open-circuit a CT in service (Section 12.5.1 clinic).
+### 12.5.7 CT secondary readings
+
+**Worked Example 12.10 — reading a 200:1 CT (compact drill).**
+
+**Problem:** CT 1000/5 (ratio 200), 10 VA class. Secondary current at 600 A primary; permissible loop impedance.
+
+```
+CT 1000/5 (200:1): primary 600 A -> secondary current = 600/200
+loop Z limit from 10 VA at 5 A
+```
+
+Plan: ratio scales current; VA/I² scales impedance.
+
+
+**Answer:** `600/200 = 3 A`; loop budget `10/25 = 0.40 Ω` (absorbs only 3.6 VA at 3 A, but permissible impedance does not rise).
+
+**Engineering check:** Protection cores serve 10–20× multiples; metering cores serve load currents.
+
+**Common trap:** CT secondary current scales by turns ratio (600/200 = 3 A), burden check at 5 A rating. (See also the Common Errors Clinic, Section 12.10.)
+
+## 12.6 Modern digital instrumentation
+
+Analog movements (Section 12.1) survive in laboratories, but measurement practice is digital, and its error physics differs. An ADC samples a waveform at `fs`; sampling below twice the highest significant frequency aliases components into false low frequencies, so anti-alias filtering or adequate `fs` is a measurement-design decision, not a detail. A digital storage oscilloscope presents `1 MΩ ∥ ~15 pF` at its input: at 50 Hz that parallel pair draws about `230 µA` at 230 V (loading a high-impedance node measurably), and at 10 MHz the 15 pF alone is a `≈1.06 kΩ` shunt — probe compensation (a ×10 probe's 9 MΩ divider trimmed against its own capacitance) exists to keep that load from rewriting the circuit under test, and the compensated probe's effective input is `10 MΩ ∥ ~10–15 pF`. Bench true-RMS digital multimeters compute RMS from samples, so peak (crest) factor (Chapter 4) and bandwidth, not form factor, set their accuracy on distorted waves — the average-responding meter's `1.1107` assumption is designed out. Two classical torque laws complete the picture: the electrodynamometer wattmeter develops instantaneous torque `i1·i2·dM/dθ` (Chapter 7 co-energy) whose cycle mean `(dM/dθ)·⟨i1·i2⟩` the movement's inertia averages, hence reads average power directly (Section 12.3.1); the induction energy meter is a different machine — its aluminium disc is driven by eddy-current Lorentz forces (`J×B`) between two phase-shifted fluxes and braked by speed-proportional eddy-current drag, the balance settling disc speed proportional to average power. Both are now mostly replaced by sampled-power arithmetic that computes `Σv(t)·i(t)/N` explicitly.
+
+**ADC sampling and Nyquist aliasing.** An ADC samples at `fs`; components above `fs/2` fold back as false low frequencies (aliasing). Rule: `fs > 2·f_max` for the highest significant component. *Worked alias:* sampling a 900 Hz sine at `fs = 1000 Hz` produces a false **100 Hz** tone (`900 = 1000 − 100`: the sampler cannot tell 900 Hz from 100 Hz advancing backward). Anti-alias filtering before the ADC, or a decisively higher `fs`, is a measurement-design decision — no amount of post-processing un-folds an alias.
+
+**Oscilloscope probe compensation (×10 probe).** The probe tip is `R1 = 9 MΩ` in parallel with trimmer `C1`, feeding the scope input `R2 = 1 MΩ ∥ C2`. The divider is flat at all frequencies iff the two time constants match:
+
+```
+        C1                 C2
+  o---||---+----------||---+--- scope input
+       R1=9MΩ        R2=1MΩ
+  signal            at scope: Vsig · R2/(R1+R2) at DC (÷10)
+```
+
+DC division is set by resistances (`R2/(R1+R2) = 1/10`); high-frequency division is set by capacitances (`C2/(C1+C2)`). Flat response needs both ratios equal, i.e. **`R1·C1 = R2·C2`** (then `C1 = C2/9`: about 11 pF trim for 100 pF input). Under-compensated (`C1` too small): square-wave corners round off (high frequencies under-read). Over-compensated: corners spike/overshoot. This is why every lab scope has a compensation trimmer and a 1 kHz cal output.
+
+**Differential/isolation safety.** A bench DSO's ground clip is bonded to mains earth. Clipping it to a live node shorts that node to earth — sparks, trips, destroyed probes. Measuring mains-referenced or floating circuits needs a differential probe (rated for the common-mode voltage) or an isolation transformer, chosen before connecting anything.
+
+**Kelvin four-wire sensing.** Measuring milliohm shunts or motor winding `Ra`, force leads carry the test current and separate sense leads (high-impedance voltmeter, ~no current, no drop) read the voltage at the element itself:
+
+```
+ force+ o----[lead R]----+----[element R]----+----[lead R]----o force-
+                         |   sense taps on element only   |
+ sense+ o----------------+                    +--------------o sense-
+ (voltmeter draws ~0 A → no error from lead resistance)
+```
+
+Two-wire measurement folds lead resistance into the result — fatal at milliohms, invisible at kilohms. Four-wire eliminates it by construction.
+
+
+## 12.7 Illumination note `[University / BEEE Syllabus Annex]`
 
 Illuminance is luminous flux per unit area, unit lux.
 A point source obeys an inverse-square falloff with distance.
@@ -243,7 +448,7 @@ Lamp efficacy (lumens per watt) sets installed power.
 Full lighting design belongs to building-services courses.
 BEE scope needs units, the inverse-square idea and efficacy awareness.
 
-## 12.6 Electrical power sources survey
+## 12.8 Electrical power sources survey `[University / BEEE Syllabus Annex]`
 
 The sources-of-power survey covers primary-energy sources.
 Most sources end at the same place: a turbine or engine turning an alternator (Chapter 11), with only the prime mover and fuel differing. Solar photovoltaic and fuel cells are the exceptions: they generate DC directly, with power electronics interfacing them to AC grids.
@@ -262,14 +467,23 @@ Most sources end at the same place: a turbine or engine turning an alternator (C
 BEE scope needs recognition of each source, its prime mover, and its variability character.
 Dispatch priority, grid codes and market design belong to power-system courses.
 
-## 12.7 Deep dives
+## 12.9 Annex deep dives `[University / BEEE Syllabus Annex]`
 
+Annex deep dives: illumination design, estimating and tariffs (optional, Section 12.0 map).
 
-### 12.7.1 Inverse-square illuminance worked
+### 12.9.1 Inverse-square illuminance worked
 
-**Worked Example 12.10 — inverse-square illumination.**
+**Worked Example 12.11 — inverse-square illumination.**
 
 **Problem:** Source intensity 400 cd. Distance 4 m, normal incidence. Find the illuminance at the bench.
+
+```
+point source 400 cd at 4 m, normal incidence on bench
+E = I/d² (inverse square, lux)
+```
+
+Plan: illuminance falls with square of distance.
+
 
 **Solution:**
 
@@ -285,22 +499,16 @@ Dispatch priority, grid codes and market design belong to power-system courses.
 
 
 
-### 12.7.2 Pioneer spotlight: Kelvin
+
+### 12.9.2 Pioneer spotlight: Kelvin
 
 William Thomson, Lord Kelvin, built cable signalling and precision galvanometers.
 Compass and mirror galvanometer sensitivity underpinned telegraphy worldwide.
 Modern digital meters are his measurement philosophy miniaturised.
 Section 12.1.1 deflection principles descend from his instruments.
 
-### 12.7.3 Common errors clinic
 
-- **Burden ignorance.** Meter impedance perturbs the measured circuit.
-- **CT secondary open-circuit.** Dangerous voltage. Never open in service.
-- **Fuse reuse.** Blown fuses are replaced, never bridged.
-- **Earth as afterthought.** Fault clearance depends on it.
-- **Lux linear distance assumption.** Inverse-square always.
-
-### 12.7.4 Estimating format recap
+### 12.9.3 Estimating format recap
 
 Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plus 10 percent contingency: Rs. 9900). Sanction levels split estimates by value; measurement books record executed quantities for billing. Running-cost estimates (energy-cost arithmetic) complete the life-cycle picture. The three-line format (quantity build-up, rate application, contingency statement) keeps the estimate auditable.
 
@@ -308,281 +516,85 @@ Estimate = quantities × schedule rates + contingency (20 points × Rs. 450, plu
 
 
 
-### 12.7.5 Earthing resistance awareness
 
-Fault current must return through earth path to trip protection. High earth resistance limits fault current and prolongs danger. Combined earth plus neutral systems manage return paths deliberately. Electrode geometry, soil resistivity and moisture dominate resistance. Measurement by fall-of-potential belongs to installation practice. BEE scope: know why electrode maintenance matters.
-
-
-### 12.7.6 Concept check
-
-**Q1.** PMMC responds to? **Answer:** Average (DC) current.
-**Q2.** Moving-iron responds to? **Answer:** RMS (AC or DC).
-**Q3.** CT ratio example 800/5 means? **Answer:** 800 A primary gives 5 A secondary.
-**Q4.** Illuminance unit? **Answer:** Lux (lm/m²).
-
-### 12.7.7 Meter extension worked
-
-**Worked Example 12.11 — Ayrton multi-range shunt.**
-
-**Problem:** Movement: resistance `Rm = 50 Ω`, full-scale current `Ig = 1 mA` (50 mV full-scale PMMC movement). Design a two-range Ayrton shunt for 10 A and 100 A full-scale: find the section resistances and the worst-case dissipations.
-
-**Solution:**
-
-1. Topology: the movement sits across the whole series string `r1 + r2` (bottom common node to top node). On the 10 A range the main current enters at the top node, so the movement fraction is `(r1+r2)/(r1+r2+Rm) = 1 mA/10 A`, giving `r1 + r2 = 50/9999 = 0.0050005 Ω`.
-
-2. On the 100 A range the main current enters at the tap between `r1` and `r2`: the movement fraction becomes `r1/(r1+r2+Rm) = 1 mA/100 A`, giving `r1 = 0.00050005 Ω` (`5/9999 Ω`). Hence `r2 = 0.0050005 − 0.00050005 = 0.00450045 Ω` (`5/1111 Ω`).
-
-3. Worst dissipations: on the 100 A range `r1` carries `99.999 A`, so `P = 99.999² × 0.00050005 = 5.0004 W` (rate `r1` at 10 W class, manganin). On the 10 A range `r2` carries `9.999 A`, so `P = 9.999² × 0.00450045 = 0.45 W`.
-
-4. One movement calibration serves both ranges: at full scale it always takes exactly 1 mA, and range switching never open-circuits the movement.
-
-**Engineering check:** Fractions audit: each range sends exactly one part in `10⁴` (10 A range) or `10⁵` (100 A range) of the line current to the movement. ✓
-
-
-### 12.7.8 Energy meter revolutions worked
-
-**Worked Example 12.12 — revolutions to kilowatts.**
-
-**Problem:** Meter constant: 1200 revolutions per kWh. The disc makes 120 revolutions in the 60 s observation. Find the average power.
-
-**Solution:**
-
-1. During a 60 s observation the disc makes 120 revolutions.
-
-```
-Energy: 120/1200 = 0.10 kWh
-```
-
-2. Elapsed time: `60 s = 1/60 h`.
-
-3. Average power: `0.10/(1/60) = 6 kW`.
-
-4. Stopwatch plus disc counting remains a legitimate laboratory power measurement.
-
-5. Digital meters integrate internally to the same arithmetic.
-
-6. Creep (slow rotation unloaded) indicates meter faults or leakage paths.
-
-7. Testing laboratories verify constants against standard power sources.
-
-**Engineering check:** Billing disputes reduce to this one multiplication, audited properly. ✓
-
-
-### 12.7.9 Percentage error worked
-
-**Worked Example 12.13 — percentage error.**
-
-**Problem:** True voltage 5 V; instrument reads 4.90 V. Find the signed percentage error.
-
-**Solution:**
-
-1. Absolute error: `−0.10 V`.
-
-2. Percentage error: `−0.10/5 × 100 = −2%`.
-
-3. Accuracy class 1.0 means ±1 percent of full scale, not of reading.
-
-4. A class-1 meter on 10 V range measuring 5 V can err ±0.1 V (±2 percent of reading).
-
-5. Range selection is error selection.
-
-6. Resolution, zero offset and loading add further terms.
-
-7. Appendix B reports combine these into uncertainty statements.
-
-**Engineering check:** Signed errors with units carry the lesson; unsigned magnitudes lose it. ✓
-
-### 12.7.10 Fuse selection worked
-
-**Worked Example 12.14 — heater circuit.**
-
-**Problem:** Heater 2300 W at 230 V. Find the running current.
-
-**Solution:**
-
-1. Heater 2300 W at 230 V: running current `= 2300/230 = 10 A`.
-
-2. Next standard fuse rating above running current (with margin practice): 16 A.
-
-3. Wire must be rated above fuse rating (2.5 mm² copper ≈ 20 A class handles this).
-
-4. Fuse protects wire first, appliance second. That hierarchy is non-negotiable.
-
-5. Motor circuits use HRC or thermal-magnetic protection allowing starting surges.
-
-6. Rewirable fuses invite dangerous field improvisation; HRC cartridges replaced them.
-
-7. Disconnection time requirements for shock protection (0.4 s class rules) govern earthing.
-
-**Engineering check:** Section 12.4.2 protection coordination is these comparisons, tabulated. ✓
-
-### 12.7.11 Illumination design essentials
+### 12.9.4 Illumination design essentials
 
 Utilisation factor: fraction of lamp lumens reaching the working plane.
 Depreciation (maintenance) factor derates for dirt and lamp ageing.
 Number of lamps: `N = (E × A)/(Φ_lamp × UF × MF)`.
-**Worked Example 12.15 — installed lumens from target lux.**
 
-**Problem:** Target 200 lux on 20 m²: lumens needed at plane `= 4000 lm`. With UF 0.6 and MF 0.8, find the installed lumens allowing for UF and MF.
+**Common trap:** inverse square: E at 4 m from 400 cd is 25 lux (400/16). (See also the Common Errors Clinic, Section 12.10.)
 
-**Solution:**
+**Worked Example 12.12 — installed lumens from target lux (compact drill).**
 
-1. With UF 0.6 and MF 0.8: installed lumens `= 4000/(0.48) = 8333.3333 lm`.
+**Problem:** Target 200 lux on 20 m², UF 0.6, MF 0.8. Installed lumens.
 
-2. Eight 1100-lumen lamps (8800 lm installed) meet it with margin.
+```
+target 200 lux × 20 m² with UF=0.6, MF=0.8
+installed lumens = E·A/(UF·MF)
+```
 
-3. Spacing-to-height ratios keep uniformity acceptable.
+Plan: utilisation and maintenance factors inflate lamp lumens.
 
-4. Glare control (shielding angles) guards comfort.
 
-5. Stroboscopic effects on rotating machinery fittings demand attention near lathes.
+**Answer:** Plane lumens `4000`; installed `4000/(0.6×0.8) = 8330 lm` (eight 1100-lm lamps = 8800 lm with margin).
 
-**Engineering check:** Lighting design is photometry plus ergonomics, not bulb shopping. ✓
-
-### 12.7.12 Illumination quantities recap
+**Engineering check:** Lighting design is photometry plus ergonomics, not bulb shopping.
+### 12.9.5 Illumination quantities recap
 
 Luminous flux (lumens) measures total light output. Luminous intensity (candela) measures flux per steradian in a direction. Illuminance (lux) measures flux landing per square metre.
-The three quantities chain: source lumens → directional candela → surface lux. Section 12.7.1 inverse-square arithmetic is the last link.
+The three quantities chain: source lumens → directional candela → surface lux. Section 12.9.1 inverse-square arithmetic is the last link.
 Luminance (cd/m²) measures perceived brightness of a surface and governs glare assessment.
 Colour rendering and correlated colour temperature extend photometry into perception quality.
 Task lighting standards specify lux by activity: corridors tens of lux, offices hundreds, precision inspection near a thousand.
-Standard questions compute E = I/d² with cosine correction and luminaire counts with utilisation factors (Example 12.15). Both methods are in this chapter; label which one the question invokes.
+Standard questions compute E = I/d² with cosine correction and luminaire counts with utilisation factors (Examples 12.11 and 12.12). Both methods are in this chapter; label which one the question invokes.
 
 
-### 12.7.13 Safe isolation sequence
 
-Isolation, locking, proving dead, earthing applied, permit signed: the five-step sequence precedes hands-on work on presumed-live systems.
-Prove-dead testers are tested before and after use against a known live source (test-before-test principle).
-Insulated tools and rated gloves match voltage class; household gloves do not improvise onto 11 kV switchgear.
-Residual-current devices are test-button checked on schedule, not assumed.
-Incident investigations repeatedly find skipped proving steps, not exotic physics failures.
-Appendix B B.0 safety rules are this audit culture at bench scale.
-Carry the habit: every energisation in this book was preceded by a verification sentence. Imitate it professionally.
-
-
-### 12.7.14 Tariffs and load factor
+### 12.9.6 Tariffs and load factor
 
 Energy charges bill kWh consumed; demand charges bill maximum kVA drawn in any settlement window. Two consumers with identical kWh pay differently when one's peak is spiky.
 Load factor (average ÷ maximum demand) grades schedule flatness. High load factor amortises infrastructure best.
-Power-factor clauses (Section 4.8.13; Chapter 5) penalise lagging var carriage.
+Power-factor clauses (Section 4.7.10; Chapter 5) penalise lagging var carriage.
 Time-of-day tariffs shift discretionary load off peaks via price signals.
 Smart meters record interval data enabling all four mechanisms simultaneously.
-BEE scope: definitions and the kWh/kW separation drill of Example 12.12.
+BEE scope: definitions and the kWh/kW separation drill of Example 12.4.
 Industrial energy audits begin from billing analysis before touching hardware.
 
-### 12.7.15 Voltmeter multiplier worked
 
-**Worked Example 12.21 — extending a milliampere movement.**
+### 12.9.7 Oblique-incidence illuminance
 
-**Problem:** Movement: `Rm = 100 Ω`, full-scale `Ig = 0.5 mA`. Extend it to a dual-range voltmeter: 10 V and 50 V full-scale. Find both multiplier resistors and the sensitivity.
+**Common trap:** installed lumens divide by UF×MF (>1× target lumens). (See also the Common Errors Clinic, Section 12.10.)
 
-**Solution:**
+**Worked Example 12.13 — cosine law at four metres (compact drill).**
 
-1. Full-scale movement voltage: `Vg = 0.0005 × 100 = 0.05 V`.
-
-2. Total multiplier resistance for each range (in a tapped cumulative string the added 50 V section is 80000 Ω):
+**Problem:** Source 400 cd, bench point at 4 m, 45° off normal. Illuminance.
 
 ```
-R(10 V) = (10/0.0005) − 100 = 19900 Ω
-R(50 V) = (50/0.0005) − 100 = 99900 Ω
+400 cd source, point 4 m away at 45° to normal
+E = I·cos45°/d² (cosine law)
 ```
 
-3. Worst-case multiplier dissipation (50 V range): `I²R = (0.0005)² × 99900 = 0.025 W` — any standard 0.25 W part suffices.
-
-4. Sensitivity: `S = 1/Ig = 2000 Ω/V` on both ranges — check: total `20000 Ω / 10 V = 2000 Ω/V`; `100000 Ω / 50 V = 2000 Ω/V` ✓. Sensitivity is a movement property, range-independent.
-
-5. Loading consequence (Appendix B Example B.2): modest sensitivity meters disturb high-resistance nodes. Electronic voltmeters break the trade with active input stages.
-
-6. Dual of shunt extension (Example 12.11): series for volts, parallel for amps. State the dual explicitly in every answer.
-
-**Engineering check:** at 50 V full-scale the chain current is exactly 0.5 mA; movement drops 0.05 V, multiplier drops 49.95 V. ✓
+Plan: slant distance plus cosine projection.
 
 
-### 12.7.16 Insulation resistance testing
+**Answer:** Normal `400/16 = 25 lux`; oblique `25cos45° = 17.7 lux` (photometric files encode distance + cosine per direction).
 
-Megohmmeters test insulation resistance at elevated voltage (500 V class instruments), reading leakage through creepage and bulk paths.
-Insulation resistance falls with humidity, contamination and ageing; trending matters more than single readings.
-Cables under thermal ageing halve life per 8–10°C (Section 8.8.12 law, same chemistry).
-Earth-fault loops (Worked Example 12.6) fail safely only while insulation coordination holds.
-BEE scope: test purpose, trend habit, life law.
+**Engineering check:** Uniformity fails first at edges where cosine and distance compound.
 
+**Common trap:** cosine law uses the angle at the surface normal (cos45° here). (See also the Common Errors Clinic, Section 12.10.)
 
-### 12.7.17 CT burden budget worked
+## 12.10 Common errors clinic
 
-**Worked Example 12.22 — burden budget.**
-
-**Problem:** CT: secondary rated 5 A, burden class 10 VA. Find the permissible secondary loop impedance.
-
-**Solution:**
-
-1. Permissible loop impedance: `Zloop = VA/I² = 10/25 = 0.40 Ω`.
-
-2. That budget must cover meter resistance plus both lead runs plus terminal joints.
-
-3. Exceed it (long thin leads are the usual culprit) and ratio error grows, especially near fault multiples.
-
-4. Protection cores demand accuracy at 10–20× rated current; metering cores at load currents. Mixing core purposes is a specification error.
-
-**Engineering check:** Never open-circuit in service (Section 12.7.3 clinic): the 0.40 Ω budget collapses to infinite impedance and voltage surges. ✓
-
-### 12.7.18 CT secondary readings
-
-**Worked Example 12.24 — reading a 200:1 CT.**
-
-**Problem:** CT 1000/5 A, ratio 200, burden class 10 VA (as in Worked Example 12.22). Find the secondary current for a 600 A primary and the permissible secondary loop impedance.
-
-**Solution:**
-
-1. Primary current 600 A → secondary `600/200 = 3 A`.
-
-2. Panel ammeter scaled 0–1000 A primary reads via that 3 A secondary — dial multiplication by ratio is the operator's constant task.
-
-3. Burden budget: 10 VA at 5 A rated secondary allows a total secondary loop impedance of only `10/5² = 0.40 Ω` (CT winding + leads + relay burden). At 3 A operating current the same 0.40 Ω loop absorbs just `3² × 0.40 = 3.6 VA`, inside rating — but the permissible loop impedance does not rise: accuracy class is guaranteed only within the rated burden at rated duty, so leads must keep the loop at or below 0.40 Ω however the load varies.
-
-**Engineering check:** Ratio errors grow with burden and with current multiples beyond metering accuracy band — protection cores exist for the high multiples. ✓
+- **Burden ignorance.** Meter impedance perturbs the measured circuit.
+- **CT secondary open-circuit.** Dangerous voltage. Never open in service.
+- **Fuse reuse.** Blown fuses are replaced, never bridged.
+- **Earth as afterthought.** Fault clearance depends on it.
+- **Lux linear distance assumption.** Inverse-square always.
 
 
-### 12.7.19 Ninety-second energy count worked
 
-**Worked Example 12.26 — ninety seconds of revolutions.**
-
-**Problem:** Meter constant 1800 rev/kWh. Observation: 150 revolutions in 90 s. Find the energy consumed and the average power.
-
-**Solution:**
-
-1. Energy: `150/1800 = 0.0833 kWh`. Elapsed: `90/3600 = 0.025 h`.
-
-2. Counting error analysis: ±1 revolution counting uncertainty is ±0.67 percent here; longer windows shrink it. Stopwatch reaction (±0.2 s class) adds comparably.
-
-3. Smart-meter pulse outputs (LED flashes per kWh) are this disc, digitised — same arithmetic, better patience.
-
-**Engineering check:** Average power: `0.0833/0.025 = 3.33 kW` — a lighter load than Example 12.12's 6 kW, on a different meter constant; the longer window buys counting accuracy, not the same answer. ✓
-
-### 12.7.20 Oblique-incidence illuminance
-
-**Worked Example 12.27 — cosine law at four metres.**
-
-**Problem:** Source 400 cd (Example 12.10 family), bench point at 4 m but 45° off normal. Find the illuminance at 45° incidence.
-
-**Solution:**
-
-1. Normal illuminance: `400/16 = 25 lux`.
-
-```
-Oblique: E = 25 × cos45° = 25 × 0.7071 = 17.6777 lux
-```
-
-2. Geometry note: oblique bench points are also farther along the ray for fixed mounting height; luminaire photometric files encode both effects per direction.
-
-3. Task-area uniformity fails first at edges where cosine and distance compound — layout spacing rules (Section 12.7.11, Worked Example 12.15) exist to bound this falloff.
-
-**Engineering check:** Glare assessment additionally uses source luminance in view direction, a stricter quantity than task illuminance. ✓
-
-### 12.7.21 Modern digital instrumentation
-
-Analog movements (Section 12.1) survive in laboratories, but measurement practice is digital, and its error physics differs. An ADC samples a waveform at `fs`; sampling below twice the highest significant frequency aliases components into false low frequencies, so anti-alias filtering or adequate `fs` is a measurement-design decision, not a detail. A digital storage oscilloscope presents `1 MΩ ∥ ~15 pF` at its input: at 50 Hz that parallel pair draws about `230 µA` at 230 V (loading a high-impedance node measurably), and at 10 MHz the 15 pF alone is a `≈1.06 kΩ` shunt — probe compensation (a ×10 probe's 9 MΩ divider trimmed against its own capacitance) exists to keep that load from rewriting the circuit under test, and the compensated probe's effective input is `10 MΩ ∥ ~10–15 pF`. Bench true-RMS digital multimeters compute RMS from samples, so peak (crest) factor (Chapter 4) and bandwidth, not form factor, set their accuracy on distorted waves — the average-responding meter's `1.1107` assumption is designed out. Two classical torque laws complete the picture: the electrodynamometer wattmeter develops instantaneous torque `i1·i2·dM/dθ` (Chapter 7 co-energy) whose cycle mean `(dM/dθ)·⟨i1·i2⟩` the movement's inertia averages, hence reads average power directly (Section 12.3.1); the induction energy meter is a different machine — its aluminium disc is driven by eddy-current Lorentz forces (`J×B`) between two phase-shifted fluxes and braked by speed-proportional eddy-current drag, the balance settling disc speed proportional to average power. Both are now mostly replaced by sampled-power arithmetic that computes `Σv(t)·i(t)/N` explicitly.
-
-## 12.8 Chapter summary
+## 12.11 Chapter summary
 
 - PMMC: torque ∝ i, DC only, linear scale. Moving-iron: torque ∝ i², AC/DC rms.
 - Shunt: `R_sh = I_m R_m/(I - I_m)`. Multiplier: `R_mult = V/I_m - R_m`.
@@ -590,9 +602,11 @@ Analog movements (Section 12.1) survive in laboratories, but measurement practic
 - Protection rating sits between load current and conductor damage current.
 - Touch voltage rises with earth resistance. Maintain earthing; add RCCB protection.
 
-## 12.9 Problems
+## 12.12 Problems
 
 **Section A — conceptual.**
+### Tier A — Foundation and physical intuition `[A]`
+
 - **P12.1** Find the sensitivity (Ω/V) of a PMMC movement rated 50 Ω, 1 mA full-scale. `[A]`
 - **P12.2** A 50 Ω, 1 mA movement is to read up to 5 A. Find the shunt resistance. `[A]`
 - **P12.3** A 300/5 A CT feeds a 5 A meter. Primary current is 281.25 A. Find the secondary current. `[A]`
@@ -601,20 +615,26 @@ Analog movements (Section 12.1) survive in laboratories, but measurement practic
 
 **Section B — standard.**
 - **P12.6** A wattmeter sees 230 V, 10 A, pf 0.866. Find its reading. `[B]`
+### Tier B — Standard university mastery `[B]`
+
 - **P12.7** Prospective fault current at a socket is 50 A. Touch voltage must not exceed 25 V. Using `Vt ≈ If·RE`, find the maximum permissible earth resistance RE. `[B]`
 - **P12.8** Find load current for 1500 W at 230 V. State a suitable fuse reasoning. `[B]`
 - **P12.9** Balanced three-phase load: `V_ph = 230 V`, `I_ph = 5 A`, pf 0.9. Find total power. `[B]`
 - **P12.10** Meter constant 1000 rev/kWh. A 2 kW load runs 1.5 hours. Find disc revolutions. `[B]`
-- **P12.11** Wheatstone bridge at balance with `Rx = P·S/R`, where `P = 100 Ω`, `S = 470 Ω`, `R = 100.4 Ω`. Find Rx. `[B]`
+- **P12.11** Wheatstone bridge (Section 12.3.3) at balance with `R1 = 100 Ω`, `R2 = 470 Ω`, `R3 = 200 Ω`. Find `Rx`. `[B]`
 - **P12.12** A 50 Ω, 1 mA PMMC movement is extended to a dual-range voltmeter covering 10 V and 50 V full-scale. Find the series multiplier resistance for each range and the voltmeter sensitivity in Ω/V. `[B]`
 - **P12.13** Running cost: a 1 kW heater runs for 0.3 h. Find the energy used, in kWh. `[B]`
 
 **Section C — extension.**
-- **P12.14** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω (lumping source + line + `RB`/neutral return, Section 12.4.3). Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
+- **P12.14** Supply 230 V, body 1000 Ω, earth 20 Ω, fault-loop resistance outside the parallel pair 2.0 Ω (TT loop: source + line + `RB` outside the `RE ∥ Rbody` pair, Section 12.4.3). Find fault current, touch voltage and body current, and state which protective device must clear the fault. `[C]`
+### Tier C — MIT-grade depth, derivations and design `[C]`
+
 - **P12.15** A lamp emits 2000 lumens isotropically. Find the illuminance at 2 m. `[C]`
-- **P12.16** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω (lumping source + line + `RB`/neutral return, Section 12.4.3). Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
+- **P12.16** Wet skin: body resistance 500 Ω, earth 10 Ω, supply 230 V, fault-loop resistance outside the parallel pair 2.0 Ω (TT loop: source + line + `RB` outside the `RE ∥ Rbody` pair, Section 12.4.3). Find Ifault, Vtouch and Ibody, and compare with the dry-skin case. `[C]`
 - **P12.17** Two-wattmeter sum check: `V_L = 400 V`, `I_L = 5 A`, pf 0.8 balanced. Find total power. `[C]`
 - **P12.18** Derive PMMC deflection torque `Td = N·B·A·I` (N turns, coil area A = l·w) from the force on a current-carrying conductor, and evaluate for N = 100, B = 0.2 T, A = 2×10⁻⁴ m², I = 1 mA. `[C]`
 - **P12.19** Design: scale the 50 Ω, 1 mA movement to a 20 A ammeter. Find the shunt. `[C]`
 
+- **P12.20** TT system: 230 V, external loop (source + line + RB) 3 Ω, body 1000 Ω. Find Ifault, Vtouch and Ibody for RE = 20 Ω and RE = 5 Ω; does a 32 A MCB clear either? `[C]`
+- **P12.21** Voltmeter loading: 20 V across equal 100 kΩ divider resistors; 1 MΩ voltmeter across the lower resistor. Find the reading, the error, and the corrected value using source resistance 50 kΩ. `[C]`
 Answers to all problems are in Appendix C.

@@ -1,0 +1,14 @@
+# Research/source corpora (not part of the release)
+01_RAW_DOWNLOADS/
+02_SLICED_BEE_TEXT/
+03_STRUCTURED_JSON/
+04_DEL_TORO_SYNTHESIS/
+00_STATE/
+
+# Build junk and caches
+__pycache__/
+*.pyc
+.DS_Store
+08_FINAL_BOOK_BUILD/.pylibs/
+release_run_*.log
+09_GITHUB_PUBLISH_BUNDLE/

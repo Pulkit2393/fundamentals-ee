@@ -720,7 +720,7 @@ def fig31_bode_curves():
     w0 = 1 / math.sqrt(L * C); f0 = w0 / (2 * math.pi); Q = math.sqrt(L / C) / R
     Hrlc = R / (R + 1j * (w * L - 1 / (w * C)))
     mag_rlc = 20 * np.log10(np.abs(Hrlc)); ph_rlc = np.degrees(np.angle(Hrlc))
-    asym_rlc = np.where(f <= f0, 20 * np.log10(f / f0), -20 * np.log10(f / f0))
+    asym_rlc = np.where(f <= f0, 20 * np.log10(f / f0), -20 * np.log10(f / f0)) - 20 * np.log10(Q)  # asymptotes meet at 1/Q: -20log10(Q) dB (exact peak 0 dB)
     print(f"Bode check: RC fc=1000 Hz mag@fc={20*math.log10(abs(1/(1+1j))):.4f} dB phase@fc=-45 | "
           f"RLC f0={f0:.2f} Hz Q={Q:.4f} |H(f0)|dB={20*math.log10(abs(Hrlc[np.argmin(abs(f-f0))])):.3f}", flush=True)
     fig, axes = plt.subplots(2, 2, figsize=(9, 6.2))

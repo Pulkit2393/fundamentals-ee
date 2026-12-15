@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4 Revision — Sinusoidal Steady State and Phasor Analysis — Audio Revision Script</title>
+<style>
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'STIX Two Math';src:url('../assets/fonts/STIXTwoMath-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+body{margin:0;font-family:'Source Serif 4',Georgia,serif;color:#1E293B;background:#F8FAFC;line-height:1.65}
+
+.topbar{background:#0F172A;color:#F8FAFC;font-family:'Inter',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 1rem;border-bottom:3px solid #D97706}
+.topbar .tb-title{font-weight:700}.topbar .tb-sub{color:#7DD3FC;font-size:.85rem}
+.topbar a{color:#FBBF24;text-decoration:none;font-weight:600}
+.back-btn{display:inline-block;background:#D97706;color:#FFF!important;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;padding:.5rem 1.1rem;border-radius:6px;margin:.6rem 0}
+.back-btn:hover{background:#B45309}
+
+main{max-width:760px;margin:0 auto;padding:1.2rem 1rem 3rem}
+.badge{display:inline-block;background:#0F172A;color:#FBBF24;font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;padding:.18rem .55rem;border-radius:4px}
+h1{font-family:'Inter',sans-serif;color:#0F172A;margin:.6rem 0 .2rem}
+.tts{background:#FFF;border:1px solid #CBD5E1;border-top:4px solid #0EA5E9;border-radius:10px;padding:1rem;margin:1rem 0}
+.tts button{background:#0F172A;color:#FFF;border:0;border-radius:6px;padding:.5rem 1.1rem;font-family:'Inter',sans-serif;font-weight:600;cursor:pointer;margin-right:.4rem}
+.tts button:hover{background:#1E293B}
+.tts select{font-family:'Inter',sans-serif;padding:.45rem;border-radius:6px;border:1px solid #94A3B8}
+#tts-status{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#0369A1;margin-top:.6rem}
+.script p{margin:1rem 0;font-size:1.08rem}
+.script .sent{border-radius:3px;padding:0 .1rem}
+.script .sent.speaking{background:#FEF3C7}
+.back-btn{display:inline-block;background:#D97706;color:#FFF!important;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;padding:.5rem 1.1rem;border-radius:6px;margin:.6rem 0}
+.back-btn:hover{background:#B45309}
+</style></head><body>
+<header class="topbar"><span class="tb-title">Fundamentals of Electrical Engineering</span><span class="tb-sub">Interactive QR Edition</span><a href="../index.html">Portal home</a></header>
+<main>
+<a class="back-btn" href="../index.html">&#8592; Back to Companion Portal</a>
+<span class="badge">CH 04</span>
+<h1>Chapter 4 Revision — Sinusoidal Steady State and Phasor Analysis</h1>
+<p><em>5-minute revision script. Read it here, or press Play and listen in your browser voice.</em></p>
+<div class="tts">
+<button id="btn-play" type="button">Play</button>
+<button id="btn-pause" type="button">Pause</button>
+<button id="btn-stop" type="button">Stop</button>
+<label>Speed <select id="tts-rate"><option value="0.8">0.8x</option><option value="1" selected>1.0x</option><option value="1.2">1.2x</option><option value="1.5">1.5x</option></select></label>
+<div id="tts-status">Text-to-Speech ready (Chrome / Safari / Edge).</div>
+</div>
+<div class="script" id="script">
+<p><span class="sent">Sinusoids are the natural language of AC.</span> <span class="sent">Peak, rms, and average are three different numbers: rms is peak over root two, average over a half cycle is two peak over pi.</span> <span class="sent">Phasors turn calculus into algebra.</span> <span class="sent">Resistor impedance is R.</span> <span class="sent">Inductor is j omega L, current lags ninety degrees.</span> <span class="sent">Capacitor is minus j over omega C, current leads ninety degrees.</span> <span class="sent">Series impedances add as vectors; parallel admittances add.</span> <span class="sent">Power factor is R over resistance magnitude for series circuits.</span> <span class="sent">Golden rule: phasors of different frequencies never combine.</span> <span class="sent">Solve each frequency alone.</span></p>
+</div>
+<a class="back-btn" href="../index.html">&#8592; Back to Companion Portal</a>
+</main>
+<script>
+(function(){
+  var status = document.getElementById('tts-status');
+  var spans = Array.prototype.slice.call(document.querySelectorAll('#script .sent'));
+  var idx = 0, playing = false;
+  function rate(){ return parseFloat(document.getElementById('tts-rate').value) || 1; }
+  function mark(){ spans.forEach(function(s,i){ s.classList.toggle('speaking', i === idx && playing); }); }
+  function speakNext(){
+    if(idx >= spans.length){ playing = false; mark(); status.textContent = 'Finished. Press Play to listen again.'; document.getElementById('btn-play').textContent = 'Play'; return; }
+    var u = new SpeechSynthesisUtterance(spans[idx].textContent);
+    u.rate = rate(); u.onend = function(){ if(playing){ idx++; speakNext(); } };
+    u.onerror = function(){ playing = false; mark(); status.textContent = 'Speech error. Try again or read the script.'; };
+    mark();
+    status.textContent = 'Playing ' + (idx + 1) + ' of ' + spans.length + ' ...';
+    speechSynthesis.speak(u);
+  }
+  document.getElementById('btn-play').addEventListener('click', function(){
+    if(!('speechSynthesis' in window)){ status.textContent = 'This browser has no Text-to-Speech. Please read the script.'; return; }
+    if(speechSynthesis.paused){ speechSynthesis.resume(); playing = true; mark(); status.textContent = 'Resumed.'; return; }
+    if(playing) return;
+    playing = true; this.textContent = 'Resume';
+    speakNext();
+  });
+  document.getElementById('btn-pause').addEventListener('click', function(){
+    if('speechSynthesis' in window && speechSynthesis.speaking){ speechSynthesis.pause(); status.textContent = 'Paused. Press Resume.'; }
+  });
+  document.getElementById('btn-stop').addEventListener('click', function(){
+    playing = false; idx = 0;
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    mark(); status.textContent = 'Stopped.';
+    document.getElementById('btn-play').textContent = 'Play';
+  });
+  document.getElementById('tts-rate').addEventListener('change', function(){
+    status.textContent = 'Speed ' + this.value + 'x applies from the next sentence.';
+  });
+})();
+</script>
+</body></html>

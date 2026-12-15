@@ -1,0 +1,41 @@
+
+===== STAGE: verify_ch01_ch06 (Pass 1) =====
+PASS sig-fig audit done
+PASS convention audit done
+
+ALL CHECKS PASS (problems + examples recomputed; numbering, xrefs, sig-figs, conventions audited)
+STAGE PASS: verify_ch01_ch06 (Pass 1)
+
+===== STAGE: verify_full_book (Pass 2) =====
+PASS sig-fig audit done
+PASS convention guards done
+
+ALL CHECKS PASS (full book: Pass1 subprocess + Pass2 recomputation + global audits)
+STAGE PASS: verify_full_book (Pass 2)
+
+===== STAGE: RC gates 39 =====
+PASS RC3b zero self-references (bad=[])
+PASS RC4 zero exam-cram regex hits in drafts (hits=[])
+
+RC GATES: ALL PASS
+STAGE PASS: RC gates 39
+
+===== STAGE: 2026 checks 14 =====
+
+ALL CHECKS PASS
+/opt/homebrew/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+STAGE PASS: 2026 checks 14
+
+===== STAGE: release PDF/DOCX (Phases B+C) =====
+
+ALL CHECKS PASS (figures, QR, PDF pages, DOCX)
+/opt/homebrew/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+STAGE PASS: release PDF/DOCX (Phases B+C)
+
+===== STAGE: companion lint (py_compile) =====
+
+STAGE PASS: companion lint (py_compile)
+
+MASTER RELEASE: ALL STAGES PASS — 0 errors, 0 warnings

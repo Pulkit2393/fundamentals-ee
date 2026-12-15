@@ -35,26 +35,44 @@ Report discipline: observation tables carry Predicted and Measured columns side 
 **Procedure.** Connect voltmeter across the resistor, ammeter in series.
 Set five supply voltages with the rheostat. Record `V` and `I` each time.
 Plot `V` against `I`. Slope is resistance.
-**Observations.** Table: `S.No | V (V) | I (A) | R = V/I (ohm)`.
+**Observations.** Table: `V set (V) | I (A) | R = V/I (ohm)` (steps: 2, 4, 6, 8, 10).
 **Calculations.** Average `R`. For wire samples, `ρ = RA/l`.
 **Precautions.** Keep currents below resistor rating. Allow cooling between readings.
 **Viva.** Why is the graph straight? What bends it at high current? (Heating changes `R`.)
 
 ## B.2 Experiment L2 — KCL and KVL verification
 
-**Aim.** Verify Kirchhoff's current and voltage laws on a two-mesh board.
-**Apparatus.** Two DC supplies, resistors, two ammeters, one voltmeter.
-**Circuit.** Node A joins both supplies (via their series resistors), a load resistor to ground, and both ammeter branches; voltmeter across the load. Currents at these bench values: 12 V branch in (0.68 A), 6 V branch reversed into its supply (0.28 A, because VA = 8.80 V > 6 V), load branch out (0.40 A) — KCL with one current reversed is the lesson.
-**Parts (bench values).** Supplies 6 V and 12 V via 10 Ω and 4.7 Ω series arms; load 22 Ω; ammeters 0–1 A; voltmeter 0–15 V.
+**Aim.** Verify Kirchhoff's current and voltage laws on a two-mesh passive board.
+**Apparatus.** One DC supply, resistors, two ammeters, one voltmeter.
+**Circuit.** Single 12 V supply feeds node A through 47 Ω. Node A to ground: 100 Ω. Node A to node B through 220 Ω; node B to ground: 470 Ω. All branches passive — the supply only ever sources current.
+**Parts (bench values).** Supply 12 V via 47 Ω series arm (fit 0.5 W; it dissipates 0.37 W); A–ground 100 Ω (fit 1 W; dissipates 0.61 W); A–B 220 Ω and B–ground 470 Ω, 0.25 W class; ammeters 0–200 mA; voltmeter 0–15 V. Predicted node-A voltage 7.80 V; branch currents: supply arm 89.3 mA in, 100 Ω arm 78.0 mA out, A–B arm 11.3 mA out (KCL at A: 89.3 = 78.0 + 11.3).
 **Theory link.** Chapter 1, Section 1.4; mesh method Section 1.5.
 **Procedure.** Wire the board with marked nodes and loops.
 Measure every branch current. Sum currents at each node.
 Walk each mesh with the voltmeter. Sum rises and drops.
 **Observations.** Tables: node currents in/out; loop rises vs drops — Predicted, Measured, % Error columns for each quantity.
 **Calculations.** Residuals should be near zero (meter tolerance).
-**Precautions.** Observe meter polarity. Note any reversed-current branch explicitly.
-**Viva.** Which law follows from charge conservation? Which from energy?
+**Precautions.** One supply only: never back-feed a bench supply from a second stiff source — standard 1-quadrant (source-only) supplies cannot sink the reversed current and will trip or crowbar. If a reversed branch is genuinely wanted, use a battery (which accepts charge) or a verified 2-quadrant source. Observe meter polarity, and state every current's reference direction before summing.
+**Viva.** Which law follows from charge conservation? Which from the conservative electric field round a lumped loop (`∮E·dl ≈ 0` with no external flux — Section 1.4.2)? Why is power balance a consequence of KCL and KVL together, not of KVL alone?
 
+
+### Bench prediction — KCL residual reporting
+
+**Worked Example B.1 — residuals as evidence.**
+
+**Problem:** L2 node A currents measured (redesigned milliampere board): supply arm entering 89.1 mA; 100 Ω arm leaving 77.9 mA; A–B arm leaving 11.0 mA. Find the KCL residual current at node A.
+
+**Solution:**
+
+1. KCL residual: `89.1 − 77.9 − 11.0 = 0.2 mA`.
+
+2. Relative residual: `0.2/89.1 × 100 = 0.22%`.
+
+3. Report the residual with meter class context (Section 12.5.1 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
+
+4. Zeroing meters before the residual run removes offset contributions (Worked Example B.8 zero-error step).
+
+**Engineering check:** Residual trending across laboratories (same bench, same class) fingerprints instrument health. ✓
 ## B.3 Experiment L3 — Voltage and current division
 
 **Aim.** Verify voltage division in series and current division in parallel.
@@ -69,21 +87,67 @@ Parallel pair: measure total current and each branch current.
 **Precautions.** Use the same supply current for the parallel pair total.
 **Viva.** Why does the smaller parallel resistor take more current?
 
+
+### Bench prediction — L3 divider verification
+
+**Worked Example B.2 — predicted versus measured node.**
+
+**Problem:** Divider: 12 V source, 6 kΩ over 3 kΩ (L3 family scaled from Chapter 2 patterns). Find the predicted lower-node voltage.
+
+**Solution:**
+
+1. Predicted lower-node voltage: `V2 = 12 × 3/(6 + 3) = 4 V`.
+
+2. Bench reading: 3.98 V. Error: `(3.98 − 4)/4 × 100 = −0.50%`.
+
+3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.5.1 error language (full-scale basis)), loading (digital meter influence negligible here at 10 MΩ).
+
+4. Report format: predicted, measured, signed error, dominant contributor named. "Agrees with theory" without numbers earns nothing.
+
+**Engineering check:** Repeat with 1 percent tolerance resistors next session: error must shrink toward meter-class floor. Prediction tables (report prediction columns extended study) carry both sessions. ✓
+
+### Bench prediction — divider current audit
+
+**Worked Example B.3 — standing current check.**
+
+**Problem:** L3 divider of Example B.2: 12 V across `6 kΩ + 3 kΩ = 9000 Ω`. Find the standing divider current.
+
+**Solution:**
+
+1. Standing current: `I = 12/9000 = 1.33 mA`.
+
+2. Measured node current balance (Example B.7 KCL method) must reproduce 1.33 mA through both arms at balance of readings.
+
+3. Meter insertion (ammeter burden resistance) perturbs the standing current measurably in milliampere circuits — loading literacy (Example B.2) quantified once more.
+
+4. Report standing current beside node voltages; dividers are current circuits as much as voltage circuits.
+
+**Engineering check:** Stiff-divider checks for transistor bias (Example A.13: divider 0.2105 mA versus base 0.0129 mA class) reuse this arithmetic verbatim. ✓
 ## B.4 Experiment L4 — Thevenin and Norton equivalents
 
 **Aim.** Determine `V_th`, `R_th` (and `I_N`) for a two-terminal network.
 **Apparatus.** DC supplies, resistors, voltmeter, ammeter, variable decade load.
-**Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.2 form: source1 → 2 Ω → node A; source2 → 1 Ω → node A; load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
-**Parts (bench values).** 12 V and 6 V supplies; series 2 Ω and 1 Ω, wirewound 50 W and 10 W (at the half-voltage point they dissipate 32 W and 4 W); decade box with 0.01 Ω increments covering 0.5–5 Ω, rated at least 25 W (the half-voltage point `RL = Rth = 0.6667 Ω` dissipates 24 W; dial 0.67 Ω and trim to exactly `Vth/2` on the voltmeter); ammeter 0–2 A for slope points with `RL > 3.33 Ω` and a 0–10 A range for the half-voltage and low-`RL` points (load current 6 A at `RL = 0.6667 Ω`); voltmeter 0–20 V.
+**Circuit.** Two-source network of Section 2.1.2 / Worked Example 2.5 form: 12 V source → 200 Ω → node A; 6 V source → 100 Ω → node A, with a 100 Ω bleeder resistor wired directly across the 6 V supply terminals (see Parts); load decade box node A → ground. Measure Vth (load removed) and determine Rth by the half-voltage load or V–I slope method (never dead-short the terminals).
+**Parts (bench values).** 12 V and 6 V supplies; series arms 200 Ω and 100 Ω, 1 W class (worst dissipation at the half-voltage point: 0.32 W and 0.04 W); decade box covering 10 Ω–1 kΩ in 1 Ω steps, 0.5 W class — the half-voltage load is `RL = Rth = 66.7 Ω` dissipating only `Vth²/(4Rth) = 64/266.7 = 0.24 W` (dial 67 Ω and trim to exactly `Vth/2 = 4.00 V` on the voltmeter); ammeter 0–200 mA (bench branch currents stay at or below the 120 mA Norton value); voltmeter 0–20 V; bleeder 100 Ω/1 W across the 6 V terminals (draws 60 mA at all times, so the 6 V supply stays net-sourcing: worst back-feed demand with load removed is (8−6)/100 = 20 mA into its arm, against 60 mA bleeder draw — a 1-quadrant supply is never asked to sink current).
 **Theory link.** Chapter 2, Sections 2.2 to 2.4.
 **Procedure.** Remove the load. Measure open-circuit voltage (`V_th`).
 Connect a variable load. Trim it until terminal voltage falls to `V_th/2`: at that half-voltage point `R_th = R_L`. Record two further (V, I) load points and cross-check by slope, `R_th = −ΔV/ΔI`.
 Reconnect varied loads and compare currents with the equivalent prediction. Never dead-short a live network to measure a short-circuit current.
-**Observations.** Table: load R | measured I | predicted I from equivalent.
+**Observations.** Table: load R (ohm) | measured I (A) | predicted I from equivalent (A) (steps: 33, 67, 100, 220).
 **Calculations.** Percent error per load. Discuss source-resistance effects.
-**Precautions.** Never short the terminals — fault currents damage supplies and meters. The half-voltage and slope methods need no short at all.
+**Precautions.** Never short the terminals — fault currents damage supplies and meters. The half-voltage and slope methods need no short at all. Verify the bleeder is wired before energising: without it, open-circuit measurement back-feeds about 20 mA into the 6 V supply (the L2 precaution).
 **Viva.** When does deactivation fail to give `R_th`? (Dependent sources present.)
 
+
+### Bench prediction — L4 predictions with Chapter 2 numbers
+
+L4 (Thevenin/Norton) bench networks mirror the Chapter 2 Norton worked example (Worked Example 2.6): predicted `Vth = 8.00 V`, `Rth = 66.7 Ω`, `IN = Vth/Rth = 0.120 A` at the L4 bench values, before wiring anything. Never measure `IN` with a dead short: use the L4 half-voltage method (a load equal to `Rth` pulls the terminal voltage to `Vth/2`) or the slope of the measured V–I bench line, whose intercept is `Vth` and whose slope magnitude is `Rth`.
+Measured Vth within meter-class tolerance (Section 12.5.1 error language) validates both wiring and theory.
+Any direct current measurement still carries meter burden — loading literacy again (Example B.2) — which is why the half-voltage and slope methods above are preferred over a short-circuit reading.
+Deviation hunts follow the pre-lab preparation checklist extended study: continuity first, component second, theory last.
+Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
+
+**Simulation & verification cross-check (SPICE / Python).** Thevenin: build the L4 network in ngspice (`V1 ...`, resistors), `.op` for `Vth`, and a `0.5·Vth` load point for the half-voltage `Rth` check; or SymPy: solve node voltages symbolically and read `Vth = Voc`, `Rth = Vth/Isc`. Bench, sim and Ch.2 theory must agree to meter class.
 ## B.5 Experiment L5 — RC charging transient
 
 **Aim.** Observe capacitor charging and estimate the time constant.
@@ -98,6 +162,49 @@ Plot `v_C` against `t`. Mark the 63.2 percent point.
 **Precautions.** Discharge the capacitor before rewiring. DSO ground clip to the 0 V rail only (Section B.0 warning): the clip is mains-earthed.
 **Viva.** Why does current start maximum? What limits charging speed?
 
+
+### Bench prediction — bench predictions for L5 and L6
+
+L5 (RC transient) predicts τ before wiring: with the bench values `R = 10 kΩ`, `C = 47 µF`, `τ = 0.4700 s`. Students then verify the 63.2 percent crossing near 0.47 s and the 99.3 percent settling near 2.35 s. Prediction-then-measurement is the experiment; measurement alone is tourism.
+L6 (AC series power factor) predicts current from computed |Z| before energising. Lamp-wattmeter readings must separate active power from apparent power exactly as Chapter 4 drills.
+Observation tables carry both predicted and measured columns. Discrepancy beyond the error budget (meter class, component tolerance — capacitors often ±20 percent) triggers a wiring audit, not data smoothing.
+Tolerance literacy: a 470 µF electrolytic may honestly measure 380–560 µF. Bench "errors" inside tolerance bands are component truths.
+Record ambient temperature for resistance experiments (Section 1.2.3 temperature law).
+Photograph settings; memory edits itself unkindly by viva time.
+
+### Bench prediction — L5 half-life reading
+
+With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spacing method; semilog version in Worked Example B.4).
+Students mark successive halving points (100→50→25→12.5 percent of initial) on the trace; equal spacing confirms exponential purity.
+Unequal spacing exposes amplifier slew limits or probe loading before any theory is blamed.
+Semilog straightness (Worked Example B.4) is the report-grade version of the same check.
+
+### Bench prediction — semilog slope reading
+
+**Worked Example B.4 — slope gives tau.**
+
+**Problem:** Discharge trace plotted as ln(v) versus t is straight with measured slope `−2.1277 s⁻¹` (bench network R = 10 kΩ, C = 47 µF). Find τ from the semilog slope.
+
+**Solution:**
+
+1. Bench network τ = 0.47 s → slope `= −1/0.47 = −2.1277 s⁻¹`.
+
+2. Students fit the straightedge, read Δ(ln v)/Δt from two distant points, invert for τ.
+
+3. Endpoint-only readings (63.2 percent crossing) remain acceptable cross-checks.
+
+4. Curvature in the semilog plot betrays non-exponential behaviour: amplifier saturation, probe loading, or a second time constant entering.
+
+**Engineering check:** Report both extraction methods with their spread as uncertainty input. ✓
+
+### Bench prediction — settling-time reporting
+
+Quote settling as 5τ (99.33 percent) by default (Worked Example 3.3; Section 3.5.8).
+Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately.
+State the percentage band with every settling claim.
+Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
+
+**Simulation & verification cross-check (SPICE / Python).** RC transient: ngspice `.tran` with the L5 values, or Python overlay `vC = V(1 − e^(−t/τ))` on the DSO capture; semilog slope of `(V − vC)` must give `−1/τ`.
 ## B.6 Experiment L6 — AC series circuit and power factor
 
 **Aim.** Measure impedance and power factor of series RL and RC circuits.
@@ -122,11 +229,57 @@ Repeat with wattmeter direct power reading.
 **Theory link.** Chapter 5, Section 5.3.
 **Procedure.** Sweep frequency in steps. Record current and coil/capacitor voltages.
 Plot current against frequency. Read peak (`f0`) and the half-power points (`I = Ipeak/√2 = 0.7071·Ipeak`) on either side.
-**Observations.** Table: `f | I | V_L | V_C`.
-**Calculations.** `Q = f0/BW`. Voltage magnification `V_L/V` at resonance.
+**Observations.** Table: `f (Hz) | I (A) | V_L (V) | V_C (V)` (steps: 0.7f0, 0.85f0, 0.95f0, f0, 1.05f0, 1.15f0, 1.3f0).
+**Calculations.** `Q0 = f0/BW`. Voltage magnification `V_L/V` at resonance.
 **Precautions.** Limit resonant voltage rise. Watch component ratings.
 **Viva.** Why can coil voltage exceed supply voltage safely here?
 
+
+### Bench prediction — L7 resonance bench design
+
+**Worked Example B.5 — predicting the bench peak.**
+
+**Problem:** Series network for L7: `L = 100 mH`, `C = 2.533 µF`, `R = 47 Ω` (component values chosen for bench frequencies). Find the predicted resonant frequency f0.
+
+**Solution:**
+
+1. Resonant frequency: `f0 = 1/(2π√(LC)) = 316 Hz`.
+
+```
+Quality factor: Q0 = ω0L/R = (2π × 316 × 0.1)/47 = 4.2275
+```
+
+2. Bandwidth: `Δf = f0/Q = 74.80 Hz`.
+
+3. Signal generator sweeps 100 Hz to 1 kHz; current peaks near 316 Hz at `V/R` (resistive).
+
+4. Half-power points near 281.0 Hz and 355.8 Hz (74.8 Hz apart, geometrically centred: product `= f0²`) confirm Q from the trace — the exact roots of Worked Example B.6, not the arithmetic-symmetric shortcut.
+
+5. Component tolerance (±10 percent capacitors common) shifts f0 by ±5 percent — prediction bands, not points, are honest bench expectations.
+
+**Engineering check:** Worked Examples B.5-B.6 carry these predicted landmarks for the report's prediction column. ✓
+
+### Bench prediction — L7 half-power readings
+
+**Worked Example B.6 — bandwidth from the trace.**
+
+**Problem:** Bench network of Example B.5: f0 = 316 Hz, Q = 4.2275. Find the bandwidth Δf from the trace data.
+
+**Solution:**
+
+1. `Bandwidth: Δf = f0/Q = 316/4.2275 = 74.803 Hz`.
+
+2. Half-power frequencies (exact roots, Chapter 5 Section 5.3.2 — geometric, not arithmetic, symmetry): `f1 = 281 Hz`; `f2 = 356 Hz` (product `= 316²` ✓; the arithmetic shortcut would misplace `f1` by 2.2 Hz at this Q).
+
+3. Procedure: peak current first (resonance), then sweep to 0.7071×peak on each side.
+
+4. Generator frequency resolution (±1 Hz class) contributes ±2 Hz bandwidth uncertainty — under 3 percent here.
+
+5. Component tolerance shifts (Worked Example B.5) move f1/f2 together; Q from measured Δf stays robust.
+
+**Engineering check:** Report Q by both routes (f0/Δf and ω0L/R predicted) and reconcile within uncertainty. ✓
+
+**Simulation & verification cross-check (SPICE / Python).** Resonance: `.ac` sweep 50–200 Hz on the L7 series loop; peak current and `f0 = 1/(2π√(LC))`, half-power points at `f0/Q0` spacing must match the bench sweep table.
 ## B.8 Experiment L8 — Transformer open- and short-circuit tests
 
 **Aim.** Determine equivalent-circuit parameters and efficiency estimate.
@@ -141,6 +294,8 @@ SC test: short LV, raise HV until rated current flows: record `V_sc, I_sc, P_sc`
 **Precautions.** SC voltage is small: keep hands clear, short link rated for full current.
 **Viva.** Why test OC at rated voltage but SC at rated current?
 
+
+**Simulation & verification cross-check (SPICE / Python).** Transformer OC/SC: ngspice coupled-inductor model (`K` coupling) or the Ch.8 T-equivalent in SymPy; `Rc`, `Xm` from OC and `Req`, `Xeq` from SC must reproduce both bench tests to a few percent.
 ## B.9 Experiment L9 — Three-phase power by two wattmeters
 
 **Aim.** Measure balanced three-phase power and power factor.
@@ -155,6 +310,18 @@ Record `W1, W2` at several loads. Reverse one meter if it reads negative; subtra
 **Precautions.** Phase sequence matters for meter roles. Label lines R, Y, B.
 **Viva.** When does one wattmeter read negative?
 
+
+### Bench prediction — L9 wattmeter prediction
+
+Lamp loads at pf ≈ 1.0 split total power evenly between wattmeters (tanφ ≈ 0, Example 6.5 method). Adding an inductive load unbalances readings per the difference law.
+Prediction column: compute W1, W2 from measured total power and circuit pf before connecting meters.
+Reversed-lead events (negative reading) at pf below 0.5 are predicted phenomena, not wiring faults — record signed values with the reversal noted.
+
+### Bench prediction — L9 prediction table
+
+Prediction columns per the report discipline of Section B.0: lamp-only (pf ≈ 1: equal wattmeters), lamp-plus-inductor (difference law, Chapter 6 two-wattmeter example scaled to bench), reversed-lead checks.
+Signed readings logged with connection notes preserve viva defensibility.
+Component tolerances (lamp resistance varies with temperature) widen prediction bands — stated in the report, not hidden.
 ## B.10 Experiment L10 — DC shunt motor characteristics
 
 **Aim.** Record speed and torque behaviour of a DC shunt motor.
@@ -169,6 +336,16 @@ Record `V, I_a, N` at each load. Note field rheostat effect on speed.
 **Precautions.** Never open the field circuit while running (overspeed danger).
 **Viva.** Why does shunt-motor speed fall slightly with load?
 
+
+### Bench prediction — machine experiments care points
+
+L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7).
+Rotation direction is verified with a bump start before coupling loads.
+Loading steps follow starter discipline: current bounded, brush condition observed.
+Induction experiments (L11) add sequence verification before first run (Section 6.6.9): reversed rotation on coupled pumps damages seals.
+Transformer tests (L8) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher.
+Instrument transformers in use during machine labs obey the never-open CT rule (Section 12.5.1 clinic).
+Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
 ## B.11 Experiment L11 — Induction motor slip and starting
 
 **Aim.** Measure slip under load and observe starting methods.
@@ -184,6 +361,8 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 **Viva.** Why must rotor speed stay below synchronous speed under load?
 **Variant (wound rotor).** With a slip-ring motor, add external rotor resistance in steps. Speed falls and starting torque rises at fixed load. Record speed against rotor resistance (the wound-rotor speed-control experiment).
 
+
+**Simulation & verification cross-check (SPICE / Python).** Slip: compute `s = (ns − nr)/ns` from the bench speeds and overlay `Pg` split `s : (1−s)` (Ch.10) on measured input power; torque `T = Pm/ωr` cross-checks the brake/torque reading if fitted.
 ## B.12 Experiment L12 — Energy-meter constant
 
 **Aim.** Verify the meter constant and measure energy with a known load.
@@ -202,7 +381,7 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 **Aim.** Observe half/full-wave rectification, CE gain and inverting-amplifier gain.
 **Apparatus.** Low-voltage AC source, diodes, resistors, BJT, op-amp, DSO, multimeter.
 **Circuit.** Three bench sub-circuits on one board: (a) bridge rectifier 12 V AC → 1N4007 bridge → 220 Ω resistive load (470 µF reservoir switched out for the average run, reconnected afterwards); (b) CE stage 12 V divider-biased with bypassed emitter; (c) op-amp inverting stage ±12 V with RF/Rin = 10.
-**Parts (bench values).** Transformer 230/12 V; bridge 1N4007 ×4, load 220 Ω + 470 µF reservoir (switched out for run (a)'s average reading); BC547-class BJT, divider 47 kΩ/10 kΩ, RE 1 kΩ, RC 2.2 kΩ; 741-class op-amp, Rin 10 kΩ, RF 100 kΩ.
+**Parts (bench values).** Transformer 230/12 V; bridge 1N4007 ×4, load 220 Ω + 470 µF reservoir (switched out for run (a)'s average reading); BC547-class BJT, divider 47 kΩ/10 kΩ, RE 1 kΩ, RC 2.2 kΩ; TL071-class op-amp (LM358 acceptable; 741 only if no alternative is stocked), Rin 10 kΩ, RF 100 kΩ.
 **Theory link.** Appendix A, Sections A.1 to A.3.
 **Procedure.** (a) Rectifier with resistive load only (capacitor disconnected): record average output. Then reconnect the capacitor and record the peak-held output.
 (b) CE stage: set bias, measure input/output sine amplitudes.
@@ -212,6 +391,8 @@ Compare DOL and star starting currents with a clamp meter in peak/inrush-hold mo
 **Precautions.** Observe diode polarity and op-amp supply rails. Limit input amplitude.
 **Viva.** Why does measured CE gain fall below `-g_m R_C` at large signals? (Clipping/saturation.)
 
+
+**Simulation & verification cross-check (SPICE / Python).** Rectifier/CE/op-amp: ngspice `.tran` (rectifier + filter ripple), `.op` + `.tf` (CE gain), and ideal-op-amp algebra (gain `−Rf/Rin`) three-way agreement before trusting any one of them; note where the 747-class saturation/waveform clipping actually appears.
 ## B.14 Experiment L14 — Range extension and meter loading
 
 **Aim.** Extend a movement's range and quantify loading error.
@@ -226,6 +407,30 @@ Measure a known current/voltage with and without the extended meter in circuit.
 **Precautions.** Respect shunt current rating and multiplier voltage rating.
 **Viva.** Why does a good voltmeter need high resistance?
 
+
+### Bench prediction — meter loading demonstrated
+
+**Worked Example B.7 — the voltmeter that lies.**
+
+**Problem:** Divider: 10 V source, two 100 kΩ resistors; unloaded midpoint sits at exactly 5 V. Find the loaded midpoint voltage.
+
+**Solution:**
+
+1. Analog voltmeter rated 10 kΩ/V on its 10 V range presents 100 kΩ input resistance.
+
+2. Connected across the lower 100 kΩ, the parallel combination becomes 50 kΩ.
+
+3. Loaded midpoint: `10 × 50/(100 + 50) = 3.3333 V`.
+
+4. The meter honestly reports the node it created. Error: −33.3 percent, from loading alone.
+
+5. Digital meters present ≈10 MΩ; the same node reads `10 × 99.01/(100 + 99.01) ≈ 4.9751 V`, error under 0.5 percent.
+
+6. Rule: meter resistance must exceed circuit resistance by two orders for 1 percent class work.
+
+7. Appendix B L14 stages exactly this demonstration. Students who witness loading once never forget it.
+
+**Engineering check:** Loading arithmetic is Chapter 2 division wearing a laboratory coat. ✓
 ## B.15 Experiment L15 — Instruments familiarisation and component testing
 
 **Aim.** Identify and correctly use laboratory instruments; test R, L and C samples.
@@ -254,7 +459,7 @@ Wire one-way switching. Rewire for two-way control of one lamp from two points.
 Extend to three-way (staircase) control. Fit fuse/MCB per circuit; verify ratings.
 Measure earth resistance of the electrode. Test RCCB (if fitted) with test button.
 **Observations.** Wiring diagram, device ratings table, earth resistance reading.
-**Calculations.** Load current per circuit vs protective rating. Touch-voltage estimate from measured earth resistance (Chapter 12, Worked Example 12.6 method).
+**Calculations.** Load current per circuit vs protective rating. Touch-voltage estimate from measured earth resistance (Chapter 12, Worked Example 12.7 method).
 **Precautions.** Board supply isolated and fused. No live rewiring. Earth lead continuity checked before energising.
 **Viva.** Where does the fuse belong: phase or neutral? Why? What does an RCCB compare?
 
@@ -264,7 +469,7 @@ Measure earth resistance of the electrode. Test RCCB (if fitted) with test butto
 **Apparatus.** Single-phase transformer, variac (isolated), voltmeters, DC battery with centre-zero galvanometer or AC polarity kit.
 **Circuit.** Ratio: variac raises primary to a measured voltage, secondary open-circuit volts recorded. Polarity: battery pulse (or AC kick) on primary, centre-zero galvanometer on secondary — kick direction gives dot correspondence.
 **Parts (bench values).** Transformer 1 kVA 230/110 V class; variac isolated; DC supply 6 V pulse with push-switch; centre-zero galvanometer 0–50 µA class or LED polarity kit.
-**Theory link.** Chapter 8, Sections 8.1 to 8.2 and Section 8.8.5 (polarity marks).
+**Theory link.** Chapter 8, Sections 8.1 to 8.2 and Section 8.7.4 (polarity marks).
 **Procedure.** Ratio: energise primary at reduced voltage; measure both voltages; `a = V1/V2`.
 Polarity (AC method): join one primary terminal to one secondary terminal; apply small AC; compare voltage across the unjoined pair sum/difference to identify dotted terminals.
 **Observations.** Tables: applied voltage, both winding voltages, joined-pair voltages.
@@ -272,7 +477,9 @@ Polarity (AC method): join one primary terminal to one secondary terminal; apply
 **Precautions.** Reduced voltage only. Treat both windings as live. Discharge after tests.
 **Viva.** Why do parallel-operation transformers need known polarity? What does the dot mean?
 
-### Extended study: writing the laboratory report
+## B.18 Error analysis, uncertainty propagation and graph discipline
+
+### writing the laboratory report
 
 A report is assessed in fixed order: aim, apparatus, theory in two lines, circuit, procedure, observations table (raw readings, no erasures), calculations, graph, result, sources of error, precautions.
 Results must state numbers with units.
@@ -284,9 +491,9 @@ Photograph bench wiring before energising; the photograph defends the procedure 
 Sign-off viva questions sample any line of the report. Own every number.
 Worked examples in this appendix provide the predicted values for bench comparison.
 
-### Extended study: error analysis at the bench
+### error analysis at the bench
 
-**Worked Example B.1 — percentage error.**
+**Worked Example B.8 — percentage error.**
 
 **Problem:** True supply 5 V; bench meter reads 4.90 V. Find the signed percentage error of the reading.
 
@@ -312,7 +519,7 @@ Worked examples in this appendix provide the predicted values for bench comparis
 
 **Engineering check:** Significant figures: report to the finest reliable digit, one guard digit beyond. ✓
 
-### Extended study: graph conventions
+### graph conventions
 
 Label both axes with quantity and unit, every time.
 Choose scales starting at zero unless the range forbids it.
@@ -325,7 +532,7 @@ Saturation curves (transformer magnetisation, L8) show the knee honestly; do not
 Graph title states experiment identity for filing.
 Poorly labelled graphs are the commonest report defect in laboratory work.
 
-### Extended study: pre-lab preparation checklist
+### pre-lab preparation checklist
 
 1. Write the aim in one sentence.
 2. Predict values from the chapter theory and worked examples before touching components.
@@ -338,73 +545,19 @@ When measured and predicted disagree beyond error budget, stop and diagnose.
 Most bench faults are wiring faults. Trace continuity before substituting parts.
 Component failure is rarer than connection failure by an order of magnitude.
 
-### Extended study: viva strategy
-
-Expect: principle in one line, formula meaning, why this instrument, what changes if a component changes, safety rule for this bench.
-Answer with a number whenever one exists.
-"The time constant doubles" beats "it changes".
-Connect each experiment backward: L4 uses Chapter 2; L7 uses Chapter 5; L11 uses Chapter 10.
-Section B.18 rapid bank drills the recurring ten questions.
-Admit uncertainty precisely ("unmeasured; would use...") rather than bluffing.
-Method narration — how you would measure an unknown quantity — is part of the report.
-Keep the report open; referencing your own table is professional, not weak.
-
-### Extended study: bench predictions for L5 and L6
-
-L5 (RC transient) predicts τ before wiring: with the bench values `R = 10 kΩ`, `C = 47 µF`, `τ = 0.4700 s`. Students then verify the 63.2 percent crossing near 0.47 s and the 99.3 percent settling near 2.35 s. Prediction-then-measurement is the experiment; measurement alone is tourism.
-L6 (AC series power factor) predicts current from computed |Z| before energising. Lamp-wattmeter readings must separate active power from apparent power exactly as Chapter 4 drills.
-Observation tables carry both predicted and measured columns. Discrepancy beyond the error budget (meter class, component tolerance — capacitors often ±20 percent) triggers a wiring audit, not data smoothing.
-Tolerance literacy: a 470 µF electrolytic may honestly measure 380–560 µF. Bench "errors" inside tolerance bands are component truths.
-Record ambient temperature for resistance experiments (Section 1.2.3 temperature law).
-Photograph settings; memory edits itself unkindly by viva time.
-
-### Extended study: machine experiments care points
-
-L10's DC machine runs demand field-circuit continuity checks before armature energisation (shunt field failure → overspeed, Section 9.7.3).
-Rotation direction is verified with a bump start before coupling loads.
-Loading steps follow starter discipline: current bounded, brush condition observed.
-Induction experiments (L11) add sequence verification before first run (Section 6.7.11): reversed rotation on coupled pumps damages seals.
-Transformer tests (L8) respect open-circuit test voltages: rated voltage on the test winding only, never improvised higher.
-Instrument transformers in use during machine labs obey the never-open CT rule (Section 12.7.3 clinic).
-Every machine experiment ends with controlled shutdown: load off, field reset, supply isolated, shaft at rest confirmed.
-
-### Extended study: meter loading demonstrated
-
-**Worked Example B.2 — the voltmeter that lies.**
-
-**Problem:** Divider: 10 V source, two 100 kΩ resistors; unloaded midpoint sits at exactly 5 V. Find the loaded midpoint voltage.
-
-**Solution:**
-
-1. Analog voltmeter rated 10 kΩ/V on its 10 V range presents 100 kΩ input resistance.
-
-2. Connected across the lower 100 kΩ, the parallel combination becomes 50 kΩ.
-
-3. Loaded midpoint: `10 × 50/(100 + 50) = 3.3333 V`.
-
-4. The meter honestly reports the node it created. Error: −33.3 percent, from loading alone.
-
-5. Digital meters present ≈10 MΩ; the same node reads `10 × 99.01/(100 + 99.01) ≈ 4.9751 V`, error under 0.5 percent.
-
-6. Rule: meter resistance must exceed circuit resistance by two orders for 1 percent class work.
-
-7. Appendix B L14 stages exactly this demonstration. Students who witness loading once never forget it.
-
-**Engineering check:** Loading arithmetic is Chapter 2 division wearing a laboratory coat. ✓
-
-### Extended study: uncertainty statements
+### uncertainty statements
 
 Report results as value ± uncertainty with the basis named: meter class, tolerance stack, repeat scatter.
 Example phrasing: "4.79 V ± 0.10 V (class-1 meter, 10 V range, full-scale basis)".
-Full-scale accuracy basis (Section 12.7.9 error language) converts class percent into absolute volts at the range in use, not at the reading.
+Full-scale accuracy basis (Section 12.5.1 error language) converts class percent into absolute volts at the range in use, not at the reading.
 Repeat readings scatter; their standard deviation estimates random uncertainty. Systematic terms dominate student benches usually.
 Significant figures follow from the uncertainty digit: round the value to match.
 Viva questions probe whether stated uncertainties are decorous or decorative.
 Honest uncertainty is a professional signature, not an admission of weakness.
 
-### Extended study: repeat readings and mean
+### repeat readings and mean
 
-**Worked Example B.3 — five readings of one voltage.**
+**Worked Example B.9 — five readings of one voltage.**
 
 **Problem:** Bench readings: 4.78, 4.80, 4.79, 4.81, 4.79 V. Find the mean and standard deviation of the five readings.
 
@@ -416,177 +569,36 @@ Honest uncertainty is a professional signature, not an admission of weakness.
 
 3. Report: `4.794 V` with scatter noted, rounded to the uncertainty digit as `4.79 ± 0.02 V` style (uncertainty statements extended study).
 
-4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Worked Example B.1 percentage-error method; Section 12.7.9 error language).
+4. Averaging suppresses random scatter as `1/√N`; it does nothing for systematic class error (Worked Example B.8 percentage-error method; Section 12.5.1 error language).
 
 5. Distinguish the two error families in every report's error section. State the distinction explicitly in every report.
 
 **Engineering check:** Outliers beyond three scatter-widths invite remeasurement, not silent deletion. ✓
 
-### Extended study: L4 predictions with Chapter 2 numbers
-
-L4 (Thevenin/Norton) bench networks mirror the Chapter 2 Norton worked example (Worked Example 2.3): predicted `Vth = 8.0000 V`, `Rth = 0.6667 Ω`, `IN = Vth/Rth = 12.0000 A` at the L4 bench values, before wiring anything. Never measure `IN` with a dead short: use the L4 half-voltage method (a load equal to `Rth` pulls the terminal voltage to `Vth/2`) or the slope of the measured V–I bench line, whose intercept is `Vth` and whose slope magnitude is `Rth`.
-Measured Vth within meter-class tolerance (Section 12.7.9 error language) validates both wiring and theory.
-Any direct current measurement still carries meter burden — loading literacy again (Example B.2) — which is why the half-voltage and slope methods above are preferred over a short-circuit reading.
-Deviation hunts follow the pre-lab preparation checklist extended study: continuity first, component second, theory last.
-Record source internal resistance where the bench supply contributes it; Thevenin equivalents nest.
-
-### Extended study: L5 half-life reading
-
-With bench `τ = 0.4700 s`, the discharge half-life is `0.3258 s` (half-life spacing method; semilog version in Worked Example B.4).
-Students mark successive halving points (100→50→25→12.5 percent of initial) on the trace; equal spacing confirms exponential purity.
-Unequal spacing exposes amplifier slew limits or probe loading before any theory is blamed.
-Semilog straightness (Worked Example B.4) is the report-grade version of the same check.
-
-### Extended study: semilog slope reading
-
-**Worked Example B.4 — slope gives tau.**
-
-**Problem:** Discharge trace plotted as ln(v) versus t is straight with measured slope `−2.1277 s⁻¹` (bench network R = 10 kΩ, C = 47 µF). Find τ from the semilog slope.
-
-**Solution:**
-
-1. Bench network τ = 0.47 s → slope `= −1/0.47 = −2.1277 s⁻¹`.
-
-2. Students fit the straightedge, read Δ(ln v)/Δt from two distant points, invert for τ.
-
-3. Endpoint-only readings (63.2 percent crossing) remain acceptable cross-checks.
-
-4. Curvature in the semilog plot betrays non-exponential behaviour: amplifier saturation, probe loading, or a second time constant entering.
-
-**Engineering check:** Report both extraction methods with their spread as uncertainty input. ✓
-
-### Extended study: settling-time reporting
-
-Quote settling as 5τ (99.33 percent) by default (Worked Example 3.14; Section 3.6.12).
-Precision contexts (12-bit settling) need ≈8τ; control-loop contexts quote 2 percent settling bands separately.
-State the percentage band with every settling claim.
-Bench stopwatch resolution limits early-τ reading; oscilloscope cursors extend it.
-
-### Extended study: L7 resonance bench design
-
-**Worked Example B.5 — predicting the bench peak.**
-
-**Problem:** Series network for L7: `L = 100 mH`, `C = 2.533 µF`, `R = 47 Ω` (component values chosen for bench frequencies). Find the predicted resonant frequency f0.
-
-**Solution:**
-
-1. Resonant frequency: `f0 = 1/(2π√(LC)) = 316.2296 Hz`.
-
-```
-Quality factor: Q = ω0L/R = (2π × 316.2296 × 0.1)/47 = 4.2275
-```
-
-2. Bandwidth: `Δf = f0/Q = 74.80 Hz`.
-
-3. Signal generator sweeps 100 Hz to 1 kHz; current peaks near 316 Hz at `V/R` (resistive).
-
-4. Half-power points near 281.0 Hz and 355.8 Hz (74.8 Hz apart, geometrically centred: product `= f0²`) confirm Q from the trace — the exact roots of Worked Example B.6, not the arithmetic-symmetric shortcut.
-
-5. Component tolerance (±10 percent capacitors common) shifts f0 by ±5 percent — prediction bands, not points, are honest bench expectations.
-
-**Engineering check:** Worked Examples B.5-B.6 carry these predicted landmarks for the report's prediction column. ✓
-
-### Extended study: report prediction columns
+### report prediction columns
 
 Observation tables in Appendix B carry predicted and measured columns side by side wherever predictions are made (Section B.0 report discipline).
 Discrepancy analysis names the dominant error family: loading (Example B.2), tolerance, class accuracy, or wiring.
 Rewiring between prediction and measurement invalidates the comparison; photograph final wiring (Extended study: writing the laboratory report) before energising.
 Viva defence rehearses from the two columns: theory predicted, bench confirmed within named uncertainty.
 
-### Extended study: L7 half-power readings
+### Uncertainty propagation (root-sum-square)
 
-**Worked Example B.6 — bandwidth from the trace.**
+When a result combines measured quantities, uncertainties combine too. For `y = f(x1, x2, ...)`, the standard (root-sum-square) propagation is
 
-**Problem:** Bench network of Example B.5: f0 = 316.2296 Hz, Q = 4.2275. Find the bandwidth Δf from the trace data.
+```
+δy = √[ Σ (∂y/∂x_i · δx_i)² ]
+```
 
-**Solution:**
+Two fractional rules cover most bench formulae (independent errors):
 
-1. `Bandwidth: Δf = f0/Q = 316.2296/4.2275 = 74.803 Hz`.
+- **Quotient/product** (`R = V/I`, `P = VI`): `(δy/y)² = (δx1/x1)² + (δx2/x2)²` — relative uncertainties add in quadrature.
+- **Power** (`P = I²R`): the exponent multiplies the relative uncertainty: `δP/P = √[(2·δI/I)² + (δR/R)²]`.
 
-2. Half-power frequencies (exact roots, Chapter 5 Section 5.3.2 — geometric, not arithmetic, symmetry): `f1 = 281.0323 Hz`; `f2 = 355.8351 Hz` (product `= 316.2296²` ✓; the arithmetic shortcut would misplace `f1` by 2.2 Hz at this Q).
+**Worked bench example.** `V = 5.00 ± 0.05 V` (1.00%), `I = 0.100 ± 0.002 A` (2.00%). `R = V/I = 50.0 Ω`; `δR/R = √(1.00² + 2.00²)% = 2.24%`; `δR = 1.12 Ω`. Report `R = 50.0 ± 1.1 Ω` — and note the current meter, not the voltmeter, dominates the uncertainty budget. **Common trap:** adding uncertainties linearly (1% + 2% = 3%) overstates independent errors; and quoting `R = 50 Ω` from 3-figure meters invents precision the bench never had.
 
-3. Procedure: peak current first (resonance), then sweep to 0.7071×peak on each side.
 
-4. Generator frequency resolution (±1 Hz class) contributes ±2 Hz bandwidth uncertainty — under 3 percent here.
-
-5. Component tolerance shifts (Worked Example B.5) move f1/f2 together; Q from measured Δf stays robust.
-
-**Engineering check:** Report Q by both routes (f0/Δf and ω0L/R predicted) and reconcile within uncertainty. ✓
-
-### Extended study: L9 wattmeter prediction
-
-Lamp loads at pf ≈ 1.0 split total power evenly between wattmeters (tanφ ≈ 0, Example 6.15 method). Adding an inductive load unbalances readings per the difference law.
-Prediction column: compute W1, W2 from measured total power and circuit pf before connecting meters.
-Reversed-lead events (negative reading) at pf below 0.5 are predicted phenomena, not wiring faults — record signed values with the reversal noted.
-
-### Extended study: KCL residual reporting
-
-**Worked Example B.7 — residuals as evidence.**
-
-**Problem:** L2 node currents measured: entering 1.20 A and 0.85 A; leaving 2.04 A. Find the KCL residual current at the node.
-
-**Solution:**
-
-1. KCL residual: `(1.20 + 0.85) − 2.04 = 0.01 A`.
-
-2. Relative residual: `0.01/2.04 × 100 = 0.4902%`.
-
-3. Report the residual with meter class context (Section 12.7.9 error language (full-scale accuracy)): a class-1 bench meter explains residuals of this size without invoking new physics.
-
-4. Zeroing meters before the residual run removes offset contributions (Worked Example B.1 zero-error step).
-
-**Engineering check:** Residual trending across laboratories (same bench, same class) fingerprints instrument health. ✓
-
-### Extended study: L9 prediction table
-
-Prediction columns per the report discipline of Section B.0: lamp-only (pf ≈ 1: equal wattmeters), lamp-plus-inductor (difference law, Chapter 6 two-wattmeter example scaled to bench), reversed-lead checks.
-Signed readings logged with connection notes preserve viva defensibility.
-Component tolerances (lamp resistance varies with temperature) widen prediction bands — stated in the report, not hidden.
-
-### Extended study: L3 divider verification
-
-**Worked Example B.8 — predicted versus measured node.**
-
-**Problem:** Divider: 12 V source, 6 kΩ over 3 kΩ (L3 family scaled from Chapter 2 patterns). Find the predicted lower-node voltage.
-
-**Solution:**
-
-1. Predicted lower-node voltage: `V2 = 12 × 3/(6 + 3) = 4 V`.
-
-2. Bench reading: 3.98 V. Error: `(3.98 − 4)/4 × 100 = −0.50%`.
-
-3. Contributors audited in order: resistor tolerance (±5 percent units explain this easily), meter class (Section 12.7.9 error language (full-scale basis)), loading (Example B.2 — digital meter influence negligible here at 10 MΩ).
-
-4. Report format: predicted, measured, signed error, dominant contributor named. "Agrees with theory" without numbers earns nothing.
-
-**Engineering check:** Repeat with 1 percent tolerance resistors next session: error must shrink toward meter-class floor. Prediction tables (report prediction columns extended study) carry both sessions. ✓
-
-### Extended study: viva opening moves
-
-Expect the first question on aim-in-one-sentence (Section B.0 report discipline). Rehearse it.
-Second: "what happens if R doubles?" — answer with the formula consequence, then the bench consequence.
-Third: safety rule specific to this bench (Section B.0). Rotating, high-voltage and inductive-kick benches each own one.
-Close every answer with a number or a stated uncertainty. Numbers end arguments; adjectives do not.
-
-### Extended study: divider current audit
-
-**Worked Example B.9 — standing current check.**
-
-**Problem:** L3 divider of Example B.8: 12 V across `6 kΩ + 3 kΩ = 9000 Ω`. Find the standing divider current.
-
-**Solution:**
-
-1. Standing current: `I = 12/9000 = 1.33 mA`.
-
-2. Measured node current balance (Example B.7 KCL method) must reproduce 1.33 mA through both arms at balance of readings.
-
-3. Meter insertion (ammeter burden resistance) perturbs the standing current measurably in milliampere circuits — loading literacy (Example B.2) quantified once more.
-
-4. Report standing current beside node voltages; dividers are current circuits as much as voltage circuits.
-
-**Engineering check:** Stiff-divider checks for transistor bias (Example A.16: divider 0.2105 mA versus base 0.0129 mA class) reuse this arithmetic verbatim. ✓
-
-## B.18 Viva bank (rapid revision)
+## B.19 Viva bank (rapid revision)
 
 - State KCL and KVL in one sentence each.
 - When is superposition invalid? (Nonlinear elements present.)
@@ -598,3 +610,21 @@ Close every answer with a number or a stated uncertainty. Numbers end arguments;
 - What happens if field circuit of a running shunt motor opens?
 - Why does a single-phase induction motor need a starting aid?
 - Thermocouple or moving-iron: which reads AC directly and why?
+
+### Viva strategy — viva strategy
+
+Expect: principle in one line, formula meaning, why this instrument, what changes if a component changes, safety rule for this bench.
+Answer with a number whenever one exists.
+"The time constant doubles" beats "it changes".
+Connect each experiment backward: L4 uses Chapter 2; L7 uses Chapter 5; L11 uses Chapter 10.
+Section B.18 rapid bank drills the recurring ten questions.
+Admit uncertainty precisely ("unmeasured; would use...") rather than bluffing.
+Method narration — how you would measure an unknown quantity — is part of the report.
+Keep the report open; referencing your own table is professional, not weak.
+
+### Viva strategy — viva opening moves
+
+Expect the first question on aim-in-one-sentence (Section B.0 report discipline). Rehearse it.
+Second: "what happens if R doubles?" — answer with the formula consequence, then the bench consequence.
+Third: safety rule specific to this bench (Section B.0). Rotating, high-voltage and inductive-kick benches each own one.
+Close every answer with a number or a stated uncertainty. Numbers end arguments; adjectives do not.

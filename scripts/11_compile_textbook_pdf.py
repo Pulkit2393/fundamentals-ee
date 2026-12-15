@@ -479,19 +479,19 @@ def render_picture(pdf: Book, alt: str, rel: str):
         return
     # Keep figure + caption on one page: break before the image if both do not fit.
     try:
-        from fpdf.image_parsing import get_image_info
-        _info = get_image_info(str(path))
-        _img_h = 152 * _info.height / max(1, _info.width)
+        from PIL import Image as _PILImage
+        with _PILImage.open(str(path)) as _im:
+            _img_h = 152 * _im.height / max(1, _im.width)
     except Exception:
         _img_h = 90
-    if pdf.get_y() + _img_h + 14 > pdf.page_break_trigger and pdf.get_y() > pdf.t_margin + 5:
+    if pdf.get_y() + _img_h + 24 > pdf.page_break_trigger and pdf.get_y() > pdf.t_margin + 5:
         pdf.add_page()
     pdf.set_x(pdf.l_margin)
     pdf.image(str(path), w=152, x=(210 - 152) / 2)
     pdf.set_font("sans", "I", 8.5)
     pdf.set_text_color(*GREY)
     pdf.set_x(pdf.l_margin)
-    pdf.cell(0, 5, plain(alt), align="L", new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 5, plain(alt), align="L")
     pdf.set_text_color(*INK)
     pdf.ln(2)
 
@@ -533,12 +533,14 @@ def render_markdown(pdf: Book, md: str, code: str):
             in_fence = not in_fence
             continue
         if in_fence:
-            # Each fenced line renders on its own line/bar; never join
-            # fence contents into one buffered paragraph.
+            # Fenced ASCII schematics render line-by-line in monospace with
+            # content preserved (leading spaces intact) so nodes/polarities
+            # stay aligned; never join into a proportional paragraph.
             flush()
-            if line.strip():
-                buf.append(line.strip())
-                flush()
+            pdf.set_font("mono", "", 8.5)
+            pdf.set_text_color(*INK)
+            pdf.set_x(pdf.l_margin)
+            pdf.cell(0, 4.2, line.rstrip(), new_x="LMARGIN", new_y="NEXT")
             continue
         im = IMG_RE.match(line.strip())
         if im:
@@ -781,7 +783,7 @@ def about_page(pdf: Book, portal_base: str):
         pdf.set_xy(pdf.l_margin + 8, y)
         pdf.cell(48, 5.4, label)
         pdf.set_font("serif", "", 10.5)
-        pdf.cell(0, 5.4, desc, new_x="LMARGIN", new_y="NEXT")
+        pdf.multi_cell(pdf.epw - 56, 5.4, desc, new_x="LMARGIN", new_y="NEXT")
         pdf.ln(0.8)
     heading(pdf, "Master Portal QR", 2)
     para(pdf, "Scan once to open the companion portal, then browse every simulator, quiz and "
@@ -845,6 +847,10 @@ def main():
     pdf.set_margins(18, 16, 18)
     for (fam, style), fname in FONT_FILES.items():
         pdf.add_font(fam, style, str(FONT_DIR / fname), uni=True)
+    try:
+        pdf.set_fallback_fonts(["math"])
+    except Exception:
+        pass
     pdf.set_font("serif", "", 10.5)
     pdf.set_title("Fundamentals of Electrical Engineering: First-Principles Theory, "
                   "Electromechanical Systems & Interactive Circuit Labs")

@@ -55,6 +55,12 @@ FIGURE_MAP = {
     "CH11": ["fig38_sync_equivalent", "fig39_sync_phasors", "fig40_power_angle", "fig20_synchronous_vcurve"],
     "CH12": ["fig24_pmmc_vs_moving_iron", "fig25_wheatstone_bridge", "fig26_earthing_and_trip_curves"],
     "APP_A": ["fig16_diode_iv", "fig27_bridge_rectifier", "fig18_opamp_inverting", "fig17_bjt_ce_circuit"],
+    "APP_B": ["lab01_l1_ohms_law", "lab02_l2_kcl_kvl", "lab03_l3_division", "lab04_l4_thevenin",
+              "lab05_l5_rc_transient", "lab06_l6_ac_series_pf", "lab07_l7_series_resonance",
+              "lab08_l8_transformer_tests", "lab09_l9_two_wattmeter", "lab10_l10_dc_shunt_motor",
+              "lab11_l11_induction_motor", "lab12_l12_energy_meter", "lab13_l13_bridge_devices",
+              "lab14_l14_range_extension", "lab15_l15_familiarisation", "lab16_l16_domestic_wiring",
+              "lab17_l17_polarity_ratio"],
 }
 CAPTIONS = {
     "fig01_complex_plane": "Complex plane and phasor representation",
@@ -92,6 +98,23 @@ CAPTIONS = {
     "fig38_sync_equivalent": "Synchronous machine round-rotor per-phase equivalent circuit",
     "fig39_sync_phasors": "Synchronous machine phasors: over-excited and under-excited",
     "fig40_power_angle": "Power-angle curve P(δ) with pull-out at δ = 90°",
+    "lab01_l1_ohms_law": "L1 schematic: rheostat, ammeter and unknown R with voltmeter across R only",
+    "lab02_l2_kcl_kvl": "L2 schematic: KCL/KVL board node currents (89.3 mA in, 78.0 mA and 11.3 mA out)",
+    "lab03_l3_division": "L3 schematic: voltage division (a) and current division (b)",
+    "lab04_l4_thevenin": "L4 schematic: Thevenin/Norton network with 100 ohm bleeder across the 6 V supply",
+    "lab05_l5_rc_transient": "L5 schematic: RC charging/discharging via SPDT switch, DSO across C",
+    "lab06_l6_ac_series_pf": "L6 schematic: AC series circuit, voltmeters and wattmeter connections",
+    "lab07_l7_series_resonance": "L7 schematic: series RLC loop with VL magnification measurement",
+    "lab08_l8_transformer_tests": "L8 schematic: transformer open-circuit test (a) and short-circuit test (b)",
+    "lab09_l9_two_wattmeter": "L9 schematic: two-wattmeter connection on a three-phase load",
+    "lab10_l10_dc_shunt_motor": "L10 schematic: DC shunt motor with starter rheostat and prony brake",
+    "lab11_l11_induction_motor": "L11 schematic: induction motor supply chain with star-delta starter and clamp meter",
+    "lab12_l12_energy_meter": "L12 schematic: energy meter and independent wattmeter on a resistive load",
+    "lab13_l13_bridge_devices": "L13 schematic: bridge rectifier (a), CE amplifier (b), inverting op-amp (c)",
+    "lab14_l14_range_extension": "L14 schematic: ammeter shunt (a) and voltmeter multiplier (b)",
+    "lab15_l15_familiarisation": "L15 schematic: DMM/DSO loading comparison on decade chain and sine source",
+    "lab16_l16_domestic_wiring": "L16 schematic: dead domestic board with meter, main switch and MCB circuits",
+    "lab17_l17_polarity_ratio": "L17 schematic: transformer ratio test (a) and polarity pulse test (b)",
     "fig26_earthing_and_trip_curves": "Protective earthing and fuse/MCB trip curves",
     "fig27_bridge_rectifier": "Bridge rectifier and full-wave output",
     "fig28_series_rlc_underdamped": "Series RLC circuit and its underdamped current response",
@@ -308,11 +331,17 @@ def convert_observations(lines):
         if m and "|" in m.group(1):
             cells = [c.strip().rstrip(".") for c in m.group(1).split("|")]
             cells = [c for c in cells if c]
+        steps = []
+        if len(cells) >= 2 and "steps:" in cells[-1]:
+            head, _, tail = cells[-1].partition("(steps:")
+            cells[-1] = head.strip()
+            steps = [s.strip().rstrip(").") for s in tail.rstrip(").").split(",") if s.strip()]
         if len(cells) >= 2:
             out.append("| " + " | ".join(cells) + " |")
             out.append("|" + "---|" * len(cells))
-            for i in range(1, 5):
-                row = [str(i)] + [""] * (len(cells) - 1)
+            rows = steps if steps else [str(i) for i in range(1, 5)]
+            for rv in rows:
+                row = [rv] + [""] * (len(cells) - 1)
                 out.append("| " + " | ".join(row) + " |")
             n += 1
         else:
@@ -324,6 +353,22 @@ def place_figures(lines, code):
     figs = FIGURE_MAP.get(code, [])
     if not figs:
         return lines, 0
+    if code == "APP_B":
+        prefix = chapter_prefix(code)
+        circ = [i for i, ln in enumerate(lines) if ln.startswith("**Circuit.**")]
+        inserts = {}
+        for k, fg in enumerate(figs):
+            if k >= len(circ):
+                break
+            marker = (f"![Figure {prefix}.{k + 1}: {CAPTIONS[fg]}]"
+                      f"(../../06_BOOK_ASSETS/figures/{fg}.png)")
+            inserts.setdefault(circ[k], []).append(marker)
+        out = []
+        for idx, ln in enumerate(lines):
+            out.append(ln)
+            for mk in inserts.get(idx, []):
+                out += ["", mk, ""]
+        return out, len(inserts)
     ends = []
     i = 0
     while i < len(lines):

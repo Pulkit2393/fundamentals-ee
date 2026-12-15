@@ -8,9 +8,7 @@ Every result in this book is a number with a unit, an angle, or a decaying expon
 
 ## 0.0 How to use this chapter
 
-Electrical engineering uses a small set of mathematical ideas again and again. This toolkit is an overview of the whole book's mathematics, and the prerequisite base for the electronics bridge in Appendix A.
-This chapter teaches every one of those ideas.
-Nothing later in the book needs mathematics beyond this chapter.
+Electrical engineering uses a small set of mathematical ideas again and again. This chapter is a **self-contained survival kit and reference bench** for those ideas: it reviews each tool just before Chapters 1–12 first need it, so no later chapter has to stop and teach mathematics from zero. It does not pretend calculus can be learned in two pages — partial derivatives, line integrals, eigenvalues, expectation notation such as `⟨x²⟩`, and traveling waves are introduced honestly where they first appear (Sections 0.7.2 and 0.7.3, Chapter 8) and used with their meanings stated. Treat this chapter as the bench you return to: every symbol is defined where it first appears, and every later use can be traced back to a definition here.
 Read the sections in order the first time.
 Later, return only to the section you need.
 
@@ -75,6 +73,14 @@ They differ by a factor of one billion.
 
 **Problem:** A capacitor is marked 4700 pF. Find its value in microfarads.
 
+```
+capacitor marking 4700 pF -> microfarads
+ladder: pF ->(÷1000) nF ->(÷1000) µF
+```
+
+Plan: climb the prefix ladder pF→nF→µF, dividing by 1000 each step.
+
+
 **Solution:**
 
 1. 4700 pF = 4700 × 10^-12 F = 4.7 × 10^-9 F.
@@ -86,11 +92,30 @@ They differ by a factor of one billion.
 ### 0.1.3 RMS voltage of the supply mains
 
 Household supply is quoted as an rms value.
-For a sine wave, rms value means peak divided by √2.
+**Definition (physical):** `V_rms = √[(1/T)·∫₀^T v²(t) dt]` — the *square root of the mean square*. In words: the DC voltage that produces exactly the same average heating in a resistor. That is why rms is the voltage printed on every socket and rating plate: power calculations can treat AC like DC.
+**Derivation for a sinusoid (4 lines).** Let `v(t) = V_m·cos(θ)`, `θ = ωt`, period `T` ↔ `2π`:
+
+```
+V_rms² = (1/2π)·∫₀^{2π} V_m²·cos²θ dθ
+       = (V_m²/2π)·∫₀^{2π} (1 + cos2θ)/2 dθ   (cos²θ = (1+cos2θ)/2)
+       = (V_m²/4π)·[θ + (sin2θ)/2]₀^{2π} = (V_m²/4π)·(2π) = V_m²/2
+```
+
+The cosine term integrates to zero over a full period. Hence `V_rms = V_m/√2` — derived, not memorised. Chapter 4 builds phasors on exactly this number.
+
+**Common trap:** dividing by 1000 the wrong number of times between pF, nF and µF. (See also the Common Errors Clinic, Section 0.11.)
 
 **Worked Example 0.2 — peak from rms.**
 
 **Problem:** Indian household supply is 230 V rms. Find the peak voltage.
+
+```
+sine wave peak ±Vm, Indian mains 230 V rms
+v(t) = Vm·cos(ωt), Vm = √2 × Vrms
+```
+
+Plan: peak is √2 times the rms quote for a sinusoid.
+
 
 **Solution:**
 
@@ -99,6 +124,8 @@ For a sine wave, rms value means peak divided by √2.
 2. The voltage actually reaches ±325.27 V twice in every cycle.
 
 **Engineering check:** Insulation and capacitor ratings must exceed the peak, not the rms figure. ✓
+
+**Common trap:** quoting Vm when the supply rating is rms (or the reverse). (See also the Common Errors Clinic, Section 0.11.)
 
 ## 0.2 Dimensions: a free error detector
 
@@ -120,6 +147,14 @@ No calculation can rescue a dimensionally wrong formula.
 
 **Problem:** Power dimensions: watts = joules per second. Find the dimensions of power and check that `V I` has the same dimensions.
 
+```
+power P = V·I: dimensions [V]=kg·m²/(A·s³), [I]=A
+product: kg·m²/s³ = joule/second = watt ✓
+```
+
+Plan: multiply standard dimension sets and compare with watt.
+
+
 **Solution:**
 
 1. Voltage times current: (joules per coulomb) × (coulombs per second) = joules per second.
@@ -128,9 +163,19 @@ No calculation can rescue a dimensionally wrong formula.
 
 **Engineering check:** The formula passes the dimension check. ✓
 
+**Common trap:** dropping the second (watt's) dimension check — units here are a proof, not decoration. (See also the Common Errors Clinic, Section 0.11.)
+
 **Worked Example 0.4 — stored energy dimensions.**
 
 **Problem:** An inductor stores energy `w_L = (1/2) L i^2` (take `L = 0.5 H`, `i = 2 A` for the numeric check) and a capacitor stores `w_C = (1/2) C v^2` (take `C = 100 µF`, `v = 100 V`). Find the dimensions of the stored-energy expressions and their values at these points.
+
+```
+w_L = ½Li² and w_C = ½Cv² as dimension expressions
+[L]=kg·m²/(A²·s²), [C]=A²·s⁴/(kg·m²) -> both give kg·m²/s² = joule
+```
+
+Plan: check each formula's dimensions separately, then numerically.
+
 
 **Solution:**
 
@@ -145,10 +190,13 @@ No calculation can rescue a dimensionally wrong formula.
 5. A capacitor stores `w_C = (1/2) C v^2`; capacitance has units farad = coulomb per volt, so `C v^2` has units (C/V) × V² = C·V = J, matching the inductor chain.
 
 ```
-For C = 100 µF and v = 100 V, energy is (1/2)(100 × 10^-6)(100^2) = 0.5 J
+For C = 100 µF and v = 100 V, energy is (1/2)(100 × 10^-6)(100^2) = 0.5
+J
 ```
 
 **Engineering check:** Limiting cases: at i = 0 the inductor energy vanishes, and at v = 0 the capacitor energy vanishes; the unit chain henry·A² = (V·s/A)·A² = J confirms no hidden dimensionless factor ✓.
+
+**Common trap:** forgetting the ½ in ½Li² and ½Cv² when checking the numeric energy. (See also the Common Errors Clinic, Section 0.11.)
 
 ## 0.3 Complex numbers: two numbers in one symbol
 
@@ -179,6 +227,22 @@ a = M cos θ
 b = M sin θ
 ```
 
+
+**Four-Quadrant Angle Rule (the calculator trap).** `θ = tan⁻¹(b/a)` is blind: a calculator returns only angles in `(-90°, +90°)`, but `b/a` is identical in Quadrants I and III (both components same sign) and in II and IV. Whenever `a < 0` (Quadrants II and III, left half-plane), `tan⁻¹(b/a)` lies by exactly `180°` — add or subtract `180°` to land in the correct half-plane (sign chosen so the result sits in `(-180°, 180°]`).
+
+```
+          b (imag)
+          ^   QII (-,+)      QI (+,+)
+          |      -3+j4 = 5∠126.9°
+   -------•------------------> a (real)
+          |      -3-j4 = 5∠-126.9°
+          v   QIII (-,-)     QIV (+,-)
+   tan⁻¹(4/-3) = -53.1° (wrong half)  ->  +180°  ->  126.9° ✓
+   tan⁻¹(-4/-3) = +53.1° (wrong half) ->  -180°  -> -126.9° ✓
+```
+
+Worked conversions: `-3 + j4`: magnitude `√(9+16) = 5`; `tan⁻¹(4/-3) = -53.1°` points into Quadrant IV but `a = -3 < 0`, so add `180°`: `5∠126.9°` (check: `5cos126.9° = -3.0`, `5sin126.9° = +4.0` ✓). `-3 - j4`: magnitude 5; `tan⁻¹(-4/-3) = +53.1°` points into Quadrant I but `a < 0`, so subtract `180°`: `5∠-126.9°` ✓. Every phasor angle in Chapters 4–12 follows this rule; skipping it flips a phasor by half a turn and silently reverses a current.
+
 Euler's relation links the two forms in one line:
 
 ```
@@ -188,6 +252,14 @@ M∠θ  =  M (cos θ + j sin θ)  =  M e^(jθ)
 **Worked Example 0.5 — polar to rectangular and back.**
 
 **Problem:** Convert `100∠30°` to rectangular form.
+
+```
+Argand sketch: 100∠30° in Quadrant I (a>0, b>0)
+rectangular: a = 100cos30°, b = 100sin30°
+```
+
+Plan: project the polar phasor onto real/imaginary axes.
+
 
 **Solution:**
 
@@ -210,9 +282,19 @@ Multiplication and division are easiest in polar form.
 Magnitudes multiply or divide.
 Angles add or subtract.
 
+**Common trap:** reading the angle from tan⁻¹(b/a) without the four-quadrant check. (See also the Common Errors Clinic, Section 0.11.)
+
 **Worked Example 0.6 — addition in rectangular form.**
 
 **Problem:** Add `3∠50°` and `4∠-30°`.
+
+```
+two phasors added tip-to-tail: 3∠50° + 4∠−30°
+convert both to rectangular, add components
+```
+
+Plan: phasors add in rectangular form only.
+
 
 **Solution:**
 
@@ -228,9 +310,19 @@ Sum: (1.9284 + 3.4641) + j(2.2981 - 2) = 5.3925 + j0.2981
 
 **Engineering check:** both inputs point mostly to the right, so the sum must point mostly to the right with a small positive angle — and the sum does point mostly right. ✓
 
+**Common trap:** adding polar angles of phasors that must first be added rectangularly. (See also the Common Errors Clinic, Section 0.11.)
+
 **Worked Example 0.7 — multiplication in polar form.**
 
 **Problem:** Multiply `(2 + 3j)` by `(1 - j)`.
+
+```
+(2+3j) × (1−j): expand as complex arithmetic
+or convert both to polar, multiply magnitudes, add angles
+```
+
+Plan: polar multiplication is magnitude×magnitude, angle+angle.
+
 
 **Solution:**
 
@@ -260,9 +352,19 @@ Division by a complex number uses its conjugate:
 1/(a + jb) = (a - jb) / (a² + b²)
 ```
 
+**Common trap:** multiplying rectangular components term-by-term instead of converting to polar. (See also the Common Errors Clinic, Section 0.11.)
+
 **Worked Example 0.8 — reciprocal.**
 
 **Problem:** Find `1/(3 + j4)`.
+
+```
+reciprocal of (3+j4): multiply top and bottom by conjugate (3−j4)
+denominator becomes 3²+4² = 25 (real)
+```
+
+Plan: rationalise with the conjugate to get a real denominator.
+
 
 **Solution:**
 
@@ -275,6 +377,8 @@ Division by a complex number uses its conjugate:
 2. In polar form this is `0.2∠-53.13°`.
 
 **Engineering check:** multiply back: `(3 + j4)(0.12 - j0.16) = 0.36 + 0.64 + j(-0.48 + 0.48) = 1`. ✓
+
+**Common trap:** forgetting the conjugate: 1/(3+j4) needs (3−j4)/25, not division by components. (See also the Common Errors Clinic, Section 0.11.)
 
 ## 0.4 Phasors: freezing a rotating arrow
 
@@ -293,6 +397,14 @@ Worked conversion: `v(t) = 50 sin(ωt + 30°)` equals `50 cos(ωt − 60°)` (si
 **Worked Example 0.9 — sine phasor to cosine phasor.**
 
 **Problem:** Wave: `v(t) = 50 sin(ωt + 30°)`. Find the cosine-reference form of the wave.
+
+```
+v(t) = 50 sin(ωt + 30°) -> cosine reference: sin(x) = cos(x − 90°)
+locked form: 50·cos(ωt − 60°), RMS phasor 35.4∠−60° V
+```
+
+Plan: shift sine to cosine by −90°, then read off the phasor.
+
 
 **Solution:**
 
@@ -318,6 +430,8 @@ An inductor has impedance `jωL`, purely imaginary and positive.
 A capacitor has impedance `1/(jωC) = -j/(ωC)`, purely imaginary and negative.
 Chapter 4 derives each of these results.
 Here they are stated only so the symbols are not strangers later.
+
+**Common trap:** shifting sin to cos the wrong way (+90° instead of −90°), flipping the phasor quadrant. (See also the Common Errors Clinic, Section 0.11.)
 
 ## 0.5 Determinants and Cramer's rule
 
@@ -348,6 +462,14 @@ worth re-examining, not a number to force through the formula.
 
 **Problem:** Solve `3x + 2y = 12` and `x + 4y = 12`.
 
+```
+two lines: 3x + 2y = 12 and x + 4y = 12
+Cramer: x = Dx/D, y = Dy/D with D = 3·4 − 2·1
+```
+
+Plan: 2×2 determinants, then divide.
+
+
 **Solution:**
 
 1. `D = 3(4) - 1(2) = 10`.
@@ -362,6 +484,28 @@ worth re-examining, not a number to force through the formula.
 
 With three or more unknowns, determinants stop paying: four 3×3 determinants mean dozens of multiplications, and rounding hides inside each. Gaussian elimination is the book's method beyond 2×2. Stack the equations, then eliminate one unknown at a time: subtract a multiple of the first equation from each later equation to push zeros under the diagonal, then a multiple of the second from the third. The result is triangular; back-substitution then reads the unknowns off from last to first. The operations are reversible, so the solution set never changes, and the row count tells you at a glance whether the system is singular, dependent, or inconsistent. Chapter 2 (Section 2.1.3) writes stacked nodal systems exactly this way, as `Gv = i`, and Modified Nodal Analysis generalises the stacking to whole networks.
 Set up the array correctly, eliminate systematically, and still check by substitution in the original equations.
+
+**Common trap:** swapping Dx and Dy numerators — x uses the y-column replaced, y the x-column. (See also the Common Errors Clinic, Section 0.11.)
+
+**Worked Example 0.11 — three unknowns by Gaussian elimination.** Solve
+
+```
+ 2x +  y -  z =  4
+  x + 3y + 2z = 12
+ 3x -  y +  z =  5
+```
+
+**Plan:** Eliminate `x` from equations 2 and 3, then `y` from equation 3; back-substitute. No determinants.
+
+**Solution:**
+
+1. Eliminate `x`: Eq2 − (1/2)·Eq1: `(3 − 1/2)y + (2 + 1/2)z = 12 − 2` → `2.5y + 2.5z = 10`. Eq3 − (3/2)·Eq1: `(-1 − 3/2)y + (1 + 3/2)z = 5 − 6` → `-2.5y + 2.5z = -1`.
+2. Eliminate `y`: add the two reduced equations: `5z = 9` → `z = 1.8`.
+3. Back-substitute: `2.5y = 10 − 2.5(1.8) = 5.5` → `y = 2.2`. Then Eq1: `2x = 4 − y + z = 4 − 2.2 + 1.8 = 3.6` → `x = 1.8`.
+
+**Engineering check (substitution into the originals):** Eq1: `2(1.8) + 2.2 − 1.8 = 4.0` ✓. Eq2: `1.8 + 3(2.2) + 2(1.8) = 1.8 + 6.6 + 3.6 = 12.0` ✓. Eq3: `3(1.8) − 2.2 + 1.8 = 5.4 − 2.2 + 1.8 = 5.0` ✓.
+
+**Common trap:** row operations must be applied to *both sides* of an equation (right-hand constant included), and swapping or scaling rows is allowed but changing a single entry in isolation destroys the system. Cramer's rule would need four 3×3 determinants here — elimination needs one triangular pass.
 
 ## 0.6 Differentiation: measuring the rate of change
 
@@ -386,9 +530,17 @@ The chain rule handles an inner function.
 If `y = g(u)` and `u` depends on `t`, then `dy/dt = (dg/du)(du/dt)`.
 In words: multiply the outer rate by the inner rate.
 
-**Worked Example 0.11 — slope of a sine wave.**
+**Worked Example 0.12 — slope of a sine wave.**
 
 **Problem:** Let `v(t) = 5 sin(20t)` volts, with `t` in seconds. Find `dv/dt` as a function of time and its value at `t = 0.1 s`.
+
+```
+v(t) = 5 sin(20t): derivative is a cosine scaled by 20
+slope at t = 0.1 s from dv/dt = 100·cos(20t)
+```
+
+Plan: differentiate termwise; 20t = 2 rad at t = 0.1 s.
+
 
 **Solution:**
 
@@ -413,6 +565,8 @@ A capacitor obeys `i = C dv/dt`.
 Both laws say a voltage or current is a rate of change.
 Chapter 3 is built entirely on these two laws.
 
+**Common trap:** evaluating cos(20t) at t in milliseconds without converting to seconds/radians. (See also the Common Errors Clinic, Section 0.11.)
+
 ## 0.7 Integration: accumulation and area
 
 ### 0.7.1 The integral as an accumulated amount
@@ -434,9 +588,17 @@ Useful integrals mirror the derivatives of Section 0.6:
 ∫ e^(-t/τ) dt = -τ e^(-t/τ)
 ```
 
-**Worked Example 0.12 — definite integral over an interval.**
+**Worked Example 0.13 — definite integral over an interval.**
 
 **Problem:** Evaluate `∫ from 0 to 0.5 of 4 cos(10t) dt`.
+
+```
+integral of 4cos(10t) from 0 to 0.5: antiderivative (4/10)sin(10t)
+evaluate sin(5) − sin(0) at the limits
+```
+
+Plan: antiderivative first, limits second.
+
 
 **Solution:**
 
@@ -458,9 +620,19 @@ Result: 0.4 sin(5) = -0.3836
 
 **Engineering check:** Cosine turns negative after π/2; most of this interval lies beyond it. ✓
 
-**Worked Example 0.13 — total charge from a decaying current.**
+**Common trap:** sign error from the antiderivative limits (sin(5) is negative — that is correct, not a mistake). (See also the Common Errors Clinic, Section 0.11.)
+
+**Worked Example 0.14 — total charge from a decaying current.**
 
 **Problem:** A current `i(t) = 2 e^(-t)` amperes flows for `t ≥ 0`. Find the total charge delivered.
+
+```
+i(t) = 2e^(−t) A for t ≥ 0: charge = ∫₀^∞ i dt
+area under the decaying exponential
+```
+
+Plan: integrate the exponential to infinity.
+
 
 **Solution:**
 
@@ -480,12 +652,26 @@ Result: 0.4 sin(5) = -0.3836
 
 **Engineering check:** current starts at 2 A, decaying on a 1-second scale over roughly 3 seconds. ✓
 
+### 0.7.2 Notation used from Chapter 7 onward: partials, loop integrals, traveling waves
+
+Three notations appear later without further warning, so they are fixed here.
+Partial derivative `∂W'm/∂θ|i` means: differentiate with respect to rotor angle `θ` while holding current `i` fixed (the `|i` subscript names what is held). The torque formulas of Chapters 7, 9 and 11 are partial derivatives of this kind.
+Loop integral `∮E·dl` means: walk once round a closed path and add `E` dotted with each small step `dl`. Its value is minus the rate of change of magnetic flux through the loop (Faraday's law, Section 1.4.2). A plain `∫` over a straight interval (Section 0.7.1) needs no closed path.
+Traveling wave `F(θ,t) = Fm·cos(θ − ωt)` means: at fixed `θ` the value oscillates in time, and the whole pattern slides in `θ` at speed `ω` (Chapter 10). Dot and cross products (`A·B`, `A×B`, Section 9.1) are taken as defined there: dot gives a scalar strength, cross gives a directed perpendicular.
+
+### 0.7.3 Matrices ahead: transpose and 2×2 eigenvalues
+
+Chapter 2 stacks nodal equations as `Gv = i`. The transpose (rows become columns) of a passive reciprocal conductance matrix equals the matrix itself; dependent sources break that symmetry (Worked Example 2.2) — checking symmetry is a free audit on any assembled `G`.
+Eigenvalues of a 2×2 state matrix `A` are the roots of `det(sI − A) = 0`, a quadratic `s² − (trace A)s + det A = 0`. Negative real eigenvalues are decay rates: one state gives `s = −1/τ` (Chapter 3), two states give two rates (Worked Example 3.12). No eigenvalue machinery beyond solving that quadratic is ever needed in this book.
+
+**Common trap:** integrating e^(−t) as 2[e^(−t)] instead of [2e^(−t)]₀^∞ with the minus sign. (See also the Common Errors Clinic, Section 0.11.)
+
 ## 0.8 First-order differential equations: one storage element
 
 ### 0.8.1 The model equation
 
-A circuit with one inductor or one capacitor changes exponentially.
-Its governing equation has the form:
+This section is pure mathematics: the *shape* that one-storage-element equations take. No circuit is analysed here.
+A first-order equation has the form:
 
 ```
 τ (dx/dt) + x = x_final
@@ -494,7 +680,7 @@ Its governing equation has the form:
 Here `x` is the current or voltage of interest.
 `τ` is the time constant, measured in seconds (not the temperature symbol `T` of Section 0.1.1).
 `x_final` is the value `x` approaches as time grows large.
-This single shape covers every first-order circuit in Chapter 3.
+This single shape covers every first-order circuit in Chapter 3. It is presented here as mathematics only: Chapter 3 sets up each circuit equation from KVL/KCL first and uses this shape as the check on the result. Quoting the template without writing the circuit equation is formula substitution, not analysis. Every quantity in Sections 0.8–0.9 is a mathematical shape with placeholder symbols; the corresponding circuit computations, with KVL/KCL setup written first, are Worked Examples 1.22 and 3.1–3.23.
 
 ### 0.8.2 The standard solution shape
 
@@ -511,33 +697,9 @@ The exponential shrinks the gap smoothly to zero.
 After one time constant, the gap is `e^-1 = 0.3679` of its start.
 So the quantity has covered `1 - 0.3679 = 0.6321`, about 63 percent, of the journey.
 
-**Worked Example 0.14 — RL charging, verified by substitution.**
+### 0.8.3 How Chapter 3 uses this shape (setup first)
 
-**Problem:** A series RL circuit has constant voltage `V`, resistance `R`, inductance `L`. Find the charging current `i(t)` and verify it by substitution.
-
-**Solution:**
-
-1. Kirchhoff's law gives `L di/dt + R i = V`.
-
-2. The solution with zero initial current is `i(t) = (V/R)(1 - e^(-Rt/L))`.
-
-```
-Substitute back: di/dt = (V/R)(R/L) e^(-Rt/L) = (V/L) e^(-Rt/L)
-```
-
-```
-Then L di/dt + R i = V e^(-Rt/L) + V(1 - e^(-Rt/L)) = V
-```
-
-3. The equation is satisfied exactly.
-
-4. Computer algebra confirmed this residual is identically zero.
-
-**Engineering check:** Time constant here is `τ = L/R`. ✓
-
-### 0.8.3 Recipes used in Chapter 3
-
-For any first-order circuit, follow five steps.
+For any first-order circuit, follow five steps — with the circuit equation written before any template is quoted.
 First, find the final value with the switch in its final position for a long time.
 Second, find the initial value from continuity of inductor current or capacitor voltage.
 Third, find the time constant from the resistance seen by the storage element.
@@ -549,8 +711,7 @@ Step five catches almost every algebra slip.
 
 ### 0.9.1 The model equation and its two numbers
 
-A circuit with both an inductor and a capacitor oscillates or settles sluggishly.
-Its equation has the form:
+Likewise pure mathematics: the *shape* shared by every two-storage-element equation. A second-order equation has the form:
 
 ```
 d²x/dt² + 2α (dx/dt) + ω0² x = forcing
@@ -573,28 +734,6 @@ If `α < ω0`, the response is underdamped.
 It oscillates while decaying.
 The oscillation angular frequency is `ωd = √(ω0² - α²)`.
 
-**Worked Example 0.15 — series RLC regime identification.**
-
-**Problem:** Series circuit: `R = 20 Ω`, `L = 0.1 H`, `C = 100 µF`. Find α, ω0 and ωd, and state whether the response is underdamped, critically damped or overdamped.
-
-**Solution:**
-
-1. For this circuit `α = R/(2L) = 20/(0.2) = 100 s^-1`.
-
-```
-And ω0 = 1/√(LC) = 1/√(0.1 × 100×10^-6) = 316.23 rad/s
-```
-
-2. Since `α = 100 < ω0 = 316.23`, the response is underdamped.
-
-3. Damped frequency: `ωd = √(316.23² - 100²) = 300.00 rad/s`.
-
-4. The damped frequency is 300 rad/s, close to ω0 because the damping here is light.
-
-5. Light damping (α much smaller than ω0) leaves ωd barely below ω0, so the ring-down oscillates almost at the natural frequency.
-
-**Engineering check:** Computer algebra verified all three figures. ✓
-
 ## 0.10 Exponentials, logarithms and decibels
 
 ### 0.10.1 The e-folding idea
@@ -613,53 +752,20 @@ A factor of ten in amplitude is 20 dB.
 A factor of two is about 6.02 dB.
 Memorise those two benchmarks and most decibel readings become estimates you can do mentally.
 
-## 0.11 Deep dives
 
-### 0.11.1 Three unknowns by Gaussian elimination
+### 0.10.2 Three unknowns by Gaussian elimination
 
-Mesh analysis applied to three meshes needs a 3×3 solve (Chapter 1, Section 1.5.1 works the basic two-mesh pattern; Worked Example 0.16 below works three unknowns).
+Mesh analysis applied to three meshes needs a 3×3 solve (Chapter 1, Section 1.5.1 works the basic two-mesh pattern; Section 0.5.2 works the 3×3 elimination).
 The pattern extends directly.
 Three unknowns: stack the equations and eliminate (Section 0.5.2), rather than expanding 3×3 determinants.
 
-**Worked Example 0.16 — three-unknown system.**
-
-**Problem:** Solve `x + y + z = 6`, `2x - y + z = 3`, `x + 2y - z = 2`.
-
-**Solution:**
-
-1. Eliminate: second minus twice first gives `−3y − z = −9`, i.e. `3y + z = 9`. Third minus first gives `y − 2z = −4`.
-
-2. Back-substitute: from `z = 9 − 3y` in `y − 2z = −4`: `y − 18 + 6y = −4`, so `7y = 14`, `y = 2`, then `z = 3`, and `x = 6 − 2 − 3 = 1`.
-
-3. Check in the originals: `1 + 2 + 3 = 6` ✓; `2 − 2 + 3 = 3` ✓; `1 + 4 − 3 = 2` ✓. Arithmetic slips, not method slips, dominate errors here.
-
-4. Always substitute back. It costs ten seconds and saves the question.
-
-**Engineering check:** `1+2+3 = 6` ✓, `2-2+3 = 3` ✓, `1+4-3 = 2` ✓
-
-### 0.11.2 Energy decays twice as fast as voltage
+### 0.10.3 Energy decays twice as fast as voltage
 
 Capacitor voltage decays as `e^(-t/τ)`.
 Stored energy `(1/2)Cv²` therefore decays as `e^(-2t/τ)`.
 Energy halves faster than voltage falls.
 
-**Worked Example 0.17 — capacitor energy decay.**
-
-**Problem:** `C = 100 µF` charged to 50 V. Find the initially stored energy.
-
-**Solution:**
-
-1. Initial energy: `(1/2)(100×10^-6)(50²) = 0.125 J`.
-
-2. After one time constant, voltage is `50 e^-1 = 18.394 V`.
-
-3. Energy then is `0.125 × e^-2 = 0.0169 J`.
-
-4. Voltage kept 36.79 percent. Energy kept only 13.53 percent.
-
-**Engineering check:** That squared relationship returns in Chapter 3 discharge problems. ✓
-
-### 0.11.3 Decibels without tears
+### 0.10.4 Decibels without tears
 
 Amplitude ratios use `20 log10`.
 Power ratios use `10 log10`.
@@ -668,23 +774,7 @@ Doubling a power is +3.0103 dB.
 Memorise 6 dB per halving/doubling of amplitude and 3 dB per doubling of power.
 Chapter 5 bandwidth readings use exactly these benchmarks.
 
-### 0.11.4 Source-free RL decay worked
-
-**Worked Example 0.18 — inductor current decay.**
-
-**Problem:** `L = 0.2 H`, `R = 10 Ω`, initial current 2 A, source removed. Find the time constant and the current decay `i(t)`.
-
-**Solution:**
-
-1. Time constant: `τ = L/R = 0.02 s`.
-
-2. Current: `i(t) = 2 e^(-t/0.02)` A.
-
-3. At one time constant: `i = 0.7358 A`.
-
-**Engineering check:** The method is Chapter 0, Section 0.8 with `x_final = 0`. ✓
-
-### 0.11.5 Pioneer spotlight: Steinmetz and the phasor
+### 0.10.5 Pioneer spotlight: Steinmetz and the phasor
 
 Charles Proteus Steinmetz (1865–1923) turned AC analysis into algebra.
 His insight was audacious in the 1890s.
@@ -693,48 +783,6 @@ Then multiplication by `jω` replaces differentiation.
 Generators, motors and transmission lines all became phasor diagrams.
 Modern simulation software still solves his equations, only faster.
 Every phasor diagram in Chapters 4 to 6 is his legacy.
-
-### 0.11.6 Common errors clinic
-
-**Error 1: adding magnitudes instead of phasors.**
-Two voltages 138 V and 184 V in quadrature sum to 230 V, not 322 V.
-Vectors first, scalars second. Chapter 4 drills this.
-
-**Error 2: degrees where radians are required.**
-Calculators in radian mode expect `ωt` in radians.
-Trigonometric tables in textbooks often use degrees.
-State the mode. Convert explicitly: `1 rad = 57.2958°`.
-
-**Error 3: `M` for milli.**
-Mega is 10^6, milli is 10^-3.
-`MW` and `mW` differ by 10^9.
-Write the prefix, then verify by magnitude.
-
-**Error 4: forgetting the conjugate in reciprocals.**
-`1/(3+j4)` is `(3-j4)/25`, not `1/3 - j/4`.
-Multiply by the conjugate over its magnitude squared.
-
-**Error 5: negative time constants.**
-`τ = RC` or `L/R` with positive component values is positive.
-A negative exponent sign in the solution is correct.
-A negative time constant itself signals an algebra slip.
-
-### 0.11.7 Concept check (answers inline)
-
-**Q1.** Why does `j` appear in phasor algebra?
-**Answer:** `j` rotates by +90 degrees. Differentiation of a sine is a 90-degree shift, so `jω` performs it algebraically.
-
-**Q2.** A formula gives energy in volts. What is wrong?
-**Answer:** Energy must be joules. Volts alone are joules per coulomb. A charge or current factor is missing.
-
-**Q3.** After two time constants, what fraction of a step remains?
-**Answer:** `e^-2 = 0.1353` remains, so 86.47 percent is complete.
-
-**Q4.** When is Cramer's rule useless?
-**Answer:** When the determinant is zero (dependent or contradictory equations follow; reinterpret the circuit) — and, by hand, beyond 2×2, where Gaussian elimination (Section 0.5.2) replaces it.
-
-**Q5.** Why check by substitution?
-**Answer:** It verifies the original equations directly, catching transcription and arithmetic slips that determinant routines hide.
 
 ### Extended study: complex-number drills
 
@@ -756,17 +804,25 @@ Angle: atan(1/7) = 8.1301°
 
 4. Polar answer: `7.0711∠8.1301°`.
 
-5. Multiply magnitudes and add angles as a check: `5 × 1.4142 = 7.0711`; `53.1301° - 45° = 8.1301°`.
+5. Multiply magnitudes and add angles as a check: `5 × 1.4142 = 7.0711`; `53.1° - 45° = 8.1301°`.
 
 **Engineering check:** Both routes agree. Circuits in Chapter 4 use this move hundreds of times. ✓
 
 **Drill sequence for fluency.**
 1. `(2 - j) + (5 + 3j) = 7 + 2j`. Addition stays rectangular.
 2. `(6∠60°)(0.5∠-30°) = 3∠30°`. Multiplication prefers polar.
-3. `1/(3 + 4j)`: rationalise to `(3 - 4j)/25 = 0.12 - 0.16j`. Magnitude 0.2, angle `-53.1301°`.
+3. `1/(3 + 4j)`: rationalise to `(3 - 4j)/25 = 0.12 - 0.16j`. Magnitude 0.2, angle `-53.1°`.
 4. `(8∠120°)/(4∠30°) = 2∠90° = 2j`. Division subtracts angles.
 Rule: add and subtract in rectangular. Multiply and divide in polar.
 Convert only at the boundary. Fewer conversions mean fewer errors.
+
+## 0.11 Common errors clinic
+
+- **Quadrant blindness.** `tan⁻¹(b/a)` lies by 180° whenever `a < 0`. Catch it: check signs of `a`, `b` against the Argand sketch before trusting any angle.
+- **Degrees vs radians.** `e^(jωt)`, calculus and Taylor forms are radian-native. Catch it: state angular units beside every ω; if a derivative looks 57× too small, degrees leaked in.
+- **Cramer beyond 2×2.** Determinant expansion explodes and hides rounding. Catch it: three or more unknowns means Gaussian elimination, then substitution check.
+- **Template before circuit.** Quoting `x(∞) + (x0 − x∞)e^(−t/τ)` without writing KVL/KCL first. Catch it: equation first, shape second — always.
+- **Prefix slips.** `m` (milli) vs `M` (mega), `µ` dropped. Catch it: every substituted number carries its prefix into the arithmetic explicitly.
 
 ## 0.12 Chapter summary
 
@@ -782,6 +838,8 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 ## 0.13 Problems
 
 **Section A — conceptual.**
+### Tier A — Foundation and physical intuition `[A]`
+
 - **P0.1** Convert `40∠-70°` to rectangular form. `[A]`
 - **P0.2** Write `(3 + j4)(0.12 - j0.16)` without brackets and state the result. `[A]`
 - **P0.3** A cosine has `cos θ = 0.5` and `sin θ = 0.866`. Find `θ` in degrees. `[A]`
@@ -790,6 +848,8 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 - **P0.6** A phasor has magnitude M = 0. What is its angle θ? Why is the static angle meaningless here? `[A]`
 
 **Section B — standard.**
+### Tier B — Standard university mastery `[B]`
+
 - **P0.7** Add `6∠-40°` and `8∠70°`. Give the sum in rectangular and polar form. `[B]`
 - **P0.8** Divide `10∠60°` by `2∠-30°`. Give the result in rectangular and polar form. `[B]`
 - **P0.9** Solve by Cramer's rule: `3x + 2y = 16`; `x + 4y = 14`. Find x and y. `[B]`
@@ -798,12 +858,16 @@ Convert only at the boundary. Fewer conversions mean fewer errors.
 - **P0.12** Estimate the resistance of 25 m of copper wire of 1.5 mm² cross-section (`ρ = 1.72×10⁻⁸ Ω·m`). State whether the result is milliohms or ohms. `[B]`
 - **P0.13** Convert `(5 + j12)` to polar form, then divide by `(3∠40°)`. Give magnitude and angle. `[B]`
 - **P0.14** Current `i(t) = 8e^(−50t) A` flows in L = 0.2 H. Find vL at t = 0. `[B]`
+### Tier C — MIT-grade depth, derivations and design `[C]`
+
 - **P0.15** Solve by determinant: `2x − y = 5`; `x + 3y = 10`. Find x and y. `[B]`
 
 **Section C — extension.**
-- **P0.16** An RC circuit has `R = 10 kΩ` and `C = 2 µF`. Find the time constant in seconds, and the fraction of the total change completed after one time constant. `[C]`
-- **P0.17** A series RLC circuit has `R = 100 Ω`, `L = 0.2 H`, `C = 50 µF`. Find `α`, `ω0` and `ωd`, and state the damping regime. `[C]`
+- **P0.16** A quantity decays as `x(t) = x0·e^(−t/τ)` with `τ = 20 ms`. What fraction of the initial value remains after one time constant, and what fraction remains after 60 ms? `[C]`
+- **P0.17** The equation `s² + 2αs + ω0² = 0` has `α = 250 s⁻¹`, `ω0 = 316.23 rad/s`. Find the damped frequency `ωd = √(ω0² − α²)` and state the damping regime. `[C]`
 - **P0.18** Derive magnitude and angle formulae for a series RL impedance `Z = R + jωL` from rectangular form. `[C]`
-- **P0.19** Design: choose one E24 pair (R in kΩ, C in µF) giving a time constant τ = RC = 2 ms. State the pair and verify τ. `[C]`
+- **P0.19** Find the roots of `s² + 200s + 10000 = 0` and state the damping regime. `[C]`
 
+- **P0.20** For `A = [[0, 1], [−2, −3]]`: write the transpose, `det(A)`, and the eigenvalues from `det(sI − A) = 0`. `[C]`
+- **P0.21** A load factor `x` is 0.2 for half the day and 0.8 for the other half. Compute `⟨x⟩`, `⟨x⟩²` and `⟨x²⟩`, and state which enters average `I²R` copper loss. `[C]`
 Answers to all problems are in Appendix C.
