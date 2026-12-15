@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phasor adder (Ch4)</title><style>@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'STIX Two Math';src:url('../assets/fonts/STIXTwoMath-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+body{font-family:'Source Serif 4',Georgia,serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0F172A}
+h2{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0F172A;margin-top:2rem}
+h3{font-family:'Inter',sans-serif}
+table{font-variant-numeric:tabular-nums lining-nums}
+code{font-family:'JetBrains Mono',monospace}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0F172A;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-family:'JetBrains Mono',monospace;font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0F172A} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+.topbar{background:#0F172A;color:#F8FAFC;font-family:'Inter',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 1rem;border-bottom:3px solid #D97706}
+.topbar .tb-title{font-weight:700}.topbar .tb-sub{color:#7DD3FC;font-size:.85rem}
+.topbar a{color:#FBBF24;text-decoration:none;font-weight:600}
+.back-btn{display:inline-block;background:#D97706;color:#FFF!important;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;padding:.5rem 1.1rem;border-radius:6px;margin:.6rem 0}
+.back-btn:hover{background:#B45309}
+</style></head><body><header class="topbar"><span class="tb-title">Fundamentals of Electrical Engineering</span><span class="tb-sub">Interactive QR Edition</span><a href="../index.html">Portal home</a></header><h1>Phasor adder (Ch4)</h1><label>Z1 mag <input type="number" id="m1" value="3" min="0" max="20" step="0.1"></label> <label>Z1 deg <input type="number" id="a1" value="50" min="-180" max="180" step="1"></label> <label>Z2 mag <input type="number" id="m2" value="4" min="0" max="20" step="0.1"></label> <label>Z2 deg <input type="number" id="a2" value="-30" min="-180" max="180" step="1"></label> <br><button onclick="draw()">Add phasors</button><canvas id="cv" width="640" height="360"></canvas><div class="readout" id="out"></div><p><a class="back-btn" href="../index.html">&#8592; Back to Companion Portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function draw(){const m1=+el('m1').value,a1=+el('a1').value*Math.PI/180,m2=+el('m2').value,a2=+el('a2').value*Math.PI/180;
+const z1=[m1*Math.cos(a1),m1*Math.sin(a1)],z2=[m2*Math.cos(a2),m2*Math.sin(a2)],s=[z1[0]+z2[0],z1[1]+z2[1]];
+const cv=el('cv'),x=cv.getContext('2d');x.clearRect(0,0,640,360);const ox=160,oy=180,sc=26;
+x.strokeStyle='#999';x.beginPath();x.moveTo(ox,10);x.lineTo(ox,350);x.moveTo(10,oy);x.lineTo(630,oy);x.stroke();
+vec(x,ox,oy,z1[0]*sc,z1[1]*sc,'blue','Z1');vec(x,ox,oy,z2[0]*sc,z2[1]*sc,'orange','Z2');vec(x,ox,oy,s[0]*sc,s[1]*sc,'green','sum');
+const mag=Math.hypot(s[0],s[1]),ang=Math.atan2(s[1],s[0])*180/Math.PI;
+el('out').textContent=`sum = ${s[0].toFixed(4)} + j${s[1].toFixed(4)} = ${mag.toFixed(4)} angle ${ang.toFixed(2)} deg`;}
+function vec(x,ox,oy,dx,dy,c,lab){x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+dx,oy-dy);x.stroke();x.fillStyle=c;x.fillText(lab,ox+dx+6,oy-dy-6);}
+draw();</script></body></html>

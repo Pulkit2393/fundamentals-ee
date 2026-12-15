@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC / RL transient explorer (Ch3)</title><style>@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'STIX Two Math';src:url('../assets/fonts/STIXTwoMath-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+body{font-family:'Source Serif 4',Georgia,serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0F172A}
+h2{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0F172A;margin-top:2rem}
+h3{font-family:'Inter',sans-serif}
+table{font-variant-numeric:tabular-nums lining-nums}
+code{font-family:'JetBrains Mono',monospace}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0F172A;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-family:'JetBrains Mono',monospace;font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0F172A} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+.topbar{background:#0F172A;color:#F8FAFC;font-family:'Inter',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 1rem;border-bottom:3px solid #D97706}
+.topbar .tb-title{font-weight:700}.topbar .tb-sub{color:#7DD3FC;font-size:.85rem}
+.topbar a{color:#FBBF24;text-decoration:none;font-weight:600}
+.back-btn{display:inline-block;background:#D97706;color:#FFF!important;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;padding:.5rem 1.1rem;border-radius:6px;margin:.6rem 0}
+.back-btn:hover{background:#B45309}
+</style></head><body><header class="topbar"><span class="tb-title">Fundamentals of Electrical Engineering</span><span class="tb-sub">Interactive QR Edition</span><a href="../index.html">Portal home</a></header><h1>RC / RL transient explorer (Ch3)</h1><div><label>R (ohm) <span id="Rv">2000</span></label><br><input type="range" id="R" min="100" max="10000" step="100" value="2000"></div><div><label>C (uF) <span id="Cv">100</span></label><br><input type="range" id="C" min="1" max="500" step="1" value="100"></div><div><label>Vs (V) <span id="Vsv">10</span></label><br><input type="range" id="Vs" min="1" max="50" step="1" value="10"></div><canvas id="cv" width="640" height="320"></canvas><div class="readout" id="out"></div><p><a class="back-btn" href="../index.html">&#8592; Back to Companion Portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function draw(){const R=+el('R').value,C=+el('C').value*1e-6,Vs=+el('Vs').value;
+['R','C','Vs'].forEach(i=>el(i+'v').textContent=el(i).value);
+const tau=R*C,cv=el('cv'),x=cv.getContext('2d');x.clearRect(0,0,640,320);
+x.strokeStyle='#bbb';x.beginPath();x.moveTo(50,290);x.lineTo(630,290);x.moveTo(50,20);x.lineTo(50,290);x.stroke();
+x.strokeStyle='blue';x.lineWidth=2;x.beginPath();
+for(let px=0;px<=580;px+=3){const t=px/580*5*tau,v=Vs*(1-Math.exp(-t/tau));
+const py=290-(v/(Vs*1.15))*270;px===0?x.moveTo(50,py):x.lineTo(50+px,py);}
+x.stroke();
+const vt=Vs*(1-Math.exp(-1));x.fillStyle='red';x.beginPath();
+x.arc(50+580/5,290-(vt/(Vs*1.15))*270,4,0,7);x.fill();
+el('out').textContent=`tau = ${tau.toFixed(4)} s, v_C(tau) = ${vt.toFixed(4)} V (${(100*(1-Math.exp(-1))).toFixed(2)}% of Vs), i_C(0) = ${(Vs/R*1000).toFixed(3)} mA`;}
+['R','C','Vs'].forEach(i=>el(i).addEventListener('input',draw));draw();</script></body></html>

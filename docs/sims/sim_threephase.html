@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three-phase waves (Ch6)</title><style>@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../assets/fonts/SourceSerif4-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'STIX Two Math';src:url('../assets/fonts/STIXTwoMath-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+body{font-family:'Source Serif 4',Georgia,serif;margin:2rem auto;max-width:920px;padding:0 1rem;line-height:1.5;color:#143}
+h1{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0F172A}
+h2{font-family:'Inter',sans-serif;letter-spacing:-0.02em;color:#0F172A;margin-top:2rem}
+h3{font-family:'Inter',sans-serif}
+table{font-variant-numeric:tabular-nums lining-nums}
+code{font-family:'JetBrains Mono',monospace}
+.card{border:1px solid #bcd;border-radius:10px;padding:1rem;margin:.6rem 0;background:#f7fbff}
+input[type=range]{width:220px} canvas{border:1px solid #9ab;background:#fff;max-width:100%}
+button{background:#0F172A;color:#fff;border:0;border-radius:6px;padding:.45rem .9rem;cursor:pointer}
+.opt{display:block;margin:.35rem 0;padding:.4rem;border:1px solid #cdd;border-radius:6px;cursor:pointer}
+.opt:hover{background:#eef6ff} .ok{background:#e2f4e2!important} .bad{background:#fbe4e4!important}
+.readout{font-family:'JetBrains Mono',monospace;font-weight:600;background:#fff7e6;border:1px solid #e6cf9a;border-radius:8px;padding:.6rem}
+a{color:#0F172A} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+.topbar{background:#0F172A;color:#F8FAFC;font-family:'Inter',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 1rem;border-bottom:3px solid #D97706}
+.topbar .tb-title{font-weight:700}.topbar .tb-sub{color:#7DD3FC;font-size:.85rem}
+.topbar a{color:#FBBF24;text-decoration:none;font-weight:600}
+.back-btn{display:inline-block;background:#D97706;color:#FFF!important;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;padding:.5rem 1.1rem;border-radius:6px;margin:.6rem 0}
+.back-btn:hover{background:#B45309}
+</style></head><body><header class="topbar"><span class="tb-title">Fundamentals of Electrical Engineering</span><span class="tb-sub">Interactive QR Edition</span><a href="../index.html">Portal home</a></header><h1>Three-phase waves (Ch6)</h1><label>Phase voltage (V rms) <input type="number" id="vph" value="230" min="1" max="1000" step="1"></label> <br><button onclick="draw()">Draw waves</button><canvas id="cv" width="640" height="320"></canvas><div class="readout" id="out"></div><p><a class="back-btn" href="../index.html">&#8592; Back to Companion Portal</a> · BEE 2027 companion (offline)</p><script>
+function el(i){return document.getElementById(i)}
+function draw(){const V=+el('vph').value,cv=el('cv'),x=cv.getContext('2d');x.clearRect(0,0,640,320);
+x.strokeStyle='#bbb';x.beginPath();x.moveTo(40,160);x.lineTo(630,160);x.stroke();
+const cols=['red','green','blue'],labs=['R','Y','B'],ph=[0,-120,120];
+for(let k=0;k<3;k++){x.strokeStyle=cols[k];x.lineWidth=2;x.beginPath();
+for(let px=0;px<=590;px+=3){const a=px/590*360+ph[k],py=160-Math.sin(a*Math.PI/180)*(V*0.35);
+px===0?x.moveTo(40,py):x.lineTo(40+px,py);}x.stroke();x.fillStyle=cols[k];x.fillText(labs[k],45+k*18,30);}
+el('out').textContent=`Star: V_L = ${(Math.sqrt(3)*V).toFixed(4)} V (I_L = I_ph). Delta: V_ph = V_L, I_L = sqrt(3) x I_ph.`;}
+draw();</script></body></html>

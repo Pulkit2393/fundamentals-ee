@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this textbook or its companion simulators, please cite it as below."
+title: "Fundamentals of Electrical Engineering: First-Principles Theory, Electromechanical Systems & Interactive Circuit Labs"
+authors:
+  - family-names: "Tiwari"
+    given-names: "Pulkit"
+version: "2027.1"
+date-released: "2027-01-01"
+license: "CC-BY-NC-ND-4.0"
+url: "https://pulkit2393.github.io/fundamentals-ee"
+abstract: >-
+  A self-contained first-year Basic Electrical Engineering textbook (Interactive
+  Edition, 2027) covering CSVTU Bhilai, the AICTE Model Curriculum, and the
+  pan-India BEE/BEEE syllabus union: mathematics toolkit, DC/AC circuits,
+  transients, resonance, three-phase systems, magnetics, transformers, DC and
+  AC machines, measurements and installations, a semiconductor/digital bridge,
+  a full laboratory manual, and a formula handbook with answer key. Every
+  numerical value was verified computationally (SymPy) before publication.
+  Fourteen interactive simulators, thirteen self-grading quizzes and audio
+  revision scripts are linked from printed QR codes.
+keywords:
+  - basic electrical engineering
+  - BEE
+  - BEEE
+  - circuit analysis
+  - transformers
+  - electrical machines
+  - interactive simulations
